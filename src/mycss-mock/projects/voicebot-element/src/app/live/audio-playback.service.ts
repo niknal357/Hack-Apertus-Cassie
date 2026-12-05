@@ -13,7 +13,8 @@ export interface QueuedSayItem {
   /** turn and seq of a `say`, so a server `cancel` can drop exactly its sentences */
   tag?: { turn: number; seq: number };
   noAudioDurationMs?: number;
-  onStart: (durationSec: number | null) => void;
+  /** `sound`: the decoded clip, so that the captions can be timed by where the voice is in it. */
+  onStart: (durationSec: number | null, sound?: AudioBuffer | null) => void;
   onEnd?: () => void;
 }
 
@@ -25,7 +26,7 @@ interface InternalQueueEntry {
   filler: boolean;
   tag?: { turn: number; seq: number };
   noAudioDurationMs?: number;
-  onStart: (durationSec: number | null) => void;
+  onStart: (durationSec: number | null, sound?: AudioBuffer | null) => void;
   onEnd?: () => void;
   decodePromise: Promise<AudioBuffer | null>;
 }
@@ -62,7 +63,12 @@ export class AudioPlaybackService {
   private sourceOffset = 0; // position in the buffer it started from (s)
   private spokenSec = 0;
   private paused = false;
-  private pausedPlayback: { buffer: AudioBuffer; offset: number; gen: number; resolve: () => void } | null = null;
+  private pausedPlayback: {
+    buffer: AudioBuffer;
+    offset: number;
+    gen: number;
+    resolve: () => void;
+  } | null = null;
   private pauseWaiters: (() => void)[] = [];
   private currentFinishResolve: (() => void) | null = null;
   private currentDelayTimer: ReturnType<typeof setTimeout> | null = null;
@@ -411,7 +417,7 @@ export class AudioPlaybackService {
   private async decodeBase64Audio(
     ctx: AudioContext,
     base64: string,
-    gen: number
+    gen: number,
   ): Promise<AudioBuffer | null> {
     try {
       const buf = base64ToArrayBuffer(base64);
@@ -475,7 +481,7 @@ export class AudioPlaybackService {
         this.isSpeaking.set(true);
         // Trigger caption appearance right as this chunk starts playing
         const durationSec = audioBuffer && audioBuffer.duration > 0 ? audioBuffer.duration : null;
-        entry.onStart(durationSec);
+        entry.onStart(durationSec, audioBuffer);
         this.fillerPlaying = entry.filler;
         this.currentTag = entry.tag;
 
@@ -538,7 +544,7 @@ export class AudioPlaybackService {
     buffer: AudioBuffer,
     offset: number,
     gen: number,
-    resolve: () => void
+    resolve: () => void,
   ): void {
     if (!this.analyser) {
       resolve();

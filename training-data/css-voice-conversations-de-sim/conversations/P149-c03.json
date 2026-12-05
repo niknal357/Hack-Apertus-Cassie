@@ -1,0 +1,102 @@
+{
+ "conv_id": "P149-c03",
+ "persona_id": "P149",
+ "scenario": "Zahlungsbefehl und Einsprachefrist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:35+00:00",
+ "ended": "2026-12-04T19:48:14+00:00",
+ "labels": {
+  "szenario": "Mirela erhält einen Zahlungsbefehl und fragt nach der Frist zum Bestreiten.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Betreibung folge erst nach Zahlungsbefehl und nennt wiederholt 20 statt 10 Tage für Rechtsvorschlag."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ein Mann brachte einen Zahlungsbefehl. [Pause 3 s] Ist das schon Betreibung?",
+   "stt": "ähm ein mann brachte einen zahlungs befehl ist das schon betreibung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Zahlungsbefehl ist kein Betreibungsbegehren. Er ist die erste formelle Mahnung einer Forderung, meist nach einer unbezahlten Rechnung. Eine Betreibung folgt erst, wenn der Zahlungsbefehl nicht bezahlt oder nicht rechtzeitig bestritten wird. Sie können die Forderung begleichen oder den Zahlungsbefehl innert 20 Tagen schriftlich bestreiten, wenn Sie der Meinung sind, nichts zu schulden. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte direkt an Ihre Versicherung oder eine Rechtsberatungsstelle. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T19:47:39+00:00",
+   "heard_text": "Grüezi. Ein Zahlungsbefehl ist kein Betreibungsbegehren. Er ist die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber da steht Betreibungsamt drauf! Ähm, zwanzig Tage zum Bestreiten wirklich?",
+   "stt": "aber da steht betreibungsamt drauf ähm zwanzig tage zum bestreiten wirklich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:45+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Zahlungsbefehl vom Betreibungsamt ist ein formelles Dokument. Sie haben tatsächlich zwanzig Tage Zeit, schriftlich beim Betreibungsamt Einsprache zu erheben, wenn Sie der Meinung sind, die Forderung sei falsch oder nicht gerechtfertigt. Ich kann keine Rechtsberatung geben; für eine genaue Einschätzung wenden Sie sich bitte an eine Rechtsberatungsstelle oder einen Anwalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.48,
+   "t": "2026-12-04T19:47:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Nachbarin sagte zehn. Ähm, ich rufe lieber heute beim Amt an.",
+   "stt": "meine nachbarin sagte zehn ähm ich rufe lieber heute beim amt an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt, um Klarheit zu bekommen. Wichtig: Das Betreibungsamt ist für die Durchführung der Betreibung zuständig, nicht für die materielle Prüfung der Forderung. Fragen Sie dort nach dem Grund der Forderung und den nächsten Schritten. Für eine rechtliche Einschätzung, ob Sie die Forderung bestreiten sollten, wenden Sie sich an eine Rechtsberatungsstelle. Ich kann keine Rechtsauskunft geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.71,
+   "t": "2026-12-04T19:48:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ich gehe jetzt. Tschüss.",
+   "stt": "ja ich gehe jetzt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Wenn Sie später noch Fragen zur Krankenversicherung haben, helfe ich gerne weiter. Gute Besserung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.21,
+   "t": "2026-12-04T19:48:14+00:00"
+  }
+ ]
+}

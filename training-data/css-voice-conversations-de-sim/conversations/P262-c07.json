@@ -1,0 +1,220 @@
+{
+ "conv_id": "P262-c07",
+ "persona_id": "P262",
+ "scenario": "Rechnung im Jahreswechsel und Datum der Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:54:14+00:00",
+ "ended": "2026-12-04T20:55:38+00:00",
+ "labels": {
+  "szenario": "Tobias fragt nach einer Dezemberbehandlung und rechnet mit Cassie eine verbliebene Franchise durch.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "inline_pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Vergisst wiederholt bereits bezahlte Franchise, behauptet 700 erreiche 1000 und vermischt Franchise und Selbstbehalt; erst nach Korrektur korrektes Beispiel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:54:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Behandlung war im Dezember, die Rechnung kam im Januar. Welches Jahr zählt für die Franchise?",
+   "stt": "äh meine behandlung war im dezember die rechnung kam im januar welches jahr zählt für die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T20:54:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Behandlungsdatum, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T20:54:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so. [Pause 3 s] Ähm, ich hatte im Dezember noch dreihundert Franchise offen.",
+   "stt": "ach so äh ich hatte im dezember noch dreizehnhundert frankreich offen",
+   "pause_before_s": 0.0,
+   "noise": "Maschine läuft",
+   "t": "2026-12-04T20:54:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn im Dezember noch CHF 1'300 Franchise offen waren, wurde diese Behandlung im Dezember von diesem Betrag abgezogen. Was noch offen ist, hängt davon ab, wie hoch die Behandlungskosten waren. Können Sie mir den Rechnungsbetrag nennen? Dann kann ich Ihnen zeigen, wie sich Franchise und Selbstbehalt aufteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T20:54:24+00:00",
+   "heard_text": "Wenn im Dezember noch CHF 1'300 Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreihundert, nicht dreizehnhundert! Ähm, die Rechnung beträgt fünfhundert Franken.",
+   "stt": "nein dreihundert nicht dreizehnhundert äh die rechnung beträgt fünfhundert franken",
+   "pause_before_s": 0.0,
+   "noise": "Schleifgerät",
+   "t": "2026-12-04T20:54:29+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist noch nicht erreicht. Du zahlst die gesamten CHF 500 selbst, da sie unter deiner Franchise liegen. Der Selbstbehalt fällt noch nicht an. Wie hoch ist deine gewählte Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T20:54:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich hatte noch dreihundert offen, nicht fünfhundert. Können Sie das nochmal rechnen?",
+   "stt": "äh ich hatte noch dreihundert offen nicht fünfhundert können sie das nochmal rechnen",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug scheppert",
+   "t": "2026-12-04T20:54:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Franchise mit CHF 300 verstanden. Bei einer Rechnung von CHF 500 zahlst du die ersten CHF 300 Franchise selbst. Die restlichen CHF 200 übernimmt die Versicherung abzüglich 10 Prozent Selbstbehalt. Das sind CHF 20 Selbstbehalt. Du zahlst also insgesamt CHF 320.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T20:54:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, die dreihundert sind nur der Rest, meine gesamte Franchise ist tausend.",
+   "stt": "okay äh die dreihundert sind nur der rest meine gesamte frankreich ist tausend",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeuglärm",
+   "t": "2026-12-04T20:54:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann ist deine gesamte Franchise CHF 1'000 pro Jahr. Für die Rechnung von CHF 500 gilt: Du zahlst die ersten CHF 500 selbst (weil sie unter deiner Franchise von CHF 1'000 liegen). Der Selbstbehalt fällt hier noch nicht an. Du zahlst also CHF 500.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T20:54:44+00:00",
+   "heard_text": "Dann ist deine gesamte Franchise CHF 1'000",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, siebenhundert hatte ich schon gezahlt! Sie vergessen ja immer den Rest.",
+   "stt": "aber äh siebenhundert hatte ich schon gezahlt sie vergessen ja immer den rest",
+   "pause_before_s": 0.0,
+   "noise": "Motor brummt",
+   "t": "2026-12-04T20:54:48+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bereits CHF 700 an Franchise im laufenden Jahr bezahlt hast, ist deine Franchise von CHF 1'000 bereits erreicht. Die restlichen CHF 500 der Rechnung werden dann als Selbstbehalt berechnet.\n\nZahlen für diese Rechnung:\n- Franchise: CHF 0 (bereits erreicht)\n- Selbstbehalt: 10 Prozent von CHF 500 = CHF 50\n- Du zahlst also CHF 50 selbst.\n\nDer jährliche Höchstbetrag für den Selbstbehalt liegt bei CHF 700 für Erwachsene. Du hast noch CHF 200 übrig, bis du nichts mehr selbst zahlen musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T20:54:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Äh, siebenhundert ist weniger als tausend. Dreihundert fehlt. Das hatten Sie schon richtig.",
+   "stt": "nein äh siebenhundert ist weniger als tausend dreihundert fehlt das hatten sie schon richtig",
+   "pause_before_s": 0.0,
+   "noise": "Maschine klappert",
+   "t": "2026-12-04T20:54:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, CHF 700 ist weniger als CHF 1'000. Du hast also noch CHF 300 Franchise offen.\n\nBei einer Rechnung von CHF 500 zahlst du die ersten CHF 300 Franchise selbst. Vom Rest von CHF 200 zahlst du 10 Prozent Selbstbehalt, also CHF 20. Du zahlst insgesamt CHF 320.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T20:55:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T20:55:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich schreibe es auf. Gilt das nur, wenn der Selbstbehalt noch nicht voll ist?",
+   "stt": "ja äh ich schreibe es auf gilt das nur wenn der selbst behalten noch nicht voll ist",
+   "pause_before_s": 0.0,
+   "noise": "Werkstatt",
+   "t": "2026-12-04T20:55:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der Selbstbehalt von 10 Prozent wird nur berechnet, solange du den jährlichen Höchstbetrag noch nicht erreicht hast.\n\nSobald du den Höchstbetrag (CHF 700 für Erwachsene) erreicht hast, übernimmt die Krankenversicherung die gedeckten Kosten vollständig – du zahlst dann für den Rest des Jahres keinen Selbstbehalt mehr.\n\nBei deiner Rechnung gilt: Zuerst wird die Franchise abgezogen, dann der Selbstbehalt auf dem Restbetrag. Ist die Franchise bereits erreicht, entfällt der Abzug der Franchise, aber der Selbstbehalt läuft weiter, bis der Höchstbetrag erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.49,
+   "t": "2026-12-04T20:55:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also Dezember zählt zum alten Jahr und Januar geht wieder von vorne los?",
+   "stt": "äh also dezember zählt zum alten jahr und januar geht wieder von vorne los",
+   "pause_before_s": 0.0,
+   "noise": "Bohrer",
+   "t": "2026-12-04T20:55:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Das Kalenderjahr für Franchise und Selbstbehalt beginnt immer am 1. Januar und endet am 31. Dezember.\n\nEine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar bei dir eintrifft. Im neuen Jahr startest du wieder bei null – die Franchise und der Selbstbehalt werden nicht übertragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:55:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich prüfe die Abrechnung lieber noch selbst. Danke und tschüss.",
+   "stt": "gut äh ich prüfe die abrechnung lieber noch selbst danke und tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug fällt",
+   "t": "2026-12-04T20:55:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfen Sie die Rechnung ruhig selbst. Falls Sie später noch Fragen haben, bin ich für Sie da. Einen schönen Tag und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T20:55:32+00:00"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "conv_id": "P222-c01",
+ "persona_id": "P222",
+ "scenario": "Selbstbehalt auf einer Rechnung verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:14:52+00:00",
+ "ended": "2026-12-04T20:15:39+00:00",
+ "labels": {
+  "szenario": "Marta fragt nach Selbstbehalt auf einer Rechnung nach erreichter Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert mehrfach die bereits erreichte Franchise und behauptet widersprüchlich, dass bei weiteren 200 Franken nichts zu zahlen sei."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:14:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, ich habe fünfhundert Franchise schon bezahlt. Was ist jetzt dieser Selbstbehalt?",
+   "stt": "grüezi ähm ich habe 500 frankreich schon bezahlt was ist jetzt dieser selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Mixer in der Küche",
+   "t": "2026-12-04T20:14:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Selbstbehalt von 10 Prozent gilt erst für Kosten, die über der Franchise liegen. Da Sie bereits CHF 500 Franchise bezahlt haben, müssen Sie erst wieder Kosten bis zur Höhe Ihrer gewählten Franchise selbst tragen, bevor der Selbstbehalt greift. Ohne Ihre aktuelle Franchise und den Rechnungsbetrag kann ich den Selbstbehalt nicht berechnen. Können Sie mir bitte sagen, wie hoch Ihre Franchise pro Jahr ist und wie hoch die aktuelle Behandlungskostenrechnung beträgt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.45,
+   "t": "2026-12-04T20:14:54+00:00",
+   "heard_text": "Grüezi. Der Selbstbehalt von 10 Prozent gilt erst für Kosten,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, also fünfhundert ist meine Franchise, die Rechnung ist zweihundert Franken.",
+   "stt": "ja also 500 ist meine franchise die rechnung ist 200 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:59+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Da deine Franchise CHF 500 beträgt und die Rechnung CHF 200, musst du nichts mehr bezahlen. Die Rechnung liegt unter deiner Franchise. Für den Selbstbehalt kommt es erst bei Kosten über der Franchise zur Anwendung. Möchten Sie wissen, wie sich das ändert, wenn die Rechnung höher wäre?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T20:15:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh ich habe die fünfhundert schon erreicht, sagten Sie nicht zehn Prozent dann?",
+   "stt": "aber äh ich habe die 500 schon erreicht sagten sie nicht zehn prozent dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist korrekt: Wenn deine Franchise von CHF 500 erreicht ist, zahlst du für weitere Kosten erst den 10 Prozent Selbstbehalt, den du pro Jahr maximal CHF 700 (bei Erwachsenen) erreichen kannst. Für eine Rechnung von CHF 200 musst du also nichts mehr zahlen, da sie unter deiner Franchise liegt. Möchten Sie ein Beispiel für eine höhere Rechnung haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T20:15:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zwanzig Franken wären doch zehn Prozent? [Pause 3 s] Ich bin verwirrt.",
+   "stt": "ähm 20 franken wären doch zehn prozent ich bin verwirrt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein Missverständnis. Der Selbstbehalt von 10 Prozent gilt erst für den Betrag, der über deiner Franchise liegt. Da deine Franchise CHF 500 beträgt, gilt der Selbstbehalt erst ab CHF 500.10 und höher. Bei einer Rechnung von CHF 200 musst du nichts bezahlen. Bei einer Rechnung von CHF 600 würdest du z.B. CHF 500 Franchise plus CHF 10 Selbstbehalt (10 % von CHF 100) zahlen. Haben Sie eine konkrete Rechnung vorliegen, bei der Sie sich unsicher sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.58,
+   "t": "2026-12-04T20:15:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zur Schwester:] Kasia, ona mnie nie rozumie. Also ich frage lieber beim Kundendienst, danke.",
+   "stt": "kasse ohne meine nummer also ich frage lieber beim kundendienst danke",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:15:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Entscheidung. Ich habe keinen Zugriff auf persönliche Daten oder Versicherungsnummern. Für Ihre individuelle Abrechnung wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Portal myCSS. Dort können Sie Ihre konkreten Rechnungen prüfen lassen. Ich helfe gerne bei allgemeinen Fragen zur Reihenfolge Franchise und Selbstbehalt weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T20:15:29+00:00"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "conv_id": "P102-c03",
+ "persona_id": "P102",
+ "scenario": "Französisch und Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:43+00:00",
+ "ended": "2026-12-04T19:48:01+00:00",
+ "labels": {
+  "szenario": "Eliane fragt auf Französisch und Deutsch nach späterer Prämienzahlung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verwechselt zunächst wegen STT die Prämie mit einem Produkt und beantwortet die Zahlungsfrage erst nach erneuter Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bonjour, äh, je voudrais payer ma prime plus tard. Geht das?",
+   "stt": "bon schur äh ich wurde paier mal prim plus tag geht das",
+   "pause_before_s": 0.0,
+   "noise": "Wind und schwacher Empfang",
+   "t": "2026-12-04T19:44:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Prim Plus ist ein Zusatzversicherungsprodukt der CSS für erweiterte Leistungen. Ich bin für die Grundversicherung zuständig. Für Fragen zu Prim Plus wenden Sie sich bitte direkt an die CSS unter der Nummer 058 860 86 86 oder über das Kundenportal myCSS. Ich helfe gerne bei Fragen zur obligatorischen Krankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.03,
+   "t": "2026-12-04T19:44:50+00:00",
+   "heard_text": "Grüezi. Prim Plus ist ein Zusatzversicherungsprodukt der CSS für erweiterte Leistungen. Ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, nicht Prim Plus. Ich meine meine monatliche Grundversicherungsprämie.",
+   "stt": "nein ähm nicht prim plus ich meine meine monatliche grundversicherungsprämie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:13+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die monatliche Prämie hängt von Ihrer gewählten Franchise, Ihrem Wohnort, Ihrem Alter und dem gewählten Versicherungsmodell ab. Eine konkrete Zahl kann ich nicht nennen; prüfen Sie Ihre Prämie im Kundenportal myCSS oder vergleichen Sie die Prämien offiziell auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T19:45:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich fragte ob ich später zahlen darf, nicht wie hoch sie ist.",
+   "stt": "äh ich fragte ob ich später zahlen darf nicht wie hoch sie ist",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:45:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämien für die Grundversicherung sind monatlich im Voraus zu bezahlen. Eine Stundung oder ein späteres Zahlen ist in der Regel nicht möglich. Bezahlen Sie bitte fristgerecht, um Mahngebühren zu vermeiden. Fragen Sie bei Ihrer Versicherung nach, falls Sie vorübergehend Schwierigkeiten haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.19,
+   "t": "2026-12-04T19:45:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "D'accord, ähm, ich frage bei der CSS nach einer Ratenzahlung.",
+   "stt": "da kor äh ich frage bei der css nach einer ratenzahlung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Ratenzahlung hängt von der CSS und Ihrer individuellen Situation ab. Ich habe keinen Zugriff auf Ihre Vertragsdaten. Bitte kontaktieren Sie den Kundendienst der CSS direkt – per Telefon oder im Kundenportal myCSS – um zu klären, ob eine Ratenzahlung für Sie möglich ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T19:46:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] gibt es dafür Mahngebühren, wenn ich zu spät bin?",
+   "stt": "äh gibt es dafür mahngebühren wenn ich zu spät bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, bei verspäteter Zahlung können Mahngebühren anfallen. Die Höhe und die genauen Bedingungen finden Sie in den Allgemeinen Versicherungsbedingungen Ihrer CSS oder auf Ihrer letzten Prämienrechnung. Bitte zahlen Sie Ihre Prämien fristgerecht, um zusätzliche Kosten zu vermeiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.48,
+   "t": "2026-12-04T19:46:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Äh, ich habe die Rechnung gerade nicht dabei. Kann ich sie im myCSS sehen?",
+   "stt": "danke äh ich habe die rechnung gerade nicht dabei kann ich sie im my css sehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, im Kundenportal myCSS können Sie Ihre Prämienrechnungen einsehen und herunterladen. Sie benötigen Ihre Versichertennummer und das Passwort für myCSS, um sich einzuloggen. Falls Sie diese Daten nicht parat haben, kontaktieren Sie den Kundendienst der CSS – sie helfen Ihnen weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.6,
+   "t": "2026-12-04T19:47:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich schaue später nach. Merci und auf Wiederhören.",
+   "stt": "gut äh ich schaue später nach merci und auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne, viel Erfolg beim Einloggen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.58,
+   "t": "2026-12-04T19:47:34+00:00"
+  }
+ ]
+}

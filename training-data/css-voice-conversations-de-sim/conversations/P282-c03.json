@@ -1,0 +1,232 @@
+{
+ "conv_id": "P282-c03",
+ "persona_id": "P282",
+ "scenario": "Physiotherapie-Verordnung und Kostengutsprache bei laufender Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:01:55+00:00",
+ "ended": "2026-12-04T21:03:37+00:00",
+ "labels": {
+  "szenario": "Giulia fragt auf schlechter Leitung zu Physiotherapie, offener Franchise und Bewilligung weiterer Serien.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_wortfehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Sagt wiederholt fälschlich, eine Rechnung unter offener Franchise brauche diese ganz auf; falsche oder ungesicherte Aussagen über Anzahl Physiotherapiesitzungen, ignoriert Frage nach zusätzlicher Kostengutsprache und nennt unbestätigte Telefonnummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:01:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Ärztin hat mir Physiotherapie verordnet. Zählt das zur Franchise?",
+   "stt": "ähm meine ärztin hat mir physio therapie verordnet zählt das zur fran schiese",
+   "pause_before_s": 0.0,
+   "noise": "Grenzzug, Hall",
+   "t": "2026-12-04T21:02:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Physiotherapie ist eine medizinische Leistung der Grundversicherung und zählt zur Franchise. Du bezahlst also zuerst deine Franchise ganz selbst, erst danach kommen Selbstbehalt und Spitalbeitrag zur Anwendung. Wie hoch deine Franchise ist und wie viel du bereits bezahlt hast, hängt von deinem Vertrag ab. Für deine persönliche Abrechnung nutze bitte myCSS oder kontaktiere die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.28,
+   "t": "2026-12-04T21:02:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, erst ganz? Ich habe noch achthundert Franken offen und die Serie kostet weniger.",
+   "stt": "ähm erst ganz ich habe noch acht hundert franken ofen und die serie kostet mehr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du noch CHF 800 Franchise offen hast und die Rechnung höher ist, zahlst du die gesamte Rechnungssumme selbst, bis die Franchise erreicht ist. Danach kommt der Selbstbehalt von 10 Prozent zur Anwendung. Ich kann die genaue Summe nicht berechnen, ohne den Rechnungsbetrag zu kennen. Kannst du mir die Kosten der Physiotherapie nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T21:02:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Es ist nur eine Schätzung, äh, sechshundertfünfzig Franken. Nicht mehr, weniger als achthundert.",
+   "stt": "es ist nur eine schätzung äh sechshundert fünfzehn franken nicht mehr weniger als acht hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Schätzung von CHF 615 reicht nicht aus, um deine Franchise von CHF 800 zu erreichen. Du musst diese Rechnung also selbst bezahlen. Sobald deine Franchise im laufenden Jahr erreicht ist, zahlst du bei weiteren Rechnungen nur noch 10 Prozent Selbstbehalt. Für eine genaue Berechnung deiner Kostenbeteiligung benötige ich den exakten Rechnungsbetrag. Hast du diesen noch zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T21:02:21+00:00",
+   "heard_text": "Eine Schätzung von CHF 615 reicht nicht aus, um deine Franchise von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, sechshundertfünfzig ungefähr. [Pause 3 s] Es ist noch keine Rechnung da.",
+   "stt": "nein äh sechs hundert fünfzehn ungefähr es ist noch keine rechnung nah",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:25+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer geschätzten Rechnung von CHF 615 und einer noch offenen Franchise von CHF 800 trägst du die gesamten CHF 615 selbst. Die Franchise wird damit aufgebraucht, aber du erreichst noch nicht den Selbstbehalt von 10 Prozent, da die Franchise zuerst vollständig bezahlt werden muss. Für die genaue Abrechnung und deine persönliche Situation wende dich bitte an die CSS-Kundenberatung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T21:02:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, aufgebraucht? Ich dachte, da bleiben noch hundertfünfzig offen.",
+   "stt": "aber äh auf gebraucht ich dachte da bleiben noch hundert fünfzehn ofen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das habe ich missverstanden. Wenn deine offene Franchise CHF 800 beträgt und die Rechnung CHF 615 kostet, zahlst du die gesamten CHF 615 selbst. Deine Franchise wird damit aufgebraucht, es bleiben keine CHF 115 übrig. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise erreicht ist und weitere Kosten anfallen. Für deine persönliche Abrechnung ist der genaue Betrag entscheidend. Kontaktiere bitte die CSS-Kundenberatung oder schau auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T21:02:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, achthundert minus sechshundertfünfzig ist hundertfünfzig. Wieso keine übrig?",
+   "stt": "moment acht hundert minus sechs hundert fünfzehn ist hundert fünfzehn wieso keine übrig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ihr Rechenweg ist mathematisch korrekt: CHF 800 minus CHF 615 ergibt CHF 185, nicht CHF 115. Es bleiben also CHF 185 Franchise übrig. Das bedeutet: Du zahlst die gesamten CHF 615 selbst, deine Franchise wird auf CHF 185 reduziert. Sobald du im selben Jahr weitere medizinische Kosten hast, die über dieser Restfranchise liegen, trägst du zusätzlich 10 Prozent Selbstbehalt. Für die definitive Abrechnung und deine persönliche Situation empfehle ich den Kontakt zur CSS-Kundenberatung oder das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T21:02:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, kann die Therapeutin direkt bei euch abrechnen oder muss ich alles vorstrecken?",
+   "stt": "okay äh kann die therapeutin direkt bei euch abrechnen oder muss ich alles vorstellen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Physiotherapie musst du die Rechnung in der Regel zuerst selbst bezahlen und dann bei deiner Krankenversicherung einreichen. Die Therapeutin kann nicht direkt mit der CSS abrechnen, es sei denn, sie arbeitet im Rahmen eines Tiers payant-Modells mit der CSS zusammen – das ist aber nicht die Regel für Physiotherapie. Die meisten Praxen arbeiten nach dem Tiers garant-System: Du bezahlst die Rechnung und erhältst den Anteil der Versicherung erstattet, abzüglich Franchise und Selbstbehalt. Prüfe deine Police oder kontaktiere die CSS-Kundenberatung für Details zu deinem Vertrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T21:02:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Therapeutin sagte gerade direkte Abrechnung. Soll ich sie nochmal fragen?",
+   "stt": "ähm meine therapeutin sagte grade direkte ab rechnung soll ich sie noch mal tragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Therapeutin sagt, es sei eine direkte Abrechnung (Tiers payant), dann solltest du die Rechnung nicht selbst vorschiessen. In diesem Fall schickt die Praxis die Rechnung direkt an die CSS, und die Versicherung übernimmt ihren Anteil direkt. Du bekommst dann eine Leistungsabrechnung von der CSS, auf der deine Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) ausgewiesen ist. Bezahle die Rechnung also nicht selbst, sondern warte auf die Abrechnung der CSS. Falls du unsicher bist, rufe kurz bei der CSS-Kundenberatung an oder schau auf myCSS nach, ob für dich Tiers payant gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T21:03:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, wie viele Sitzungen sind eigentlich auf einer Verordnung möglich?",
+   "stt": "gut äh wie viele sitze sind eigentlich auf einer verordnung möglich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:03:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Verordnung für Physiotherapie legt die Anzahl Sitzungen nicht pauschal fest. Die Therapeutin entscheidet nach medizinischer Indikation, wie viele Einheiten nötig sind – das hängt von deiner Diagnose, deinem Befund und dem Therapieplan ab. Üblich sind oft 9 bis 12 Sitzungen, aber es kann auch mehr oder weniger sein. Die CSS übernimmt die Kosten für die Leistungen, die medizinisch notwendig sind und von einer Fachperson verordnet wurden. Für Details zu deinem konkreten Fall wende dich bitte direkt an deine Therapeutin oder die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T21:03:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn die Ärztin weitere Sitzungen verordnet, braucht es eine Bewilligung?",
+   "stt": "äh und wenn die ärztin weitere sitzungen verordnet braucht es eine bestellung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:03:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für jede weitere Serie von Physiotherapie-Sitzungen braucht es eine neue ärztliche Verordnung. Ohne aktuelle Verordnung kann die Krankenversicherung die Kosten nicht übernehmen. Die Therapeutin kann die Behandlung nur auf Basis einer gültigen Verordnung durchführen und in Rechnung stellen. Wenn du weitere Sitzungen brauchst, vereinbare einen neuen Termin bei deiner Ärztin, damit sie die Verordnung erneuert oder verlängert. Danach reicht du die neue Verordnung zusammen mit den Rechnungen bei der CSS ein oder nutzt myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T21:03:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meinte Kostengutsprache von CSS zusätzlich zur Verordnung, äh, nicht nur ein Rezept.",
+   "stt": "ich meinte kosten gutschrift von css zusätzlich zur verordnung äh nicht nur ein rezept",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:03:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenübernahme durch die CSS ist immer eine ärztliche Verordnung nötig – das ist die Voraussetzung, damit die Versicherung die Physiotherapie überhaupt übernimmt. Eine Gutschrift oder Kostenbeteiligung der CSS erfolgt nur für Leistungen, die medizinisch indiziert sind und von einer Ärztin verordnet wurden. Ohne Verordnung gibt es keine Kostenübernahme durch die Grundversicherung. Wenn du unsicher bist, was genau auf der Verordnung stehen muss oder wie du die Rechnung einreichst, kontaktiere die CSS-Kundenberatung oder schau im Portal myCSS nach den Abläufen für dich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T21:03:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das beantwortet es nicht. Ich frage direkt bei der CSS nach. Ciao.",
+   "stt": "äh das beantwortet es nicht ich frage direkt bei der css nach tschau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:03:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann deine Anfrage nicht an die CSS weiterleiten, aber du kannst sie direkt kontaktieren. Am schnellsten geht es per Telefon unter der Nummer 058 860 00 00 (CSS-Kundenberatung, Mo–Fr, 08.00–18.00 Uhr). Alternativ nutze das Kundenportal myCSS, dort kannst du deine Fragen schriftlich stellen und bekommst eine verbindliche Antwort. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T21:03:29+00:00"
+  }
+ ]
+}

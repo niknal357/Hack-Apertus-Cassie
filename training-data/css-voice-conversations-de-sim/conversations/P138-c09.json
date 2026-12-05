@@ -1,0 +1,135 @@
+{
+ "conv_id": "P138-c09",
+ "persona_id": "P138",
+ "scenario": "Confusion sur prime et franchise dans le bruit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:53:48+00:00",
+ "ended": "2026-12-04T19:55:18+00:00",
+ "labels": {
+  "szenario": "Arben verwechselt im Lärm Prämie und Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erfindet Wahlfranchise 1300 und behauptet höhere Franchise erhöhe Selbstbehaltsprozentsatz; später korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:53:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich zahle dreihundert Franken Prämie jeden Monat. Ist das meine Franchise?",
+   "stt": "äh ich zahle 1300 franken premiere jeden mond ist das meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen",
+   "t": "2026-12-04T19:53:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise ist der Betrag, den Sie pro Jahr selbst bezahlen, bevor die Versicherung etwas übernimmt. Die Prämie ist das, was Sie jeden Monat zahlen. Eine Franchise von 1300 Franken ist eine Wahlfranchise, die Sie wählen können, aber sie ist nicht automatisch gleich Ihrer Monatsprämie. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie selbst bei Krankheit. Prüfen Sie Ihre Police oder vergleichen Sie auf priminfo.admin.ch, welche Franchise und Prämie für Sie passen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.56,
+   "t": "2026-12-04T19:54:02+00:00",
+   "heard_text": "Nein. Die Franchise ist der Betrag, den Sie pro Jahr selbst bezahlen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreihundert! Ähm, und meine Franchise ist fünfzehnhundert.",
+   "stt": "nein 300 äh und meine frankreich ist 15 100",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:10+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 1'500 ist eine höhere Wahlfranchise. Sie senkt Ihre Prämie, erhöht aber Ihren Selbstbehalt. Erst wenn Sie CHF 1'500 an Gesundheitskosten selbst bezahlt haben, übernimmt die CSS den Rest der Kosten, abzüglich 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Prämien und genaue Beiträge variieren je nach Versicherer und Modell. Vergleichen Sie auf priminfo.admin.ch oder lassen Sie sich bei der CSS beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.51,
+   "t": "2026-12-04T19:54:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, erhöht Franchise wirklich Selbstbehalt oder nur was ich zuerst zahle?",
+   "stt": "äh erhöht frankreich wirklich selbst behalten oder nur was ich zuerst zahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Je höher die Franchise, desto höher ist Ihr Selbstbehalt, sobald die Franchise erreicht ist. Sie tragen also mehr Kosten selbst, bis der jährliche Höchstbetrag von CHF 700 (Erwachsene) erreicht ist. Danach übernimmt die CSS die Kosten vollständig. Die Franchise ist der Betrag, den Sie zuerst allein bezahlen; der Selbstbehalt kommt erst danach auf den Restbetrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T19:54:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber zehn Prozent bleiben zehn Prozent, oder? Ähm, Sie machen mich verrückt.",
+   "stt": "aber 10 prozent bleiben 10 prozent oder äh sie machen mich ver rückt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die 10 Prozent bleiben gleich. Sie zahlen erst nach Erreichen der Franchise 10 Prozent auf den Restbetrag. Bei CHF 1'500 Franchise plus einer Rechnung von CHF 3'000 zahlen Sie also CHF 1'500 Franchise plus CHF 150 Selbstbehalt (10 % von CHF 1'500), total CHF 1'650 selbst. Die CSS übernimmt CHF 1'350. Die Prozentsätze ändern sich nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T19:54:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, und die Prämie zahle ich trotzdem jeden Monat?",
+   "stt": "gut äh und die premiere zahle ich trotzdem jeden mond",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Verkehr",
+   "t": "2026-12-04T19:54:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Prämie zahlen Sie jeden Monat, egal ob Sie im Jahr krank sind oder nicht. Die Franchise und der Selbstbehalt zahlen Sie nur, wenn Sie medizinische Leistungen in Anspruch nehmen. Eine höhere Franchise senkt zwar die monatliche Prämie, erhöht aber Ihren Eigenanteil, wenn Sie tatsächlich Kosten haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T19:54:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar. Ähm, ich schaue meine Police. Danke.",
+   "stt": "alles klar äh ich schaue meine polizei danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Schauen Sie in Ihrer Police nach, welche Franchise und welches Modell Sie genau gewählt haben. Dort sind auch die genauen Prämien und Bedingungen aufgeführt. Wenn Sie Fragen zu einer konkreten Rechnung haben, helfen wir Ihnen gerne weiter – dafür benötigen wir aber keine persönlichen Daten wie Ihre Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T19:55:03+00:00"
+  }
+ ]
+}

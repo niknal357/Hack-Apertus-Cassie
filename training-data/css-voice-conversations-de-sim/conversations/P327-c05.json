@@ -1,0 +1,233 @@
+{
+ "conv_id": "P327-c05",
+ "persona_id": "P327",
+ "scenario": "Lärm und Kleinkind stören Fragen zu Rechnungen beim Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:25:52+00:00",
+ "ended": "2026-12-04T21:27:22+00:00",
+ "labels": {
+  "szenario": "Kleinkind stört Fragen zur Franchise bei Behandlungen um den Jahreswechsel.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "kind"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht ihrer anfangs richtigen Erklärung und behauptet wiederholt falsch, Franchise und Selbstbehalt würden am Jahreswechsel weiterlaufen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:25:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm mein Kleiner brabbelt da, aber welche Franchise zählt beim Jahreswechsel?",
+   "stt": "ähm mein kleiner krabbelt da aber welche fran schiese zählt beim jahreswechsel",
+   "pause_before_s": 0.0,
+   "noise": "Kind brabbelt",
+   "t": "2026-12-04T21:25:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim Jahreswechsel am 31. Dezember wird die Franchise nicht auf das neue Jahr übertragen. Sie beginnt jedes Jahr am 1. Januar wieder bei null. Das Behandlungsdatum ist entscheidend: Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T21:25:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh Behandlung im Dezember, Rechnung im Januar, noch die alte Franchise?",
+   "stt": "also äh behandelung im dezember rechnung im januar noch die alte frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Eine Behandlung im Dezember zählt für die Franchise zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar bei Ihnen eintrifft. Die Franchise wird jeweils am 1. Januar wieder auf null zurückgesetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T21:26:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm wenn ich sie erst im Februar einschicke, ist das gleich?",
+   "stt": "und ähm wenn ich sie erst im februar einschicke ist das gleis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist dasselbe. Das Kalenderjahr ist entscheidend, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise des Jahres, in dem sie stattgefunden hat, unabhängig davon, wann die Rechnung geschrieben oder bei Ihnen eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T21:26:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T21:26:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh sorry, mein Sohn kaut am Kabel. Was wenn die Behandlung zweimal war?",
+   "stt": "ja äh sorry mein sohn kauft am kabel was wenn die behandelung zwei mal war",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T21:26:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn eine Behandlung mehrfach stattfindet, zählt jede einzelne Leistung separat für die Franchise und den Selbstbehalt. Die Franchise wird pro Kalenderjahr pro Person verbraucht. Wenn Ihr Sohn zwei verschiedene Behandlungen im gleichen Jahr hat, werden die Kosten für jede Behandlung einzeln angerechnet, bis die Franchise erreicht ist. Danach zahlen Sie nur noch den Selbstbehalt von 10 Prozent pro Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T21:26:26+00:00",
+   "heard_text": "Wenn eine Behandlung mehrfach stattfindet, zählt jede einzelne Leistung separat für die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, meine Termine, äh einer Dezember und einer Januar auf einer Rechnung.",
+   "stt": "nein meine termine äh einer dezember und einer januar auf einer rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:31+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Jeder Termin wird einzeln betrachtet. Eine Behandlung im Dezember und eine im Januar zählen als zwei separate Behandlungen. Für jede wird die Franchise einzeln angerechnet, bis sie pro Kalenderjahr erreicht ist. Die Rechnung fasst sie zwar zusammen, für die Franchise zählt das jeweilige Behandlungsdatum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T21:26:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha äh und die fünfzehnhundert sind dann im Januar wieder ganz offen?",
+   "stt": "aha äh und die fünf zehn hundert sind dann im januar wieder ganz offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Franchise wird am 1. Januar jedes Jahres wieder auf null zurückgesetzt. Die fünfhundert Franken aus dem Dezember sind dann im Januar bereits verbraucht und zählen nicht mehr. Sie starten im neuen Jahr wieder bei null, bis Sie diese Summe durch weitere medizinische Kosten wieder erreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.9,
+   "t": "2026-12-04T21:26:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein fünfzehnhundert, nicht fünfhundert. Ich habe die höhere gewählt.",
+   "stt": "ähm nein fünfzehn hundert nicht fünf hundert ich habe die höhere gewählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine höhere Franchise gewählt haben – zum Beispiel CHF 1'500 – dann gilt diese Summe für das gesamte Kalenderjahr. Eine Behandlung im Dezember zählt dazu, auch wenn die Rechnung erst im Januar kommt. Im Januar beginnt die Franchise nicht bei null, sondern läuft weiter auf den Betrag, der im alten Jahr bereits erreicht wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T21:26:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment äh Sie sagten doch eben sie beginnt wieder neu? Was jetzt?",
+   "stt": "moment äh sie sagten doch eben sie beginnt wieder neu was jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Eine höhere Franchise beginnt nicht am 1. Januar neu. Sie gilt für das ganze Kalenderjahr. Wenn Sie im Dezember behandelt wurden, zählt diese Behandlung zur Franchise des alten Jahres. Im neuen Jahr läuft die Franchise weiter auf denselben Restbetrag, den Sie im alten Jahr noch nicht erreicht haben. Sie startet also nicht bei null, sondern wird fortgesetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T21:26:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch, äh auch der Selbstbehalt läuft weiter?",
+   "stt": "das klingt komisch äh auch der selbst behalten läuft weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Sowohl Franchise als auch Selbstbehalt gelten pro Kalenderjahr und werden nicht am Jahreswechsel zurückgesetzt. Wenn Sie im Dezember eine Behandlung hatten, wird die Franchise und der Selbstbehalt des alten Jahres weiter aufgebraucht. Im neuen Jahr starten Sie nicht bei null, sondern mit dem Restbetrag aus dem Vorjahr. Erst am 1. Januar des nächsten Jahres beginnt die Franchise wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T21:27:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein das frage ich lieber bei der Beratung nach. Komm her, Kleiner.",
+   "stt": "äh nein das frage ich lieber bei der beratung nach komm her kleiner",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Gerne. Für Ihre persönliche Situation und konkrete Fragen zu Franchise, Selbstbehalt oder Prämien lohnt sich ein Gespräch mit der CSS-Beratung. Sie erreichen den Kundendienst unter der Nummer 058 860 00 60 oder über das Kundenportal myCSS. Dort können Ihre individuellen Daten geprüft werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T21:27:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm ich suche die Nummer auf meiner Karte, danke, tschüss.",
+   "stt": "gut ähm ich suche die nummer auf meiner karte danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Die Nummer für den Kundendienst der CSS finden Sie auf Ihrer Versicherungspolice oder auf der Rückseite Ihrer Versicherungskarte. Falls Sie sie nicht finden, loggen Sie sich auf myCSS ein oder rufen Sie die allgemeine Nummer der CSS an. Ich wünsche Ihnen alles Gute und einen schönen Abend. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T21:27:16+00:00"
+  }
+ ]
+}

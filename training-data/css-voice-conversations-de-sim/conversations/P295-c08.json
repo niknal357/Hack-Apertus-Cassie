@@ -1,0 +1,151 @@
+{
+ "conv_id": "P295-c08",
+ "persona_id": "P295",
+ "scenario": "Testet Romansh und fragt nach Prämienzahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:11:03+00:00",
+ "ended": "2026-12-04T21:11:35+00:00",
+ "labels": {
+  "szenario": "Nora testet Romanisch und fragt, welche Faktoren die Prämie bestimmen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Erwähnt die einkommensabhängige Prämienverbilligung nicht; Romanisch wird dennoch teilweise verstanden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:11:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Allegra! Ähm, verstehen Sie auch Rätoromanisch?",
+   "stt": "allegra ähm verstehen sie auch rätoromanisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe und spreche nur Hochdeutsch (Schweizer Standarddeutsch). Für Informationen zur Krankenversicherung helfe ich Ihnen gerne auf Deutsch weiter. Möchten Sie etwas zu Franchise, Prämien oder Selbstbehalt wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T21:11:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bun di, quant custa la premia?",
+   "stt": "bund i kant kusta la premie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Versicherungsdaten und kann Ihre Prämie nicht ermitteln. Die Prämie hängt von Ihrem Wohnort, Alter, gewähltem Modell und Franchise ab. Vergleichen Sie die Prämien offiziell auf priminfo.admin.ch oder kontaktieren Sie die CSS direkt. Möchten Sie wissen, wie sich eine höhere Franchise auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.76,
+   "t": "2026-12-04T21:11:09+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf persönliche Versicherungsdaten und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also auf Deutsch: Wovon hängt meine Prämie ab?",
+   "stt": "also auf deutsch wovon hängt meine prämie ab",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:09+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie hängt von mehreren Faktoren ab: Ihrem gewählten Versicherungsmodell, Ihrer gewählten Franchise, Ihrem Wohnkanton und Ihrem Alter. Eine höhere Franchise senkt die Prämie, erhöht aber Ihre Kostenbeteiligung bei medizinischen Leistungen. Für einen konkreten Vergleich Ihrer Situation nutzen Sie priminfo.admin.ch oder wenden Sie sich an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T21:11:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 2 s] spielt mein Einkommen bei der Prämie auch eine Rolle?",
+   "stt": "ähm spielt mein einkommen bei der prämie auch eine rolle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Ihr Einkommen spielt bei der Grundversicherung keine Rolle. Die Prämien werden unabhängig vom Einkommen berechnet. Sie hängen hauptsächlich von Ihrem gewählten Modell, der Franchise, dem Kanton und Ihrem Alter ab. Für eine persönliche Beratung zu Ihrem konkreten Fall wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T21:11:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn mein Sohn nebenan wohnt, zahlt er gleich viel wie ich?",
+   "stt": "und wenn mein sohn nebenan wohnt zahlt er gleich viel wie ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht automatisch so. Die Prämien richten sich nach der versicherten Person. Ihr Sohn zahlt eine Prämie für seine eigene Grundversicherung, die sich nach seinem Alter, dem gewählten Modell und der Franchise richtet. Kinder haben zudem tiefere Franchisen und Selbstbehalte als Erwachsene. Für beide Personen gelten separate Policen und Berechnungen. Fragen zu seiner Prämie beantworten wir am besten direkt für ihn, falls er Fragen hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T21:11:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, er ist erst fünf, das hätte ich sagen sollen.",
+   "stt": "äh er ist erst fünf das hätte ich sagen sollen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre gelten andere Regeln: Die ordentliche Franchise beträgt CHF 0. Bei der CSS können Eltern für Kinder zusätzlich eine Wahlfranchise von CHF 100, 200, 300, 400 oder 600 wählen. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie bei medizinischen Leistungen selbst. Der Selbstbehalt für Kinder ist auf CHF 350 pro Jahr begrenzt. Für eine genaue Berechnung und Empfehlung passend zu Ihrer Situation kontaktieren Sie am besten die CSS-Kundenberatung oder schauen auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T21:11:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, merci für die Erklärung.",
+   "stt": "gut merci für die erklärung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen einen schönen Tag. Wenn Sie später noch Fragen zur Krankenversicherung haben, bin ich für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.31,
+   "t": "2026-12-04T21:11:29+00:00"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "conv_id": "P077-c21",
+ "persona_id": "P077",
+ "scenario": "Freisprechanlage im Auto: Kostenbeteiligung bei Vorsorgeuntersuchung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:41:42+00:00",
+ "ended": "2026-12-04T22:42:12+00:00",
+ "labels": {
+  "szenario": "Nadia fragt am Steuer nach Ausnahmen bei Vorsorgeuntersuchungen.",
+  "edge_cases": [
+   "autolaerm",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst pauschal falsch alle ärztlichen Vorsorgeleistungen als kostenbeteiligungspflichtig dargestellt; danach Ausnahmen anerkannt, Impfungen pauschal als befreit bezeichnet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:41:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich fahre gerade. Zählt eine Vorsorgeuntersuchung eigentlich zur Franchise?",
+   "stt": "ähm ich fahre gerade zählt eine vorsorgeuntersuchung eigentlich zur franchise",
+   "pause_before_s": 0.0,
+   "noise": "Freisprechanlage, Autobahnrauschen",
+   "t": "2026-12-04T22:41:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Vorsorgeuntersuchung zählt zur Franchise, wenn sie eine medizinische Leistung der Grundversicherung ist. Franchise und Selbstbehalt werden für alle Leistungen der obligatorischen Krankenversicherung fällig, die von einem Arzt oder einer Ärztin erbracht werden – unabhängig davon, ob es eine Behandlung einer Krankheit oder eine Vorsorgeuntersuchung ist. Quelle: BAG, KVV Art. 103. Möchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T22:41:52+00:00",
+   "heard_text": "Eine Vorsorgeuntersuchung zählt zur Franchise, wenn sie eine medizinische Leistung der Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also alle? Auch Programme, wo ausdrücklich keine Kostenbeteiligung steht?",
+   "stt": "also alle auch programme wo ausdrücklich keine kostenbeteiligung steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:55+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Leistungen, die ausdrücklich keine Kostenbeteiligung erfordern, sind von Franchise und Selbstbehalt befreit. Dazu gehören unter anderem die besonderen Leistungen bei Mutterschaft (ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt), Impfungen sowie gewisse Vorsorgeuntersuchungen, die im Leistungskatalog der Grundversicherung explizit als kostenfrei aufgeführt sind. Prüfen Sie die Details in Ihrer Versicherungspolice oder im offiziellen Leistungskatalog des BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.84,
+   "t": "2026-12-04T22:42:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also doch Ausnahmen. Ähm, ich prüfe das später, danke.",
+   "stt": "aha also doch ausnahmen ähm ich prüfe das später danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfen Sie die Details in Ihrer Police oder im offiziellen Leistungskatalog des BAG. Falls Sie später konkrete Fragen zu einer Rechnung oder einem Modell haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.54,
+   "t": "2026-12-04T22:42:06+00:00"
+  }
+ ]
+}

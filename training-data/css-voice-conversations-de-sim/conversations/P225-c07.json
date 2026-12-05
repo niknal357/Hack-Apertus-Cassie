@@ -1,0 +1,149 @@
+{
+ "conv_id": "P225-c07",
+ "persona_id": "P225",
+ "scenario": "Mira fragt nach Kostenbeteiligung bei einem Spitalaufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:23:05+00:00",
+ "ended": "2026-12-04T20:24:10+00:00",
+ "labels": {
+  "szenario": "Mira fragt nach dem zusätzlichen Spitalbeitrag und prüft ihre Abrechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Sagt zunächst widersprüchlich nein und erwähnt eine angebliche Jahreslimite, korrigiert dies später. Beantwortet zwei Nächte pauschal als zwei Tage statt die konkrete Berechnung offenzulassen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:23:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war im Spital über Nacht. Was ist dieser Spitalbeitrag?",
+   "stt": "ähm ich war im spital über nacht was ist dieser spital beitrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag beträgt CHF 15 pro Tag für stationäre Aufenthalte. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Obergrenze des Selbstbehalts anrechenbar. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft bezahlen keinen Spitalbeitrag. Ihre Leistungsabrechnung zeigt Ihnen, ob und wie viel Spitalbeitrag in Rechnung gestellt wurde. Für Details zu Ihrer persönlichen Situation wende Sie sich an Ihre CSS-Agentur oder schauen Sie in Ihrer Versicherungspolice nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T20:23:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, fünfzehn pro Tag zusätzlich? [Pause 3 s] Auch wenn Franchise schon voll?",
+   "stt": "äh fünfzig pro tag zusätzlich auch wenn frankreich schon voll",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher läuft",
+   "t": "2026-12-04T20:23:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt erhoben. Er wird nicht an die Franchise angerechnet und hat keine Obergrenze, die an den Selbstbehalt gekoppelt ist. Wenn Ihre Franchise bereits erreicht ist, zahlen Sie trotzdem CHF 15 pro Tag Spitalbeitrag, bis die maximale Jahreslimite erreicht ist. Ihre Leistungsabrechnung zeigt Ihnen die genaue Aufteilung. Für Ihre konkrete Rechnung kontaktieren Sie bitte Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.03,
+   "t": "2026-12-04T20:23:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Kostenbeteiligung oder zum Spitalbeitrag? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T20:23:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh Sie sagen nein, aber dann doch fünfzehn? Und welche Jahreslimite?",
+   "stt": "ja äh sie sagen nein aber dann doch fünf zehn und welche jahres limite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag beträgt CHF 15 pro Tag stationären Aufenthalt und hat keine Jahreslimite. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Die Obergrenze von CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) betrifft nur den Selbstbehalt. Franchise und Spitalbeitrag werden separat berechnet. Ihre Leistungsabrechnung zeigt Ihnen genau, wie viel Spitalbeitrag Sie für den Aufenthalt bezahlen müssen. Für Ihre persönliche Rechnung wenden Sie sich direkt an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.75,
+   "t": "2026-12-04T20:23:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh bei zwei Nächten ist das also dreissig Franken?",
+   "stt": "gut äh bei zwei nächten ist das also dreizehn franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei zwei Nächtigungen im Spital wären das CHF 30 an Spitalbeitrag (2 × CHF 15 pro Tag). Dieser Betrag kommt zusätzlich zur Franchise und zum Selbstbehalt. Er wird nicht an die Obergrenze des Selbstbehalts angerechnet. Ihre Leistungsabrechnung wird diesen Betrag separat ausweisen. Möchten Sie wissen, wie sich der Spitalbeitrag zusammen mit Franchise und Selbstbehalt auf eine bestimmte Rechnung auswirkt? Dann nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.55,
+   "t": "2026-12-04T20:23:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, ich prüfe lieber die Abrechnung, ob zwei oder drei Tage berechnet sind.",
+   "stt": "ähm nein ich prüfe lieber die abrechnung ob zwei oder drei tage berechnet sind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Schauen Sie auf Ihrer Leistungsabrechnung genau nach: Dort muss der Spitalbeitrag pro Tag separat ausgewiesen sein. Prüfen Sie, ob für die Anzahl Tage, die Sie stationär waren, auch genau so viele Tage à CHF 15 Spitalbeitrag verrechnet wurden. Wenn Sie unsicher sind oder einen Unterschied sehen, kontaktieren Sie Ihre CSS-Agentur mit der Rechnungsnummer. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T20:23:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh danke, ich frage dort nach. Tschüss.",
+   "stt": "ja äh danke ich frage dort nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt, zu Prämien oder zu Ihrer Versicherungspolice haben, sind Sie bei der CSS jederzeit willkommen. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T20:24:04+00:00"
+  }
+ ]
+}

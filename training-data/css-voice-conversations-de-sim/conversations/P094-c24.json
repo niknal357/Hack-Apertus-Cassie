@@ -1,0 +1,151 @@
+{
+ "conv_id": "P094-c24",
+ "persona_id": "P094",
+ "scenario": "Hilfe durch Schwester beim Verstehen einer Spitex-Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:12:02+00:00",
+ "ended": "2026-12-04T23:12:54+00:00",
+ "labels": {
+  "szenario": "Hilfe durch Schwester beim Verstehen einer Spitex-Rechnung",
+  "edge_cases": [
+   "sprachwechsel",
+   "akzentwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Versteht Verbandswechsel zunächst als Personalwechsel und behauptet fälschlich, Spitex-Pflege sei generell von Franchise und Selbstbehalt befreit."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:12:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Spitex-Rechnung und verstehe nicht, was die Versicherung bezahlt.",
+   "stt": "ähm ich habe eine spitex rechnung und verstehe nicht was die versicherung bezahlt",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Ihre spezifische Rechnung. Ich kann auch nicht berechnen, wie viel die CSS bezahlt, ohne den Rechnungsbetrag und Ihre gewählte Franchise zu kennen.\n\nBitte rufen Sie die Rechnung mit diesen beiden Zahlen bei mir ab oder nutzen Sie das Kundenportal myCSS, um Ihre Abrechnung einzusehen. Alternativ beraten Sie unsere Kundenberater unter der Nummer auf Ihrer Versicherungskarte gerne persönlich.\n\nFalls Sie wissen möchten, wie die Kostenbeteiligung grundsätzlich funktioniert: Zuerst zahlen Sie Ihre Franchise selbst. Vom Rest übernehmen Sie 10 Prozent (Selbstbehalt), den Rest zahlt die Versicherung – bis zu einem jährlichen Maximum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T23:12:06+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Ihre spezifische Rechnung.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Schwester fragt kurz. [zur Schwester:] Kannst du? [Schwester:] Grüezi, er meint die Haushaltshilfe.",
+   "stt": "ähm meine schwester fragt kurz kannst du grüezi er meint die haushaltshilfe",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:12+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS. Für eine konkrete Spitex-Abrechnung kann ich keine verbindliche Auskunft geben, da ich keine persönlichen Daten oder Rechnungen einsehen darf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.22,
+   "t": "2026-12-04T23:12:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Schwester, mit italienischem Akzent:] Ähm, e la pulizia? Putzen, ist das Grundversicherung?",
+   "stt": "ähm ela pulitsia putzen ist das grundversicherung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Putzarbeiten im Haushalt sind keine Leistungen der obligatorischen Krankenversicherung. Die Grundversicherung übernimmt nur medizinisch notwendige Pflegeleistungen, die von einer Pflegefachperson oder unter deren Leitung erbracht werden. Für gewöhnliche Haushaltshilfe müssen Sie eine private Versicherung abschliessen oder die Kosten selbst tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.48,
+   "t": "2026-12-04T23:12:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin wieder dran. Und die Pflege, zum Beispiel Verband wechseln?",
+   "stt": "ähm ich bin wieder dran und die pflege zum beispiel verband wechseln",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Wechsel von Pflegepersonen oder Leistungserbringern gilt: Sie können grundsätzlich frei wählen. Es gibt keine Einschränkungen durch die CSS oder die Grundversicherung, solange die neue Spitex-Organisation oder die Pflegefachperson zugelassen ist und die medizinische Notwendigkeit besteht. Melden Sie den Wechsel einfach Ihrer CSS, damit die Abrechnungen korrekt weiterlaufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T23:12:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, nicht die Person wechseln. Ich meine wenn sie einen Verband erneuert.",
+   "stt": "nein ähm nicht die person wechseln ich meine wenn sie einen verband erneuert",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Erneuern eines Verbandes ist eine medizinische Pflegehandlung. Wenn eine Pflegefachperson das im Rahmen einer ärztlichen Anordnung oder eines Pflegeplans wechselt, ist das möglich. Die CSS übernimmt die Kosten für medizinisch notwendige Pflegeleistungen, unabhängig davon, wer den Verband anlegt, solange die Leistung von einer zugelassenen Fachperson erbracht wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T23:12:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kommt da noch Franchise und Selbstbehalt dazu oder gar nichts?",
+   "stt": "ähm kommt da noch franchise und selbstbehalt dazu oder gar nichts",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinisch notwendige Spitex-Leistungen bezahlst du keine Franchise und keinen Selbstbehalt. Diese Kostenbeteiligung entfällt, wenn die Pflege von einer Pflegefachperson oder unter deren Leitung erbracht wird und ärztlich angeordnet ist. Du trägst lediglich den allfälligen Spitalbeitrag von CHF 15 pro Tag bei stationären Aufenthalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T23:12:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage die Spitex und die CSS lieber direkt. Danke für Ihre Zeit.",
+   "stt": "ähm ich frage die spitex und die css lieber direkt danke für ihre zeit",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die Mitarbeitenden der CSS oder direkt bei Ihrer Spitex erhalten die genauesten und verbindlichen Auskünfte zu Ihrer persönlichen Situation. Ich habe keinen Zugriff auf Ihre Vertragsdetails oder Abrechnungen. Ich wünsche Ihnen eine gute Klärung Ihrer Fragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T23:12:46+00:00"
+  }
+ ]
+}

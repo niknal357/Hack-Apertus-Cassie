@@ -1,0 +1,155 @@
+{
+ "conv_id": "P121-c01",
+ "persona_id": "P121",
+ "scenario": "Überraschende Rechnung für Zahnspange der Tochter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:43:47+00:00",
+ "ended": "2026-12-04T19:44:44+00:00",
+ "labels": {
+  "szenario": "Mutter ärgert sich über die Kosten einer Zahnspange und sucht nach der Zusatzversicherung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Pauschale Aussage zu Zahnspangen lässt mögliche gesetzliche Ausnahmefälle unberücksichtigt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:43:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Zahnspange meiner Tochter kostet viertausend Franken. Zahlt das die Grundversicherung?",
+   "stt": "ähm die zahnspange meiner tochter kostet 4000 franken zahlt das die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG übernimmt keine Kosten für Zahnspangen bei Kindern. Das gilt auch für kieferorthopädische Behandlungen. Für solche Kosten gibt es keine Kostenbeteiligung mit Franchise oder Selbstbehalt. Prüfen Sie bitte die Zusatzversicherung Ihrer Tochter oder die kantonalen Leistungen. Quelle: Bundesamt für Gesundheit (BAG), Grundversicherung Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T19:43:50+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung nach KVG übernimmt keine Kosten für Zahnspangen bei Kindern.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh, aber das ist doch notwendig, ihre Zähne stehen ganz schief!",
+   "stt": "was äh aber das ist doch notwendig ihre zähne stehen ganz schief",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:55+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass das für Sie wichtig ist. Die obligatorische Krankenversicherung deckt jedoch keine Kosten für Zahnspangen bei Kindern ab. Für solche Behandlungen gibt es keine Leistungspflicht. Wenn Sie eine Lösung suchen, können Sie sich bei einer Zahnärztin oder einem Zahnarzt über die Möglichkeiten informieren oder bei Ihrer Versicherung nach Zusatzversicherungen fragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.46,
+   "t": "2026-12-04T19:44:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ma dai, non è possibile! Also, wir haben doch jeden Monat bezahlt.",
+   "stt": "madame non ist possible also wir haben doch jeden monat bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Dunstabzug brummt",
+   "t": "2026-12-04T19:44:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass das für Sie enttäuschend ist. Das ist leider korrekt: Die obligatorische Grundversicherung nach KVG übernimmt keine Kosten für Zahnspangen bei Kindern – auch nicht, wenn Sie jeden Monat Ihre Prämien bezahlen. Die Prämien decken nur medizinische Leistungen ab, die im KVG als Pflichtleistungen definiert sind. Für Zahnspangen benötigen Sie eine Zusatzversicherung oder müssen die Kosten selbst tragen. Möchten Sie wissen, wie Sie Zusatzversicherungen vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.35,
+   "t": "2026-12-04T19:44:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] kann ich die Zusatzversicherung jetzt noch abschliessen für diese Rechnung?",
+   "stt": "ähm kann ich die zusatzversicherung jetzt noch abschliessen für diese rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist grundsätzlich möglich. Eine Zusatzversicherung können Sie in der Regel jederzeit abschliessen, solange keine Vorbehalte für die Zahnbehandlung bestehen. Da die Behandlung bereits geplant ist, sollten Sie sich jedoch umgehend bei Ihrer CSS informieren, ob für diese konkrete Behandlung noch eine Deckung gewährt wird und welche Wartefristen gelten. Nutzen Sie dafür am besten das Kundenportal myCSS oder rufen Sie die Kundenberatung der CSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T19:44:33+00:00",
+   "heard_text": "Ja, das ist grundsätzlich möglich. Eine Zusatzversicherung können",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also nicht einfach rückwirkend? Das ist doch ein Witz.",
+   "stt": "also nicht einfach rückwirkend das ist doch ein witz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:33+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Sie unterbrochen. Sie sagten: «also nicht einfach rückwirkend das ist doch ein witz». \n\nZusatzversicherungen werden nicht rückwirkend abgeschlossen. Leistungen gelten erst ab Vertragsbeginn. Für die bereits entstandene Zahnspangenrechnung hilft eine neue Zusatzversicherung nicht. Für zukünftige Behandlungen können Sie eine solche Versicherung jedoch abschliessen. Möchten Sie wissen, wie Sie aktuelle Zusatzversicherungen vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T19:44:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wo finde ich denn überhaupt, ob sie schon eine hat?",
+   "stt": "äh wo finde ich denn überhaupt ob sie schon eine hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten. Diese Informationen sind vertraulich und liegen nur bei der CSS. \n\nUm zu prüfen, ob bereits eine Zusatzversicherung besteht, loggen Sie sich am besten in Ihr Kundenportal myCSS ein oder rufen Sie die Kundenberatung der CSS unter der Nummer 058 860 86 86 an. Alternativ können Sie eine CSS-Agentur in Ihrer Nähe aufsuchen. \n\nMöchten Sie, dass ich Sie noch auf den offiziellen Prämienrechner des Bundesamts verweise, um Zusatzversicherungen zu vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.84,
+   "t": "2026-12-04T19:44:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich suche die Police. Merci, tschüss.",
+   "stt": "gut ich suche die police merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Versicherungspolicen einsehen oder weitergeben. Das ist aus Datenschutzgründen nicht möglich.\n\nSie finden Ihre Police im Kundenportal myCSS oder erhalten sie auf Anfrage bei der CSS-Kundenberatung. Möchten Sie die Telefonnummer noch einmal haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T19:44:44+00:00"
+  }
+ ]
+}

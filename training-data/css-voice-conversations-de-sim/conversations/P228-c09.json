@@ -1,0 +1,134 @@
+{
+ "conv_id": "P228-c09",
+ "persona_id": "P228",
+ "scenario": "Unfallversicherung beim Arbeitgeber",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:29:36+00:00",
+ "ended": "2026-12-04T20:30:54+00:00",
+ "labels": {
+  "szenario": "Baran fragt nach Unfallversicherung bei acht Wochenstunden und Unfalldeckung der Krankenkasse.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Freizeitunfälle könnten nicht in der Grundversicherung gedeckt sein, und stellt die Achtstundenregel falsch dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:29:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite acht Stunden pro Woche. Bin ich über den Arbeitgeber gegen Unfall versichert?",
+   "stt": "äh ich arbeite 18 stunden pro woche bin ich über den arbeit geber gegen unfall versichert",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T20:29:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Unfallversicherungsschutz am Arbeitsplatz ist nicht Teil der Krankenversicherung, sondern der obligatorischen Unfallversicherung (Suva oder Privatversicherer). Bei einem Arbeitsunfall oder auf dem Arbeitsweg springt diese ein. Für Ihre Krankenversicherung (CSS) gilt: Sie deckt Krankheiten, Arztbesuche, Medikamente und Spitalaufenthalte nach KVG. Fragen zur Unfallversicherung richten Sie bitte an Ihren Arbeitgeber oder direkt an die Suva bzw. Ihren privaten Unfallversicherer. Haben Sie noch Fragen zur CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T20:29:45+00:00",
+   "heard_text": "Grüezi. Der Unfallversicherungsschutz am Arbeitsplatz ist nicht Teil der Krankenversicherung, sondern der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, acht, nicht achtzehn. Ähm, und was ist bei einem Unfall in der Freizeit?",
+   "stt": "nein acht nicht 18 äh und was ist bei einem unfall in der frei zeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:52+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Unfälle in der Freizeit sind Sie über die obligatorische Krankenversicherung nicht automatisch versichert. Dafür benötigen Sie eine private Unfallversicherung. Die Grundversicherung deckt nur medizinische Kosten nach KVG, nicht Unfälle ausserhalb der Arbeit. Fragen Sie bei Ihrer Versicherung nach einer Zusatzversicherung für Unfälle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.09,
+   "t": "2026-12-04T20:29:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte ab acht Stunden gilt auch Nichtberufsunfall. Äh, stimmt das nicht?",
+   "stt": "hm ich dachte ab acht stunden gilt auch nicht berufs unfall äh stimmt das nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, dass es eine Grenze gibt: Die Unfallversicherung über den Arbeitgeber gilt in der Regel nur für Unfälle während der Arbeit und auf dem Arbeitsweg. Bei einer wöchentlichen Arbeitszeit von acht Stunden liegt diese Grenze meist unter der Schwelle für die obligatorische Versicherung durch den Arbeitgeber. Das ändert aber nichts daran, dass die Grundversicherung (KVG) Unfälle in der Freizeit nicht deckt. Für diesen Schutz brauchen Sie eine private Unfallversicherung. Fragen Sie bei Ihrer Versicherung nach den Möglichkeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.05,
+   "t": "2026-12-04T20:30:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, kann ich bei der Krankenkasse die Unfalldeckung einschliessen?",
+   "stt": "aber äh kann ich bei der kranken kasse die unfall deckung einschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt Unfälle in der Freizeit nicht. Sie können jedoch bei Ihrer Krankenversicherung eine private Zusatzversicherung für Unfälle abschliessen. Diese ist freiwillig und wird separat berechnet. Ob die CSS diese anbietet und welche Leistungen sie umfasst, erfahren Sie direkt bei Ihrer CSS-Versicherung oder auf myCSS. Ich habe keinen Zugriff auf Ihre Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T20:30:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf meiner Police steht Unfall eingeschlossen. Ist das dann nicht die Grundversicherung?",
+   "stt": "äh auf meiner polize steht unfall eingeschlossen ist das dann nicht die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn auf Ihrer Police «Unfall eingeschlossen» steht, handelt es sich dabei nicht um die obligatorische Grundversicherung nach KVG. Die Grundversicherung (KVG) deckt Unfälle nur während der Arbeit und auf dem Arbeitsweg sowie bei Mutterschaft. Ein expliziter Zusatz für Unfälle in der Freizeit ist eine freiwillige Zusatzversicherung, die Sie über Ihre Krankenkasse abschliessen können. Prüfen Sie genau, was in Ihrer Police unter «Unfall» definiert ist – oft sind nur bestimmte Leistungen oder ein begrenzter Schutz enthalten. Für eine verbindliche Auskunft wenden Sie sich direkt an den Kundendienst der CSS oder schauen Sie in Ihr Versicherungsdokument auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.99,
+   "t": "2026-12-04T20:30:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, ich kläre das mit Arbeitgeber und CSS, das klingt widersprüchlich. Tschüss.",
+   "stt": "also äh ich kläre das mit arbeit geber und ces es das klingt widersprüchlich tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne, klären Sie das mit Ihrem Arbeitgeber und der CSS. Falls Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, bin ich für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T20:30:44+00:00"
+  }
+ ]
+}

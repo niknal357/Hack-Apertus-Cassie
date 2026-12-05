@@ -1,0 +1,151 @@
+{
+ "conv_id": "P090-c24",
+ "persona_id": "P090",
+ "scenario": "Samira fragt im französischsprachigen Lager nach Zahnbehandlung und Grundversicherung.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:05:46+00:00",
+ "ended": "2026-12-04T23:06:40+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach Zahnkontrolle und einem Zahnunfall am Arbeitsplatz und wechselt kurz ins Französische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Überhört zunächst Unfallkontext und verneint Deckung pauschal; Nachbehandlung wird fälschlich pauschal der Krankenversicherung zugeordnet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:05:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Zahnarzt, [Pause 3 s] bezahlt die Grundversicherung eine normale Kontrolle?",
+   "stt": "ähm zahnarzt bezahlt die grundversicherung eine normale kontrolle",
+   "pause_before_s": 0.0,
+   "noise": "Scanner im Lager",
+   "t": "2026-12-04T23:05:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt keine Kosten für zahnärztliche Kontrollen oder Behandlungen. Das gilt für Erwachsene und Kinder. Nur in seltenen Ausnahmefällen, wie nach Unfällen oder bei bestimmten schweren Erkrankungen, kann es eine Leistung geben. Für Routinekontrollen müssen Sie selbst bezahlen. Fragen Sie bei Ihrer CSS nach den genauen Bedingungen oder schauen Sie in Ihrer Police nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T23:05:53+00:00",
+   "heard_text": "Die Grundversicherung übernimmt keine Kosten für zahnärztliche Kontrollen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment ähm, et si je tombe au travail? Ein Zahn abgebrochen!",
+   "stt": "moment ähm et sie sche tom oh travai ein zahn abgebrochen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen abgebrochenen Zahn übernimmt die Grundversicherung keine Kosten. Zahnbehandlungen sind in der Regel nicht in der obligatorischen Krankenversicherung enthalten. Bitte prüfen Sie Ihre Zusatzversicherung oder wenden Sie sich an Ihre CSS-Agentur für eine persönliche Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T23:06:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm ich sagte Unfall bei der Arbeit, wer zahlt dann?",
+   "stt": "nein ähm ich sagte unfall bei der arbeit wer zahlt dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall am Arbeitsplatz zahlt zuerst die Unfallversicherung (Suva oder Privatversicherer). Die Krankenversicherung greift nur, wenn keine Unfallversicherung zuständig ist (z. B. bei Nichtberufsunfällen ohne UVG-Deckung oder für die Nachbehandlung nach Unfall). Für eine genaue Prüfung Ihrer Situation wenden Sie sich bitte an Ihre CSS-Agentur oder den Unfallversicherer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T23:06:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm wem melde ich das, dem Chef oder direkt der CSS?",
+   "stt": "ähm wem melde ich das dem chef oder direkt der css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Melden Sie den Unfall zuerst dem Arbeitgeber und der zuständigen Unfallversicherung (Suva oder Ihr privater Unfallversicherer). Die CSS ist Ihre Krankenversicherung, aber für Unfälle am Arbeitsplatz ist primär die Unfallversicherung zuständig. Für Fragen zu Ihrer Versicherung oder zur Kostenbeteiligung kontaktieren Sie die CSS direkt über eine Agentur, das Kundenportal myCSS oder den Telefon-Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.89,
+   "t": "2026-12-04T23:06:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm und habe ich bei der Unfallversicherung auch eine Franchise?",
+   "stt": "okay ähm und habe ich bei der unfallversicherung auch eine franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der obligatorischen Unfallversicherung (Suva oder privater UVG-Versicherer) gibt es keine Franchise oder keinen Selbstbehalt. Die Kosten für die Behandlung und Rehabilitation nach einem Unfall werden in der Regel vollständig von der Unfallversicherung übernommen. Die Franchise und der Selbstbehalt gelten ausschliesslich für Leistungen der obligatorischen Krankenversicherung (Grundversicherung).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T23:06:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm muss ich die Rechnung zuerst selber bezahlen?",
+   "stt": "ähm muss ich die rechnung zuerst selber bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall am Arbeitsplatz bezahlen Sie die Rechnung in der Regel nicht selbst im Voraus. Die zuständige Unfallversicherung (Suva oder Ihr privater Versicherer) erhält die Rechnung direkt vom Leistungserbringer (System Tiers payant) und übernimmt die Kosten. Sie erhalten lediglich eine Leistungsabrechnung mit Ihrer Kostenbeteiligung (falls zutreffend, was bei Unfällen meist nicht der Fall ist). Falls Sie unsicher sind, wenden Sie sich direkt an Ihren Unfallversicherer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T23:06:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm ich melde es beim Chef. Der LKW kommt, tschüss!",
+   "stt": "gut ähm ich melde es beim chef der lkw kommt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe Sie verstanden. Melden Sie den Unfall umgehend bei Ihrem Chef und bei der zuständigen Unfallversicherung (Suva oder Ihr privater UVG-Versicherer). Die CSS ist Ihre Krankenversicherung, aber für Unfälle am Arbeitsplatz ist primär die Unfallversicherung zuständig. Wenn Sie später Fragen zu Ihrer Grundversicherung haben, sind wir für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T23:06:33+00:00"
+  }
+ ]
+}

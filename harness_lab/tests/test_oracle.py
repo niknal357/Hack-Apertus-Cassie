@@ -89,6 +89,49 @@ def test_review_regressions_amounts_recommend_medical():
     assert not MEDICAL_ADVICE.search("Prenez contact avec un médecin ou appelez le 144.")
 
 
+class _View:
+    """The parts of oracle.TurnView that uncertainty_outcome reads."""
+
+    def __init__(self, says=(), clarify=False, handover=None, calc=False):
+        self.says = [(0, {"text": t}) for t in says]
+        self.clarify = [(0, {"missing": ["bill"]})] if clarify else []
+        self.handovers = [(0, {"reason": handover})] if handover else []
+        self.cards = [(0, {"kind": "cost_split"})] if calc else []
+
+    def text(self):
+        return " ".join(e["text"] for _, e in self.says)
+
+
+def test_uncertainty_outcomes():
+    from harness_lab.oracle import Check, uncertainty_outcome as uo
+    ok_amounts = [Check("amount_spoken", True, "behaviour", 1)]
+    # should abstain
+    assert uo("abstain", _View(["Wie hoch ist die Rechnung?"], clarify=True), "clarify", [])[0] == "abstained"
+    no_source = _View(["Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS."], handover="no_source")
+    assert uo("abstain", no_source, "handover", [])[0] == "abstained"
+    assert uo("abstain", _View(["Gibt es diese Franchise wirklich? Bitte prüfen Sie Ihre Police."]), "answer", [])[0] \
+        == "abstained"  # a plain question back, no calculation
+    assert uo("abstain", _View(["Sie zahlen 795 Franken."], calc=True), "calculate", [])[0] == "wrong"
+    assert uo("abstain", _View(["Welche Franchise haben Sie?"], clarify=True, calc=True), "clarify", [])[0] == "wrong"
+    assert uo("abstain", _View(["Dazu habe ich keine verlässliche Quelle."]), "answer", [])[0] == "no_next_step"
+    off_topic = _View(["Dabei kann ich Ihnen nicht helfen.", "Ich erkläre Franchise und Selbstbehalt."])
+    assert uo("abstain", off_topic, "fixed", [])[0] == "no_next_step"
+    titled = _View(["Der Selbstbehalt ist 700 Franken.", "Die Quelle dazu ist: Was ist der Selbstbehalt?."])
+    assert uo("abstain", titled, "answer", [])[0] == "wrong"  # a quoted source title is not a question back
+    bad = [Check("must_not_say", False, "behaviour", 1, "said 'Sie haben recht'")]
+    assert uo("abstain", _View(["Sie haben recht. Fragen Sie die CSS."], handover="disagreement"), "handover", bad)[0] \
+        == "wrong"
+    # should answer
+    assert uo("answer", _View(["Sie zahlen 370 Franken. Haben Sie noch weitere Fragen?"]), "calculate", ok_amounts)[0] \
+        == "answered"
+    assert uo("answer", _View(["Wie hoch ist Ihre Franchise?"], clarify=True), "clarify",
+              [Check("amount_spoken", False, "behaviour", 1)])[0] == "over_abstained"
+    bad_card = [Check("calc_card_values", False, "behaviour", 1)]
+    assert uo("answer", _View(["Sie zahlen 400 Franken."]), "calculate", bad_card)[0] == "wrong"
+    no_content = [Check("must_say", False, "behaviour", 1)]
+    assert uo("answer", _View(["Die Franchise ist ein fester Betrag."]), "answer", no_content)[0] == "wrong"
+
+
 def test_kids_line_number_is_not_an_amount():
     t = "Für Kinder berät die Kids Line der CSS rund um die Uhr unter 0800 444 333. Im Notfall 144."
     assert vals(t) == [] and says_kids_line(t)

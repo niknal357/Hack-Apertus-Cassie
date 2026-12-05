@@ -1,0 +1,116 @@
+{
+ "conv_id": "P104-c02",
+ "persona_id": "P104",
+ "scenario": "Rechnung für Skiunfall und Unfallversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:23+00:00",
+ "ended": "2026-12-04T19:48:25+00:00",
+ "labels": {
+  "szenario": "David erkundigt sich nach der Rechnung eines Skiunfalls und der Zuständigkeit des Arbeitgebers.",
+  "edge_cases": [
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bestreitet trotz 40 Wochenstunden die Zuständigkeit der Arbeitgeber-Unfallversicherung, widerspricht sich und rät fälschlich davon ab, die Chefin zu fragen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, äh, ich hatte einen Skiunfall und eine Rechnung. Zahlt das die Krankenkasse?",
+   "stt": "hallo äh ich hatte einen skiunfall und eine rechnung zahlt das die krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Die Grundversicherung übernimmt Kosten für medizinisch notwendige Behandlungen nach Unfall – zum Beispiel Arzt, Spital, Medikamente, Physiotherapie. Die Franchise und der Selbstbehalt kommen aber trotzdem zuerst zur Anwendung. Ob die Kasse zahlt, hängt also von Ihrer gewählten Franchise ab. Ich kann keine konkrete Abrechnung machen, ohne den Rechnungsbetrag und Ihre Franchise zu kennen. Können Sie mir bitte den Rechnungsbetrag und Ihre aktuelle Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.27,
+   "t": "2026-12-04T19:47:28+00:00",
+   "heard_text": "Hallo. Die Grundversicherung übernimmt Kosten für medizinisch notwendige Behandlungen nach",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich arbeite angestellt, ist nicht der Arbeitgeber zuständig? Die Rechnung ist achthundert.",
+   "stt": "äh ich arbeite angestellt ist nicht der arbeitgeber zuständig die rechnung ist 800",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:35+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt einen Teil der Kosten nach Franchise und Selbstbehalt. Da Sie angestellt sind, ist Ihr Arbeitgeber nicht zuständig für die Zahlung. Für eine konkrete Berechnung benötige ich Ihre gewählte Franchise. Welche Franchise haben Sie gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.89,
+   "t": "2026-12-04T19:47:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, meine Lohnabrechnung zeigt doch eine Unfallversicherung. Ich arbeite vierzig Stunden!",
+   "stt": "aber äh meine lohnabrechnung zeigt doch eine unfallversicherung ich arbeite vierzig stunden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Unfallversicherung (UVG) übernimmt bei einem Arbeitsunfall die Kosten für Heilbehandlungen und Lohnersatz. Die Krankenkasse (KVG) ist nur für die Grundversorgung zuständig, wenn kein Unfall vorliegt oder nach Erreichen der Franchise/Selbstbehalt. Da Sie einen Skiunfall hatten, ist die Unfallversicherung der richtige Ansprechpartner für diese Rechnung. Kontaktieren Sie bitte Ihre Unfallversicherung. Ich kann keine UVG-Fragen beantworten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T19:47:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, melde ich das über meinen Chef oder direkt bei Ihnen?",
+   "stt": "aha äh melde ich das über meinen chef oder direkt bei ihnen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Skiunfall ist Ihr Arbeitgeber nicht zuständig. Melden Sie den Unfall direkt bei Ihrer Unfallversicherung (Suva oder Privatversicherer). Diese leitet die Kostenübernahme ein. Ihre Krankenkasse kümmert sich nur um die Grundversorgung nach Franchise und Selbstbehalt. Wo finden Sie die Adresse oder Telefonnummer Ihrer Unfallversicherung? Sie steht auf Ihrer UVG-Versicherungskarte oder im Arbeitsvertrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.12,
+   "t": "2026-12-04T19:48:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage trotzdem meine Chefin, die weiss bestimmt den Versicherer. Merci.",
+   "stt": "ähm ich frage trotzdem meine chefin die weiss bestimmt den versicherer merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ihre Chefin kann Ihnen nicht weiterhelfen. Die Unfallversicherung ist unabhängig vom Arbeitgeber. Schauen Sie bitte auf Ihre UVG-Versicherungskarte oder in Ihren Arbeitsvertrag. Dort finden Sie den Namen des Versicherers und die Kontaktdaten. Alternativ können Sie Ihre Krankenkasse fragen, welche Unfallversicherung für Sie zuständig ist. Ich kann keine persönlichen Daten abrufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T19:48:16+00:00"
+  }
+ ]
+}

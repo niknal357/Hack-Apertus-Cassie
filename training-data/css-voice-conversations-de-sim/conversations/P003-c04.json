@@ -1,0 +1,132 @@
+{
+ "conv_id": "P003-c04",
+ "persona_id": "P003",
+ "scenario": "Selbstbehalt verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:25+00:00",
+ "ended": "2026-12-04T19:13:05+00:00",
+ "labels": {
+  "szenario": "Noah versucht anhand zweier Rechnungen den jährlichen Selbstbehalt und die Franchise zu verstehen.",
+  "edge_cases": [
+   "begriffe_verwechseln",
+   "pause",
+   "rechnung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst die ersten 300 jeder Rechnung; bei zwei Rechnungen zu je 100 verlangt sie fälschlich 300 und wiederholt den Fehler."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ähm, was bedeutet selbst behalten? Ich verstehe das Wort nicht.",
+   "stt": "hallo ähm was bedeutet selbst behalten ich verstehe das wort nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt bedeutet: Wenn du eine Arzt- oder Spitalrechnung hast, zahlst du einen Teil davon selbst. Das sind 10 Prozent der Kosten, die über deiner Franchise liegen. Dieses Jahr sind es höchstens CHF 700 für Erwachsene, CHF 350 für Kinder. Erst wenn dieser Betrag erreicht ist, übernimmt die Versicherung die restlichen Kosten der Grundversicherung vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.07,
+   "t": "2026-12-04T19:08:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm zuerst Franchise? Das ist auch Geld für Arzt?",
+   "stt": "ähm zuerst franchise das ist auch geld für arzt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise ist ein fester Betrag pro Jahr, den du selbst bezahlst, bevor die Krankenversicherung etwas übernimmt. Beispiel: Hast du eine Franchise von CHF 300, bezahlst du die ersten CHF 300 jeder Arztrechnung selbst. Erst danach wird der Selbstbehalt von 10 Prozent fällig. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr trägst du selbst, wenn du medizinische Leistungen brauchst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.14,
+   "t": "2026-12-04T19:09:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh jede Rechnung erste 300? Oder nur einmal pro Jahr?",
+   "stt": "äh jede rechnung erste 300 oder nur einmal pro jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nur einmal pro Jahr. Die Franchise gilt pro Kalenderjahr und wird am 1. Januar wieder auf null zurückgesetzt. Du zahlst den Betrag nur einmal im Jahr selbst – egal, wie viele Rechnungen du im Jahr hast. Sobald du die Franchise erreicht hast, wird der Selbstbehalt von 10 Prozent fällig, bis du maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) bezahlt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.27,
+   "t": "2026-12-04T19:10:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah. Ähm, also wenn ich zwei Rechnungen von 100 habe, ich zahle 200?",
+   "stt": "ah ähm also wenn ich zwei rechnungen von 100 habe ich zahle 200",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Die Franchise gilt pro Kalenderjahr und wird nur einmal im Jahr fällig. Bei zwei Rechnungen von je CHF 100 zahlst du die Franchise nur einmal – also CHF 300 (bei der ordentlichen Franchise) – und nicht zweimal. Erst wenn deine Franchise im Jahr erreicht ist, zahlst du den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.05,
+   "t": "2026-12-04T19:11:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber zwei mal hundert ist zweihundert, äh warum zahle ich dreihundert?",
+   "stt": "aber zwei mal hundert ist zweihundert äh warum zahle ich dreihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist ein Jahresbetrag, den du einmal pro Jahr bezahlst – egal, wie viele Rechnungen du im Jahr hast. Bei zwei Rechnungen von je CHF 100 erreichst du die Franchise erst bei CHF 300. Du zahlst also die CHF 300 nur einmal im Jahr selbst. Die Rechnungen werden addiert, bis die Franchise erreicht ist. Erst danach zahlst du den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.23,
+   "t": "2026-12-04T19:11:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich frage lieber meine Mutter. Danke, tschüss.",
+   "stt": "äh nein ich frage lieber meine mutter danke tschüss",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich habe verstanden, dass Sie lieber Ihre Mutter fragen. Das ist völlig in Ordnung. Wenn Sie später noch Fragen haben, bin ich für Sie da. Einen schönen Tag und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.88,
+   "t": "2026-12-04T19:12:19+00:00"
+  }
+ ]
+}

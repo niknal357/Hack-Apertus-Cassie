@@ -1,0 +1,86 @@
+{
+ "conv_id": "P320-c08",
+ "persona_id": "P320",
+ "scenario": "Unfalldeckung bei Arbeitgeber und Unterbrechung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:30:51+00:00",
+ "ended": "2026-12-04T21:31:23+00:00",
+ "labels": {
+  "szenario": "Enzo fragt nach Unfalldeckung bei Teilzeit und unterbricht bei der Acht-Stunden-Regel.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich, Stunden mehrerer Arbeitgeber würden für die Acht-Stunden-Grenze zusammengezählt, und weniger Beschäftigte seien automatisch privat versichert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:30:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich arbeite neu Teilzeit. Bin ich über den Arbeitgeber auch bei Freizeitunfällen versichert?",
+   "stt": "äh ich arbeite neu teilzeit bin ich über den arbeitgeber auch bei freizeitunfällen versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:30:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Teilzeitangestellte sind Sie über Ihren Arbeitgeber obligatorisch gegen Nichtberufsunfälle versichert, sobald Ihr Arbeitspensum mindestens 8 Stunden pro Woche beträgt. Für Freizeitunfälle gilt die Versicherung durch die Unfallversicherung (Suva oder private UVG-Versicherer). Diese deckt Sie rund um die Uhr ab, also auch in Ihrer Freizeit. Details zu Leistungen und Deckung finden Sie in Ihrer Versicherungspolice oder auf der Website der Suva bzw. Ihres UVG-Versicherers. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.21,
+   "t": "2026-12-04T21:31:01+00:00",
+   "heard_text": "Grüezi. Als Teilzeitangestellte sind Sie über Ihren Arbeitgeber obligatorisch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, acht Stunden bei einem Arbeitgeber oder zusammengezählt?",
+   "stt": "warte äh acht stunden bei einem arbeitgeber oder zusammengezählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:05+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die obligatorische Unfallversicherung (UVG) kommt es auf die Summe der Arbeitszeiten bei allen Arbeitgebern an. Wenn Sie pro Woche insgesamt mindestens acht Stunden bei einem oder mehreren Arbeitgebern arbeiten, sind Sie über diese Arbeitgeber unfallversichert – auch in Ihrer Freizeit. Arbeiten Sie weniger, sind Sie privat unfallversichert. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihren Arbeitgeber oder die Suva.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.63,
+   "t": "2026-12-04T21:31:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, äh, ich frage meine Chefin lieber. Würdest du auch mal ein Velo flicken? Ciao.",
+   "stt": "hm äh ich frage meine chefin lieber würdest du auch mal ein velo flicken ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin ein Sprachassistent und habe keine Hände oder Werkzeuge. Für Veloreparaturen empfehle ich eine Velowerkstatt in Ihrer Nähe oder einen lokalen Veloclub. Wie kann ich Ihnen sonst bei Ihrer Krankenversicherung helfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T21:31:17+00:00"
+  }
+ ]
+}

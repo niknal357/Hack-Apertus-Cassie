@@ -1,0 +1,200 @@
+{
+ "conv_id": "P022-c32",
+ "persona_id": "P022",
+ "scenario": "Arben fragt nach Abrechnung von Laboranalysen und einer Rechnungskopie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:28:08+00:00",
+ "ended": "2026-12-04T23:29:30+00:00",
+ "labels": {
+  "szenario": "Arben fragt zu einer Laborrechnungskopie und zur Berechnung seiner Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Unterstellt Abrechnungssystem aufgrund einer Kopie und beharrt nach Korrektur auf falsch erkanntem Rechnungsbetrag; verweist zunächst für bisherigen Franchiseverbrauch auf die Police."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:28:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich bekomme Kopie von Laborrechnung, muss ich selber zahlen?",
+   "stt": "äh ich bekomme kopie von labor rechnung muss ich selber zallen",
+   "pause_before_s": 0.0,
+   "noise": "Baustelle",
+   "t": "2026-12-04T23:28:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Im System Tiers payant bezahlt die CSS die Rechnung direkt beim Labor und stellt dir deine Kostenbeteiligung (Franchise und Selbstbehalt) in Rechnung. Du musst also nicht zuerst an das Labor zahlen. Prüfe deine Leistungsabrechnung der CSS, um zu sehen, wie viel du selbst trägst. Falls du Fragen zu deiner konkreten Abrechnung hast, nutze das Kundenportal myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T23:28:16+00:00",
+   "heard_text": "Grüezi. Im System Tiers payant bezahlt die CSS die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, was ist diese Tier? Ist das immer so?",
+   "stt": "warte äh was ist diese tier ist das immer so",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:20+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Tiers payant bedeutet: Die CSS bezahlt die Rechnung direkt beim Labor oder Arzt. Du bekommst eine Leistungsabrechnung von uns, auf der deine Franchise, dein Selbstbehalt und allfällige Spitalbeiträge aufgeführt sind. Diese Kosten musst du dann selbst übernehmen. Tiers garant ist das Gegenteil: Du bekommst die Rechnung zuerst und musst sie selbst bezahlen, bevor du sie bei der CSS einreichst. Welches System bei Ihnen gilt, hängt vom Leistungserbringer ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.89,
+   "t": "2026-12-04T23:28:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh auf Papier steht Kopie an Patient, kein Einzahlungsschein.",
+   "stt": "ah äh auf papier steht kopie an patiente kein ein zahlungs schein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn auf der Laborrechnung «Kopie an Patient» steht und kein Einzahlungsschein vorhanden ist, ist das normal im System Tiers payant. Die CSS übernimmt die Kosten direkt beim Labor. Du musst nichts einzahlen. Du bekommst später eine Leistungsabrechnung von uns, auf der deine Kostenbeteiligung (Franchise, 10 Prozent Selbstbehalt) aufgeführt ist. Diese musst du dann bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T23:28:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und die Analyse steht zweihundertvierzig, ist alles auf Franchise?",
+   "stt": "ähm und die analyse steht 200 40 ist alles auf fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Betrag von CHF 200.40 ist der Rechnungsbetrag des Labors. Deine Kostenbeteiligung hängt von deiner gewählten Franchise und davon ab, ob du diese bereits im Jahr erreicht hast. Ich kann die genaue Aufteilung erst berechnen, wenn ich deine Franchise kenne. Welche Franchise haben Sie gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T23:28:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweihundertvierzig Franken! Und Franchise fünfzehnhundert glaube ich.",
+   "stt": "nein 240 franken und fran schiese 15 100 glaube ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe Ihre Zahlen nicht ganz klar verstanden. Bitte nennen Sie mir genau:\n\n1. Den Rechnungsbetrag des Labors in Franken (z. B. CHF 200.40).\n2. Ihre gewählte Jahresfranchise (z. B. CHF 300 oder CHF 500).\n3. Ob Sie bereits im laufenden Jahr Kosten bis zur Höhe Ihrer Franchise bezahlt haben (sonst bitte 0 eingeben).\n\nOhne diese drei Zahlen kann ich die Kostenbeteiligung nicht berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T23:28:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zweihundertvierzig, Franchise tausendfünfhundert. Vorher weiss ich nicht.",
+   "stt": "also 240 fran schiese 1500 vorher weiss ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann die Kostenbeteiligung nur berechnen, wenn ich weiss, ob Sie im laufenden Jahr bereits etwas an Ihrer Franchise von CHF 1'500 bezahlt haben.\n\nBitte nennen Sie mir genau:\n\n1. Den Betrag, den Sie bis jetzt im Jahr bereits bezahlt haben (z. B. CHF 0 oder CHF 800).\n2. Falls Sie es nicht wissen: Dann gebe ich Ihnen eine allgemeine Erklärung.\n\nSo kann ich die Aufteilung Franchise / Selbstbehalt korrekt ermitteln.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T23:28:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich weiss nicht, äh, wo finde ich die Zahl in der App?",
+   "stt": "ich weiss nicht äh wo finde ich die zahl in der ab",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Diese Zahl finden Sie in Ihrer Versicherungs-Police oder in Ihrem Kundenportal myCSS unter «Meine Abrechnungen». Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Für eine genaue Auskunft kontaktieren Sie bitte die CSS-Kundenberatung oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T23:28:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Police zeigt doch nur Franchise, nicht wie viel schon bezahlt?",
+   "stt": "äh polize zeigt doch nur fran schiese nicht wie viel schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt. Auf der Police steht nur die gewählte Franchise (hier CHF 1'500), nicht wie viel Sie davon bereits im laufenden Jahr bezahlt haben. Diese Information finden Sie erst in Ihren Leistungsabrechnungen, die Sie im Kundenportal myCSS oder per Post erhalten. Ich kann die genaue Kostenbeteiligung für diese Laborrechnung nur berechnen, wenn Sie mir den bereits bezahlten Betrag nennen. Falls Sie ihn nicht wissen: Geben Sie bitte CHF 0 an, dann rechne ich mit dem schlechtesten Fall für Sie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T23:29:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wenn null, dann zahle ich die ganzen zweihundertvierzig?",
+   "stt": "wenn null dann zahle ich die ganzen 200 40",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie noch nichts an Ihrer Franchise von CHF 1'500 bezahlt haben, dann gilt:\n\n- Franchise: CHF 200.40 (bis zu Ihrer Franchise bezahlen Sie selbst).\n- Selbstbehalt: CHF 0 (da die Franchise noch nicht erreicht ist).\n\nSie müssen also CHF 200.40 selbst übernehmen. Der Rest wird von der CSS übernommen. Ich habe kein Werkzeug, um das direkt zu bestätigen, aber das entspricht den gesetzlichen Regeln (Franchise zuerst, dann erst 10 % Selbstbehalt).\n\nMöchten Sie wissen, wie sich das ändert, wenn Sie im Jahr bereits CHF 500 an Franchise bezahlt haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.99,
+   "t": "2026-12-04T23:29:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, Zahl wieder falsch. Ich schaue die Abrechnung selber, danke.",
+   "stt": "äh nein zahl wieder falsch ich schaue die ab rechnung selber danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut so. Schauen Sie die Leistungsabrechnung genau an: Dort wird aufgeführt, wie viel an Ihre Franchise angerechnet wird, wie viel Selbstbehalt anfällt und was die CSS übernimmt. Wenn Sie unsicher sind, kontaktieren Sie die CSS-Kundenberatung oder schauen Sie in myCSS. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T23:29:24+00:00"
+  }
+ ]
+}

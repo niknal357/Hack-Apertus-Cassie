@@ -1,0 +1,234 @@
+{
+ "conv_id": "P055-c25",
+ "persona_id": "P055",
+ "scenario": "Noah fragt auf Französisch nach einem Rezept und wechselt zu Medikamentenkosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:31:47+00:00",
+ "ended": "2026-12-04T22:33:24+00:00",
+ "labels": {
+  "szenario": "Noah fragt auf Französisch nach Crêpes und danach nach Medikamentenkosten bei noch offener Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Gibt Kochrezepte, verliert den Gesprächskontext und behauptet wiederholt falsch, unter der Franchise zahle die versicherte Person nichts."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, bonjour, tu connais une recette de crêpes? Ich habe Hunger.",
+   "stt": "äh bonjour du konnest eine rezepte de krebs ich habe hung",
+   "pause_before_s": 0.0,
+   "noise": "laute Musik",
+   "t": "2026-12-04T22:31:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Rezepte für Krebs geben. Krebs ist eine ernste Krankheit, die eine Behandlung durch Ärztinnen und Ärzte erfordert. Bei Ernährung während einer Krebserkrankung ist es wichtig, individuelle Empfehlungen zu erhalten, die auf Ihren Zustand, die Behandlung und Ihre Bedürfnisse zugeschnitten sind.\n\nIch empfehle Ihnen, mit Ihrer behandelnden Ärztin oder Ihrem behandelnden Arzt sowie einer Ernährungsberaterin oder einem Ernährungsberater zu sprechen. Diese Fachpersonen können Ihnen einen Ernährungsplan erstellen, der Ihnen hilft, fit zu bleiben, Nebenwirkungen der Therapie zu lindern und sich so gut wie möglich zu ernähren.\n\nFalls Sie Fragen zur Kostenübernahme von Ernährungsberatung durch die Grundversicherung haben, kann ich Ihnen gerne erklären, unter welchen Voraussetzungen dies möglich ist. Möchten Sie das wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T22:31:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Crêpes, Pfannkuchen! [lacht] Ähm, kein Krebs, das war ein Kochrezept.",
+   "stt": "nein krebs pfannen kuchen äh kein krebs das war ein koch rezept",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich helfe Ihnen gerne mit allgemeinen Rezepten für Pfannenkuchen oder Kuchen.\n\nEin einfaches Grundrezept für Pfannkuchen (Eierkuchen):\n- 2 Eier\n- 250 ml Milch\n- 200 g Mehl\n- Eine Prise Salz\n- Etwas Butter zum Ausbacken\n\nZubereitung: Alles verrühren, etwas Butter in der Pfanne erhitzen, Teig eingießen und goldbraun backen.\n\nFür einen einfachen Rührteigkuchen:\n- 200 g Mehl\n- 150 g Zucker\n- 100 g Butter (weich)\n- 3 Eier\n- 1 Päckchen Backpulver\n- Optional: Vanillezucker oder Zitronenabrieb\n\nZubereitung: Butter und Zucker schaumig rühren, Eier einzeln untermischen, Mehl und Backpulver vorsichtig unterheben. In eine gefettete Form füllen und bei 180 Grad etwa 30–40 Minuten backen.\n\nHaben Sie eine bestimmte Zutat oder eine Vorliebe (z.B. Schokolade, Früchte)?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.28,
+   "t": "2026-12-04T22:32:03+00:00",
+   "heard_text": "Verstanden. Ich helfe Ihnen gerne mit allgemeinen Rezepten für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Haha, danke! Äh, apropos Rezept, ein ärztliches: Muss ich Medikamente selber zahlen?",
+   "stt": "haha danke äh apropos rezept ein ärztliches muss ich medikamente selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:07+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für verschriebene Medikamente aus der Grundversicherung übernimmt die Krankenversicherung in der Regel einen Teil der Kosten. Sie zahlen eine kleine Apothekengebühr und einen Teil des Medikamentenpreises, den sogenannten Selbstbehalt.\n\nDer Selbstbehalt beträgt 10 Prozent der Kosten, die über der Franchise liegen. Zusätzlich fällt pro Jahr maximal CHF 700 für Erwachsene (CHF 350 für Kinder) an.\n\nOb und wie viel Sie bezahlen müssen, hängt von Ihrer gewählten Franchise ab. Bei einer höheren Franchise zahlen Sie mehr selbst, sparen aber an der Prämie.\n\nFür eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise. Haben Sie eine konkrete Rechnung vorliegen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T22:32:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, 80 Franken. Franchise 2500, davon habe ich erst 400 bezahlt.",
+   "stt": "ja 18 franken frankreich 25 hundert davon habe ich erst 400 bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T22:32:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Berechnung für Sie durchführen, da ich keine persönlichen Versicherungsdaten habe und die Reihenfolge der Kostenbeteiligung (Franchise zuerst, dann Selbstbehalt) ohne Ihre genaue Franchise nicht eindeutig ist.\n\nFür eine korrekte Aufteilung benötige ich zwingend Ihre gewählte Jahresfranchise. Haben Sie diese Information?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T22:32:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zweitausendfünfhundert. Und die Rechnung ist achtzig, nicht achtzehn.",
+   "stt": "äh 2000 500 und die rechnung ist achtzig nicht achtzehn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Rechnung von CHF 80 und einer Franchise von CHF 2'000 ist die Franchise bereits erreicht.\n\nDa die Franchise zuerst anfällt, zahlen Sie die ersten CHF 2'000 selbst. Da die Rechnung nur CHF 80 beträgt, haben Sie die Franchise noch nicht erreicht.\n\nFür diese Rechnung zahlen Sie also nichts selbst. Es fällt auch kein Selbstbehalt an, da die Franchise noch nicht überschritten ist.\n\nMöchten Sie wissen, wann Sie Kostenbeteiligung zahlen würden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T22:32:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, nichts? Ich dachte ich zahle die achtzig, weil noch viel Franchise offen ist.",
+   "stt": "hä nicht ich dachte ich zahle die 18 weil noch viel frankreich offen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das hat mich verwirrt. Lassen Sie uns das nochmals klären:\n\nSie haben gesagt, Sie hätten bereits CHF 400 von Ihrer Franchise bezahlt.\n\nSie haben eine Rechnung über CHF 18 und eine Franchise von CHF 2'000.\n\nDa Sie bereits CHF 400 bezahlt haben, sind noch CHF 1'600 offen.\n\nDie Rechnung von CHF 18 liegt also unter Ihrer noch offenen Franchise von CHF 1'600.\n\nDas bedeutet: Sie zahlen für diese Rechnung **nichts** selbst.\n\nDer Betrag wird auf Ihre Franchise angerechnet. Sobald Sie im Jahr CHF 2'000 erreicht haben, zahlen Sie erst bei weiteren Rechnungen den 10%igen Selbstbehalt.\n\nHaben Sie noch Fragen zur Franchise oder möchten Sie wissen, wie viel noch offen ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T22:32:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das widerspricht sich doch. Ähm, wer bezahlt sie denn, wenn nicht ich?",
+   "stt": "das widerspricht sich doch äh wer bezahlt sie denn wenn nicht ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, wenn ich etwas missverständlich formuliert habe. Lassen Sie es mich nochmals erklären:\n\nWenn Sie eine Franchise von CHF 2'000 haben, müssen Sie die ersten CHF 2'000 Ihrer Gesundheitskosten jedes Kalenderjahres selbst bezahlen.\n\nSie haben bereits CHF 400 bezahlt.\n\nDas bedeutet: Es sind noch CHF 1'600 offen.\n\nDie Rechnung von CHF 18 wird **auf diese noch offene Franchise angerechnet**.\n\nSie zahlen also für diese spezifische Rechnung **keinen zusätzlichen Betrag**.\n\nDer CHF 18 werden einfach von den CHF 1'600 abgezogen, die Sie noch selbst tragen müssen.\n\nErst wenn Ihre Franchise im Jahr vollständig erreicht ist (also CHF 2'000), zahlen Sie bei weiteren Rechnungen zusätzlich den **Selbstbehalt** von 10 %.\n\nHaben Sie noch Fragen dazu oder möchten Sie wissen, wie viel Franchise noch offen ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T22:32:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber die restliche Franchise ist doch keine Vorauszahlung! [Pause 3 s] Ich verstehe Sie nicht.",
+   "stt": "aber die restliche frankreich ist doch keine voraus zahlung ich verstehe sie nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Lassen Sie es uns mit einem einfachen Beispiel ohne Zahlen erklären:\n\nStellen Sie sich vor, Ihre Franchise ist ein Sparschwein, das Sie jedes Jahr füllen müssen.\n\nBis das Sparschwein voll ist (bis CHF 2'000), zahlen Sie alles, was Sie für Arzt, Spital oder Medikamente ausgeben, selbst.\n\nSie haben bereits CHF 400 in dieses Sparschwein gelegt.\n\nDie Rechnung von CHF 18 ist ein kleiner Betrag, der noch in das Sparschwein gehört.\n\nSie zahlen also diese CHF 18 nicht extra aus Ihrer Tasche für diese Rechnung, sondern sie werden einfach vom noch offenen Teil des Sparschweins (CHF 1'600) abgezogen.\n\nErst wenn das Sparschwein voll ist (CHF 2'000 erreicht sind), müssen Sie für jede weitere Rechnung zusätzlich noch 10 % von dem Betrag zahlen, der über der Franchise liegt.\n\nHilft diese Erklärung weiter?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.85,
+   "t": "2026-12-04T22:32:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Sie sagen gleichzeitig selber zahlen und nicht aus der Tasche. Ich frage die Apotheke.",
+   "stt": "nein äh sie sagen gleichzeitig selber zahlen und nicht aus der tasche ich frage die apotheke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apotheke stellt Ihnen die Rechnung für das Medikament aus.\n\nWenn Sie eine Franchise von CHF 2'000 haben und bereits CHF 400 bezahlt haben, zahlen Sie für diese Rechnung **nicht aus Ihrer Tasche an die Apotheke**.\n\nSie bezahlen nichts an die Apotheke, weil die Rechnung von CHF 18 noch unter dem Betrag liegt, den Sie selbst tragen müssen (die noch offenen CHF 1'600).\n\nDie Apotheke schickt die Rechnung jedoch trotzdem an Ihre Krankenversicherung.\n\nDie Versicherung prüft dann: „Ist die Franchise noch nicht erreicht?\" → Ja. „Wird etwas angerechnet?\" → Ja, die CHF 18 werden von den noch offenen CHF 1'600 abgezogen.\n\nSie erhalten dann eine Leistungsabrechnung von Ihrer Versicherung, auf der steht, dass für diese Rechnung nichts zu Ihren Lasten kommt.\n\nErst wenn Sie im Jahr CHF 2'000 erreicht haben, müssen Sie bei weiteren Rechnungen zusätzlich den 10 % Selbstbehalt bezahlen.\n\nHaben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T22:32:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also ich vertraue dem jetzt nicht. Können die mir die Abrechnung erklären?",
+   "stt": "äh also ich vertraue dem jetzt nicht können die mir die abrechnung erklären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein gutes Vorgehen. Die Apotheke oder Ihre Krankenversicherung kann Ihnen die Abrechnung am besten erklären, weil sie die genauen Zahlen und Ihre persönlichen Daten kennt.\n\nAls KI-Assistent habe ich keine Einsicht in Ihre persönliche Police, Ihre bereits bezahlte Franchise oder Ihre Rechnungsdetails. Deshalb kann ich keine verbindliche Abrechnung erstellen.\n\nIch kann Ihnen aber sagen, worauf Sie bei der Abrechnung achten sollten:\n\n1.  **Betrag der Rechnung:** Der volle Betrag des Medikaments sollte dort stehen.\n2.  **Franchise-Anrechnung:** Es sollte einen Posten geben wie „Franchise\" oder „Selbstbehalt\". Da Ihre Franchise noch nicht erreicht ist (CHF 2'000), wird hier der volle Betrag von CHF 18 angerechnet.\n3.  **Ihr Anteil:** In der Spalte „Ihr Anteil\" sollte für diese Rechnung „CHF 0\" stehen, weil die Franchise noch nicht überschritten ist.\n4.  **Saldo:** Der Saldo Ihrer Franchise sollte sich um CHF 18 verringern (von CHF 1'600 auf CHF 1'582 offen).\n\nWenn Sie unsicher sind, rufen Sie die Kundenberatung Ihrer CSS an oder loggen Sie sich",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.66,
+   "t": "2026-12-04T22:33:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, und die Kochanleitung speichere ich mir. Wenigstens das. [lacht]",
+   "stt": "okay äh und die koch anleitung speichere ich mir wenigstens das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, aber ich habe Ihnen keine Kochanleitung gegeben. Sie haben nach einer Erklärung zur Krankenversicherung und Franchise gefragt.\n\nWenn Sie eine Kochanleitung möchten, sagen Sie mir doch einfach, was Sie kochen wollen (zum Beispiel „Rezept für Spaghetti Bolognese\" oder „einfaches vegetarisches Gericht\"), dann helfe ich Ihnen gerne mit einer Schritt-für-Schritt-Anleitung.\n\nOder möchten Sie doch lieber noch etwas zur Versicherung klären?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T22:33:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Doch, die Crêpes! Egal. Ich muss los, tschüss.",
+   "stt": "doch die krebs egal ich muss los tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Gute Besserung und einen schönen Tag noch. Falls Sie später noch Fragen zur Krankenversicherung haben, sind wir gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.1,
+   "t": "2026-12-04T22:33:17+00:00"
+  }
+ ]
+}

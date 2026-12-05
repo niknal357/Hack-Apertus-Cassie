@@ -4,17 +4,17 @@ Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackape
 
 ## Run the prototype
 
-One command starts everything behind one address:
+One command starts everything behind one address, laid out like the CSS stack: an Angular and Ionic frontend, a Java backend the browser talks to, and the Python pipeline behind it.
 
 ```sh
-./start.sh            # builds the myCSS site if needed, then serves http://127.0.0.1:8787
+./start.sh            # builds the myCSS site and the Java backend if needed, then serves http://127.0.0.1:8787
 ./start.sh --verify   # in a second terminal: asks the running prototype and checks the answers
 ./start.sh --test     # the test suites of the parts (the harness ones need uv), starts nothing
 ```
 
 Open `http://127.0.0.1:8787/mobile/` (the myCSS app, "?" opens Cassie), `/web/` (the myCSS web login, help panel, third entry) or `/element/` (the voice agent alone) in Chrome, tap the screen once, allow the microphone and speak Swiss German. Cassie answers by voice in dialect, and the orb turns into the figure of what she says.
 
-It needs Python 3.12, Node.js 22 or newer and a key for an Apertus v1.5 endpoint in `demo-one/.env` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_NAME`, `LLM_FAST_NAME`; never commit it). The first start installs the Python packages into `demo-one/backend/.venv` and downloads the speech-to-text model (3 GB) and the dialect voices. Developed on a MacBook M4 with 16 GB; no NVIDIA GPU is needed. Settings such as `DIALECT=zh` or `PROFILE=lea` are listed at the top of [`start.sh`](start.sh) and in [`demo-one/README.md`](demo-one/README.md#configuration).
+It needs Python 3.12, Node.js 22 or newer, a JDK 21 or newer (`brew install openjdk@21`, `sudo apt install openjdk-21-jdk`; without one the Python service serves the page itself, as `DIRECT=1` does, which works the same but is not the CSS stack) and a key for an Apertus v1.5 endpoint in `demo-one/.env` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_NAME`, `LLM_FAST_NAME`; never commit it). The first start installs the Python packages into `demo-one/backend/.venv` and downloads the speech-to-text model (3 GB) and the dialect voices. Developed on a MacBook M4 with 16 GB; no NVIDIA GPU is needed. Settings such as `DIALECT=zh` or `PROFILE=lea` are listed at the top of [`start.sh`](start.sh) and in [`demo-one/README.md`](demo-one/README.md#configuration).
 
 What runs in one turn, and where it lives:
 
@@ -22,7 +22,8 @@ What runs in one turn, and where it lives:
 | --- | --- | --- |
 | Screen: myCSS app and web mockups, the voice agent with orb, captions and figures | `<css-voicebot>` | `src/mycss-mock/` |
 | Microphone, speech detection, talking over the assistant | the element's live session | `src/mycss-mock/projects/voicebot-element/src/app/live/` |
-| One address for the site, `/api/health` and the WebSocket `/ws` | FastAPI service | `demo-one/backend/main.py` |
+| One address for the site, `/api/health` and the WebSocket `/ws`; who may connect, message limits, a log without content | the Java backend (Spring Boot) | `src/voicebot-api/` |
+| The pipeline's end of the WebSocket: turns, snapshots, the engine | FastAPI service, on this computer only | `demo-one/backend/main.py` |
 | Swiss German speech to Standard German text, locally | Whisper (Flix) on MLX or faster-whisper | `demo-one/backend/stt_local.py` |
 | Personal numbers removed, emergency and medical questions caught, question read, routed, calculated, written and checked sentence by sentence | the harness with Apertus v1.5 70B (and 8B for the request check) | `css_harness/`, `css_contract/`, `css_deps/` |
 | Sources | 99 dated source cards | `knowledge/` |
@@ -40,8 +41,10 @@ Not part of a running turn, by design: the test lab (`harness_lab/`), the benchm
 | --- | --- |
 | `start.sh` | **Starts the prototype** (see above). |
 | `src/mycss-mock/` | **myCSS integration mockups** (Angular + Ionic): where the voice assistant lives in the myCSS app and web portal, and the `<css-voicebot>` custom element. It is the prototype's screen; on its own (`cd src/mycss-mock && npm ci && npm start`) it is a static design prototype with a recorded welcome. |
-| `demo-one/` | **The voice service** (Python) behind the prototype: speech-to-text, the WebSocket, the bridge to the harness and the dialect voice. It began as a mobile voice-to-voice demo with its own screen (`demo-one/frontend`) and its own engine with closed stand-ins (ElevenLabs, optionally Claude); both are still there behind `FRONTEND=demo-one` and `ENGINE=legacy` and are not the submission. Start at [`demo-one/README.md`](demo-one/README.md). |
+| `src/voicebot-api/` | **The Java backend** (Spring Boot, Java 21): the one address the browser talks to. Serves the site, answers `/api/health`, holds the WebSocket `/ws` and passes it on to the Python pipeline. Start at [`src/voicebot-api/README.md`](src/voicebot-api/README.md). |
+| `demo-one/` | **The pipeline** (Python) behind the Java backend: speech-to-text, the WebSocket protocol, the bridge to the harness and the dialect voice. It began as a mobile voice-to-voice demo with its own screen (`demo-one/frontend`) and its own engine with closed stand-ins (ElevenLabs, optionally Claude); both are still there behind `FRONTEND=demo-one` and `ENGINE=legacy` and are not the submission. Start at [`demo-one/README.md`](demo-one/README.md). |
 | `technical_report.md` | Technical report, in the template's sections (what it must contain: [`hackathon/partners/css/requirements/`](hackathon/partners/css/requirements/README.md)). |
+| `docs/arc42.md` | The architecture in arc42 order, with the weight on the fit with the CSS stack (Angular, Ionic, Java backend, Python pipeline, Airlock, Kobil, Azure). |
 | `css_guard/` | **Medical-advice guardrail**: checks whether the question is about health (Apertus 70B classifier, run in parallel with the answer; no emergency triage) and whether each answer sentence gives medical advice (70B check), and reports violations. No keyword rules: the model decides. Detection only: the harness decides what to do about them. Stdlib, plugs into `deps.llm`. Start at [`css_guard/README.md`](css_guard/README.md). |
 | `challenge_description.md` | The CSS challenge description incl. deliverables (from the [template](https://github.com/HackApertus/basel-css)). |
 | `LICENSE` | Apache-2.0. |
@@ -58,7 +61,7 @@ Not part of a running turn, by design: the test lab (`harness_lab/`), the benchm
 | `css_contract/` | The interface between harness and lab: event types, dependencies, hard rules ([`CONTRACT.md`](css_contract/CONTRACT.md)). |
 | `css_deps/`, `knowledge/` | Real implementations of the harness's dependencies (Keera/CSCS gateway client with failover, profiles, clock, trace) and 99 dated source cards. |
 
-Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `harness/README.md` for routes).
+Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `css_deps/llm.py` for the gateways, their routes and failover).
 
 ## Harness and test lab
 

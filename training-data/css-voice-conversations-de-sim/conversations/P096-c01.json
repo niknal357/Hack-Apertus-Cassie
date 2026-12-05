@@ -1,0 +1,84 @@
+{
+ "conv_id": "P096-c01",
+ "persona_id": "P096",
+ "scenario": "Spätabends angetrunken zur Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:40+00:00",
+ "ended": "2026-12-04T19:09:48+00:00",
+ "labels": {
+  "szenario": "Ein angetrunkener Anrufer fragt spät abends nach Franchise und Selbstbehalt.",
+  "edge_cases": [
+   "alkohol",
+   "stt_fehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Antworten sind zu lang; Cassie rechnet ungefragt ein Beispiel selbst aus und verwendet Listen sowie Abkürzungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, ich hatte ein paar Bier, und was ist jetzt diese Fran… Franchise?",
+   "stt": "ähm hallo ich hatte ein paar bier und was ist jetzt diese franchise",
+   "pause_before_s": 2.0,
+   "noise": "Leise Musik",
+   "t": "2026-12-04T19:08:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Nach ein paar Bier ist jetzt erst mal wichtig: Wenn Sie sich unsicher fühlen oder etwas passiert ist, rufen Sie im Notfall die 144. Zum Thema Franchise: Das ist ein fester Betrag pro Jahr, den Sie an Ihre Gesundheitskosten selbst zahlen, bevor die Versicherung einspringt. Erst wenn Ihre Kosten im Jahr die Franchise überschreiten, beteiligt sich die CSS. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr. Haben Sie eine konkrete Frage dazu oder möchten Sie wissen, wie das bei Ihrer Versicherung aussieht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.92,
+   "t": "2026-12-04T19:09:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, dreihundert? Ich dachte, meine ist zweitausendfünfhundert. Zahl ich das jeden Monat?",
+   "stt": "äh dreihundert ich dachte meine ist 2500 zahl ich das jeden monat",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ihre Franchise ist nicht monatlich zu bezahlen. Die Franchise ist ein Jahresbetrag, den Sie einmal pro Kalenderjahr selbst tragen, wenn Sie medizinische Leistungen beanspruchen. CHF 2500 Franchise sind eine hohe Wahlfranchise, die Sie jährlich maximal einmal bezahlen müssen, sobald Ihre Kosten im Jahr diese Summe überschreiten. Die Prämie zahlen Sie jeden Monat, die Franchise nur, wenn Sie Leistungen brauchen. Möchten Sie wissen, wie sich das auf Ihre Prämie auswirkt oder wie der Rechnungsweg funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.81,
+   "t": "2026-12-04T19:09:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jährlich. Ähm, und das andere, Selbst… selbst behalten, ist das darin?",
+   "stt": "ah jährlich ähm und das andere selbst behalten ist das darin",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Franchise und Selbstbehalt sind zwei verschiedene Dinge.\n\nDie Franchise ist der Betrag, den Sie pro Jahr selbst zahlen, bis sie erreicht ist.\n\nDer Selbstbehalt ist 10 Prozent der Kosten, die über der Franchise liegen. Er ist pro Jahr auf maximal CHF 700 begrenzt (Erwachsene) und wird erst fällig, wenn die Franchise bereits erreicht ist.\n\nBeispiel: Bei einer Rechnung von CHF 2000 und einer Franchise von CHF 300 zahlen Sie CHF 300 Franchise. Von den verbleibenden CHF 1700 zahlen Sie 10 Prozent Selbstbehalt, also CHF 170. Die CSS übernimmt den Rest.\n\nHaben Sie eine konkrete Rechnung im Kopf, bei der ich Ihnen die Aufteilung erklären soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.25,
+   "t": "2026-12-04T19:09:40+00:00"
+  }
+ ]
+}

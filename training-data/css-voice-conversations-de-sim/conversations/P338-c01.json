@@ -1,0 +1,121 @@
+{
+ "conv_id": "P338-c01",
+ "persona_id": "P338",
+ "scenario": "Prämien mit Käse bezahlen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:37:40+00:00",
+ "ended": "2026-12-04T21:38:11+00:00",
+ "labels": {
+  "szenario": "Nadia fragt scherzhaft nach Käsezahlung und anschliessend ernsthaft nach Jahresvorauszahlung.",
+  "edge_cases": [
+   "absurd",
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht nicht sauber auf die Vorauszahlung per Überweisung ein und behauptet pauschal, nur höhere Franchise gebe Rabatt; verwechselt Franchise und Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:37:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, nehmen Sie eigentlich Käse statt Geld für die Prämie? Ich hätte Raclette.",
+   "stt": "grüezi äh nehmen sie eigentlich käse statt geld für die premiere ich hätte rakete",
+   "pause_before_s": 0.0,
+   "noise": "Lüftung und Scheppern",
+   "t": "2026-12-04T21:37:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein lustiger Wunsch, aber leider funktioniert das nicht. Die Prämien werden in Franken bezahlt. Falls Sie Fragen zu Ihrer Prämie haben – zum Beispiel, wie eine höhere Franchise die Prämie senken kann – helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T21:37:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah bon, schade. Ähm, also auch kein ganzer Laib als Jahreszahlung?",
+   "stt": "ah bon schade äh also auch kein ganzer leib als jahres zahlung",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T21:37:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch das ist leider nicht möglich. Die Prämien werden monatlich in Franken abgebucht. Wenn Sie wissen möchten, wie sich eine höhere Franchise auf Ihre Prämie auswirkt oder wie viel Sie im schlimmsten Fall selbst bezahlen müssen, sage ich Ihnen das gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.31,
+   "t": "2026-12-04T21:37:50+00:00",
+   "heard_text": "Grüezi. Auch das ist leider nicht möglich. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, kann ich denn in Franken ein ganzes Jahr im Voraus zahlen?",
+   "stt": "hm kann ich denn in franken ein ganzes jahr im voraus zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:37:55+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS bietet keine Möglichkeit, die Prämien für ein ganzes Jahr im Voraus in bar oder mit einem Gegenstand zu bezahlen. Die Prämien werden monatlich oder quartalsweise per Lastschrift oder Einzahlungsschein beglichen. Für Fragen zu Zahlungsmodalitäten oder Prämienrechnungen wenden Sie sich bitte an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T21:37:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meinte Überweisung, nicht bar. [Pause 3 s] Gibt es einen Rabatt?",
+   "stt": "ich meinte überweisung nicht bar gibt es einen rabatt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:38:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Zahlungsrabatt für die Prämien gibt es bei der CSS nicht. Sie können die Prämien jedoch bequem per Banküberweisung oder Lastschrift bezahlen. Einen Rabatt erhalten Sie nur, wenn Sie eine höhere Franchise wählen. Das senkt Ihre Prämie, erhöht aber Ihren Selbstbehalt, falls Sie Leistungen beanspruchen. Für Details zu Ihrer persönlichen Situation vergleichen Sie die Prämien auf priminfo.admin.ch oder lassen Sie sich von der CSS beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T21:38:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage die Kundenberatung direkt. Merci, au revoir.",
+   "stt": "gut äh ich frage die kundenberatung direkt merci au revoir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:38:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Prämie haben, hilft Ihnen die Kundenberatung der CSS gerne weiter. Sie erreichen sie telefonisch oder über das Kundenportal myCSS. Ich wünsche Ihnen einen schönen Tag und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T21:38:11+00:00"
+  }
+ ]
+}

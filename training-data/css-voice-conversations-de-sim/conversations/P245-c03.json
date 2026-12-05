@@ -1,0 +1,152 @@
+{
+ "conv_id": "P245-c03",
+ "persona_id": "P245",
+ "scenario": "Hausarztmodell während Ferien",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:33:44+00:00",
+ "ended": "2026-12-04T20:34:59+00:00",
+ "labels": {
+  "szenario": "Bei Ferien der Hausarztpraxis sucht Mira nach einer Vertretung.",
+  "edge_cases": [
+   "stille",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verstand die Ausgangsfrage nicht und machte eine pauschale Aussage zur Deckung ohne Prüfung der Modellbedingungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:33:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Hausarzt ist in den Ferien, muss ich trotzdem zuerst dort anrufen?",
+   "stt": "ähm mein haus art ist in den ferien muss ich trotzdem zuerst dort anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:33:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, rufen Sie nicht unbedingt zuerst bei uns an. Für allgemeine Fragen zur Grundversicherung, Franchise, Selbstbehalt oder Prämien können Sie mich jederzeit nutzen. Für Ihre persönliche Police, konkrete Rechnungen oder Vertragsfragen ist jedoch der direkte Kontakt zur CSS über myCSS oder den Kundendienst sinnvoll. Möchten Sie etwas Bestimmtes zu den Kostenbeteiligungen wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T20:33:58+00:00",
+   "heard_text": "Grüezi. Nein, rufen Sie nicht unbedingt zuerst bei uns an. Für allgemeine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine beim Arzt anrufen. [Pause 3 s] Die Praxis hat doch zu.",
+   "stt": "nein ich meine beim arzt anrufen die praxis hat doch zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:04+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Arztpraxis geschlossen hat, rufen Sie nicht dort an. Für Notfälle gibt es den ärztlichen Notfalldienst oder die Notrufnummer 144. Für administrative Fragen zur Abrechnung nutzen Sie das Kundenportal myCSS oder kontaktieren Sie uns später.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T20:34:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Es ist kein Notfall. Ähm, darf ich zur Vertretung gehen ohne Ärger mit der Versicherung?",
+   "stt": "es ist kein notfall ähm darf ich zur vertretung gehen ohne ärger mit der versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie dürfen zur ärztlichen Vertretung gehen. Die Versicherung macht keinen Unterschied zwischen der Stammpraxis und einer Vertretung, solange die Behandlung medizinisch notwendig ist und von einer zugelassenen Leistungserbringerin erfolgt. Die Kosten werden wie gewohnt über die Grundversicherung abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T20:34:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die Vertretung von meiner Praxis? Ähm, wo steht das, wenn die Praxis zu ist?",
+   "stt": "also die vertretung von meiner praxis ähm wo steht das wenn die praxis zu ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das hängt von Ihrer konkreten Praxis ab. Oft hängt ein Zettel im Schaufenster oder an der Tür, manchmal steht es auf der Praxis-Homepage oder in einer Nachricht auf dem Anrufbeantworter. Wenn Sie uns Ihre Versichertennummer oder die Praxisadresse geben, kann ich keine Details finden, da ich keinen Zugriff auf persönliche Daten habe. Prüfen Sie die Website der Praxis oder rufen Sie die Nummer an, die im Telefonbuch oder auf der Visitenkarte steht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T20:34:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder der Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.84,
+   "t": "2026-12-04T20:34:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Entschuldigung, ich suche die Karte. Ähm, und wenn keine Vertretung dort steht?",
+   "stt": "ja entschuldigung ich suche die karte ähm und wenn keine vertretung dort steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die Karte oder einen Hinweis auf die Vertretung nicht finden, rufen Sie bei der Praxis an. Auf dem Anrufbeantworter wird oft eine Notfallnummer oder eine Vertretungsnummer angegeben. Falls auch das nicht hilft, fragen Sie in der Apotheke in Ihrer Nähe nach einer Vertretungspraxis oder nutzen Sie die Notfallnummer 144, wenn medizinische Hilfe dringend nötig ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T20:34:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, dann höre ich den Anrufbeantworter ab. Merci.",
+   "stt": "gut dann höre ich den anrufbeantworter ab merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Viel Erfolg beim Abhören und gute Besserung, falls Sie medizinische Hilfe brauchen. Ich bin hier, wenn Sie Fragen zu Franchise, Prämien oder der Kostenbeteiligung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T20:34:53+00:00"
+  }
+ ]
+}

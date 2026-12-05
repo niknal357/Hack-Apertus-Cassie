@@ -1,0 +1,285 @@
+{
+ "conv_id": "P025-c26",
+ "persona_id": "P025",
+ "scenario": "Rechnungsprüfung bei doppelter Position auf Laborrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:11:48+00:00",
+ "ended": "2026-12-04T22:13:39+00:00",
+ "labels": {
+  "szenario": "James entdeckt zwei gleiche Positionen auf einer Laborrechnung und fragt nach Prüfung und Zahlungsfrist.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stille",
+   "unterbrechung",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rät zunächst pauschal zu Zahlungsaufschub, missversteht Lesebrille als Brillenrechnung und vermischt Kostenbeteiligung mit Rechnungsprüfung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:11:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Laborrechnung hat gleiche Bluttest zweimal. Ich glaube Fehler, was mache ich?",
+   "stt": "äh labor rechnung hat gleiche blut test zwei mal ich glaube fehler was mache ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:11:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönlichen Abrechnungen einsehen oder bewerten. Prüfen Sie die Leistungsabrechnung genau: Datum, Leistungstext und Betrag. Wenn Sie glauben, es ist ein Fehler, kontaktieren Sie die CSS direkt über myCSS oder den Kundendienst. Dort können sie die Rechnung prüfen und korrigieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T22:11:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich habe hier vierundachtzig Franken zweimal, gleiche Datum. Soll ich Labor zuerst fragen?",
+   "stt": "äh ich habe hier 84 franken zwei mal gleiche datum soll ich labor zuerst fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:11:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Fragen Sie bei der Arztpraxis oder dem Labor nach, ob es sich wirklich um zwei separate Leistungen handelt oder um einen Fehler. Die CSS kann die Richtigkeit der Rechnung nicht vorab bestätigen, aber prüft sie nach Eingang. Sie können die Rechnung auch mit Ihrer Franchise vergleichen, sobald sie bei der CSS eingegangen ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T22:11:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich bekam Rechnung nicht nur Kopie. Muss ich zahlen während Prüfung?",
+   "stt": "aber äh ich bekam rechnung nicht nur kopie muss ich zahlen während prüfung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie keine Kopie erhalten haben, ist das ärgerlich. Sie müssen die Rechnung nicht sofort bezahlen, nur weil Sie sie nicht haben. Bezahlen Sie erst, wenn die Prüfung abgeschlossen ist und Sie wissen, was tatsächlich fällig ist. Bewahren Sie alle Belege auf, die Sie haben. Sollte der Leistungserbringer auf sofortige Zahlung bestehen, weisen Sie freundlich darauf hin, dass Sie die Rechnung prüfen und erst dann bezahlen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T22:12:06+00:00",
+   "heard_text": "Wenn Sie keine Kopie erhalten haben, ist das ärgerlich. Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, I have the bill! [Pause 2 s] Frist ist nächste Woche. Kann ich warten ohne fragen?",
+   "stt": "nein ei häf de bill frist ist nächste woche kann ich warten ohne fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:12+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, ob Sie ohne Rückfrage warten dürfen. Prüfen Sie bitte in Ihrer Police, ob eine Frist für Einsprachen oder Rückfragen gilt. Für eine klare Antwort kontaktieren Sie die CSS direkt über myCSS oder den Kundendienst. So vermeiden Sie, dass Fristen verpasst werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T22:12:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm aber Labor will Geld, nicht CSS. Soll ich Labor um mehr Zeit bitten?",
+   "stt": "äh aber labor will geld nicht css soll ich labor um mehr zeit bitten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Zahlungsanweisungen geben. Ob und wie lange Sie mit der Zahlung warten dürfen, hängt von der Praxis und Ihrer Police ab. Fragen Sie die Arztpraxis freundlich, ob sie Ihnen eine kurze Frist gewähren können, während Sie die Rechnung mit der CSS klären. Bezahlen Sie nur, wenn Sie sicher sind, dass die Rechnung korrekt ist und keine Fristen verpasst werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.62,
+   "t": "2026-12-04T22:12:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, wenn Test wirklich zweimal war, kostet das dann zweimal auch wenn eine Blutprobe?",
+   "stt": "okay äh wenn test wirklich zweimal war kostet das dann zweimal auch wenn eine blutprobe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn die Leistung zweimal erbracht wurde, wird sie in der Regel auch zweimal in Rechnung gestellt. Jede medizinische Leistung wird separat abgerechnet, auch wenn sie am gleichen Tag stattfindet. Ihre Franchise und Ihr Selbstbehalt werden dann pro Leistung angerechnet. Prüfen Sie die Leistungsbezeichnung auf der Rechnung genau: Wenn dort zwei verschiedene Untersuchungen stehen, sind zwei Kostenpositionen korrekt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T22:12:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Fach ist Softwaretest, nicht Bluttest. Was bedeutet Leistungsbezeichnung?",
+   "stt": "äh mein fach ist software test nicht blut test was bedeutet leistungs bezeichnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Leistungsbezeichnung auf der Rechnung beschreibt genau, welche medizinische Leistung erbracht wurde, zum Beispiel «Blutentnahme», «Blutanalyse», «Labordiagnostik» oder ein spezifischer Testname. Da Sie Software testen, ist das für Sie vielleicht ungewohnt. Diese Bezeichnung ist wichtig, um zu verstehen, was genau abgerechnet wurde. Wenn dort zweimal derselbe Test steht, ist das ungewöhnlich und Sie sollten bei der Arztpraxis nachfragen, warum zwei Positionen erfasst wurden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T22:12:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Kostenbeteiligung oder zur Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.44,
+   "t": "2026-12-04T22:12:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich suche Brille. Ähm, da steht gleiche Code und gleiche Name.",
+   "stt": "ja ich suche brille äh da steht gleiche code und gleiche name",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Rechnung für die Brille derselbe Code und derselbe Name wie bei einer früheren Leistung erscheint, könnte es sein, dass ein Fehler vorliegt oder dass eine Nachbesserung/Anpassung als separate Position verrechnet wird. Prüfen Sie die Leistungsbezeichnung genau: Steht dort «Brille, Anpassung» oder «Brille, Nachbesserung»? Falls Sie der Meinung sind, dass es sich um denselben Artikel handelt, kontaktieren Sie die Optikerpraxis direkt, um das zu klären. Die CSS prüft die Rechnung nach Eingang, aber für eine schnelle Klärung ist die Praxis der erste Ansprechpartner.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T22:12:48+00:00",
+   "heard_text": "Wenn auf der Rechnung für die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein nein, meine Lesebrille! Ich lese Laborrechnung. Ähm, du bist lustige Maschine.",
+   "stt": "nein nein meine lesebrille ich lese labor rechnung äh du bist lustige maschine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:53+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI der CSS, kein Witzmaschine. Ich helfe gerne mit Fakten zur Krankenversicherung. Wenn Sie eine neue Brille benötigen, ist das eine private Angelegenheit und wird in der Grundversicherung nicht übernommen. Für Fragen zur Kostenbeteiligung Ihrer Laborrechnung stehe ich weiterhin zur Verfügung. Was genau ist auf der Rechnung vermerkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T22:12:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweimal gleiche Laborcode. Aber okay, äh, ich rufe das Labor. Muss ich beide Nummern nennen?",
+   "stt": "zweimal gleiche labor code aber okay äh ich rufe das labor muss ich beide nummern nennen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, nennen Sie beide Positionen und das Datum auf der Rechnung. Fragen Sie freundlich, ob es sich um zwei tatsächlich durchgeführte Untersuchungen handelt oder um einen administrativen Fehler. Wenn Sie unsicher sind, können Sie die Rechnung auch erst bezahlen, wenn die CSS sie geprüft hat. Für die Überprüfung benötigen wir den Rechnungsbetrag und Ihre Franchise, falls Sie wissen, wie hoch diese ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T22:13:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie haben gesagt kein Zugriff, wie können Sie Rechnung prüfen mit nur Franchise?",
+   "stt": "äh sie haben gesagt kein zugriff wie können sie rechnung prüfen mit nur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen direkten Zugriff auf Ihre persönlichen Daten oder Rechnungen. Aber ich kann Ihnen erklären, wie die Prüfung funktioniert: Sobald die Rechnung bei der CSS eingeht, wird sie anhand Ihrer gewählten Franchise und Ihres bereits bezahlten Selbstbehalts für das Jahr berechnet. Sie können die Richtigkeit selbst nachvollziehen: Ziehen Sie Ihre Franchise vom Rechnungsbetrag ab. Vom Rest werden 10 Prozent als Selbstbehalt berechnet, den Rest übernimmt die CSS. Wenn Sie unsicher sind, kontaktieren Sie die CSS direkt über myCSS oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T22:13:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das prüft doch nicht ob Test zweimal wirklich war. Das ist separate Problem, ja?",
+   "stt": "äh das prüft doch nicht ob test zweimal wirklich war das ist separate problem ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Die Franchise und der Selbstbehalt werden pro Rechnung berechnet. Ob eine Leistung zweimal erbracht wurde oder nur einmal in Rechnung gestellt werden sollte, prüft die CSS ebenfalls, aber es ist ein anderer Punkt als die Kostenbeteiligung. Wenn Sie glauben, ein Test wurde doppelt verrechnet, ist das eine Frage an die Arztpraxis oder das Labor: Hat es wirklich zwei Untersuchungen gegeben? Die CSS prüft dann die medizinische Notwendigkeit und die Richtigkeit der Rechnung. Für eine solche Nachfrage ist der direkte Kontakt zur CSS oder zur Praxis der sicherste Weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.88,
+   "t": "2026-12-04T22:13:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 2 s] Und wenn sie sagen Fehler, soll ich neue Rechnung verlangen?",
+   "stt": "okay und wenn sie sagen fehler soll ich neue rechnung verlangen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Praxis einen Fehler eingesteht, sollten Sie eine korrigierte Rechnung verlangen. Bitten Sie freundlich um eine neue Rechnung mit den korrekten Positionen und dem korrekten Betrag. Bezahlen Sie erst die korrigierte Version. Bewahren Sie die Korrespondenz auf. Sollten Sie Schwierigkeiten haben, helfen Ihnen die CSS-Kundenberatung oder eine CSS-Agentur in Ihrer Nähe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T22:13:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich rufe heute an und frage auch Zahlungsfrist. Danke, tschüss.",
+   "stt": "gut äh ich rufe heute an und frage auch zahlungsfrist danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Rufen Sie die CSS-Kundenberatung an oder nutzen Sie myCSS für eine schnelle Antwort. Ich wünsche Ihnen einen guten Tag und einen erfolgreichen Anruf. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T22:13:31+00:00"
+  }
+ ]
+}

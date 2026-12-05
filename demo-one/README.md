@@ -1,10 +1,10 @@
-# demo-one: the voice service of the prototype
+# demo-one: the pipeline of the prototype
 
 A hands-free voice assistant for questions about Franchise (deductible) and Selbstbehalt (co-payment) in Swiss health insurance. You talk, it answers by voice, and when a picture helps it draws one on the screen: who pays which part of a bill, or which franchise is cheapest at which yearly health costs.
 
 Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 
-> **Status.** This service is the backend of the team's prototype: started with [`./start.sh`](../start.sh) at the repo root, it serves the myCSS voice agent (`src/mycss-mock`) and answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
+> **Status.** This service is the Python pipeline of the team's prototype. [`./start.sh`](../start.sh) at the repo root starts it behind the Java backend ([`src/voicebot-api`](../src/voicebot-api/README.md)), which serves the myCSS voice agent (`src/mycss-mock`) and passes the WebSocket on to it; the pipeline then listens on this computer only and serves no page (`FRONTEND=none`). It answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
 >
 > It began as a demo of its own, and that demo is still here: the **legacy engine** (`ENGINE=legacy`) and the older screen (`FRONTEND=demo-one`). The legacy engine uses closed cloud APIs as development stand-ins (ElevenLabs text-to-speech and, in one of its two modes, Claude). Most of this README below "What it does" describes that first demo; where the two differ, it says so. See [Engines](#engines) and [What has to change for the submission](#what-has-to-change-for-the-submission).
 
@@ -95,7 +95,7 @@ One caller, one conversation, one language: German (every Swiss German dialect a
 - **A look counts only when words were found.** A cough or background noise that sounds French to the detector does not move the language: the look is kept only if speech-to-text found words in the same audio.
 - **The conversation keeps its language.** Once a look of 3 s or more has backed it, "Oui" or "Ja genau" keep it (the detector is not even asked), and only a clear utterance of 3 s or more in another language changes it. Going back to German needs less than leaving it.
 - **A one-word greeting is not enough.** "Bonjour." as the first thing a caller says is answered in German; the first full sentence moves the conversation.
-- **What follows from it.** The harness gets the turn's language with a real confidence (before: always 0.8). Dialect fillers and the dialect voice are for German callers; French, English and Italian callers read the answer. Italian is still answered in German: the harness has no Italian texts.
+- **What follows from it.** The harness gets the turn's language with a real confidence (before: always 0.8). Dialect fillers and the dialect voice are for German callers. English callers hear css-tts with English fillers; French and Italian callers read the answer and get no fillers. Italian is still answered in German: the harness has no Italian texts.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ What the harness engine uses, and its switches:
 - **Voice:** the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers. Start it separately, see [`css-tts/README.md`](../css-tts/README.md#run). Piper dialect voices step in while it does not answer; `TTS=piper` uses them alone.
 - **Customer:** callers are anonymous. `PROFILE=lea` (or `?profile=lea` in the address) logs every caller in as a synthetic myCSS customer from `css_deps/profiles.json`; then "Wie viel von meiner Franchise habe ich schon bezahlt?" is answered from that profile.
 
-**Dialect voice for the legacy engine.** The legacy engine speaks through the same css-tts service, without a fallback voice. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. French, Italian and English answers have captions but no voice in this mode. `TTS=elevenlabs` gives it the ElevenLabs voice instead, in all four languages.
+**Dialect voice for the legacy engine.** The legacy engine speaks through the same css-tts service, without a fallback voice. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. English answers are spoken as they are. French and Italian answers have captions but no voice in this mode. `TTS=elevenlabs` gives it the ElevenLabs voice instead, in all four languages.
 
 ## Fixed replies and personal numbers
 
@@ -244,17 +244,17 @@ The only automated test is the speech-to-text self-check. The other checks were 
 | Only Apertus mode is offered | `ANTHROPIC_API_KEY` is missing. |
 | The server takes long to start, or stops at once | It loads the speech-to-text model first (the first start downloads it). If loading fails, the log names the cause. |
 | Transcription takes several seconds | `STT WARNING: running on CPU` in the log: no usable NVIDIA GPU. Otherwise another program is using the GPU. |
-| Captions but no voice | Legacy engine: `TTS failed` in the log. css-tts is not running (`TTS_URL`), or with `TTS=elevenlabs` the key or quota. French, Italian and English have no css-tts voice. |
+| Captions but no voice | Legacy engine: `TTS failed` in the log. css-tts is not running (`TTS_URL`), or with `TTS=elevenlabs` the key or quota. French and Italian have no css-tts voice. English needs a css-tts with the `lang` field: update the service if the log says it is too old (harness engine: `NoEnglish`). |
 | Another voice than expected | `css-tts did not answer` in the log: Piper steps in. Start css-tts or check `TTS_URL`. |
 
 ## Known limits
 
 - Tested on one Android phone (Samsung S25 Ultra, Chrome) and in headless Chrome. Talking over the assistant in loudspeaker mode was tuned with a simulated echo and a few runs on that phone, not measured across devices.
-- The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); French and English answers have captions but no voice there, Italian callers get the German answer as captions, and the dialect texts are not reviewed by native speakers.
+- The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); English answers are spoken by css-tts only (captions while it is away: Piper has no English voice), French ones have captions but no voice, Italian callers get the German answer as captions, and the dialect texts are not reviewed by native speakers.
 - The dialect is a setting (`DIALECT`, `?dialect=`), not heard from the caller's speech.
 - The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 99 source cards in `knowledge/` and checks every sentence.
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
-- The browser talks to the Python service directly. The CSS stack puts a Java backend in between; this demo leaves that hop out.
+- Started on its own (`uvicorn main:app`, `restart.sh`, or `DIRECT=1 ./start.sh`), the Python service serves the page itself and the browser talks to it directly. That is the way of the first demo and of a computer without a JDK; the prototype (`./start.sh`) puts the Java backend of the CSS stack in between.
 - The franchise comparison covers adults and assumes the legal maximum premium discount unless the customer names their own premium difference.
 - Conversations are kept in memory per connection and are gone on reload. Nothing is stored.
 
@@ -262,7 +262,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 
 - Text-to-speech must become an open-weights model, and the `STT=elevenlabs` option must go (the team's tests and choices are in `hackathon/partners/css/rules-and-voice-stack.md` and `hackathon/partners/css/speech-benchmark/`).
 - Claude mode must be removed or disabled; Apertus does the core task.
-- The Java backend of the CSS stack belongs between browser and Python service, with the deterministic calculations (`calculate`, `compare_franchises`) and the answer rules moved into it.
+- Done: the Java backend of the CSS stack is between browser and Python service ([`src/voicebot-api`](../src/voicebot-api/README.md)). The calculations and the answer rules stay in the pipeline, next to the model steps they run between (in the harness engine: `css_harness/calc.py`); the reasons are in the technical report, ADR-5.
 - Every model used has to be listed with version and role in the technical report.
 
 ## Data and trademarks

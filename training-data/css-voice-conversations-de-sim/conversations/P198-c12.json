@@ -1,0 +1,152 @@
+{
+ "conv_id": "P198-c12",
+ "persona_id": "P198",
+ "scenario": "Rechnung einer ärztlich verordneten Pflege zu Hause einreichen und Kostenbeteiligung verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:20:05+00:00",
+ "ended": "2026-12-04T20:21:14+00:00",
+ "labels": {
+  "szenario": "Reto fragt zur ärztlich verordneten Spitexpflege seiner Frau, Kosten und Rechnung und will die Positionen nachprüfen.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Zunächst fälschlich Spitalbeitrag und keine Franchise für Spitex genannt, nach Rückfrage widersprochen. Die pflegespezifische Patientenbeteiligung wurde irreführend als bloss Franchise und Selbstbehalt bezeichnet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:20:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, meine Frau bekommt Pflege zu Hause. Wie läuft das mit der Spitex und der Krankenkasse?",
+   "stt": "grüezi ähm meine frau bekommt pflege zu hause wie läuft das mit der spitze und der kranken kasse",
+   "pause_before_s": 0.0,
+   "noise": "Radio spielt leise",
+   "t": "2026-12-04T20:20:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Leistungen der Spitex gelten in der Grundversicherung besondere Regeln. Die Franchise und der Selbstbehalt werden nicht angerechnet; die Krankenkasse übernimmt die Kosten direkt. Ein Spitalbeitrag von CHF 15 pro Tag fällt jedoch an, ausser für Kinder und junge Erwachsene in Ausbildung sowie bei Mutterschaft. Ob und wie viel die CSS genau zahlt, hängt von der ärztlichen Verordnung ab. Für Details zu Ihrer Situation wenden Sie sich am besten direkt an die Kundenberatung der CSS oder prüfen Sie Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.35,
+   "t": "2026-12-04T20:20:14+00:00",
+   "heard_text": "Grüezi. Für Leistungen der Spitex gelten in der Grundversicherung besondere Regeln. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, Spitalbeitrag, auch wenn sie gar nicht im Spital ist? Das verstehe ich nicht.",
+   "stt": "hm spital beitrag auch wenn sie gar nicht im spital ist das verstehe ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:19+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag fällt nur bei einem stationären Spitalaufenthalt an. Für die Spitex zuhause bezahlen Sie keine Spitalbeiträge. Ihre Franchise und der Selbstbehalt werden hingegen wie bei jeder anderen medizinischen Leistung in der Grundversicherung abgezogen, sobald die Franchise noch nicht erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.77,
+   "t": "2026-12-04T20:20:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, das ist anders als vorher. Ähm, die Pflege ist ärztlich verordnet. Was bezahlt die Grundversicherung?",
+   "stt": "ah das ist anders als vorher ähm die pflege ist ärztlich verordnet was bezahlt die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Spitex-Leistungen ärztlich verordnet sind und die Voraussetzungen der Grundversicherung erfüllt sind, übernimmt die Krankenkasse die Kosten nach Abzug von Franchise und Selbstbehalt. Der Spitalbeitrag fällt dabei nicht an, da es sich nicht um einen stationären Spitalaufenthalt handelt. Für Details zu Ihrer konkreten Situation hilft ein Blick in die Leistungsabrechnung oder ein Anruf bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.21,
+   "t": "2026-12-04T20:20:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, gehört das Putzen der Wohnung auch dazu oder ist das etwas anderes?",
+   "stt": "und ähm gehört das putzen der wohnung auch dazu oder ist das etwas anderes",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Putzen der Wohnung gehört nicht zu den Leistungen der obligatorischen Krankenversicherung. Die Grundversicherung übernimmt nur medizinisch notwendige Pflegeleistungen, wie zum Beispiel Hilfe beim Waschen, Ankleiden, Essen oder Mobilität, die von einer Pflegefachperson oder einer anerkannten Spitexorganisation erbracht werden und ärztlich verordnet sind. Für die übliche Haushaltsarbeit ist die Krankenkasse nicht zuständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.49,
+   "t": "2026-12-04T20:20:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auf dem Blatt steht Patientenbeteiligung, [Pause 3 s] ist das nochmals etwas anderes als Selbstbehalt?",
+   "stt": "hm auf dem blatt steht patienten beteiligung ist das nochmals etwas anderes als selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist ein gängiger Ausdruck für dasselbe. «Patientenbeteiligung» ist ein Oberbegriff für die Kosten, die Sie selbst tragen müssen, bevor die Versicherung einspringt. Dazu gehören die Franchise und der Selbstbehalt. Wenn auf Ihrer Abrechnung «Patientenbeteiligung» steht, meint das also Ihre Franchise plus den 10 Prozent Selbstbehalt auf den Restbetrag. Es ist kein zusätzlicher Betrag, sondern die übliche Kostenbeteiligung der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T20:20:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm, und schickt die Spitex die Rechnung direkt an die CSS oder muss meine Frau das machen?",
+   "stt": "aha ähm und schickt die spitze die rechnung direkt an die ces es oder muss meine frau das machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Spitex-Leistungen gilt in der Grundversicherung meist das System «Tiers payant». Das bedeutet: Die Spitex schickt die Rechnung direkt an Ihre Krankenkasse (die CSS). Sie erhalten von der CSS eine Leistungsabrechnung, auf der Ihre Kostenbeteiligung (Franchise und Selbstbehalt) ausgewiesen ist. Sie müssen also keine Rechnungen selbst bezahlen und weiterleiten. Falls Sie eine Rechnung direkt bekommen, ist das wahrscheinlich ein anderes System oder eine Zusatzleistung. Fragen Sie bei Ihrer CSS-Agentur nach, wenn Sie sich unsicher sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.91,
+   "t": "2026-12-04T20:21:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage bei der Spitex und der CSS nach diesen Positionen. Danke, auf Wiederhören.",
+   "stt": "gut äh ich frage bei der spitze und der ces es nach diesen positionen danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie Fragen zu Ihrer Leistungsabrechnung haben oder unsicher sind, wie viel Sie selbst bezahlen müssen, helfen wir Ihnen gerne weiter. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.58,
+   "t": "2026-12-04T20:21:06+00:00"
+  }
+ ]
+}

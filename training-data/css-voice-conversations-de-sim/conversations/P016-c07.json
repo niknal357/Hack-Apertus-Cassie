@@ -1,0 +1,203 @@
+{
+ "conv_id": "P016-c07",
+ "persona_id": "P016",
+ "scenario": "Unsicherheit über Behandlung um den Jahreswechsel und Zuordnung zur Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:17:10+00:00",
+ "ended": "2026-12-04T19:19:15+00:00",
+ "labels": {
+  "szenario": "Elisabeth fragt nach der Zuordnung einer Dezemberbehandlung und wird durch falsche Auskünfte zur Franchise verunsichert.",
+  "edge_cases": [
+   "lange_pausen",
+   "stille",
+   "unterbrechung",
+   "stt_fachwortfehler",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet konkrete Jahreszahlen und behauptet mehrfach falsch, eine Rechnung unterhalb der Franchise müsse nicht selbst bezahlt werden; nennt eine ungeprüfte Telefonnummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:17:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Behandlung war im Dezember, die Rechnung kommt erst jetzt. [Pause 4 s] Welches Jahr zählt?",
+   "stt": "ähm die behandlung war im dezember die rechnung kommt erst jetzt welches jahr zählt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise und den Selbstbehalt zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Das Jahr beginnt jeweils am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T19:17:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also der Dezember, ja? Auch wenn ich erst im Februar bezahle?",
+   "stt": "ähm also der dezember ja auch wenn ich erst im februar bezahle",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Der Dezember zählt zum vergangenen Jahr. Die Franchise wird pro Kalenderjahr berechnet und beginnt am 1. Januar wieder bei null. Ihre Dezember-Behandlung wird also von der Franchise und dem Selbstbehalt des Jahres 2024 erfasst, nicht von der Prämie oder den Kostenbeteiligung des Jahres 2025.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T19:17:36+00:00",
+   "heard_text": "Genau. Der Dezember zählt zum vergangenen Jahr. Die Franchise wird pro Kalenderjahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagen 2024? Ich meinte letzten Dezember, nicht diese Jahreszahl.",
+   "stt": "ähm sie sagen 2024 ich meinte letzten dezember nicht diese jahreszahl",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:47+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn die Behandlung im Dezember 2024 stattfand, zählt sie zum Jahr 2024 – unabhängig davon, wann die Rechnung im Jahr 2025 bei Ihnen eintrifft. Das neue Jahr für die Franchise beginnt erst wieder am 1. Januar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.67,
+   "t": "2026-12-04T19:17:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich habe keine Jahreszahl genannt. [Pause 3 s] Nur Dezember.",
+   "stt": "nein ähm ich habe keine jahreszahl genannt nur dezember",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie nur «Dezember» sagen, bleibt es beim Prinzip: Eine Behandlung im Dezember zählt zum Kalenderjahr, in dem der Dezember liegt. Ohne konkrete Jahreszahl bleibt es also beim Jahr, in dem der Dezember stattfand.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T19:18:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und warte auf Ihre Frage. Wie kann ich Ihnen heute helfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.92,
+   "t": "2026-12-04T19:18:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich im Januar nochmals gehe, ist die Franchise dann wieder offen?",
+   "stt": "ähm und wenn ich im januar nochmals gehe ist die frankreich dann wieder offen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null. Was Sie im Dezember bezahlt haben, wird nicht ins neue Jahr übertragen. Im Januar starten Sie also mit einer neuen, vollen Franchise für das aktuelle Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T19:18:28+00:00",
+   "heard_text": "Ja. Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, meine dreihundert, muss ich die dann gleich am ersten Januar überweisen?",
+   "stt": "also ähm meine 300 muss ich die dann gleich am ersten januar überweisen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:33+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise ist kein Betrag, den Sie überweisen müssen. Sie ist ein Selbstbehalt, den Sie erst dann bezahlen, wenn Ihre Gesundheitskosten im laufenden Kalenderjahr die Höhe der gewählten Franchise überschreiten. Am 1. Januar beginnt sie wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T19:18:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wenn die Rechnung nur hundert ist, zahle ich die nicht selber?",
+   "stt": "ähm aber wenn die rechnung nur 100 ist zahle ich die nicht selber",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Wenn Ihre Franchise CHF 300 beträgt und die Rechnung CHF 100 kostet, dann zahlen Sie nichts von dieser Rechnung selbst. Die Kostenbeteiligung beginnt erst, wenn die Kosten in einem Jahr die Höhe Ihrer gewählten Franchise überschreiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T19:18:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh. Ähm, das sagte meine Tochter anders. [Pause 4 s] Das verunsichert mich.",
+   "stt": "oh ähm das sagte meine tochter anders das verunsichert mich",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist verständlich. Mein Hinweis beruht auf den gesetzlichen Regeln (KVG/KVV): Die Franchise wird pro Kalenderjahr nur einmal fällig, sobald die Kosten diese Höhe erreichen. Wenn Ihre Tochter eine andere Auskunft gegeben hat, könnte es sich um eine andere Situation handeln (zum Beispiel eine andere Franchise, ein anderes Jahr oder eine Verwechslung mit dem Selbstbehalt). Lassen Sie sich für Ihre persönliche Police und Ihre konkreten Rechnungen gerne von der CSS-Kundenberatung unter Telefon 058 820 00 00 oder im myCSS-Portal beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:18:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, ich frage lieber meine Tochter. Auf Wiederhören.",
+   "stt": "ähm nein ich frage lieber meine tochter auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen haben, bin ich jederzeit für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.13,
+   "t": "2026-12-04T19:19:04+00:00"
+  }
+ ]
+}

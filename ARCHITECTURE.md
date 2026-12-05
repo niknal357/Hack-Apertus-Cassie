@@ -4,6 +4,16 @@ How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spok
 
 ![Cassie voice pipeline](docs/architecture.svg)
 
+## Where it runs (the CSS stack)
+
+| Layer | CSS stack | Here |
+|---|---|---|
+| Screen | Angular web portal, Ionic apps | `<css-voicebot>`, one Angular element for both (`src/mycss-mock/`) |
+| Backend the browser talks to | Java | `src/voicebot-api/` (Spring Boot): the site, `/api/health`, the WebSocket `/ws` |
+| Machine learning | Python | everything in the picture below (`demo-one/backend`, `css_harness/`, `translation/`, `css-tts/`), reachable from the Java backend only |
+
+The Java backend passes the conversation on unchanged; the boxes below are all in the Python pipeline. The cheat sheet line by line, the deployment behind Airlock and the decision: [`docs/arc42.md`](docs/arc42.md).
+
 ## One turn
 
 1. **The caller speaks** Swiss German, in any of 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH).
@@ -26,6 +36,7 @@ The dialect probabilities feed both the translator (which dialect to write) and 
 
 | Part | Owner | Where | Status |
 |---|---|---|---|
+| Java backend in front of the pipeline (site, health, WebSocket, origins, limits, log) | Benaja | `src/voicebot-api/` (main) | working, started by `./start.sh` |
 | Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (css-tts, or Piper while it does not answer); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
 | Backend: transcript in, checked sentences and cards out (reader, router, calculator, writer, per-sentence checker, RAG over source cards) | Samuel | branch `css-harness`: `css_contract/`, `css_harness/`, `css_deps/`, `harness_lab/` | working, with a test lab |
 | Dialect detection | Samuel | branch `t3/c29d9263`: `experiments/dialect-id/README.md` | in progress. Apertus cannot classify dialect from audio. Plan: profile canton + UI picker, then a small classifier on the Whisper encoder |
@@ -76,7 +87,7 @@ The first sound is a prepared dialect "mhm" the browser plays at the commit. All
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |
 
-Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French and English answers are caption-only (no voice yet), and Italian callers read the German answer; dialect texts are not native-reviewed.
+Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French answers are caption-only (no voice yet), English ones too while css-tts does not answer, and Italian callers read the German answer; dialect texts are not native-reviewed.
 
 **Decisions for the team:**
 1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection only later and only between turns.

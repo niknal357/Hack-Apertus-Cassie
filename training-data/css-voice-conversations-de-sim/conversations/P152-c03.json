@@ -1,0 +1,134 @@
+{
+ "conv_id": "P152-c03",
+ "persona_id": "P152",
+ "scenario": "Rechnung aus Thailand",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:27+00:00",
+ "ended": "2026-12-04T19:48:59+00:00",
+ "labels": {
+  "szenario": "Walter fragt nach Einreichung einer thailändischen Spitalrechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet ohne erkennbare Grundlage zwingende amtssprachliche Übersetzung und Kostenpflicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Spitalrechnung aus Thailand, dreitausend Franken. Wohin damit?",
+   "stt": "ähm ich habe eine spitalrechnung aus thailand dreihundert franken wohin damit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Spitalrechnung aus Thailand für die Grundversicherung in der Schweiz ist kompliziert. Die Grundversicherung deckt nur Leistungen in der Schweiz und in Notfällen im Ausland. Für eine Behandlung im Ausland musst du prüfen, ob die Bedingungen erfüllt sind (Notfall, vorübergehender Aufenthalt, keine geplante Behandlung im Ausland). Bitte kontaktiere den Kundendienst deiner CSS Versicherung direkt, damit sie deine Police und die Umstände prüfen können. Ich habe keinen Zugriff auf deine persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T19:47:31+00:00",
+   "heard_text": "Eine Spitalrechnung aus Thailand für die Grundversicherung in der Schweiz ist kompliziert.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das waren dreitausend, nicht dreihundert. Ähm, es war ein Unfall auf Ferienreise.",
+   "stt": "das waren dreitausend nicht dreihundert ähm es war ein unfall auf ferienreise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:44+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung aus Thailand für Leistungen der Grundversicherung ist grundsätzlich möglich, aber nicht automatisch gedeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T19:47:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich die Rechnung übersetzen lassen oder reicht Englisch?",
+   "stt": "ähm muss ich die rechnung übersetzen lassen oder reicht englisch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Abrechnung mit der CSS reicht Englisch in der Regel nicht. Die Rechnung muss in eine Amtssprache übersetzt werden (Deutsch, Französisch oder Italienisch).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T19:48:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eine Übersetzung also? Ähm, wer zahlt die denn?",
+   "stt": "eine übersetzung also ähm wer zahlt die denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Übersetzungskosten tragen Sie selbst. Die CSS prüft erst nach einer gültigen Übersetzung, ob die Behandlung in der Grundversicherung versichert ist und welche Kostenbeteiligung (Franchise, Selbstbehalt) für Sie gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T19:48:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Das ist teuer. Kann ich erst das englische Original zur Prüfung schicken?",
+   "stt": "hm das ist teuer kann ich erst das englische original zur prüfung schicken",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für die Prüfung muss die Rechnung in eine Amtssprache (Deutsch, Französisch oder Italienisch) übersetzt sein. Das englische Original allein reicht nicht aus.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.86,
+   "t": "2026-12-04T19:48:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich frage die CSS persönlich, bevor ich einen Übersetzer bezahle. Merci.",
+   "stt": "also ich frage die css persönlich bevor ich einen übersetzer bezahle merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der sicherste Weg. Fragen Sie die CSS direkt, ob sie eine englische Rechnung für eine vorläufige Prüfung akzeptieren. Falls nicht, holen Sie eine amtliche Übersetzung ein, bevor Sie Kosten tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T19:48:50+00:00"
+  }
+ ]
+}

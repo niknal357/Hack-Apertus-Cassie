@@ -1,0 +1,82 @@
+{
+ "conv_id": "P225-c01",
+ "persona_id": "P225",
+ "scenario": "Hausarztrechnung und Franchise verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:13:27+00:00",
+ "ended": "2026-12-04T20:13:55+00:00",
+ "labels": {
+  "szenario": "Mira klärt eine erste Hausarztrechnung bei Franchise 1500.",
+  "edge_cases": [
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Rechenbeispiel korrekt unter den genannten Annahmen; persönliche Abrechnung nicht einsehbar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:13:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, meine Hausarztrechnung ist 380 Franken. Ich verstehe die Franchise nicht.",
+   "stt": "grüezi äh meine hausarztrechnung ist 380 franken ich verstehe die frankreich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine persönlichen Daten oder Rechnungen einsehen. Franchise und Selbstbehalt werden pro Person und Jahr berechnet. Zuerst zahlst du deine Franchise selbst, dann 10 Prozent Selbstbehalt auf den Rest. Die Höhe deiner Franchise (z.B. CHF 300, 500, 1000 usw.) steht in deiner Police. Ohne deine Franchise kann ich nicht sagen, wie viel du selbst zahlst. Schau auf deiner Police nach oder kontaktiere die CSS-Kundenberatung für deine persönliche Abrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T20:13:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also meine ist 1500, und vorher hatte ich noch keine Rechnung dieses Jahr.",
+   "stt": "also meine ist 1500 und vorher hatte ich noch keine rechnung dieses jahr",
+   "pause_before_s": 1.2,
+   "noise": null,
+   "t": "2026-12-04T20:13:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 1500 zahlst du die ersten CHF 1500 deiner Gesundheitskosten dieses Jahr selbst. Bei dieser Rechnung von CHF 380 trägst du die vollen CHF 380 als Franchise. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn deine Franchise im Jahr bereits erreicht ist und du weitere Kosten über die Franchise hinaus hast. Für diese Rechnung zahlst du also CHF 380 selbst. Hast du noch Fragen zur Franchise oder willst du prüfen, wie sich eine andere Franchise auf deine Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.89,
+   "t": "2026-12-04T20:13:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay, ähm, dann zählt das später zusammen, danke vielmals.",
+   "stt": "ah okay ähm dann zählt das später zusammen danke vielmals",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Ja, die Franchise wird pro Kalenderjahr kumuliert gezählt. Sobald du CHF 1500 an Gesundheitskosten selbst bezahlt hast, beginnt der Selbstbehalt von 10 Prozent auf den darüberliegenden Betrag. Diese CHF 380 zählen also auf deine Franchise an. Sobald die Franchise erreicht ist, zahlst du bei weiteren Rechnungen zusätzlich 10 Prozent Selbstbehalt, bis maximal CHF 700 erreicht sind. Hast du noch eine Frage dazu oder möchtest du deine Prämien bei verschiedenen Franchisewerten vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.6,
+   "t": "2026-12-04T20:13:55+00:00"
+  }
+ ]
+}

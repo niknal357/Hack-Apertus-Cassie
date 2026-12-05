@@ -1,0 +1,198 @@
+{
+ "conv_id": "P264-c05",
+ "persona_id": "P264",
+ "scenario": "Wechsel der Grundversicherung und Kündigungsfristen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:49:42+00:00",
+ "ended": "2026-12-04T20:51:07+00:00",
+ "labels": {
+  "szenario": "Matthias klärt Grundversicherungswechsel und die getrennte Zusatzversicherung.",
+  "edge_cases": [
+   "unterbrechung",
+   "deutschlandvergleich"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Möglicherweise falsche Fristverlängerung bei Sonntag und pauschal Kündigung der Zusatzversicherung auf Monatsende; Bedingungen sind vertraglich zu prüfen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:49:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich will vielleicht die Kasse wechseln. In Deutschland ging das anders. Wann muss ich hier kündigen?",
+   "stt": "äh ich will vielleicht die kasse wechseln in deutschland ging das anders wann muss ich hier kündigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS, einer Schweizer Krankenversicherung. Ich bin für die Schweiz zuständig. Für Informationen zu Krankenkassen in Deutschland wende Sie sich bitte an eine deutsche Krankenkasse oder die Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA). In der Schweiz gilt: Eine Kündigung muss bis spätestens 30. November beim aktuellen Versicherer eingehen, damit sie per 31. Dezember wirksam wird. Für eine persönliche Beratung zu Ihrer Situation in der Schweiz kontaktieren Sie bitte die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T20:49:45+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie von der CSS, einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, es geht um die Schweizer Kasse. Ähm, reicht der Poststempel vom Dreissigsten?",
+   "stt": "ja es geht um die schweizer kasse ähm reicht der poststempel vom dreißigsten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:51+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Kündigung bei der schweizer Krankenversicherung zählt das Datum, an dem sie bei der CSS eintrifft, nicht der Poststempel. Für eine ordentliche Kündigung muss die Kündigung spätestens am 30. November bei Ihrer aktuellen Versicherung eingehen. Für eine Erhöhung der Franchise gilt die Frist bis zum 31. Dezember. Prüfen Sie die genauen Bedingungen in Ihrer Police oder fragen Sie Ihre Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T20:49:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also Eingang, nicht Stempel. Ähm, und wenn der Dreissigste ein Sonntag ist?",
+   "stt": "also eingang nicht stempel ähm und wenn der dreißigste ein sonntag ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn der 30. November auf einen Sonntag fällt, gilt in der Regel der nächste Werktag als fristgerecht, sofern Sie die Kündigung rechtzeitig absenden. Prüfen Sie die Fristen trotzdem in Ihrer Police oder bei Ihrer CSS-Agentur, da die Versicherung spezifische Regelungen haben kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T20:50:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt riskant. Äh, ich schicke es lieber früher. Muss ich zuerst eine neue Kasse finden?",
+   "stt": "das klingt riskant äh ich schicke es lieber früher muss ich zuerst eine neue kasse finden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine sehr vernünftige Vorsichtsmassnahme. Sie können jederzeit eine neue Versicherung wählen, aber Sie bleiben bei der aktuellen Kasse versichert, bis diese die Kündigung erhalten hat. Schicken Sie die Kündigung also ruhig frühzeitig per Einschreiben oder über das Kundenportal Ihrer aktuellen Kasse ein. Parallel können Sie auf priminfo.admin.ch die Prämien und Franchisen der verschiedenen Versicherer für Ihre Region vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T20:50:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die neue Kasse muss mich also nehmen, auch wenn ich schon älter bin?",
+   "stt": "äh die neue kasse muss mich also nehmen auch wenn ich schon älter bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, jede anerkannte schweizer Krankenkasse muss Sie in die obligatorische Grundversicherung aufnehmen, unabhängig von Alter, Gesundheitszustand oder Vorerkrankungen. Es gibt keinen Ausschluss mehr. Sie können frei wählen und wechseln, solange Sie die Kündigungsfristen einhalten. Prüfen Sie die Prämien und Franchisestufen der Versicherer auf priminfo.admin.ch oder lassen Sie sich persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T20:50:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist gut. Und meine Zusatzversicherung, geht die automatisch mit?",
+   "stt": "das ist gut und meine zusatzversicherung geht die automatisch mit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Zusatzversicherungen sind freiwillig und gehen nicht automatisch mit. Sie müssen diese bei der neuen Kasse explizit neu abschliessen. Die Bedingungen, Leistungen und Prämien können sich unterscheiden. Prüfen Sie die Angebote der neuen Versicherung genau, vergleichen Sie die Deckungen und achten Sie auf die Wartefristen. Für eine persönliche Beratung zu den Zusatzversicherungen steht Ihnen auch eine CSS-Agentur oder die Kundenberatung zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T20:50:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann ich die Zusatzversicherung auch bei CSS behalten, wenn ich nur die Grundversicherung wechsle?",
+   "stt": "ähm kann ich die zusatzversicherung auch bei css behalten wenn ich nur die grundversicherung wechsle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Zusatzversicherungen sind nicht an die Grundversicherung gebunden. Sie müssen separat abgeschlossen werden. Wenn Sie die Grundversicherung wechseln, bleiben die Zusatzversicherungen bei der aktuellen Versicherung bestehen, es sei denn, Sie kündigen diese dort ebenfalls. Möchten Sie die Zusatzversicherungen bei der CSS behalten, obwohl Sie die Grundversicherung wechseln? Dann müssen Sie bei der CSS explizit angeben, dass Sie diese weiterführen wollen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T20:50:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Kann die neue Kasse mich bei einer Zusatzversicherung wegen meiner Vorerkrankung ablehnen?",
+   "stt": "aha kann die neue kasse mich bei einer zusatzversicherung wegen meiner vorerkrankung ablehnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei den Zusatzversicherungen (VVG) dürfen die Versicherer Ihre Gesundheit prüfen und bei Vorerkrankungen einen Leistungsausschluss machen oder die Versicherung verweigern. Im Gegensatz zur obligatorischen Grundversicherung gilt hier das Versicherungsprinzip der Risikoselektion. Wenn Sie eine Zusatzversicherung wünschen, müssen Sie bei der neuen Kasse eine Gesundheitsdeklaration ausfüllen. Diese wird geprüft, und die Kasse entscheidet über die Aufnahme und die Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T20:50:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, dann kündige ich die alte Zusatzversicherung erst, wenn ich weiss, was die neue sagt?",
+   "stt": "äh dann kündige ich die alte zusatzversicherung erst wenn ich weiß was die neue sagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine sehr vorsichtige und sinnvolle Strategie. Kündigen Sie die bestehende Zusatzversicherung erst, wenn Sie eine verbindliche Zusage und Police von der neuen Versicherung haben. So vermeiden Sie eine Lücke in der Deckung. Sobald Sie die neue Police vorliegen haben, können Sie die alte Zusatzversicherung fristgerecht (in der Regel auf Monatsende) kündigen. Lassen Sie sich bei der neuen Kasse genau erklären, welche Leistungen ab wann gelten und ob Wartefristen bestehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T20:50:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auf Monatsende? Ich dachte da gibt es andere Fristen. Ich lese lieber meinen Vertrag. Danke.",
+   "stt": "auf monatsende ich dachte da gibt es andere fristen ich lese lieber meinen vertrag danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bitte sehr, das ist der sicherste Weg. Prüfen Sie die Kündigungsfristen genau in Ihrer aktuellen Police oder in den Vertragsbedingungen. Diese können je nach Versicherer abweichen. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen. Wenn Sie Fragen zu Ihrem Vertrag haben, hilft Ihnen das Kundenportal myCSS oder eine CSS-Agentur in Ihrer Nähe weiter. Ich bin hier für allgemeine Fragen zur Grundversicherung da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.98,
+   "t": "2026-12-04T20:51:07+00:00"
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "conv_id": "P235-c04",
+ "persona_id": "P235",
+ "scenario": "Prämienverbilligung nach Einkommensänderung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:25:58+00:00",
+ "ended": "2026-12-04T20:32:11+00:00",
+ "labels": {
+  "szenario": "Giulia fragt nach Prämienverbilligung in Winterthur, Einkommen, Familie und Antragsverfahren.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_fehler",
+   "sprachwechsel",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie gibt widersprüchliche Angaben zum massgebenden Einkommen und behauptet fälschlich, die Verbilligung werde nicht direkt an den Versicherer ausbezahlt; Zuständigkeit und Formulare werden zu sicher dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ähm, mein Einkommen ist runter und ich kann die Prämie kaum zahlen. Wie geht Prämienverbilligung?",
+   "stt": "hallo äh mein einkommen ist runter und ich kann die premiere kaum zahlen wie geht prämien verbilligung",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr und Stimmen",
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Prämienverbilligung ist Sache der Kantone und nicht der Krankenversicherung CSS. Jeder Kanton hat eigene Regeln und Fristen. Ich kann keine Anträge stellen oder prüfen, ob Sie Anspruch haben. \n\nFür Auskünfte und Anträge wenden Sie sich bitte direkt an die Sozialversicherungsanstalt oder das Steueramt Ihres Wohnkantons. Die Website Ihres Kantons nennt die zuständige Stelle und die benötigten Unterlagen. Falls Sie unsicher sind, fragen Sie bei Ihrer Gemeinde nach – die beraten Sie gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.62,
+   "t": "2026-12-04T20:26:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich wohne in Zürich, ähm, muss ich das jedes Jahr selber beantragen?",
+   "stt": "also ich wohne in zürich äh muss ich das jedes jahr selber beantragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, in Zürich und im Kanton Zürich müssen Sie die Prämienverbilligung jedes Jahr neu beantragen. Die Anspruchsprüfung erfolgt jährlich neu anhand Ihres steuerbaren Einkommens und Vermögens. \n\nDie Anmeldung erfolgt direkt über die Website des Kantons Zürich (www.zh.ch → Prämienverbilligung) oder Sie holen das Formular bei der Gemeinde auf. Die Fristen sind wichtig: Versäumen Sie sie, verlieren Sie den Anspruch für das betreffende Jahr. \n\nFür Fragen zur Berechnung oder zu den Unterlagen hilft Ihnen das Steueramt des Kantons Zürich oder Ihre Wohngemeinde kompetent weiter. Ich als KI-Assistent habe keinen Zugriff auf Ihre persönlichen Steuerdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.59,
+   "t": "2026-12-04T20:26:57+00:00",
+   "heard_text": "Grüezi. Ja, in Zürich und im Kanton Zürich müssen Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kriege ich den Antrag automatisch oder wo finde ich ihn genau?",
+   "stt": "äh kriege ich den antrag automatisch oder wo finde ich ihn genau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:14+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Den Antrag auf Prämienverbilligung müssen Sie in der Regel jedes Jahr selbst einreichen. Er wird Ihnen nicht automatisch zugestellt.\n\nFür den Kanton Zürich finden Sie das Formular und die aktuellen Informationen auf der Website des Sozialdepartements Zürich unter «Prämienverbilligung Krankenversicherung». Alternativ können Sie sich direkt an das Amt für Zusatzleistungen zur AHV/IV wenden – dort erhalten Sie das Formular und Unterstützung bei der Antragstellung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T20:27:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ich wohne in Winterthur, nicht Stadt Zürich. Ist das Amt dort zuständig?",
+   "stt": "moment ich wohne in winterthur nicht stadt zürich ist das amt dort zuständig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für Winterthur ist das Amt für Zusatzleistungen zur AHV/IV der Stadt Winterthur zuständig. Sie wenden sich an dieses Amt, auch wenn Sie in Winterthur wohnen. Die Website der Stadt Winterthur nennt die Adresse, Telefonnummer und die aktuellen Öffnungszeiten. Dort erhalten Sie das Formular und Hilfe bei der Antragstellung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T20:27:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn mein Lohn jetzt sinkt, zählt die alte Steuererklärung oder der neue Lohn?",
+   "stt": "äh und wenn mein lohn jetzt sinkt zählt die alte steuer erklärung oder der neue lohn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung zählt grundsätzlich das aktuelle steuerbare Einkommen und das aktuelle Vermögen. Wenn sich Ihr Einkommen verändert hat, sollten Sie den Antrag mit den aktuellen Zahlen einreichen, damit er korrekt berechnet wird. Die alte Steuererklärung allein reicht meist nicht aus, da die Prämienverbilligung eine Bedarfsleistung ist.\n\nWenden Sie sich bitte an das Amt für Zusatzleistungen der Stadt Winterthur oder besuchen Sie deren Website, um aktuelle Formulare und Hinweise zur Einkommensnachweisführung zu erhalten. Dort wird Ihnen genau gesagt, welche Dokumente Sie benötigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.54,
+   "t": "2026-12-04T20:28:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wie lange dauert es ungefähr bis das Geld bei CSS ankommt?",
+   "stt": "äh und wie lange dauert es ungefähr bis das geld bei ces es ankommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine verbindliche Dauer nennen, da die Bearbeitungszeit vom Amt für Zusatzleistungen der Stadt Winterthur abhängt und von Fall zu Fall unterschiedlich sein kann.\n\nNach Eingang Ihrer vollständigen Unterlagen erhalten Sie in der Regel eine Mitteilung. Bis das Geld auf Ihrem Konto ist, können mehrere Wochen bis Monate vergehen, insbesondere wenn Nachweise fehlen oder abgeklärt werden muss.\n\nFür eine genaue Auskunft rufen Sie bitte die zuständige Stelle in Winterthur direkt an oder schauen auf deren Website nach aktuellen Informationen zur Bearbeitungsdauer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.11,
+   "t": "2026-12-04T20:28:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich dachte die Verbilligung geht direkt an die Krankenkasse, nicht an mich?",
+   "stt": "aber äh ich dachte die verbilligung geht direkt an die krankenkasse nicht an mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein häufiges Missverständnis. Die Prämienverbilligung wird nicht direkt an die Krankenkasse überwiesen. Das Geld wird Ihnen ausbezahlt – entweder auf Ihr Konto oder als Gutschrift auf einer Zahlungsanweisung für Ihre Prämien.\n\nSie erhalten also den Betrag selbst und zahlen Ihre Krankenkassenprämie dann entweder ganz oder anteilig selbst. Die Krankenkasse hat keinen Einfluss auf die Auszahlung; sie erhält nur Ihre Prämie wie gewohnt.\n\nFür Details zur Auszahlung wenden Sie sich bitte an das Amt für Zusatzleistungen der Stadt Winterthur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.8,
+   "t": "2026-12-04T20:29:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin verwirrt. Auf meiner Abrechnung steht Prämienverbilligung als Abzug. Wie passt das?",
+   "stt": "äh ich bin verwirrt auf meiner abrechnung steht prämien verbilligung als abzug wie passt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Frage, aber ich kann das anhand dieser Information nicht eindeutig klären, da ich Ihre persönliche Abrechnung nicht einsehen darf und keine Details zu Ihrem Vertrag kenne.\n\nEs gibt zwei Möglichkeiten:\n\n1.  **Sie haben bereits einen Anspruch:** Manchmal wird die Prämienverbilligung erst im Nachhinein berücksichtigt oder auf der Abrechnung ausgewiesen, wenn die Auszahlung bereits erfolgt ist. In diesem Fall ist der Betrag korrekt als Gutschrift oder Abzug aufgeführt.\n\n2.  **Es könnte ein anderes Konto betreffen:** Manchmal wird die Prämienverbilligung direkt mit offenen Prämienforderungen verrechnet, sodass auf der Abrechnung ein entsprechender Abzug erscheint.\n\n**Wichtig:** Diese KI hat keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Ich kann nicht prüfen, ob der Betrag korrekt ist.\n\n**Empfehlung:** Schauen Sie auf der Abrechnung nach der Referenznummer oder dem Hinweistext. Falls Sie unsicher sind, wenden Sie sich direkt an die Kundenberatung Ihrer CSS oder besuchen Sie Ihr Kundenportal myCSS. Dort finden Sie eine Auflistung aller Gutschriften und Abzüge für Ihr konkretes Versicherungsverhältnis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.76,
+   "t": "2026-12-04T20:29:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mamma, aspetta! Ähm, diese Prämienverbilligung, wo sehe ich die Frist für zweitausendsiebenundzwanzig?",
+   "stt": "mama als wetter äh diese prämien verbildung wo sehe ich die frist für 2000 27",
+   "pause_before_s": 0.0,
+   "noise": "Familie und Geschirr",
+   "t": "2026-12-04T20:29:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann leider keine aktuellen Fristen für das Jahr 2027 nennen, da diese noch nicht offiziell festgelegt sind.\n\nFür die Prämienverbilligung gelten immer die aktuellen Bestimmungen des Kantons Zürich. Die genauen Fristen für die Einreichung des Antrags werden vom Amt für Zusatzleistungen der Stadt Winterthur oder dem Kanton Zürich jeweils im Vorjahr festgelegt und auf deren Website publiziert.\n\nBitte besuchen Sie die Website der Stadt Winterthur unter «Prämienverbilligung» oder kontaktieren Sie das Amt direkt. Dort finden Sie den aktuellen Antrag und die verbindlichen Fristen für das Jahr 2027.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.84,
+   "t": "2026-12-04T20:30:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt der Lohn meines Mannes mit, auch wenn er nicht bei CSS ist?",
+   "stt": "äh zählt der lohn meines mannes mit auch wenn er nicht bei ces es ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für die Prämienverbilligung wird in der Regel das gemeinsame Einkommen von Ehepaaren oder eingetragenen Partnern berücksichtigt, sofern Sie zusammenleben und ein gemeinsames steuerliches Einkommen bilden.\n\nOb und wie genau das Einkommen Ihres Mannes angerechnet wird, hängt jedoch von den spezifischen Berechnungsregeln des Kantons Zürich ab. Diese können Details enthalten, wie zum Beispiel Freibeträge oder die Anrechnung von bestimmten Einkommensarten.\n\nFür eine verbindliche Auskunft wenden Sie sich bitte direkt an das Amt für Zusatzleistungen der Stadt Winterthur oder prüfen Sie die aktuellen Richtlinien auf der Website des Kantons Zürich. Diese Stellen können Ihre individuelle Situation genau beurteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.15,
+   "t": "2026-12-04T20:30:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] und wenn wir Ersparnisse haben, werden die auch angeschaut?",
+   "stt": "äh und wenn wir ersparnisse haben werden die auch angeschaut",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das Vermögen wird bei der Prämienverbilligung in der Regel berücksichtigt.\n\nDie Kantone dürfen ein Freibetrag für Ersparnisse vorsehen. Was darüber liegt, wird angerechnet und kann den Anspruch auf Prämienverbilligung mindern oder aufheben. Die genauen Freibeträge und Regeln sind jedoch kantonal unterschiedlich und können sich jährlich ändern.\n\nDa Sie in Winterthur wohnen, gelten die Richtlinien des Kantons Zürich. Diese finden Sie auf der Website des Sozialdepartements oder beim Amt für Zusatzleistungen der Stadt Winterthur. Dort steht auch, welche Vermögenswerte genau angerechnet werden und welche Freibeträge gelten.\n\nFür Ihre konkrete Situation ist der direkte Kontakt mit der zuständigen Stelle am zuverlässigsten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.08,
+   "t": "2026-12-04T20:30:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, und die Kinder? Muss ich für jedes ein eigenes Formular ausfüllen?",
+   "stt": "okay äh und die kinder muss ich für jedes ein eigenes formular ausfüllen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für jedes anspruchsberechtigte Kind muss in der Regel ein eigener Antrag auf Prämienverbilligung gestellt werden. Die Kinder werden separat erfasst, damit ihr Anspruch individuell berechnet werden kann.\n\nBitte wenden Sie sich für die genauen Formulare und das Vorgehen direkt an das Amt für Zusatzleistungen der Stadt Winterthur. Dort erhalten Sie die richtigen Dokumente und erfahren, ob Sie alle Kinder in einem Gesuch zusammenfassen können oder für jedes Kind ein separates Formular ausfüllen müssen.\n\nDie Website der Stadt Winterthur oder ein Telefonat mit der zuständigen Stelle klären das am schnellsten und sichersten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.62,
+   "t": "2026-12-04T20:30:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also ein Antrag pro Kind oder zusammen? Das war jetzt beides.",
+   "stt": "äh also ein antrag pro kind oder zusammen das war jetzt beides",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es kommt darauf an, wie das Amt für Zusatzleistungen der Stadt Winterthur die Anträge handhabt.\n\nIn vielen Kantonen und Gemeinden gibt es ein gemeinsames Gesuch für die ganze Familie, in dem alle anspruchsberechtigten Personen (Eltern und Kinder) aufgeführt werden. Es ist aber möglich, dass pro Kind ein separates Formular verlangt wird oder dass für jedes Kind zusätzliche Angaben gemacht werden müssen.\n\nUm sicherzugehen und keine Fehler zu riskieren, fragen Sie bitte direkt beim Amt für Zusatzleistungen der Stadt Winterthur nach. Sie können dort auch fragen, ob Sie ein gemeinsames Familiengesuch einreichen können oder ob für jedes Kind ein eigenes Formular nötig ist.\n\nSo erhalten Sie die korrekte Auskunft für Ihre spezifische Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.77,
+   "t": "2026-12-04T20:31:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, soll ich die Lohnabrechnung von diesem Monat mitnehmen oder die Steuererklärung?",
+   "stt": "äh soll ich die lohn abrechnung von diesem monat mitnehmen oder die steuer erklärung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für den Antrag auf Prämienverbilligung ist in der Regel die **aktuelle Steuererklärung** oder die **letzte definitive Steuerveranlagung** massgebend, da diese das steuerbare Einkommen widerspiegelt.\n\nDie Lohnabrechnung eines einzelnen Monats reicht meist nicht aus, da sie nur einen kurzen Zeitraum abbildet und Schwankungen enthalten kann. Die Steuerbehörden verwenden die definitive Veranlagung für die Berechnung.\n\nBitte holen Sie daher Ihre Steuererklärung für das letzte abgeschlossene Jahr oder die letzte definitive Steuerveranlagung hervor. Diese Dokumente sind das wichtigste Beweismittel für Ihr Einkommen.\n\nFalls Sie unsicher sind, was genau benötigt wird, fragen Sie beim Amt für Zusatzleistungen der Stadt Winterthur nach – sie nennen Ihnen die aktuell gültigen Nachweise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.03,
+   "t": "2026-12-04T20:31:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, vorher sagten Sie aktuelle Zahlen. Ich frage das Amt selbst. Ähm, grazie, ciao.",
+   "stt": "ah vorher sagten sie aktuelle zahlen ich frage das amt selbst äh grat sie ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Grüsse erwidern, da ich eine KI bin. Ich bin aber weiterhin für Sie da.\n\nGenau, fragen Sie das Amt für Zusatzleistungen der Stadt Winterthur direkt. Sie kennen die aktuellen Formulare und Anforderungen für das Jahr 2027 am besten. Sie können sie telefonisch oder auf ihrer Website kontaktieren.\n\nFalls Sie später noch Fragen zur Krankenversicherung (Franchise, Selbstbehalt, Spitalbeitrag etc.) haben, helfe ich gerne weiter. Ciao für jetzt!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.08,
+   "t": "2026-12-04T20:32:02+00:00"
+  }
+ ]
+}

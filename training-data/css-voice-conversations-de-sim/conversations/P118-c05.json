@@ -1,0 +1,219 @@
+{
+ "conv_id": "P118-c05",
+ "persona_id": "P118",
+ "scenario": "Unfalldeckung nach Pensumswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:34+00:00",
+ "ended": "2026-12-04T19:51:56+00:00",
+ "labels": {
+  "szenario": "Unfalldeckung nach Erhöhung des Arbeitspensums",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach fälschlich dass UVG erst ab acht Stunden für Berufsunfälle gilt und KVG-Unfalldeckung nie ausgeschlossen werden kann."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite bald zehn statt sieben Stunden. Muss ich den Unfallschutz ändern?",
+   "stt": "ähm ich arbeite bald zehn statt sieben stunden muss ich den unfall schutz ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Unfallversicherungsschutz in der Schweiz ist nicht direkt von der Stundenzahl im Arbeitsvertrag abhängig. Er richtet sich nach dem Bundesgesetz über die Unfallversicherung (UVG). Grundsätzlich sind Arbeitnehmende bei einem Arbeitgeber mit mindestens acht Wochenstunden obligatorisch unfallversichert. Da Sie bald zehn Stunden arbeiten werden, ändert sich für die obligatorische Versicherung nichts: Sie bleiben automatisch versichert.\n\nFalls Sie freiwillig eine private Unfallversicherung haben, sollten Sie prüfen, ob die Deckungssummen oder Leistungen Ihrer privaten Versicherung zu Ihren neuen Umständen passen. Für Details zu Ihrer konkreten Situation und allfälligen Anpassungen wenden Sie sich bitte an Ihre Versicherung oder an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.25,
+   "t": "2026-12-04T19:46:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, bei sieben Stunden bin ich doch nicht für Freizeitunfälle beim Arbeitgeber versichert?",
+   "stt": "aber ähm bei sieben stunden bin ich doch nicht für freizeit unfälle beim arbeitgeber versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Bei einem Arbeitspensum von unter acht Stunden pro Woche besteht nach UVG kein obligatorischer Unfallversicherungsschutz durch den Arbeitgeber für Nichtberufsunfälle und Berufsunfälle auf dem Arbeitsweg.\n\nFür Unfälle in der Freizeit sind Sie dann über die obligatorische Krankenversicherung (KVG) versichert, die jedoch keine Leistungen für Unfallfolgen vorsieht. Für eine umfassende Deckung bei Freizeitunfällen müssten Sie eine private Unfallversicherung abschliessen.\n\nDa Sie nun mehr als acht Stunden arbeiten werden, sind Sie automatisch wieder obligatorisch unfallversichert durch Ihren Arbeitgeber. Prüfen Sie dennoch bei Ihrer Versicherung, ob Sie eine private Unfallversicherung beibehalten oder anpassen möchten, um Lücken zu vermeiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.37,
+   "t": "2026-12-04T19:47:28+00:00",
+   "heard_text": "Grüezi. Richtig. Bei einem Arbeitspensum von unter acht Stunden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, keine Leistungen für Unfallfolgen? Das ergibt doch keinen Sinn.",
+   "stt": "moment ähm keine leistungen für unfallfolgen das ergibt doch keinen sinn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:59+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht: Es ergibt keinen Sinn, dass Sie bei einem Pensum von unter acht Stunden keinen Schutz haben. Für die obligatorische Unfallversicherung (UVG) gilt: Sie sind versichert, wenn Sie für einen Arbeitgeber tätig sind und dafür mindestens acht Wochenstunden pro Woche arbeiten. Bei weniger als acht Stunden besteht kein UVG-Schutz für Unfälle auf dem Arbeitsweg oder während der Arbeit.\n\nFür Unfälle in der Freizeit oder im Haushalt sind Sie über die obligatorische Krankenversicherung (KVG) versichert, jedoch nur für medizinische Heilbehandlungen. Sachschäden oder Einkommensverluste sind nicht gedeckt. Wenn Sie umfassenden Schutz wünschen, können Sie eine private Unfallversicherung abschliessen.\n\nFür Ihre konkrete Situation wenden Sie sich bitte an Ihre Versicherung oder den Kundendienst der CSS, um zu klären, welche Optionen für Sie sinnvoll sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.62,
+   "t": "2026-12-04T19:48:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, deductible, heisst das Franchise? Und kann ich den Unfall dann ausschliessen?",
+   "stt": "ähm die daktibel heisst das frankreich und kann ich den unfall dann ausschliessen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Begriff «Daktibel» ist mir nicht bekannt. In der Schweiz gibt es keine offizielle Versicherung oder Klausel mit diesem Namen im Zusammenhang mit der obligatorischen Unfallversicherung (UVG) oder der Krankenversicherung (KVG).\n\nWenn Sie eine private Unfallversicherung haben, können Sie in der Police bestimmte Ereignisse ausschliessen (z. B. Extremsportarten, Kriegsereignisse oder spezifische Risiken). Diese Ausschlüsse sind jedoch individuell vertraglich geregelt und hängen von Ihrer Police ab.\n\nIch habe keinen Zugriff auf Ihre persönlichen Vertragsunterlagen. Bitte prüfen Sie Ihre Police oder kontaktieren Sie direkt Ihre Versicherung oder den Kundendienst der CSS, um zu erfahren, welche Ereignisse abgedeckt sind und was ausgeschlossen werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.0,
+   "t": "2026-12-04T19:48:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine Unfall in der Grundversicherung ausschliessen, äh, wenn ich zehn Stunden arbeite.",
+   "stt": "nein ich meine unfall in der grundversicherung ausschliessen äh wenn ich zehn stunden arbeite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein wichtiges Missverständnis. In der obligatorischen Grundversicherung (KVG) nach dem Krankenversicherungsgesetz (KVG) ist es nicht möglich, den Unfallschutz auszuschliessen.\n\nDie Grundversicherung deckt Unfälle automatisch ab – unabhängig davon, ob Sie sieben oder zehn Stunden arbeiten. Sie müssen für Unfälle keine zusätzliche Prämie bezahlen und können diesen Schutz nicht vertraglich ausschliessen. Der Unfallschutz ist ein fester Bestandteil der obligatorischen Grundversicherung.\n\nWenn Sie den Versicherungsschutz erweitern oder ändern möchten, geht das nur über eine private Zusatzversicherung (z. B. eine private Unfallversicherung). Dort können Sie je nach Anbieter und Police bestimmte Ereignisse ausschliessen.\n\nFür Ihre konkrete Situation und mögliche private Lösungen wenden Sie sich bitte an den Kundendienst der CSS oder prüfen Sie die Angebote auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.19,
+   "t": "2026-12-04T19:49:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das glaube ich nicht, ähm. Man kann doch bei genügend Arbeitsstunden den Unfall ausschliessen?",
+   "stt": "das glaube ich nicht ähm man kann doch bei genügend arbeitsstunden den unfall ausschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein weit verbreiteter Irrtum. In der obligatorischen Grundversicherung (KVG) ist der Unfallschutz zwingend vorgeschrieben und kann nicht ausgeschlossen werden – egal wie viele Stunden Sie arbeiten. Das Gesetz (KVG) verpflichtet die Versicherer, Unfälle zu übernehmen, und es erlaubt den Versicherten nicht, diesen Schutz wegzubedingen.\n\nWenn Sie den Unfallschutz reduzieren oder ausschliessen möchten, müssen Sie dies über eine private Zusatzversicherung regeln. Auch dort hängt es vom konkreten Vertrag ab, ob und was ausgeschlossen werden kann. Das ist keine Option innerhalb der obligatorischen Grundversicherung.\n\nFür Ihre persönliche Situation und um zu prüfen, ob eine private Versicherung für Sie sinnvoll ist, kontaktieren Sie bitte den Kundendienst der CSS oder nutzen Sie myCSS. Ich habe keinen Zugriff auf Ihre Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.11,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, müsste ich dann doppelt Unfallprämie zahlen, Arbeitgeber und CSS?",
+   "stt": "ähm müsste ich dann doppelt unfall premiere zahlen arbeitgeber und css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Das ist nicht notwendig und auch nicht zulässig.\n\nDie obligatorische Unfallversicherung nach UVG ist eine einzige Versicherung. Wenn Sie für einen Arbeitgeber tätig sind und mindestens acht Stunden pro Woche arbeiten, ist dieser verpflichtet, Sie bei der obligatorischen Unfallversicherung (UVG) zu versichern. Diese Versicherung deckt Unfälle am Arbeitsplatz, auf dem Arbeitsweg und in der Freizeit ab.\n\nEs gibt keinen Anlass, zwei separate Unfallversicherungen abzuschliessen. Das würde zu einer doppelten Versicherung führen, was vom Versicherungsprinzip her unlogisch und in der Regel nicht erlaubt ist.\n\nWenn Sie eine private Unfallversicherung abschliessen möchten, ersetzt diese die obligatorische Versicherung nicht. Sie ergänzt sie. Sie zahlen dann die Prämie für die private Versicherung zusätzlich zur obligatorischen UVG-Prämie, die bereits über den Arbeitgeber abgewickelt wird.\n\nFür Ihre konkrete Situation und um zu klären, was für Sie gilt, wenden Sie sich bitte an den Kundendienst der CSS oder an Ihren Arbeitgeber.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.52,
+   "t": "2026-12-04T19:49:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Pause 3 s] Ähm, ich meinte nicht zwei UVG, sondern den Unfallbaustein der CSS.",
+   "stt": "ähm ich meinte nicht zwei uvg sondern den unfall baustein der css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS bietet Zusatzversicherungen an, darunter auch Unfallversicherungen. Diese sind freiwillige Zusatzbausteine, die Sie zusätzlich zur obligatorischen Grundversicherung (KVG) abschliessen können.\n\nWenn Sie bereits obligatorisch nach UVG versichert sind (weil Sie mindestens acht Stunden pro Woche arbeiten), deckt diese Versicherung Unfälle bereits ab. Eine private Zusatzunfallversicherung bei der CSS wäre dann eine Ergänzung oder ein Ersatz, falls die Leistungen der obligatorischen Versicherung nicht ausreichen.\n\nSie müssen nicht zwingend einen Unfallbaustein bei der CSS abschliessen. Es ist auch nicht möglich, den obligatorischen UVG-Schutz «auszuschliessen», um dann einen CSS-Baustein zu wählen – der UVG-Schutz bleibt bestehen.\n\nFalls Sie sich für einen Zusatzbaustein interessieren, um die Deckung zu erhöhen, kontaktieren Sie bitte den Kundendienst der CSS oder prüfen Sie die Angebote auf myCSS. Dort können Sie die Leistungen und Prämien vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.13,
+   "t": "2026-12-04T19:50:26+00:00",
+   "heard_text": "Grüezi. Die CSS bietet Zusatzversicherungen an, darunter auch Unfallversicherungen. Diese",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, meine Police zeigt Unfall eingeschlossen. Wie ändere ich das denn?",
+   "stt": "aber ähm meine polizei zeigt unfall eingeschlossen wie ändere ich das denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:44+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönliche Versicherungspolice. Als Sprachassistent kann ich keine Änderungen an Ihren Verträgen vornehmen oder Ihre Police einsehen.\n\nWenn auf Ihrer Police «Unfall eingeschlossen» steht, bedeutet das, dass Sie aktuell über eine private Zusatzversicherung (z. B. eine Unfall-Zusatzversicherung der CSS oder eines anderen Anbieters) verfügen, die Unfälle abdeckt.\n\nUm einen Baustein zu ändern oder auszuschliessen, müssen Sie dies direkt bei Ihrer Versicherung veranlassen. Bitte kontaktieren Sie den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS. Dort können Sie Ihre Zusatzversicherungen verwalten oder eine Agentur in Ihrer Nähe aufsuchen.\n\nIch kann keine Änderungen für Sie vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.84,
+   "t": "2026-12-04T19:50:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, das steht bei der Grundversicherung. Sie machen mich ganz kirre.",
+   "stt": "ähm nein das steht bei der grund versicherung sie machen mich ganz kirre",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen im Hintergrund",
+   "t": "2026-12-04T19:51:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe, dass Sie verunsichert sind. Das tut mir leid.\n\nIch muss Ihnen aber nochmals ganz klar sagen: In der obligatorischen Grundversicherung (KVG) ist der Unfallschutz gesetzlich vorgeschrieben und kann nicht ausgeschlossen werden. Das ist ein fester Bestandteil der Grundversicherung und gilt für alle Versicherten in der Schweiz. Es gibt keine Möglichkeit, diesen Schutz aus der Grundversicherung herauszunehmen, egal was auf einem Informationsblatt oder einer Übersicht steht.\n\nWenn Sie den Eindruck haben, dass Ihre Police etwas anderes besagt, könnte es sich um eine private Zusatzversicherung handeln oder es liegt ein Missverständnis vor. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen.\n\nBitte prüfen Sie Ihre Police genau oder kontaktieren Sie den Kundendienst der CSS unter der Nummer, die auf Ihrer Police steht. Dort können Sie Ihre Situation eindeutig klären lassen. Ich habe keinen Zugriff auf Ihre Daten und kann keine Änderungen vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.79,
+   "t": "2026-12-04T19:51:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich rufe die CSS an. Ich bin jetzt eher verwirrter als vorher.",
+   "stt": "gut ähm ich rufe die css an ich bin jetzt eher verwirrter als vorher",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen im Hintergrund",
+   "t": "2026-12-04T19:51:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das tut mir leid zu hören. Das ist verständlich, wenn die Informationen widersprüchlich sind.\n\nBitte rufen Sie die CSS an. Die Mitarbeiter dort haben Zugriff auf Ihre persönliche Police und können Ihnen genau sagen, welche Leistungen eingeschlossen sind und was gesetzlich vorgeschrieben ist. Sie können auch erklären, warum es in der obligatorischen Grundversicherung keine Möglichkeit gibt, den Unfallschutz auszuschliessen.\n\nWenn Sie möchten, können Sie bei Ihrem Anruf sagen: «Ich bin unsicher, ob ich den Unfallschutz in der Grundversicherung ausschliessen kann. Ich habe gehört, das sei nicht möglich, aber ich bin verwirrt.»\n\nFür allgemeine Fragen zur Grundversicherung können Sie sich auch jederzeit auf priminfo.admin.ch informieren. Ich wünsche Ihnen eine klare Auskunft und hoffe, dass die Situation sich entwirrt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.76,
+   "t": "2026-12-04T19:51:45+00:00"
+  }
+ ]
+}

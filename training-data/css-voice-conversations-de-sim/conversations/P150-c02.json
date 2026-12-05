@@ -1,0 +1,136 @@
+{
+ "conv_id": "P150-c02",
+ "persona_id": "P150",
+ "scenario": "Ratenplan nach Verlust der Arbeit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:44+00:00",
+ "ended": "2026-12-04T19:51:42+00:00",
+ "labels": {
+  "szenario": "René fragt nach Raten und laufenden Prämien nach Geschäftsaufgabe.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Teilweise pauschale Aussagen zu Gebühren und Versichererwechsel; empfiehlt Klärung des individuellen Plans."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, Laden zu, kein Lohn. [Pause 3 s] Kann ich die offenen Prämien abstottern?",
+   "stt": "also laden zu kein lohn kann ich die offenen premieren abstottern",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre Versicherungsdaten oder offene Rechnungen. Ob und wie Sie Prämienzahlungen aufteilen können, hängt von Ihrer Police und den Richtlinien der CSS ab. Bitte kontaktieren Sie den Kundendienst der CSS direkt oder nutzen Sie Ihr Portal myCSS für eine verbindliche Auskunft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T19:50:47+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja aber allgemein, äh, was muss ich bei so einem Plan beachten?",
+   "stt": "ja aber allgemein äh was muss ich bei so einem plan beachten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:51+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten. Allgemein gilt: Prämien sind monatlich fällig und müssen pünktlich bezahlt werden, sonst drohen Mahngebühren und Betreibungen. Bei Zahlungsschwierigkeiten sollten Sie sich frühzeitig mit der CSS in Verbindung setzen. Eine Stundung oder Zahlungsaufteilung ist möglich, aber nicht garantiert. Ein Wechsel des Versicherers ist nur per Jahresende und unter Einhaltung der Fristen möglich. Für Ihre konkrete Situation hilft eine Beratung durch die CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:50:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "D’accord, mais je peux payer cinquante francs? Äh, fünfzig pro Monat.",
+   "stt": "da korb mehr je kö paye fünfzig franken äh fünfzig pro monat",
+   "pause_before_s": 0.0,
+   "noise": "Radio spricht Französisch",
+   "t": "2026-12-04T19:51:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine monatliche Rate von CHF 50.– ist ein möglicher Ansatz, um Schulden zu tilgen. Wichtig ist jedoch, dass die gesamte Summe pünktlich und regelmässig geleistet wird, damit keine zusätzlichen Mahngebühren anfallen. Zudem sollten Sie die aktuelle Gesamtschuld kennen, um abzuschätzen, wie lange es dauert, alles abzubezahlen. Ich habe keinen Zugriff auf Ihre persönlichen Daten. Für einen verbindlichen Abzahlungsplan wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.87,
+   "t": "2026-12-04T19:51:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Heisst das, die fünfzig reichen und die laufende Prämie kommt nicht dazu?",
+   "stt": "heisst das die fünfzig reichen und die laufende premiere kommt nicht dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die laufenden Prämien müssen zusätzlich zu einer Abzahlungsrate bezahlt werden, sonst drohen Mahnungen und Betreibungen. Wenn Sie CHF 50.– pro Monat abzahlen, müssen Sie gleichzeitig auch die aktuellen Monatsprämien begleichen, sonst bleibt die Schuld bestehen und wächst weiter. Für einen realistischen Plan sollten Sie Ihre aktuelle Gesamtschuld und die laufenden Prämien kennen. Wenden Sie sich bitte direkt an die CSS, um eine tragfähige Lösung zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T19:51:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also fünfzig plus die neue Rechnung. Und wenn ich das nicht schaffe?",
+   "stt": "aha also fünfzig plus die neue rechnung und wenn ich das nicht schaffe",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die laufende Prämie plus eine Abzahlungsrate nicht schaffen, wird die Schuld grösser. Sobald Prämien ausstehen, kommen Mahngebühren und Zinsen hinzu. Zudem riskieren Sie eine Betreibung, was Ihre Kreditwürdigkeit beeinträchtigt. Wenn es knapp wird, sollten Sie sofort mit der CSS Kontakt aufnehmen. Sie können um eine Stundung oder eine Anpassung des Zahlungsplans bitten, bevor die Situation eskaliert. Ich habe keinen Zugriff auf Ihre Daten. Nutzen Sie myCSS oder rufen Sie die CSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.49,
+   "t": "2026-12-04T19:51:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also gut. Ich bespreche das mit denen, merci.",
+   "stt": "also gut ich bespreche das mit denen merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Das ist der richtige Schritt. Die CSS kann Ihre persönliche Situation prüfen und Ihnen einen realistischen Zahlungsplan anbieten. Ich habe keinen Zugriff auf Ihre Versicherungsdaten, daher kann ich keine Details bestätigen oder bearbeiten. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder allgemeinen Versicherungsfakten haben, helfe ich gerne weiter. Alles Gute beim Gespräch mit der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.43,
+   "t": "2026-12-04T19:51:42+00:00"
+  }
+ ]
+}

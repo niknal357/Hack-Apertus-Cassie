@@ -1,0 +1,152 @@
+{
+ "conv_id": "P271-c03",
+ "persona_id": "P271",
+ "scenario": "Prämienanstieg und Budget",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:48:27+00:00",
+ "ended": "2026-12-04T20:49:35+00:00",
+ "labels": {
+  "szenario": "Mara fragt nach höherer Prämie und kantonaler Verbilligung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Prämienanstieg mit Erhöhung der Franchise und ignoriert zunächst Frage nach Verbilligung; gibt konkrete Hinweise ohne Absicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:48:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Prämie steigt. Von dreihundertvierzig auf dreihundertachtzig. Warum?",
+   "stt": "ähm meine premiere steigt von drei hundert vierzig auf drei hundert achtzig warum",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Erhöhung der Franchise führt meist zu tieferen Prämien, weil du mehr selbst trägst. Ob das für dich sinnvoll ist, hängt von deinen erwarteten Gesundheitskosten ab. Prüfe den Prämienunterschied auf priminfo.admin.ch und vergleiche ihn mit deinem möglichen Selbstbehalt (max. CHF 700 pro Jahr). Für eine persönliche Einschätzung deiner Situation kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T20:48:30+00:00",
+   "heard_text": "Eine Erhöhung der Franchise führt meist zu tieferen Prämien,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, die monatliche Prämie, äh, nicht Franchise! [Pause 3 s] Vierzig Franken mehr.",
+   "stt": "nein die monatliche premiere äh nicht frankreich vierzig franken mehr",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:36+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ungewöhnlich. Eine höhere Franchise senkt normalerweise die Prämie, nicht erhöht sie. Das könnte an Änderungen in Ihrem Modell, Kanton oder Region liegen. Für eine genaue Auskunft zu Ihrer Police wenden Sie sich bitte an den Kundendienst der CSS oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T20:48:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe das Modell nicht geändert. Kann ich beim Kanton Hilfe beantragen?",
+   "stt": "äh ich habe das modell nicht geändert kann ich beim kanton hilfe beantragen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Kanton bestimmt nicht die Höhe Ihrer Prämie. Diese wird vom Versicherer festgelegt und vom Bundesamt für Gesundheit (BAG) überwacht. Prämienänderungen hängen von Kostenentwicklung, Modell und Franchise ab. Prüfen Sie Ihre Police oder kontaktieren Sie den Kundendienst der CSS für eine Erklärung zu Ihrer konkreten Erhöhung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:48:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Prämienverbilligung! Ähm, aide pour payer, vous comprenez?",
+   "stt": "nein prämien verbilligung ähm ed pur päje wu komprähne",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, das verstehe ich nicht ganz. Meinen Sie, dass Sie eine Prämienverbilligung (Subvention) beantragen möchten? Oder dass Sie etwas bezahlen müssen, das Sie nicht verstehen? Ich kann Ihnen gerne erklären, wie Prämienverbilligungen funktionieren oder wie Ihre Kostenbeteiligung (Franchise, Selbstbehalt) berechnet wird. Was genau möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.6,
+   "t": "2026-12-04T20:48:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, genau, die Verbilligung. Wo beantrage ich die in Bern?",
+   "stt": "ja genau die verbilligung wo beantrage ich die in bern",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Prämienverbilligungen in Bern wenden Sie sich an die Ausgleichskasse des Kantons Bern (AKB). Diese prüft Ihr Einkommen und Ihre Familienverhältnisse. Die Anmeldung erfolgt meist online über die kantonale Website oder per Formular. Ich habe keinen Zugriff auf Ihre persönlichen Daten, um das zu erledigen. Die offizielle Seite für den Kanton Bern ist www.be.ch/prämienverbilligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T20:49:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich die Unterlagen per Post schicken? Ich telefoniere schwierig.",
+   "stt": "äh muss ich die unterlagen per post schicken ich telefoniere schwierig",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für die Prämienverbilligung im Kanton Bern können Sie die Anmeldung in der Regel komplett online einreichen. Sie brauchen keine Unterlagen per Post senden, wenn Sie die digitalen Formulare auf der kantonalen Website ausfüllen und hochladen. Das ist oft einfacher und schneller. Falls Sie dennoch lieber per Post gehen möchten, finden Sie auf der Website der AKB auch eine Adresse und ein Kontaktformular für Rückfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.91,
+   "t": "2026-12-04T20:49:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich suche das Formular. Merci.",
+   "stt": "okay ähm ich suche das formular merci",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihnen leider kein Formular direkt schicken, da ich keine Dateien versenden kann. Auf der offiziellen Website des Kantons Bern finden Sie das Formular unter dem Suchbegriff «Prämienverbilligung Bern» oder direkt auf der Seite der Ausgleichskasse des Kantons Bern (AKB). Die URL lautet: www.be.ch/prämienverbilligung. Dort können Sie das Gesuch online ausfüllen oder das Formular herunterladen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T20:49:26+00:00"
+  }
+ ]
+}

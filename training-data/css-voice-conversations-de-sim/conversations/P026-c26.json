@@ -1,0 +1,218 @@
+{
+ "conv_id": "P026-c26",
+ "persona_id": "P026",
+ "scenario": "Notfall auf Reise und Deckung in Italien",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:13:45+00:00",
+ "ended": "2026-12-04T22:15:32+00:00",
+ "labels": {
+  "szenario": "Nadine fragt vor Italienreise nach der europäischen Karte ihres Kindes und Rücktransport.",
+  "edge_cases": [
+   "unterbrechung",
+   "inline_pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst fälschlich EHIC müsse extra beantragt werden und die persönliche Karte der Mutter genüge für das Kind; korrigiert erst nach Nachfragen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:13:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also wir fahren nach Italien. Was passiert wenn mein Kind dort plötzlich ins Spital muss?",
+   "stt": "also wir fahren nach italien was passiert wenn mein kind dort plötzlich ins spital muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Schweiz gilt auch in Italien, aber nur für Notfälle und nicht für geplante Behandlungen. Bei einer medizinischen Notfallbehandlung im Ausland übernimmt die CSS die Kosten nach den Regeln der Grundversicherung (Franchise und Selbstbehalt). Für die Rückreise und den Transport ist die Rettungsorganisation des jeweiligen Landes zuständig. Für eine geplante Behandlung müssen Sie sich vorher bei Ihrer CSS erkundigen, ob diese übernommen wird. Prüfen Sie vor der Reise auch, ob Ihr Kind im Ausland über eine zusätzliche Reiseversicherung verfügt. Haben Sie Fragen zu den Kostenbeteiligungssätzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T22:13:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage nach Notfallkarte. Ist das die Rückseite der Versicherungskarte?",
+   "stt": "äh ich frage nach notfall karte ist das die rückseite der versichertenkarte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Rückseite der Versichertenkarte enthält keine Notfallkarte. Für den Notfall im Ausland ist die Europäische Krankenversicherungskarte (EHIC) massgeblich, die Sie bei Ihrer Krankenkasse anfordern können. Diese Karte berechtigt Sie zu medizinisch notwendigen Leistungen im EU-/EFTA-Raum nach den dort geltenden Regeln. Für die Schweiz gilt die Schweizer Versichertenkarte. Ich empfehle Ihnen, vor der Abreise eine EHIC bei Ihrer CSS zu beantragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.11,
+   "t": "2026-12-04T22:13:58+00:00",
+   "heard_text": "Grüezi. Die Rückseite der Versichertenkarte enthält keine Notfallkarte. Für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh, auf meiner Rückseite steht europäische Krankenversicherungskarte! Wieso beantragen?",
+   "stt": "was äh auf meiner rückseite steht europäische krankenversicherungskarte wieso beantragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:03+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf der Rückseite Ihrer Versichertenkarte steht die Europäische Krankenversicherungskarte (EKVK), die Sie bereits besitzen. Sie müssen sie nicht extra beantragen, sie ist Teil der Karte. Sie berechtigt Sie in den EU-/EFTA-Staaten zu medizinisch notwendigen Leistungen nach dem dort geltenden Recht und den Bedingungen Ihrer Versicherung. Für Notfälle im Ausland reicht diese Karte als Nachweis aus. Haben Sie noch Fragen zur Kostenbeteiligung bei einer Behandlung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T22:14:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vorhin haben Sie genau das Gegenteil gesagt! [Pause 2 s] Gilt die für mein Kind auch?",
+   "stt": "also vorhin haben sie genau das gegenteil gesagt gilt die für mein kind auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Europäische Krankenversicherungskarte gilt für Ihr Kind genauso wie für Sie. Auch Kinder sind damit im EU-/EFTA-Raum für medizinisch notwendige Leistungen versichert. Die Regeln zu Franchise und Selbstbehalt gelten auch für Ihr Kind. Für Notfälle im Ausland ist die Karte der Nachweis für Ihre Versicherungsdeckung. Haben Sie noch Fragen zur Reihenfolge von Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T22:14:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine eigene Karte gilt für ihn oder braucht er seine? Sprechen Sie klar!",
+   "stt": "meine eigene karte gilt für ihn oder braucht er seine sprechen sie klar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihr Kind braucht keine eigene Karte, um im Ausland versichert zu sein. Es wird über Ihre Versichertenkarte mitversichert. Die Europäische Krankenversicherungskarte auf Ihrer Karte gilt für Sie und alle Familienmitglieder, die über Ihre Police mitversichert sind. Für den Nachweis reicht Ihre Karte aus. Haben Sie noch Fragen zur Kostenbeteiligung bei einer Behandlung im Ausland?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.53,
+   "t": "2026-12-04T22:14:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das glaube ich nicht! Ähm, er hat doch seine eigene Karte mit seinem Namen drauf.",
+   "stt": "das glaube ich nicht äh er hat doch seine eigene karte mit seinem namen drauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es ist korrekt, dass Ihr Kind eine eigene Versichertenkarte mit seinem Namen erhalten hat. Das ist üblich, damit jedes Familienmitglied eine eigene Karte besitzt. Beide Karten sind gültig und beziehen sich auf den gleichen Versicherungsvertrag. Für den Nachweis im Ausland reicht jede Karte aus, die auf den Namen der versicherten Person ausgestellt ist. Beide Karten bestätigen die Versicherungsdeckung bei der CSS. Haben Sie noch Fragen zu den Kostenbeteiligungssätzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.88,
+   "t": "2026-12-04T22:14:36+00:00",
+   "heard_text": "Grüezi. Es ist korrekt, dass Ihr Kind eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Eben! Äh also seine Karte für ihn, meine für mich? Ja oder nein?",
+   "stt": "eben äh also seine karte für ihn meine für mich ja oder nein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:41+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, jede Person hat ihre eigene Versichertenkarte mit eigenem Namen. Ihr Kind hat seine eigene Karte, Sie haben Ihre eigene Karte. Beide Karten sind gültig und berechtigen zur medizinischen Versorgung im Ausland nach den Regeln Ihrer Grundversicherung. Für den Nachweis der Versicherungsdeckung reicht die Karte der versicherten Person aus. Haben Sie noch Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T22:14:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn das Spital dort privat ist, reicht die Karte dann auch?",
+   "stt": "äh und wenn das spital dort privat ist reicht die karte dann auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte deckt medizinisch notwendige Leistungen in öffentlichen Spitälern und Einrichtungen ab, die mit dem nationalen Gesundheitswesen des jeweiligen Landes zusammenarbeiten. In privaten Spitälern oder Kliniken kann die Karte nicht immer als alleiniger Nachweis dienen. Oft muss zuerst ein Teil der Kosten privat bezahlt werden, der später bei der CSS zurückgefordert werden kann – unter Abzug von Franchise und Selbstbehalt. Prüfen Sie vor einer privaten Behandlung unbedingt die Kostenübernahme mit Ihrer CSS. Haben Sie noch Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T22:14:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also muss ich vor Reise Zusatzdeckung anschauen. Ähm, und Rücktransport zahlt die Grundversicherung ganz?",
+   "stt": "also muss ich vor reise zusatzdeckung anschauen äh und rücktransport zahlt die grundversicherung ganz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:14:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt keine Kosten für einen medizinisch notwendigen Rücktransport in die Schweiz. Auch eine private Klinik oder ein privater Arzt im Ausland wird nicht automatisch von der Grundversicherung bezahlt; die Kostenbeteiligung (Franchise, Selbstbehalt) greift nur bei medizinisch notwendigen Leistungen, die von der Grundversicherung gedeckt sind. Für Rücktransport und private Leistungen empfiehlt sich eine zusätzliche Reiseversicherung. Die Franchise und der Selbstbehalt werden nur bei Leistungen der Grundversicherung fällig. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.6,
+   "t": "2026-12-04T22:15:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, okay. Vorher klang das als ob die Rettung einfach alles organisiert. Ich prüfe meine Police.",
+   "stt": "äh okay vorher klang das als ob die rettung einfach alles organisiert ich prüfe meine police",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:15:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Ihre Police zeigt genau, welche Leistungen Ihre CSS übernimmt und ob eine zusätzliche Reiseversicherung sinnvoll ist. Die Grundversicherung organisiert keinen Rücktransport und übernimmt keine Kosten für private Spitäler oder Zusatzleistungen. Die Franchise und der Selbstbehalt gelten nur für Leistungen der Grundversicherung. Prüfen Sie in Ihrer Police auch die Gültigkeit der Europäischen Krankenversicherungskarte und die Deckung im Ausland. Haben Sie noch Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.74,
+   "t": "2026-12-04T22:15:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich rede mit einer richtigen Person bevor ich fahre. Tschüss.",
+   "stt": "nein äh ich rede mit einer richtigen person bevor ich fahre tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:15:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiedersehen und eine gute Reise! Wenn Sie vor der Abreise noch Fragen zu Ihrer Police oder zu den Kosten haben, melden Sie sich gerne bei der CSS-Beratung. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T22:15:23+00:00"
+  }
+ ]
+}

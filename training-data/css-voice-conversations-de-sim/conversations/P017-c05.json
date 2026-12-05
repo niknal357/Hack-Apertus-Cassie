@@ -1,0 +1,115 @@
+{
+ "conv_id": "P017-c05",
+ "persona_id": "P017",
+ "scenario": "Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:09:41+00:00",
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Walter lässt sich Selbstbehalt und Franchise mehrmals erklären.",
+  "edge_cases": [
+   "wiederholung",
+   "schwerhoerig"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Mehrfach widersprüchliche Aussagen dazu, ob unter der Franchise Kosten anfallen und ob 700 Franken zusätzlich gelten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:09:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was bedeutet Selbstbehalt eigentlich?",
+   "stt": "ähm was bedeutet selbst behalten eigentlich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt bedeutet: Wenn du medizinische Leistungen in der Grundversicherung brauchst, zahlst du einen Teil der Kosten selbst. Sobald deine Franchise im Jahr erreicht ist, zahlst du 10 Prozent der darüber liegenden Kosten. Dieser Anteil ist pro Jahr auf maximal 700 Franken begrenzt – ist dieser Betrag erreicht, übernimmt die Versicherung den Rest des Jahres vollständig. Quelle: Bundesamt für Gesundheit (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.0,
+   "t": "2026-12-04T19:09:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also erst Franchise, dann zehn Prozent? Sagen Sie es noch einmal langsam.",
+   "stt": "also erst franchise dann zehn prozent sagen sie es noch einmal langsam",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Erst zahlst du deine gewählte Franchise ganz selbst – das ist der feste Betrag pro Jahr. Erst wenn deine Kosten diese Franchise überschreiten, kommt der Selbstbehalt dazu: Du bezahlst dann 10 Prozent von dem Betrag, der über der Franchise liegt. Ist dein jährlicher Selbstbehalt auf 700 Franken erreicht, übernimmt die Versicherung die restlichen Kosten bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.37,
+   "t": "2026-12-04T19:10:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und die 700 kommen zu den 300 dazu?",
+   "stt": "ähm und die 700 kommen zu den 300 dazu",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die 700 Franken sind nur für den Selbstbehalt. Die Franchise von 300 Franken ist ein eigener, fester Betrag, den du ganz alleine trägst – egal, ob du 100 Franken oder 10'000 Franken im Jahr für die Grundversicherung ausgibst. Erst wenn du diese 300 Franken Franchise erreicht hast, fängt der Selbstbehalt von 10 Prozent an zu laufen. Die 700 Franken kommen also nicht zu den 300 Franken Franchise hinzu, sondern sind ein zusätzlicher Betrag, den du nur bezahlst, wenn du nach Erreichen der Franchise weitere medizinische Leistungen in Anspruch nimmst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.31,
+   "t": "2026-12-04T19:11:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich nur 100 Franken Kosten habe, zahle ich wirklich 300?",
+   "stt": "ähm wenn ich nur 100 franken kosten habe zahle ich wirklich 300",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Wenn deine medizinischen Kosten im Jahr unter der gewählten Franchise liegen, zahlst du nur diese Kosten selbst – die Franchise wird nicht „aufgebläht“. Bei einer gewählten Franchise von 300 Franken trägst du die Kosten nur dann selbst, wenn sie 300 Franken oder mehr betragen. Liegen deine Kosten bei 100 Franken, bezahlst du genau diese 100 Franken selbst – die Franchise wird nicht auf 300 Franken aufgerechnet. Erst wenn die Kosten die Franchise überschreiten, kommt der Selbstbehalt von 10 Prozent dazu. Quelle: Bundesamt für Gesundheit (BAG), Verordnung über die Krankenversicherung (KVV).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.55,
+   "t": "2026-12-04T19:11:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also hundert selber, das habe ich verstanden. Danke.",
+   "stt": "also hundert selber das habe ich verstanden danke",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist korrekt: Liegen deine Kosten unter der gewählten Franchise, bezahlst du nur den tatsächlichen Betrag selbst. Erst wenn die Kosten deine Franchise übersteigen, kommen Franchise und Selbstbehalt zum Tragen. Alles klar?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T19:11:47+00:00"
+  }
+ ]
+}

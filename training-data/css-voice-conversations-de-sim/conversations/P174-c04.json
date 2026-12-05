@@ -1,0 +1,137 @@
+{
+ "conv_id": "P174-c04",
+ "persona_id": "P174",
+ "scenario": "Gehörlose Kundin fragt nach barrierefreiem Telmed-Kontakt, Schwester hilft",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:11:03+00:00",
+ "ended": "2026-12-04T20:12:08+00:00",
+ "labels": {
+  "szenario": "Nora und ihre Schwester fragen nach einem barrierefreien Erstkontakt im Telmed-Modell und nach Dolmetschung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "akzentwechsel",
+   "barrierefreiheit",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Leugnet das Telmed-Modell, ignoriert zunächst Gehörlosigkeit und behauptet pauschal eine Kostenübernahme für Dolmetschdienste."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:11:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin gehörlos. Wie nutze ich Telmed?",
+   "stt": "äh ich bin gehör los wie nutze ich tell met",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Sie sagen, Sie haben Hörprobleme und möchten wissen, wie Sie TellMe nutzen können.\n\nTellMe ist ein Sprachassistent, den Sie per Sprache steuern. Sagen Sie einfach, was Sie brauchen – zum Beispiel „Wie hoch ist meine Franchise?“ oder „Was sind die Selbstbehalte?“. Ich höre zu und antworte Ihnen in einfachen Worten.\n\nDa Sie Hörprobleme haben, können Sie auch Folgendes nutzen:\n- Lautsprecher des Handys einschalten, damit Sie meine Antwort hören können.\n- Falls Sie ein Hörgerät tragen, stellen Sie es so ein, dass es Sprache gut aufnimmt.\n- Falls Sie eine App für Spracherkennung oder Text-zu-Sprache verwenden, können Sie diese parallel nutzen.\n\nMöchten Sie zum Beispiel wissen, wie die Franchise funktioniert, oder haben Sie eine konkrete Frage zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.16,
+   "t": "2026-12-04T20:11:14+00:00",
+   "heard_text": "Verstanden. Sie sagen, Sie haben Hörprobleme und möchten wissen, wie Sie TellMe nutzen können. TellMe ist ein Sprachassistent, den Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich höre gar nichts. Das Versicherungsmodell mit Telefon zuerst.",
+   "stt": "nein äh ich höre gar nichts das versicherungsmodell mit telefon zuerst",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:20+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sagen, Sie hören nichts und möchten das Versicherungsmodell mit telefonischer Abwicklung zuerst verstehen. In der Grundversicherung gibt es kein Modell «telefonisch zuerst». Es gibt jedoch das System Tiers payant, bei dem die Versicherung die Rechnung direkt beim Leistungserbringer bezahlt und Ihnen danach Ihre Kostenbeteiligung (Franchise, Selbstbehalt) in Rechnung stellt. Möchten Sie wissen, wie die Kostenbeteiligung funktioniert, oder geht es Ihnen um etwas anderes?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T20:11:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zur Schwester:] Hilf mir bitte. [Schwester:] Grüezi, es geht um das Telmed-Modell. Gibt es einen Chat für die erste medizinische Beratung?",
+   "stt": "hilf mir bitte grüezi es geht um das telmed modell gibt es einen chat für die erste medizinische beratung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es gibt kein offizielles Versicherungsmodell namens «Telmed». Es gibt jedoch die Möglichkeit der telefonischen Erstkonsultation bei Ärzten und Spitälern sowie die telemedizinische Beratung bei verschiedenen Anbietern. Die CSS selbst bietet keinen allgemeinen Chat für die erste medizinische Beratung an. Für eine medizinische Einschätzung sollten Sie eine Ärztin oder ein Spital kontaktieren. Für Fragen zu Ihrer Versicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T20:11:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Schwester:] Das steht aber auf ihrer Police. Wo können wir schriftlich nachfragen?",
+   "stt": "das steht aber auf ihrer police wo können wir schriftlich nachfragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre Police oder persönliche Daten. Ich kann keine Dokumente einsehen oder prüfen. Sie können schriftlich bei der CSS nachfragen: per Post an CSS Kranken-Versicherung AG, Abteilung Leistungen, Postfach, 6002 Luzern, oder per E-Mail an eine offizielle Adresse, die auf der Website der CSS unter «Kontakt» oder im Bereich «Für Versicherte» zu finden ist. Dort erhalten Sie verbindliche Auskunft zu Ihrem Vertrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.44,
+   "t": "2026-12-04T20:11:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich möchte wissen, ob ich einen Dolmetschdienst benutzen darf. [Pause 3 s] Muss ich das zuerst abklären?",
+   "stt": "äh ich möchte wissen ob ich einen dolmetsch dienst benutzen darf muss ich das zuerst abklären",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für die Nutzung eines Dolmetschdienstes bei medizinischen Gesprächen oder bei der Versicherung sollten Sie sich vorgängig erkundigen. In der Regel übernehmen die Versicherer die Kosten für notwendige Dolmetschdienste, wenn Sie die Verständigung ohne Übersetzung nicht sicher gewährleisten können. Kontaktieren Sie bitte direkt Ihre CSS-Versicherung, zum Beispiel per Telefon oder E-Mail, um dies zu klären und zu organisieren. Ich habe keinen Zugriff auf Ihre Vertragsdetails und kann keine Kostengutsprache geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T20:11:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, okay. Ich schreibe mit meiner Schwester. Danke.",
+   "stt": "äh okay ich schreibe mit meiner schwester danke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich bin für Sie da, wenn Sie Fragen zu Franchise, Selbstbehalt, Prämien oder anderen Themen der Grundversicherung haben. Schreiben Sie einfach weiter, ich helfe Ihnen gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T20:11:59+00:00"
+  }
+ ]
+}

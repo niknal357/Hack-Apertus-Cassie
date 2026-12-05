@@ -1,0 +1,150 @@
+{
+ "conv_id": "P071-c21",
+ "persona_id": "P071",
+ "scenario": "Als Selbständige nach Geburt mit Auftragspause die Unfallversicherung prüfen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:38:54+00:00",
+ "ended": "2026-12-04T22:40:02+00:00",
+ "labels": {
+  "szenario": "Selbständige fragt nach Krankentaggeld bei Komplikationen nach der Geburt und sucht ihre Police.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verweist zwar auf fehlende Vertragskenntnis, behauptet aber pauschal CSS sei zuständig und Leistungen könnten nie gleichzeitig bezogen werden; Vertrags- und Koordinationsfragen bleiben offen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:38:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Auftrag liegt gerade brach, ich bin selbständig. Nach der Geburt: läuft mein Krankentaggeld einfach weiter?",
+   "stt": "ähm mein auftrag liegt gerade brach ich bin selbständig nach der geburt läuft mein krankentaggeld einfach weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI der CSS und habe keinen Zugriff auf persönliche Versicherungsdaten oder Verträge. Ich kann nicht überprüfen, ob Ihr Krankentaggeld läuft oder wie Ihr Vertrag genau aussieht. Für Ihre konkrete Situation wenden Sie sich bitte direkt an Ihre Versicherung oder eine CSS-Agentur in Ihrer Nähe. Dort erhalten Sie eine verbindliche Auskunft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T22:39:07+00:00",
+   "heard_text": "Grüezi. Ich bin eine KI der CSS und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, aber äh ist Mutterschaftsentschädigung überhaupt dasselbe wie dieses Taggeld?",
+   "stt": "ja aber äh ist mutterschaftsentschädigung überhaupt dasselbe wie dieses taggeld",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:11+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das sind zwei verschiedene Leistungen. Die Mutterschaftsentschädigung wird über die Ausgleichskasse direkt an Sie ausbezahlt, wenn Sie erwerbstätig waren. Das Krankentaggeld der Krankenversicherung wird bei einer krankheitsbedingten Arbeitsunfähigkeit ausbezahlt. Beide können nicht gleichzeitig für dieselbe Zeitspanne bezogen werden. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre Ausgleichskasse oder die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.78,
+   "t": "2026-12-04T22:39:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh [Pause 3 s] ich meine eigentlich eine Komplikation danach. Muss ich das bei der Ausgleichskasse oder bei CSS melden?",
+   "stt": "okay äh ich meine eigentlich eine komplikation danach muss ich das bei der ausgleichskasse oder bei css melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer medizinisch bedingten Arbeitsunfähigkeit nach der Geburt melden Sie dies der CSS Krankenversicherung. Die Mutterschaftsentschädigung richtet sich nach dem Erwerbsersatzgesetz und wird über die Ausgleichskasse ausbezahlt. Für die Krankenversicherung (Taggeld bei Krankheit) ist die CSS zuständig. Falls Sie unsicher sind, welche Leistung für welche Situation gilt, empfehle ich Ihnen, sich direkt mit der CSS-Kundenberatung in Verbindung zu setzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T22:39:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh brauche ich da ein Arztzeugnis, auch wenn ich selber meine Chefin bin?",
+   "stt": "und äh brauche ich da ein arztzeugnis auch wenn ich selber meine chefin bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, auch als Selbständigerwerbende benötigen Sie ein ärztliches Attest oder Zeugnis, um eine krankheitsbedingte Arbeitsunfähigkeit gegenüber der CSS Krankenversicherung nachzuweisen. Das Zeugnis muss die Arbeitsunfähigkeit, den Beginn und die voraussichtliche Dauer bestätigen. Ohne dieses Dokument kann die CSS das Krankentaggeld in der Regel nicht ausrichten. Bitte lassen Sie sich von Ihrer Ärztin oder Ihrem Arzt ein entsprechendes Zeugnis ausstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.82,
+   "t": "2026-12-04T22:39:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Sie wissen aber gar nicht, ob ich bei CSS überhaupt Taggeld versichert habe, oder?",
+   "stt": "hm sie wissen aber gar nicht ob ich bei css überhaupt taggeld versichert habe oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten oder Ihre Police. Ich kann nicht überprüfen, ob Sie bei der CSS ein Taggeld abgeschlossen haben oder welche Leistungen darin enthalten sind. Für diese Frage müssen Sie sich direkt an die CSS wenden – zum Beispiel über das Kundenportal myCSS, per Telefon oder eine Agentur in Ihrer Nähe. Ich helfe Ihnen gerne mit allgemeinen Informationen weiter, aber für Ihre individuelle Situation ist der direkte Kontakt zur Versicherung notwendig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T22:39:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja gut. Ähm wo in myCSS sehe ich denn, ob das eine separate Police ist?",
+   "stt": "ja gut ähm wo in my css sehe ich denn ob das eine separate police ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihr persönliches myCSS-Konto und kann keine Screenshots zeigen. In der Regel finden Sie Ihre Police und die Details zu Zusatzversicherungen wie dem Taggeld aber direkt in myCSS unter dem Bereich «Meine Versicherungen» oder «Police ansehen». Suchen Sie dort nach der Bezeichnung «Taggeldversicherung» oder «Krankentaggeld». Falls Sie sich nicht zurechtfinden oder die Police nicht finden, wenden Sie sich am besten telefonisch an die CSS-Kundenberatung oder besuchen eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T22:39:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, das suche ich. Merci, tschüss.",
+   "stt": "okay das suche ich merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Viel Erfolg beim Nachschauen in myCSS. Wenn Sie weitere Fragen zur Krankenversicherung haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.27,
+   "t": "2026-12-04T22:39:56+00:00"
+  }
+ ]
+}

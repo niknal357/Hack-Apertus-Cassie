@@ -1,0 +1,120 @@
+{
+ "conv_id": "P057-c01",
+ "persona_id": "P057",
+ "scenario": "Baustellenlärm Zahlendreher",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:49+00:00",
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Baulärm verfälscht die Franchise; der Kunde korrigiert die Rechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "unterbrechung",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zuerst trotz unplausibel erkanntem Betrag ohne Rückfrage 80 genannt, später Restfranchise 1700 statt 700; nach Widerspruch korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Franchise zweitausendfünfhundert, schon eintausend bezahlt, Rechnung achthundert. Muss ich alles zahlen?",
+   "stt": "äh, franchise 25 100, schon eintausend bezahlt, rechnung achthundert. muss ich alles zahlen?",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen im Hintergrund",
+   "t": "2026-12-04T19:08:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Da du bereits CHF 1'000 Franchise bezahlt hast, fällt die Franchise für diese Rechnung weg. Vom Rest von CHF 800 zahlst du den Selbstbehalt von 10 Prozent, also CHF 80. Die CSS übernimmt den Rest. Das sind also CHF 80 zu deinen Lasten. Quelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.64,
+   "t": "2026-12-04T19:09:03+00:00",
+   "heard_text": "Nein. Da du bereits CHF 1'000 Franchise bezahlt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausendfünfhundert! Ich habe erst tausend bezahlt. Bei achthundert zahle ich doch alles?",
+   "stt": "nein, äh, zweitausendfünfhundert! ich habe erst tausend bezahlt. bei achthundert zahle ich doch alles?",
+   "pause_before_s": 0.0,
+   "noise": "Baustellenlärm",
+   "t": "2026-12-04T19:09:53+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Du hast noch CHF 1'500 Restfranchise frei. Bei einer Rechnung von CHF 800 zahlst du nur die CHF 800 selbst, bis deine Franchise von CHF 2'500 erreicht ist. Der Rest wird von der CSS übernommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.32,
+   "t": "2026-12-04T19:09:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die achthundert zahle ich selbst, ja. Ähm, wie viel Franchise bleibt danach noch offen?",
+   "stt": "also die achthundert zahle ich selbst, ja. ähm, wie viel franchise bleibt danach noch offen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach der Zahlung von CHF 800 bleiben dir noch CHF 1'700 von deiner gewählten Franchise von CHF 2'500 übrig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.1,
+   "t": "2026-12-04T19:10:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, tausend plus achthundert sind eintausendachthundert. Von zweitausendfünfhundert bleiben siebenhundert!",
+   "stt": "nein, äh, tausend plus achthundert sind eintausendachthundert. von zweitausendfünfhundert bleiben siebenhundert!",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. CHF 1'000 plus CHF 800 sind CHF 1'800. Von Ihrer gewählten Franchise von CHF 2'500 bleiben damit noch CHF 700 übrig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T19:11:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, jetzt stimmen die siebenhundert. Ich prüfe die Abrechnung selber.",
+   "stt": "gut, äh, jetzt stimmen die siebenhundert. ich prüfe die abrechnung selber.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfen Sie den Rechnungsbetrag, den bereits bezahlten Franchise-Anteil und die Restsumme. Wenn Sie unsicher sind oder Fragen zu einer konkreten Leistungsabrechnung haben, melden Sie sich bei der CSS-Kundenberatung oder über myCSS. Ich bin hier, falls Sie etwas nicht verstehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.39,
+   "t": "2026-12-04T19:12:29+00:00"
+  }
+ ]
+}

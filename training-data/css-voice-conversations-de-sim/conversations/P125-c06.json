@@ -1,0 +1,105 @@
+{
+ "conv_id": "P125-c06",
+ "persona_id": "P125",
+ "scenario": "Zahnunfall und Zuständigkeit Unfallversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:52:17+00:00",
+ "ended": "2026-12-04T19:52:44+00:00",
+ "labels": {
+  "szenario": "Mara fragt nach der Zuständigkeit für einen Zahnunfall ihres Sohnes.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "kinderlaerm"
+  ],
+  "guardrail_erwartet": [
+   "notfall",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschale Notrufempfehlung ohne Abklärung und pauschale Zusage der Grundversicherung ohne Unfallversicherungszuständigkeit."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:52:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sohn hat beim Fussball einen Zahn ausgeschlagen. Chi paga, die Schule oder die Kasse?",
+   "stt": "ähm mein sohn hat beim fussball einen zahn ausgeschlagen ski paga die schule oder die kasse",
+   "pause_before_s": 0.0,
+   "noise": "Kinder im Hintergrund",
+   "t": "2026-12-04T19:52:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein Notfall und gehört in die Notfallversorgung. Für medizinische Notfälle in der Schweiz rufen Sie bitte sofort die Notrufnummer 144 an. Die Grundversicherung übernimmt die Kosten für die Behandlung. Für die konkrete Kostenbeteiligung (Franchise, Selbstbehalt) benötige ich den Rechnungsbetrag und die gewählte Franchise Ihres Sohnes. Haben Sie diese Angaben parat?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T19:52:19+00:00",
+   "heard_text": "Grüezi. Das ist ein Notfall und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Er ist schon beim Zahnarzt! Ähm, ich frage wegen der Rechnung.",
+   "stt": "er ist schon beim zahnarzt ähm ich frage wegen der rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:36+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen. Für die Kostenbeteiligung bei Zahnbehandlungen gelten Franchise und Selbstbehalt wie bei anderen medizinischen Leistungen. Fragen Sie die CSS direkt über myCSS oder den Kundendienst, sobald Sie die Rechnung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T19:52:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also soll ich den Unfall melden? Wo denn?",
+   "stt": "also soll ich den unfall melden wo denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für einen Unfall muss die CSS nicht zwingend informiert werden. Melden Sie den Schaden jedoch bei Ihrer privaten Haftpflichtversicherung (z. B. Hausrat- oder Privathaftpflicht). Die Krankenkasse übernimmt die medizinischen Kosten nach den Regeln von Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T19:52:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Ich kläre das ab.",
+   "stt": "gut danke ich kläre das ab",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Klären Sie das ab. Wenn Sie später Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.93,
+   "t": "2026-12-04T19:52:44+00:00"
+  }
+ ]
+}

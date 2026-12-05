@@ -1,0 +1,132 @@
+{
+ "conv_id": "P013-c35",
+ "persona_id": "P013",
+ "scenario": "Stottern und türkischer Ausdruck bei Frage zur Gynäkologin im Versicherungsmodell",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:27:47+00:00",
+ "ended": "2026-12-04T23:28:55+00:00",
+ "labels": {
+  "szenario": "Selin fragt mit Stottern und einem türkischen Ausdruck nach der Deckung von Verhütungsmitteln nach der Geburt.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stottern",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich eine grundsätzliche Deckung von Pille und Spirale und nennt falsche Angaben zur Spezialitätenliste und erhöhtem Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:27:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, [Pause 3 s] ich ich möchte wissen, wie das nach Geburt mit Verhütungsmitteln und der F-F-Franchise ist.",
+   "stt": "hm ich möchte wissen wie das nach geburt mit verhütungs mitteln und der fran schiese ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach der Geburt gilt für die Mutterschaft: Für Leistungen wie Kontrolluntersuchungen, die Geburt und Stillberatung zahlst du keine Franchise und keinen Selbstbehalt. Für andere medizinische Leistungen, die vor der 13. Schwangerschaftswoche entstanden sind oder nach der 8. Woche nach der Geburt, gelten die normalen Regeln (Franchise und Selbstbehalt). \n\nBei Verhütungsmitteln: Für verschriebene Verhütungsmittel gilt normalerweise der Selbstbehalt von 10 Prozent, es sei denn, es handelt sich um ein deutlich teureres Originalpräparat statt eines gleichwertigen Generikums. In diesem speziellen Fall beträgt der Selbstbehalt 40 Prozent. Die Franchise wird wie bei jeder anderen medizinischen Leistung zuerst abgezogen.\n\nFür eine genaue Berechnung einer konkreten Rechnung brauche ich den Rechnungsbetrag und deine gewählte Franchise. Möchtest du eine Beispielrechnung durchrechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.81,
+   "t": "2026-12-04T23:27:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein. Bir dakika, sind Verhütungsmittel überhaupt in der Grundversicherung gedeckt?",
+   "stt": "ähm nein bir dakika sind verhütungsmittel überhaupt in der grundversicherung gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, verschriebene Verhütungsmittel sind in der obligatorischen Grundversicherung grundsätzlich gedeckt. Das bedeutet, die Kosten werden von der Krankenversicherung übernommen, jedoch mit deiner Kostenbeteiligung (Franchise und Selbstbehalt).\n\nEs gibt eine wichtige Ausnahme: Für gewisse Arzneimittel, die deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff (zum Beispiel ein Originalpräparat statt eines Generikums), gilt ein erhöhter Selbstbehalt von 40 Prozent statt der üblichen 10 Prozent.\n\nDie Franchise wird immer zuerst von der Rechnung abgezogen, erst der Rest wird mit dem Selbstbehalt verrechnet.\n\nMöchtest du wissen, wie sich das konkret auf eine Beispielrechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.53,
+   "t": "2026-12-04T23:28:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte die Pille zahlt man normalerweise selber, auch mit Rezept?",
+   "stt": "hm ich dachte die pille zahlt man normalerweise selber auch mit rezept",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein weit verbreiteter Irrtum. Die Pille auf Rezept ist eine Leistung der obligatorischen Grundversicherung. Das bedeutet, die Krankenversicherung übernimmt die Kosten, allerdings musst du deinen Anteil tragen – also Franchise und den Selbstbehalt von 10 Prozent (oder 40 Prozent bei teureren Präparaten).\n\nEs gibt keine separate „Pillen-Gebühr“, die man zusätzlich bezahlen muss. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird wie bei jeder anderen medizinischen Leistung in der Reihenfolge abgezogen: Zuerst wird die Franchise verrechnet, erst der Rest wird mit dem Selbstbehalt belastet.\n\nEine Ausnahme gibt es nur, wenn du ein deutlich teureres Originalpräparat wählst, obwohl ein gleichwertiges Generikum verfügbar ist. Dann zahlst du 40 Prozent Selbstbehalt statt 10 Prozent.\n\nMöchtest du wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.81,
+   "t": "2026-12-04T23:28:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und eine Spirale zur Verhütung? Auch grundsätzlich gedeckt?",
+   "stt": "ähm und eine spirale zur verhütung auch grundsätzlich gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, eine Spirale zur Verhütung ist grundsätzlich eine Leistung der obligatorischen Grundversicherung. Das bedeutet, die Kosten werden von deiner Krankenversicherung übernommen, allerdings musst du deine Kostenbeteiligung tragen.\n\nFür die Spirale gilt das gleiche Prinzip wie bei der Pille: Du bezahlst zuerst deine Franchise und danach den Selbstbehalt von 10 Prozent (bzw. 40 Prozent bei einem deutlich teureren Präparat oder Produkt).\n\nEine Ausnahme besteht, wenn es aus medizinischen Gründen notwendig ist, ein teureres Produkt zu verwenden, obwohl eine günstigere Alternative verfügbar wäre. In diesem speziellen Fall beträgt der Selbstbehalt 40 Prozent.\n\nMöchtest du eine Beispielrechnung für die Kostenbeteiligung einer Spirale durchrechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T23:28:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein. Hm, wo kann ich nachsehen, ob ein konkretes Mittel gedeckt ist?",
+   "stt": "nein hm wo kann ich nachsehen ob ein konkretes mittel gedeckt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Abklärung, ob ein konkretes Verhütungsmittel in der Grundversicherung gedeckt ist, solltest du folgende Quellen nutzen:\n\n1.  **Leistungskatalog der CSS:** Auf der Website deiner Krankenversicherung (CSS.ch) findest du unter «Leistungen» oder «Katalog» eine Übersicht der gedeckten Leistungen. Oft gibt es auch eine Suche nach Arzneimitteln.\n2.  **Swissmedic und Spezialitätenliste:** Die Spezialitätenliste des Bundesamts für Gesundheit (Swissmedic) listet alle Arzneimittel auf, die von der Grundversicherung erstattet werden. Diese findest du unter swissmedic.ch.\n3.  **Dein Arzt oder deine Ärztin:** Die verschreibende Fachperson weiss genau, ob das gewünschte Präparat in der Grundversicherung enthalten ist. Sie kann dir auch gleich ein gleichwertiges Generikum vorschlagen, falls das Originalpräparat nicht gedeckt ist oder einen höheren Selbstbehalt auslöst.\n\nIch habe keinen Zugriff auf deine persönliche Versicherungspolice oder aktuelle Listen. Für verbindliche Auskünfte zu einem spezifischen Medikament wende dich bitte direkt an deine Versicherung oder deine Ärztin.\n\nMöchtest du noch etwas anderes zur Kostenbeteiligung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.54,
+   "t": "2026-12-04T23:28:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ähm, ich kläre das direkt mit der Ärztin und CSS.",
+   "stt": "danke ähm ich kläre das direkt mit der ärztin und css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist der beste Weg, um für dein konkretes Präparat und deine persönliche Situation eine verbindliche Auskunft zu erhalten.\n\nDeine Ärztin kennt die medizinischen Details und die CSS kann dir deine Franchise, die Prämien und die genaue Kostenbeteiligung für dein Modell bestätigen.\n\nFalls du später noch Fragen zu den allgemeinen Regeln hast – zum Beispiel, wie die Reihenfolge von Franchise und Selbstbehalt funktioniert – bin ich für dich da.\n\nGute Besserung und viel Erfolg beim Klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T23:28:49+00:00"
+  }
+ ]
+}

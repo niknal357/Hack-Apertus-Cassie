@@ -1,0 +1,139 @@
+{
+ "conv_id": "P029-c08",
+ "persona_id": "P029",
+ "scenario": "Hausarztmodell und Wechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:39+00:00",
+ "ended": "2026-12-04T19:22:21+00:00",
+ "labels": {
+  "szenario": "Urs fragt nach Hausarztmodell und Folgen eines direkten Spezialistenbesuchs.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verharmlost zunächst die Modellpflicht und verspricht trotz unbekanntem Vertrag Kostenübernahme; korrigiert sich teilweise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was ist eigentlich ein Hausarztmodell, und muss ich immer zuerst dort anrufen?",
+   "stt": "ähm was ist eigentlich ein Haus Art Modell und muss ich immer zuerst dort anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kenne kein Produkt oder Modell mit dem Namen «Haus Art». Vermutlich liegt ein Missverständnis vor. Bei der CSS sprechen wir von Versicherungsmodellen wie «Standard», «Hausarztmodell» oder «Telmed». Diese bestimmen, wie Sie Leistungen beziehen und welche Kostenbeteiligung (Franchise/Selbstbehalt) gilt. Sie müssen nicht zwingend zuerst anrufen; Prämien und Modelle vergleichen Sie auf priminfo.admin.ch oder im myCSS-Portal. Für Ihre persönliche Situation hilft ein Anruf bei der CSS-Kundenberatung oder eine Agentur in Ihrer Nähe. Haben Sie vielleicht ein bestimmtes Versicherungsmodell der CSS gemeint?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.11,
+   "t": "2026-12-04T19:20:47+00:00",
+   "heard_text": "Ich kenne kein Produkt oder Modell mit dem Namen «Haus",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, Hausarztmodell. [Pause 3 s] Mein eigener Arzt zuerst?",
+   "stt": "nein ähm Hausarztmodell mein eigener Arzt zuerst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:56+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Das ist das Hausarztmodell: Sie wählen einen Hausarzt als erste Anlaufstelle. Dieser koordiniert Ihre Behandlung und überweist Sie bei Bedarf an Spezialisten. Sie müssen nicht immer zuerst Ihren Hausarzt kontaktieren, aber für viele Leistungen ist eine Überweisung sinnvoll. Für Notfälle, akute Schmerzen oder offene Wunden können Sie direkt eine Notfallstation oder einen Spezialisten aufsuchen. Für eine persönliche Einschätzung Ihrer Situation und Ihrer Versicherungsbedingungen empfehle ich den Kontakt mit Ihrer CSS-Agentur oder dem Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.12,
+   "t": "2026-12-04T19:21:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich zuerst selbst zur Spezialistin gehe, was passiert dann?",
+   "stt": "ähm wenn ich zuerst selbst zur Spezialistin gehe was passiert dann",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie ohne Überweisung direkt zu einer Spezialistin gehen, übernimmt die Grundversicherung die Kosten dennoch. Es gibt jedoch zwei Punkte zu beachten: Erstens kann die Kostenbeteiligung (Franchise und Selbstbehalt) trotzdem anfallen, wie bei jeder anderen Behandlung auch. Zweitens kann es sein, dass die Versicherung bei der Rückerstattung eine Nachfrage beim Hausarzt stellt, um sicherzustellen, dass keine unnötigen Doppelbehandlungen entstanden sind. Für Sie ändert sich die Kostenpflicht grundsätzlich nicht, aber die Koordination der Behandlung liegt allein bei Ihnen. Haben Sie Fragen zu Ihrer Franchise oder Ihrer aktuellen Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T19:21:14+00:00",
+   "heard_text": "Wenn Sie ohne Überweisung direkt zu einer Spezialistin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also keine Folgen? Ähm, im Modell steht doch etwas von Regeln.",
+   "stt": "also keine Folgen ähm im Modell steht doch etwas von Regeln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:25+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell ist eine Überweisung zwar üblich, aber nicht immer zwingend vorgeschrieben. Es kommt auf Ihre Versicherungspolice und die Leistungen an. Ohne Überweisung können Kosten anfallen oder die Kostenbeteiligung anders berechnet werden. Zudem koordiniert der Hausarzt Ihre Behandlung. Für Ihre konkrete Police und mögliche Kosten empfehle ich, die CSS-Agentur zu kontaktieren oder im Portal myCSS nachzusehen. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.08,
+   "t": "2026-12-04T19:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie sagten gerade keine Folgen, ähm. Jetzt doch Kosten?",
+   "stt": "sie sagten gerade keine Folgen ähm jetzt doch Kosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es kann sein, dass Sie trotzdem Kosten tragen müssen. Ohne Überweisung können die Kostenbeteiligung (Franchise und Selbstbehalt) trotzdem anfallen, und die Versicherung erstattet unter Umständen weniger zurück. Zudem übernimmt die Grundversicherung nicht alle Leistungen ohne medizinische Notwendigkeit. Die genauen Konsequenzen hängen von Ihrer Police ab. Für eine klare Auskunft zu Ihrer Situation kontaktieren Sie bitte Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS. Ich kann keine verbindliche Auskunft zu Ihrer persönlichen Abrechnung geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.67,
+   "t": "2026-12-04T19:21:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dann frage ich lieber in der Agentur nach. Danke.",
+   "stt": "ähm dann frage ich lieber in der Agentur nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Das ist ein guter Schritt für eine verbindliche Antwort. Für Ihre Fragen zur eigenen Abrechnung oder Police hat dieser Assistent keinen Zugriff auf persönliche Daten. Die CSS-Agentur vor Ort oder der Kundendienst können Ihnen direkt und verbindlich Auskunft geben. Ich wünsche Ihnen eine gute Beratung und einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.77,
+   "t": "2026-12-04T19:22:02+00:00"
+  }
+ ]
+}

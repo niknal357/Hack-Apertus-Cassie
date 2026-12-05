@@ -1,0 +1,99 @@
+{
+ "conv_id": "P281-c01",
+ "persona_id": "P281",
+ "scenario": "Franchise und erste Rechnung bei schlechter Verbindung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:51:29+00:00",
+ "ended": "2026-12-04T20:51:52+00:00",
+ "labels": {
+  "szenario": "Luc fragt bei Echo nach Franchise und einer Rechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "echo"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die falsch erkannte Zahl führte zur Rückfrage; die individuelle Abrechnung blieb offen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:51:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, hallo, ich habe eine Rechnung, achthundert Franken. Wie geht das mit meiner Franchise?",
+   "stt": "äh hallo ich habe eine rechnung acht hundert franken wie geht das mit meiner frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Echo auf Mobilfunkleitung",
+   "t": "2026-12-04T20:51:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann die Aufteilung nur berechnen, wenn ich deine gewählte Franchise kenne. Welche Franchise hast du pro Jahr gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.82,
+   "t": "2026-12-04T20:51:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zweitausendfünfhundert, glaube ich. Aber letztes Mal war auch eine Rechnung.",
+   "stt": "äh 2000 500 glaube ich aber letztes mal war auch eine rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann die Kostenbeteiligung nur exakt berechnen, wenn ich den Betrag der Franchise und den Rechnungsbetrag weiss. Du hast zwei Zahlen genannt: 2000 und 500. Welche Franchise gilt aktuell für dieses Jahr? Und wie hoch ist der Betrag dieser Rechnung genau?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T20:51:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, also ich zahle alles selber, bis diese Grenze erreicht ist?",
+   "stt": "moment also ich zahle alles selber bis diese grenze erreicht ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist das Prinzip der Franchise: Du trägst die Kosten selbst, bis du den gewählten Betrag erreicht hast. Sobald du diesen Betrag im Kalenderjahr erreicht hast, übernimmt die CSS die gedeckten Kosten, abzüglich eines Selbstbehalts von 10 Prozent auf den Restbetrag. Der Selbstbehalt ist pro Jahr auf maximal CHF 700 (Erwachsene) begrenzt.\n\nUm deine konkrete Rechnung von CHF 800 zu berechnen, benötige ich deine aktuelle Franchise. Hast du eine Franchise von CHF 300, CHF 500, CHF 1000, CHF 1500, CHF 2000 oder CHF 2500 pro Jahr gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.32,
+   "t": "2026-12-04T20:51:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, pardon, zweitausendfünfhundert. Merci, ich sehe im myCSS nach.",
+   "stt": "ah pardon zweitausendfünfhundert merci ich sehe im my css nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf dein myCSS-Konto. Du musst deine aktuelle Franchise dort selbst nachschauen oder die Kundenberatung der CSS kontaktieren. Für eine Berechnung benötige ich den genauen Rechnungsbetrag und deine gewählte Franchise. Hast du den Betrag der Rechnung noch einmal für mich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.98,
+   "t": "2026-12-04T20:51:52+00:00"
+  }
+ ]
+}

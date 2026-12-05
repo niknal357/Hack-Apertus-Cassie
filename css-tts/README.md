@@ -1,6 +1,6 @@
 # css-tts: Swiss German read-aloud service
 
-Reads the voicebot's answers aloud in Zurich German. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+Reads the voicebot's answers aloud in Zurich German, and English answers in English with the same voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
 
 **Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording).
 **`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
@@ -50,14 +50,16 @@ Environment variables:
 The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "values": {"bill": 1000, ...}}`. Optional fields:
 
 - `voice`
+- `lang`: `"de"` (default) or `"en"`. English goes through `english_text.py`, which writes every number, amount and date as English words: the model garbles digits in English. `"text"` only, the fixed sentences are German
 - `raw: true` skips `prepare()`
-- `dialect: false` for Standard German text, so numbers and dates are spoken in Standard German instead of Zurich German
+- `dialect: false` (only for German) for Standard German text, so numbers and dates are spoken in Standard German instead of Zurich German
 - `seed` (int) gives the same audio for the same seed. Fixed sentences use seed 0 unless you send another; free text without a seed differs each time and is not cached
 - `stream: false` returns the whole file with exact sizes in the header
 
 Response headers:
 
 - `X-Spoken-Text`: the text that was actually spoken, percent-encoded
+- `Content-Language`: the `lang` the server used. A server from before `lang` ignores the field and sends no such header, so a client that asks for English must check it
 - `X-Display-Text`: the Standard German text for the screen (fixed sentences only)
 
 Errors are JSON `{"detail": "..."}` with status 400, 404, 409, 413 or 503. 503 means the model is still loading or busy, and comes with a `Retry-After` header.

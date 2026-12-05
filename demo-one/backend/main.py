@@ -13,8 +13,8 @@ Swiss German audio in, Standard German text out, one encoder pass per utterance;
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL. In the legacy engine German
-answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py); other languages have
-captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
+answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English ones as they
+are; French and Italian have captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ import re
 import threading
 import time
 import wave
+from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import date
@@ -244,7 +245,8 @@ def calculate(bill: float, franchise: float, franchise_used: float = 0, copay_us
         copay_used = 0.0  # co-payment only starts after the franchise
     f_part = min(bill, franchise_left)
     rest = bill - f_part
-    c_part = min(round(rest * 0.10, 2), round(max(cap - copay_used, 0.0), 2))
+    tenth = (round(rest * 100) + 5) // 10 / 100  # 10 % in whole Rappen, half up (as css_harness/calc.py)
+    c_part = min(tenth, round(max(cap - copay_used, 0.0), 2))
     insurer = round(rest - c_part, 2)
     return dict(bill=bill, franchise=franchise, franchise_used_before=franchise_used, copay_used_before=copay_used,
                 franchise_part=round(f_part, 2), copay_part=c_part, customer_total=round(f_part + c_part, 2),
@@ -316,14 +318,29 @@ def compare_cards(c: dict, lang: str) -> list[dict]:
                  note=t["cmp_note_own"] if c["own_premium"] else t["cmp_note"])]
 
 
+def web_link(url) -> str | None:
+    """The address of a source if it is a web page the screen can link to, else None (the same rule as bridge.py)."""
+    u = url.strip() if isinstance(url, str) else ""
+    if not re.match(r"https?://", u, re.I) or re.search(r"\s", u):
+        return None
+    try:
+        parts = urlsplit(u)
+        host, _ = parts.hostname or "", parts.port  # a port that is none raises here
+    except ValueError:
+        return None
+    return u if "." in host.strip(".") else None
+
+
 def source_pills(ids, lang: str) -> dict | None:
-    """One small line of publisher names (BAG, CSS) instead of a text card."""
-    pubs: list[str] = []
+    """One small line of publisher names (BAG, CSS) instead of a text card, each with the page it was read on."""
+    pubs: dict[str, str] = {}  # publisher -> the page of its first passage used
     for i in ids or []:
-        pub = BY_ID.get(i, {}).get("publisher")
-        if pub and pub not in pubs:
-            pubs.append(pub)
-    return dict(type="sources", title=tr(lang)["src"], items=[dict(title=p) for p in pubs[:3]]) if pubs else None
+        passage = BY_ID.get(i, {}) if isinstance(i, str) else {}
+        pub = passage.get("publisher")
+        if pub:
+            pubs[pub] = pubs.get(pub) or web_link(passage.get("url")) or ""
+    items = [dict(title=p, url=u) if u else dict(title=p) for p, u in list(pubs.items())[:3]]
+    return dict(type="sources", title=tr(lang)["src"], items=items) if items else None
 
 
 def spoken_numbers(text: str) -> set:
@@ -806,15 +823,20 @@ async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
 
 
 async def tts_css(text: str, lang: str, d: str) -> str | None:
-    if (lang or guess_lang(text)) != "de":
-        return None  # shortcut: captions only, css-tts would say German numbers in fr/it/en; lift when it speaks them
+    lang = lang or guess_lang(text)
+    if lang not in ("de", "en"):
+        return None  # shortcut: captions only, css-tts has no number words for fr/it; lift when it does
     try:
-        spoken = await to_dialect(text, d)
+        if lang == "en":
+            body = {"text": text, "lang": "en", "stream": False}
+        else:  # "dialect" decides how css-tts says numbers
+            spoken = await to_dialect(text, d)
+            body = {"text": dialect.for_voice(spoken) if spoken else text, "dialect": bool(spoken), "stream": False}
         async with tts_lock:
-            # "dialect" decides how css-tts says numbers. No seed: it then writes no answer to its disk cache.
-            r = await http.post(f"{TTS_URL}/speak", json={"text": dialect.for_voice(spoken) if spoken else text,
-                                                         "dialect": bool(spoken), "stream": False})
+            r = await http.post(f"{TTS_URL}/speak", json=body)  # no seed: it then writes no answer to its disk cache
         r.raise_for_status()
+        if lang == "en" and r.headers.get("content-language") != "en":
+            raise RuntimeError("this css-tts is too old for English, it would say German numbers")
         return base64.b64encode(r.content).decode()
     except Exception as e:  # captions still work without audio
         print("TTS failed:", repr(e)[:200])
@@ -824,8 +846,6 @@ async def tts_css(text: str, lang: str, d: str) -> str | None:
 # The instant layer must never promise a lookup or invite personal data (it runs before any check).
 RISKY_ACK = re.compile(r"versichertennummer|nummer|numéro|number|nachschau|look.?up|vérifi|empfehl|recommand|recommend|passende"
                        r"|bild|grafik|screen|picture|image|nur sprechen", re.I)
-SAFE_ACK = {"de": "Moment, da muss ich kurz überlegen.", "fr": "Un instant, je réfléchis.",
-            "en": "Let me think for a second.", "it": "Un attimo, ci penso."}
 
 
 # Natural "I am thinking" phrases, used when the small model repeats itself.
@@ -1199,7 +1219,7 @@ class Session:
                         "(like 'Moment, da muss ich kurz überlegen.'). Continue directly as if after it: do not greet, do not add a "
                         "thinking phrase of your own. "
                         "Give the answer in 2 to 3 short spoken sentences, 50 words at most in total: people listen, they cannot skim. No lists, no markdown, no symbols or abbreviations: "
-                        "write amounts as '370 Franken', percent as 'Prozent'. Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
+                        "write amounts as '370 Franken', percent as 'Prozent' (in the answer language: '370 francs', 'percent'). Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
                         "End with a short check-back or an offer only if natural. "
                         f"You MUST speak {LANG_NAME[lang]} only, whatever language the sources are in.\n"
                         f"YOUR TASK FOR THIS TURN: {ACTION_GUIDE.get(action, ACTION_GUIDE['answer'])}")
@@ -1496,8 +1516,11 @@ class Connection:
         if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
             text = digits_de(text)  # number words -> digits, for every engine
         if text and not getattr(self.engine, "sends_transcript", False):
-            # what the caller said, for the caption; personal numbers removed for the screen (privacy.py)
-            await self.send(type="transcript", turn=turn, text=redact(text, lang or "de", False)[0], lang=lang, final=final)
+            # what the caller said, for the caption, personal numbers removed: the engine's own cleaning when it has
+            # one (the harness: css_harness.sanitize), else privacy.py
+            caption = getattr(self.engine, "caption", None)
+            shown = caption(text) if caption else redact(text, lang or "de", False)[0]
+            await self.send(type="transcript", turn=turn, text=shown, lang=lang, final=final)
         if not final and not getattr(self.engine, "sends_endpoint", False):
             await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
         # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
@@ -1550,15 +1573,20 @@ class Connection:
             else:
                 await self.use_engine(name, dialect)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
+            # `text` is the notice alone; `spoken` is the very words the sound says (in dialect, where the voice
+            # speaks dialect), for captions that show what is heard.
             if hasattr(self.engine, "intro_audio"):
                 # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
-                audio = await self.engine.intro_audio(INTRO_TEXT + " Wie kann ich Ihnen helfen?")
+                said = INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+                audio = await self.engine.intro_audio(said)
+                said = (self.engine.intro_said(said) if hasattr(self.engine, "intro_said") else None) or said
             else:
+                said = INTRO_SPOKEN
                 key = self.dialect if TTS == "css-tts" else "de"  # css-tts says it in the caller's dialect
                 if key not in _intro_audio or (TTS == "css-tts" and not _intro_audio[key]):  # the local voice may still be loading
                     _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
                 audio = _intro_audio[key]
-            await self.send(type="intro", text=INTRO_TEXT, audio=audio)
+            await self.send(type="intro", text=INTRO_TEXT, spoken=said, audio=audio)
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
@@ -1625,9 +1653,12 @@ async def fresh_index(request, call_next):
 
 # The page: the myCSS voice agent <css-voicebot> (src/mycss-mock, built with `npm run build` there),
 # else the older demo-one frontend. FRONTEND=demo-one picks the older one even when both are built.
+# FRONTEND=none serves no page: this service is then the pipeline alone, behind the Java backend
+# (src/voicebot-api), which serves the page and passes /ws on. That is how ./start.sh runs it.
 _MYCSS_SITE = HERE.parents[1] / "src" / "mycss-mock" / "dist" / "site"
 _DEMO_ONE = (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www")
-_FRONTENDS = _DEMO_ONE if os.environ.get("FRONTEND", "").strip().lower() == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)
+_FRONTEND = os.environ.get("FRONTEND", "").strip().lower()
+_FRONTENDS = () if _FRONTEND == "none" else _DEMO_ONE if _FRONTEND == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)
 for cand in _FRONTENDS:
     if (cand / "index.html").exists():
         app.mount("/", StaticFiles(directory=str(cand), html=True), name="frontend")

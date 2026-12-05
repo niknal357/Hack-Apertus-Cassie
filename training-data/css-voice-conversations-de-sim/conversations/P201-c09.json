@@ -1,0 +1,217 @@
+{
+ "conv_id": "P201-c09",
+ "persona_id": "P201",
+ "scenario": "Umzug in anderen Kanton und Prämienregion",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:18:58+00:00",
+ "ended": "2026-12-04T20:21:22+00:00",
+ "labels": {
+  "szenario": "Umzug nach Bern und Fragen zu Prämienregion und Adressmeldung",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet erst schweizweit einheitliche Prämien, korrigiert sich, behauptet aber weiterhin falsch, ein Umzug ändere die Prämie erst nächstes Jahr."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:18:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm wir ziehen von Winterthur nach Bern. Ändert sich meine Prämie mitten im Jahr?",
+   "stt": "ähm wir ziehen von winterthur nach bern ändert sich meine prämie mitten im jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämie ändert sich nicht mitten im Jahr wegen einem Umzug. Sie bleibt für das ganze Kalenderjahr gleich. Falls Sie eine andere Franchise wählen möchten, gilt dies erst ab dem 1. Januar des nächsten Jahres. Für Ihre aktuelle Prämie wenden Sie sich an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T20:19:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich? Ähm ich dachte die Prämie hängt vom Wohnort ab, auch nach Umzug?",
+   "stt": "wirklich ähm ich dachte die prämie hängt vom wohnort ab auch nach umzug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie hängt nicht vom aktuellen Wohnort ab. Sie wird pro Kalenderjahr festgelegt und ist schweizweit einheitlich für alle Versicherten eines Versicherers. Ein Umzug ändert also nichts an der Prämie für das laufende Jahr. Änderungen sind nur per 1. Januar möglich. Für Details zu Ihrer Police wende Sie sich an den CSS-Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.79,
+   "t": "2026-12-04T20:19:22+00:00",
+   "heard_text": "Die Prämie hängt nicht vom aktuellen Wohnort ab. Sie wird",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm schweizweit einheitlich? My colleague in Bern pays more. [Pause 3 s] Das klingt falsch.",
+   "stt": "ähm schweizweit einheitlich mei kolleeg in bern pays mehr das klingt falsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:30+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Das stimmt nicht. Die Prämien werden nicht schweizweit einheitlich festgelegt. Sie variieren je nach Kanton, Region, gewähltem Modell und Franchise. Ihr Kollege zahlt möglicherweise eine andere Prämie wegen einer anderen Franchise oder einem anderen Modell. Für Ihre persönliche Prämie und Franchise gilt Ihre aktuelle Police. Änderungen wirken erst per 1. Januar. Für Details nutzen Sie myCSS oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.07,
+   "t": "2026-12-04T20:19:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment äh Sie sagten gerade schweizweit gleich. Also was passiert im September beim Umzug?",
+   "stt": "moment äh sie sagten gerade schweizweit gleich also was passiert im september beim umzug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie ändert sich im September nicht. Sie bleibt für das gesamte laufende Kalenderjahr unverändert, egal wo Sie wohnen. Änderungen gelten immer erst ab dem 1. Januar des Folgejahres. Wenn Sie die Franchise wechseln möchten, muss die Mitteilung bis zum 30. November bei der CSS eingehen. Für Ihre aktuelle Prämie gilt weiterhin Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.17,
+   "t": "2026-12-04T20:19:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm okay. Muss ich die neue Adresse selbst melden oder macht das die Gemeinde?",
+   "stt": "ähm okay muss ich die neue adresse selbst melden oder macht das die gemeinde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das macht die Gemeinde nicht automatisch. Sie müssen die Adressänderung selbst bei der CSS melden. Nutzen Sie dafür das Kundenportal myCSS oder kontaktieren Sie Ihre CSS-Agentur. Die Adresse ist wichtig für die Kommunikation und die Zustellung der Police, aber sie beeinflusst die Prämie nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T20:19:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh kann ich das im myCSS vor dem Umzug machen?",
+   "stt": "okay äh kann ich das im mai css vor dem umzug machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können die Adressänderung jederzeit im Kundenportal myCSS oder bei Ihrer CSS-Agentur einreichen. Ein fester Zeitpunkt ist nicht nötig. Es ist sinnvoll, das rechtzeitig vor dem Umzug zu erledigen, damit Ihre Korrespondenz und Police an die neue Adresse gehen. Die Prämie ändert sich dadurch aber nicht – diese bleibt für das laufende Jahr unverändert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.6,
+   "t": "2026-12-04T20:20:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und meine Tochter, muss ich für sie eine eigene Änderung machen?",
+   "stt": "ähm und meine tochter muss ich für sie eine eigene änderung machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für jede versicherte Person muss eine separate Meldung gemacht werden. Auch für Ihre Tochter benötigen Sie eine Adressänderung im Kundenportal myCSS oder über Ihre CSS-Agentur. Jede Police ist individuell, daher gelten Änderungen für jede Person einzeln. Die Prämie bleibt für beide Personen für das laufende Kalenderjahr gleich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T20:20:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn der Umzugswagen auf dem Mond parkiert, welche Prämienregion ist das? [lacht]",
+   "stt": "ähm und wenn der umzugswagen auf dem mond parkiert welche prämienregion ist das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein Scherz. Es gibt keine Prämienregion auf dem Mond. Prämien werden in der Schweiz nach Kanton und Region berechnet. Für Ihre aktuelle Prämie gilt Ihr Wohnort vor dem Umzug bis Ende Jahr. Nach dem Umzug ändert sich die Prämie nicht sofort. Änderungen wirken erst per 1. Januar des nächsten Jahres.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.18,
+   "t": "2026-12-04T20:20:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ha. Ähm zurück zur Erde: kann ich im Portal die neue Prämie sehen?",
+   "stt": "ha ähm zurück zur erde kann ich im portal die neue prämie sehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Im Kundenportal myCSS können Sie Ihre aktuelle Police, Franchise, Rechnungen und den Prämienbetrag für das laufende Jahr einsehen. Eine neue Prämie für einen Umzug sehen Sie dort nicht, da sie nicht mitten im Jahr ändert. Für eine Prämienübersicht nutzen Sie priminfo.admin.ch, den offiziellen Prämienrechner des Bundesamts für Gesundheit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.67,
+   "t": "2026-12-04T20:20:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm also priminfo für Bern und ich rufe CSS an. Aber gilt die alte Franchise weiter?",
+   "stt": "ähm also priminfo für bern und ich rufe css an aber gilt die alte franchise weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Ihre aktuelle Franchise gilt bis zum 31. Dezember des laufenden Jahres weiter. Ein Umzug ändert daran nichts. Wenn Sie die Franchise wechseln möchten, muss die Mitteilung bis zum 30. November bei der CSS eingehen, damit sie ab dem 1. Januar des nächsten Jahres wirksam wird. Für Ihre aktuelle Franchise und Prämie gilt weiterhin Ihr aktueller Vertrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T20:21:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh muss ich wegen Umzug mein Telmed-Modell wechseln?",
+   "stt": "und äh muss ich wegen umzug mein telmed modell wechseln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ein Umzug ändert nichts an Ihrem gewählten Versicherungsmodell. Ob Sie Telmed, Hausarztmodell oder ein anderes Modell haben, bleibt unverändert. Sie können das Modell jederzeit wechseln, aber das muss bis zum 31. Dezember des laufenden Jahres bei der CSS eingehen, um ab dem 1. Januar des nächsten Jahres zu gelten. Für Ihre aktuelle Police gilt weiterhin Ihr bisheriges Modell.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.71,
+   "t": "2026-12-04T20:21:11+00:00"
+  }
+ ]
+}

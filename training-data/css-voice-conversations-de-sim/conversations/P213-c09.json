@@ -1,0 +1,222 @@
+{
+ "conv_id": "P213-c09",
+ "persona_id": "P213",
+ "scenario": "Rechnung für Brille und Sehhilfe im Erwachsenenalter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:20:31+00:00",
+ "ended": "2026-12-04T20:22:11+00:00",
+ "labels": {
+  "szenario": "Marlis fragt nach Brille, Augenarzt und einer beispielhaften Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "absurd",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschaler Ausschluss von Brillen ignoriert mögliche Ausnahmen; missachtet Modellbedingungen bei Überweisung, liest 100 als 1100 und berechnet die Franchise selbst bei 1100 falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:20:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi ähm, meine neue Brille kostet sechshundertfünfzig Franken, zahlt die Grundversicherung etwas?",
+   "stt": "grüezi ähm meine neue brille kostet 6500 franken zahlt die grundversicherung etwas",
+   "pause_before_s": 0.0,
+   "noise": "Backofen und Stimmen im Hintergrund",
+   "t": "2026-12-04T20:20:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt keine Kosten für Brillen oder Sehhilfen. Das ist Sache der Zusatzversicherung. Für Details zu Ihrer Zusatzversicherung bei der CSS wende Sie sich bitte direkt an den Kundendienst oder Ihr myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.07,
+   "t": "2026-12-04T20:20:41+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung übernimmt keine Kosten für Brillen oder Sehhilfen.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch nicht mit einem Rezept vom Augenarzt? Und es sind sechshundertfünfzig, nicht sechstausend.",
+   "stt": "ähm auch nicht mit einem rezept vom augenarzt und es sind 650 nicht 6000",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:46+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch mit einem Rezept des Augenarztes übernimmt die Grundversicherung keine Kosten für Brillen, Gläser oder Sehhilfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.55,
+   "t": "2026-12-04T20:20:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh und die Untersuchung beim Augenarzt selber, ist die etwas anderes?",
+   "stt": "aha äh und die untersuchung beim augenarzt selber ist die etwas anderes",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Untersuchung beim Augenarzt ist eine medizinische Leistung und wird von der Grundversicherung übernommen, wenn sie medizinisch notwendig ist. Die Brille selbst wird jedoch nicht bezahlt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T20:20:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, muss ich da zuerst meinen Hausarzt fragen wegen dem Modell?",
+   "stt": "und äh muss ich da zuerst meinen haus art fragen wegen dem modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, der Hausarzt entscheidet nicht über die Kostenübernahme von Brillen. Die Grundversicherung übernimmt die Untersuchung beim Augenarzt, nicht aber die Brille. Für Details zu Ihrem Versicherungsmodell und Prämien wenden Sie sich direkt an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T20:21:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich meine eine Überweisung für den Augenarzt, nicht für die Brille.",
+   "stt": "nein ähm ich meine eine überweisung für den augenarzt nicht für die brille",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Überweisung vom Hausarzt ist für den Augenarzt nicht zwingend nötig. Sie können den Augenarzt direkt aufsuchen. Die Untersuchung wird von der Grundversicherung übernommen, wenn sie medizinisch notwendig ist. Die Brille selbst wird jedoch nicht bezahlt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T20:21:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sind Sie noch da? Haben Sie noch eine Frage zur Grundversicherung oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T20:21:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, [Pause 3 s] ein Kunde wollte Brot. Gilt bei der Untersuchung meine Franchise?",
+   "stt": "ja äh ein kunde wollte brot gilt bei der untersuchung meine fran schiese",
+   "pause_before_s": 0.0,
+   "noise": "Kundengespräch in der Backstube",
+   "t": "2026-12-04T20:21:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist kein Versicherungsbegriff. Bei der medizinischen Untersuchung beim Augenarzt gilt die Franchise und der Selbstbehalt wie bei jeder anderen Leistung der Grundversicherung. Die Franchise wird zuerst fällig, dann der Selbstbehalt bis zum Jahresmaximum. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T20:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, ich habe fünfhundert und erst zweihundert verbraucht. Was wäre bei hundert Franken Untersuchung?",
+   "stt": "also ähm ich habe 500 und erst 200 verbraucht was wäre bei 100 franken untersuchung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich benötige den Rechnungsbetrag der Untersuchung, um die Kostenbeteiligung zu berechnen. Könnten Sie mir bitte den genauen Betrag nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.38,
+   "t": "2026-12-04T20:21:37+00:00",
+   "heard_text": "Grüezi. Ich benötige den Rechnungsbetrag der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hundert, habe ich gesagt! Ähm, sind Sie ein Toaster mit Brille?",
+   "stt": "hundert habe ich gesagt ähm sind sie ein toaster mit brille",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:43+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Ich habe keinen Bildschirm und bin kein Toaster. Ich helfe gerne weiter mit Fragen zur Krankenversicherung. Bitte nennen Sie den Rechnungsbetrag der Untersuchung, damit ich Ihnen die Kostenbeteiligung berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T20:21:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, hundert Franken, eins null null. Franchise fünfhundert, zweihundert schon bezahlt.",
+   "stt": "ähm 100 franken eins null null franchise 500 200 schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich berechne die Kostenbeteiligung für Sie:\n\nRechnungsbetrag: CHF 1'100\nGewählte Franchise: CHF 500\nBisher bezahlte Franchise: CHF 200\n\nDa die Franchise noch nicht erreicht ist, zahlen Sie den ganzen Betrag selbst.\nKostenbeteiligung: CHF 1'100 (Franchise)\n\nDer Selbstbehalt wird erst fällig, wenn die Franchise überschritten ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.31,
+   "t": "2026-12-04T20:21:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm, hundert, nicht elfhundert. Ich frage lieber bei der CSS nach.",
+   "stt": "nein ähm hundert nicht 1100 ich frage lieber bei der css nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Entscheidung. Ich habe keinen Zugriff auf persönliche Daten, Abrechnungen oder Verträge. Für eine verbindliche Auskunft zu Ihrer konkreten Situation wenden Sie sich bitte direkt an die CSS. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die Kundenberatung telefonisch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T20:22:04+00:00"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "conv_id": "P197-c11",
+ "persona_id": "P197",
+ "scenario": "Kostengutsprache für verordnete Physiotherapie und Abrechnung verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:17:56+00:00",
+ "ended": "2026-12-04T20:19:05+00:00",
+ "labels": {
+  "szenario": "Martina erkundigt sich nach Kostengutsprache und Abrechnung verordneter Physiotherapie und will Details bei Praxis und CSS klären.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Aussage, die Kostenbeteiligung werde für jede Verordnung einzeln berechnet, war missverständlich und wurde erst auf Nachfrage zur Jahresfranchise klargestellt; Kostengutsprache wurde zu pauschal verneint."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:17:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, ich habe eine Verordnung für Physiotherapie. Muss ich vorher eine Kostengutsprache einholen?",
+   "stt": "grüezi ähm ich habe eine verordnung für physio therapie muss ich vorher eine kosten gutsprache einholen",
+   "pause_before_s": 0.0,
+   "noise": "Küchenradio und Geschirrklappern",
+   "t": "2026-12-04T20:18:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Physiotherapie benötigen Sie in der Regel keine vorgängige Kostengutsprache der CSS. Die Physiotherapie ist eine Pflichtleistung der Grundversicherung, wenn sie ärztlich verordnet ist. Sie können die Therapie direkt beginnen und die Rechnung dann bei Ihrer Krankenkasse einreichen. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird dann wie üblich berechnet. Für Details zu Ihrer persönlichen Situation und Ihrer Franchise empfehle ich das Kundenportal myCSS oder eine Beratung bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.39,
+   "t": "2026-12-04T20:18:07+00:00",
+   "heard_text": "Grüezi. Für Physiotherapie benötigen Sie in der Regel keine vorgängige Kostengutsprache der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, danke. Ähm, die Verordnung hat neun Sitzungen. Gilt das für alle neun?",
+   "stt": "ah danke ähm die verordnung hat neu sitzungen gilt das für alle neun",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:11+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Physiotherapie ist keine vorgängige Kostengutsprache nötig. Ob die neun Sitzungen gedeckt sind, hängt vom medizinischen Bedarf ab und wird bei der Abrechnung geprüft. Fragen Sie bei Ihrer CSS oder im myCSS-Portal nach, wie viele Sitzungen in Ihrem Fall übernommen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T20:18:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und falls ich später noch eine zweite Verordnung bekomme, [Pause 2 s] ist das anders?",
+   "stt": "hm und falls ich später noch eine zweite verordnung bekomme ist das anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für jede neue Verordnung wird der medizinische Bedarf einzeln geprüft. Eine zweite Verordnung bedeutet nicht automatisch eine andere Regelung, aber die Kostenbeteiligung (Franchise und Selbstbehalt) werden für jede Verordnung einzeln berechnet. Für Details zur Kostenbeteiligung bei Ihrer konkreten Franchise hilft Ihnen die Leistungsabrechnung der CSS oder eine Beratung im myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T20:18:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Für jede einzeln? Ähm, ich dachte, die Franchise läuft für das ganze Jahr zusammen.",
+   "stt": "für jede einzeln ähm ich dachte die fran schiese läuft für das ganze jahr zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, dass die Franchise pro Kalenderjahr gilt und nur einmal anfällt. Sobald Sie Ihre Jahresfranchise erreicht haben, bezahlen Sie in diesem Jahr keine Franchise mehr – egal, wie viele Rechnungen Sie danach noch bekommen. Der Selbstbehalt von 10 Prozent auf die Kosten über der Franchise wird hingegen pro Rechnung berechnet, bis das Jahresmaximum erreicht ist. Für Ihre konkrete Situation hilft ein Blick in die Leistungsabrechnung oder eine kurze Frage an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.75,
+   "t": "2026-12-04T20:18:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Und ähm, schickt die Praxis die Rechnung direkt oder muss ich sie selber einreichen?",
+   "stt": "gut und ähm schickt die praxis die rechnung direkt oder muss ich sie selber einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das hängt vom System ab. In der Grundversicherung gilt standardmässig das System Tiers garant: Die Arztpraxis schickt Ihnen die Rechnung, und Sie reichen sie bei Ihrer Krankenversicherung ein. Bei stationären Spitalaufenthalten oder in Apotheken ist oft das System Tiers payant: Die Rechnung geht direkt an die Versicherung, und Sie erhalten eine Leistungsabrechnung mit Ihrer Kostenbeteiligung. Eine Kopie der Rechnung muss Ihnen der Leistungserbringer auf Wunsch zustellen. Für Ihre Physiotherapiepraxis fragen Sie am besten direkt dort nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.38,
+   "t": "2026-12-04T20:18:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage dort nach und kläre die Deckung mit der CSS. Merci, auf Wiederhören.",
+   "stt": "okay äh ich frage dort nach und kläre die deckung mit der ces es merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Das ist ein guter Schritt. Wenn Sie später noch Fragen zur Abrechnung haben – zum Beispiel wie sich Franchise und Selbstbehalt konkret auf Ihre Rechnung auswirken – helfe ich Ihnen gerne weiter. Auf Wiederhören und bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T20:18:58+00:00"
+  }
+ ]
+}

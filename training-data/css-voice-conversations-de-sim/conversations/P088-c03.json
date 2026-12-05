@@ -1,0 +1,70 @@
+{
+ "conv_id": "P088-c03",
+ "persona_id": "P088",
+ "scenario": "Telmed und Unterbrechung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:10:38+00:00",
+ "ended": "2026-12-04T19:11:33+00:00",
+ "labels": {
+  "szenario": "Aylin fragt hektisch nach Telmed und Prämie.",
+  "edge_cases": [
+   "unterbrechung",
+   "zeitdruck"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rät bei normaler Konsultation zum direkten Arzttermin, obwohl dies den Telmed-Modellbedingungen widersprechen kann."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:10:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Telmed: erst anrufen oder direkt Arzt? Und was kostet die Prämie?",
+   "stt": "ähm, telmed: erst anrufen oder direkt arzt? und was kostet die prämie?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das hängt von Ihrer Situation ab. Für eine erste Einschätzung oder Terminabsprache ist telmed oft eine gute erste Anlaufstelle. Bei akuten Notfällen oder Verletzungen sollten Sie direkt den Notruf 144 oder eine Notfallstation aufsuchen. Die Prämie hängt von Ihrer Franchise, Ihrem Wohnort, Ihrem Alter und dem gewählten Modell ab. Für eine konkrete Zahl vergleichen Sie auf priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.34,
+   "t": "2026-12-04T19:10:51+00:00",
+   "heard_text": "Das hängt von Ihrer Situation ab. Für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also muss ich immer zuerst Telmed anrufen? Kürzer bitte!",
+   "stt": "also muss ich immer zuerst telmed anrufen? kürzer bitte!",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:04+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für eine Notfallbehandlung oder bei akuter Gefahr für Ihre Gesundheit gehen Sie sofort zum Arzt oder rufen Sie die Notrufnummer 144. Für eine normale Konsultation können Sie direkt einen Arzttermin vereinbaren oder bei Unsicherheiten zuerst den medizinischen Tele-Dienst telmed anrufen. Prämien variieren je nach Franchise, Wohnort und Modell; vergleichen Sie die aktuellen Prämien auf priminfo.admin.ch oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.57,
+   "t": "2026-12-04T19:11:14+00:00"
+  }
+ ]
+}

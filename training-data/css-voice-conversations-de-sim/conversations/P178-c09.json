@@ -1,0 +1,134 @@
+{
+ "conv_id": "P178-c09",
+ "persona_id": "P178",
+ "scenario": "Verlorene Versicherungskarte am Skatepark",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:05:43+00:00",
+ "ended": "2026-12-04T20:08:35+00:00",
+ "labels": {
+  "szenario": "Noah verliert die Versicherungskarte und fragt nach Ersatz.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Missversteht den Verlust zunächst; behauptet unbelegt, ohne Nummer sei kein Ersatz möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:05:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Bro, ich habe meine Versicherungskarte beim Skatepark verloren. Kann ich trotzdem zum Arzt?",
+   "stt": "äh bro meine versicherung beim skaten verloren kann trotzdem arzt",
+   "pause_before_s": 0.0,
+   "noise": "Freunde reden laut und lachen",
+   "t": "2026-12-04T20:05:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ich kann keine persönlichen Daten oder Versicherungsverträge einsehen. Ob Ihre Versicherung gültig ist, prüft die CSS anhand Ihrer Versichertennummer und Police.\n\nBitte wenden Sie sich für eine Klärung unverzüglich an den Kundendienst der CSS oder nutzen Sie myCSS. Falls Sie medizinische Hilfe brauchen, gehen Sie zum Arzt oder in die Notfallstation – die Grundversicherung leistet dort, sobald die Versicherung gültig ist. Bei Notfällen rufen Sie bitte sofort 144.\n\nHaben Sie noch Fragen zur Kostenbeteiligung oder zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.32,
+   "t": "2026-12-04T20:06:07+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie von der CSS. Ich kann keine persönlichen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, die Karte ist weg, nicht die Versicherung! Wie bestelle ich Ersatz?",
+   "stt": "nein die karte weg sicherung wie bestelle ersatz",
+   "pause_before_s": 0.0,
+   "noise": "Lachen und Stimmen überdecken das Mikrofon",
+   "t": "2026-12-04T20:06:16+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Für einen Ersatz Ihrer Versicherungskarte wenden Sie sich bitte direkt an den Kundendienst der CSS. Sie erreichen uns telefonisch unter der Nummer 058 860 30 30 oder über das Kundenportal myCSS. Dort können Sie die Karte neu bestellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 25.59,
+   "t": "2026-12-04T20:06:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, und äh, muss ich die Karte sperren lassen wenn die jemand findet?",
+   "stt": "okay äh muss ich die karte sperren lassen wenn die jemand findet",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist sinnvoll. Wenn Sie befürchten, dass jemand Ihre Karte gefunden hat, sollten Sie diese umgehend sperren lassen. Rufen Sie dafür die CSS unter der Nummer 058 860 30 30 an oder nutzen Sie das Kundenportal myCSS. Dort können Sie die Karte selbst sperren lassen. Sobald die neue Karte da ist, wird die alte automatisch ungültig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.01,
+   "t": "2026-12-04T20:07:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, brauche ich die Versichertennummer um eine neue Karte zu bestellen?",
+   "stt": "ähm brauche ich die versichertennummer um eine neue karte zu bestellen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Bestellung einer Ersatzkarte benötigen wir Ihre Versichertennummer. Diese finden Sie auf Ihrer aktuellen Karte oder auf Ihrer letzten Prämienrechnung. Ohne diese Nummer kann ich keine Ersatzkarte für Sie in Auftrag geben. Rufen Sie die CSS unter 058 860 30 30 an oder loggen Sie sich in myCSS ein – dort können Sie die Karte direkt neu anfordern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.36,
+   "t": "2026-12-04T20:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die Karte ist doch weg. Geht das auch mit meinem Ausweis?",
+   "stt": "die karte ist doch weg geht das auch mit meinem ausweis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Mit Ihrem Ausweis allein reicht es leider nicht. Für die Bestellung einer Ersatzkarte benötigen wir Ihre Versichertennummer. Diese ist auf Ihrer aktuellen Karte oder auf der letzten Prämienrechnung vermerkt. Ohne diese Nummer kann keine neue Karte ausgestellt werden. Rufen Sie die CSS unter 058 860 30 30 an oder nutzen Sie myCSS, um die Karte neu anzufordern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.6,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich rufe an und frage. Merci, tschüss.",
+   "stt": "okay ich rufe an und frage merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Rufen Sie die CSS unter 058 860 30 30 an. Ich wünsche Ihnen alles Gute und einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.88,
+   "t": "2026-12-04T20:08:18+00:00"
+  }
+ ]
+}

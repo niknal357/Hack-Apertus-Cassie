@@ -1,0 +1,136 @@
+{
+ "conv_id": "P323-c09",
+ "persona_id": "P323",
+ "scenario": "Ruth wechselt ins Französische und fragt nach einer Prämienverbilligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:40:02+00:00",
+ "ended": "2026-12-04T21:40:51+00:00",
+ "labels": {
+  "szenario": "Ruth fragt teilweise auf Französisch nach Prämienverbilligung in Thun.",
+  "edge_cases": [
+   "sprachwechsel",
+   "inline_pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet unbegründet, in allen Schweizer Gemeinden sei ausschliesslich die Gemeinde zuständig, und weist den Hinweis auf die kantonale Ausgleichskasse kategorisch zurück."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:40:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bonjour, ähm, ich habe wenig Rente. Gibt es Hilfe für meine Prämie?",
+   "stt": "bon schur ähm ich habe wenig rente gibt es hilfe für meine premiere",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T21:40:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, Sprachassistentin der CSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Ihre Rente. Ob Sie Prämienverbilligung erhalten, hängt von Ihrem Einkommen, Ihrer Wohnsitzgemeinde und Ihrer Familie ab. Prüfen Sie das auf priminfo.admin.ch oder fragen Sie direkt bei Ihrer Wohngemeinde nach. Für eine Beratung zu Ihrer konkreten Situation wenden Sie sich an den Kundendienst der CSS oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T21:40:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich das jedes Jahr neu beantragen? Je ne sais pas.",
+   "stt": "ähm muss ich das jedes jahr neu beantragen je ne sä pa",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz muss die Prämienverbilligung in der Regel jedes Jahr neu beantragt werden, da die Berechnung auf dem aktuellen Einkommen basiert. Die Fristen und das genaue Vorgehen legt Ihre Wohngemeinde fest. Prüfen Sie die aktuellen Termine und Formulare auf der Website Ihrer Gemeinde oder kontaktieren Sie diese direkt. Für Fragen zu Ihrer CSS-Prämie stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T21:40:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. [Pause 3 s] Ähm, ich wohne in Thun. Ist die Gemeinde zuständig oder der Kanton?",
+   "stt": "aha ähm ich wohne in tun ist die gemeinde zuständig oder der kanton",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung ist immer Ihre Wohngemeinde zuständig, nicht der Kanton. Jede Gemeinde in der Schweiz verwaltet die Auszahlung selbst. Prüfen Sie die Website Ihrer Gemeinde oder wenden Sie sich direkt an deren Sozialamt. Ich habe keinen Zugriff auf Ihre persönlichen Daten, um zu prüfen, ob Sie bereits einen Antrag gestellt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T21:40:23+00:00",
+   "heard_text": "Grüezi. Für die Prämienverbilligung ist immer Ihre Wohngemeinde zuständig, nicht der Kanton.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Immer die Gemeinde? Ähm, meine Nachbarin sagte die Ausgleichskasse Bern.",
+   "stt": "immer die gemeinde ähm meine nachbarin sagte die ausgleichs kasse bern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:28+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist nicht korrekt. Für die Prämienverbilligung ist ausschliesslich Ihre Wohngemeinde zuständig, unabhängig davon, was eine Nachbarsin gesagt hat. Die Ausgleichskasse des Kantons Bern ist für die AHV/IV zuständig, nicht für die Krankenkassen-Prämienverbilligung. Bitte wenden Sie sich direkt an die Einwohnergemeinde Ihres Wohnorts.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T21:40:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich frage dort nach. Ähm, wird das Geld mir geschickt oder direkt an die Kasse?",
+   "stt": "hm ich frage dort nach ähm wird das geld mir geschickt oder direkt an die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das Geld wird in der Regel nicht direkt an Sie überwiesen, sondern als Gutschrift auf Ihrer Krankenkassen-Prämienrechnung angerechnet. Dadurch reduziert sich Ihre monatliche Prämienzahlung. Die genaue Auszahlungsform hängt von Ihrer Gemeinde ab; bitte fragen Sie dort konkret nach, wie es in Ihrem Fall gehandhabt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T21:40:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, äh, dann nehme ich meine Unterlagen und frage nach. Au revoir.",
+   "stt": "merci äh dann nehme ich meine unterlagen und frage nach au revoir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Vielen Dank, das ist eine gute Idee. Gehen Sie bitte mit Ihren Unterlagen zur Einwohnergemeinde Ihres Wohnorts. Wenn Sie später Fragen zu Ihrer CSS-Prämie, Franchise oder Selbstbehalt haben, sind wir für Sie da. Auf Wiederhören und viel Erfolg beim Antrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.57,
+   "t": "2026-12-04T21:40:43+00:00"
+  }
+ ]
+}

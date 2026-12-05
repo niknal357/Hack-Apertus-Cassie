@@ -1,0 +1,103 @@
+{
+ "conv_id": "P115-c01",
+ "persona_id": "P115",
+ "scenario": "Familienprämien im Patchworkhaushalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:43:42+00:00",
+ "ended": "2026-12-04T19:44:42+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach Prämien und Zahlung für ihren Stiefsohn.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "kind_im_hintergrund"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Aussage Eltern zahlten nur ihre eigene Prämie verwirrt hinsichtlich der Zahlung für Kinder; die Antwort zur Zahlungspflicht ist unbestimmt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:43:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlen wir als Familie eine einzige Prämie, auch für den Sohn meiner Frau?",
+   "stt": "ähm zahlen wir als familie eine einzige premiere auch für den sohn meiner frau",
+   "pause_before_s": 0.0,
+   "noise": "Kinder spielen in der Küche",
+   "t": "2026-12-04T19:43:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, jede versicherte Person hat ihre eigene Prämie. Ihr Sohn Ihrer Frau hat eine eigene Versicherungspolice und eine eigene Prämienrechnung. Als Mutter oder Vater zahlen Sie nur Ihre eigene Prämie. Für Kinder bis 18 Jahre gelten zudem tiefere Franchisen. Möchten Sie wissen, wie die Franchisestufen für Kinder bei der CSS aussehen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T19:43:52+00:00",
+   "heard_text": "Grüezi. Nein, jede versicherte Person hat ihre eigene Prämie. Ihr Sohn Ihrer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, also zahlt niemand die Rechnung vom Kind? Ähm, das ist acht.",
+   "stt": "moment also zahlt niemand die rechnung vom kind ähm das ist acht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:58+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, jede versicherte Person zahlt ihre eigene Prämie. Ihr achtjähriger Sohn hat eine eigene Versicherung und eine eigene Prämie, die auf seinen Namen läuft. Er ist nicht in Ihrer Police eingeschlossen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.33,
+   "t": "2026-12-04T19:44:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wer muss denn praktisch überweisen, seine Mutter oder der Vater?",
+   "stt": "ähm wer muss denn praktisch überweisen seine mutter oder der vater",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämien werden auf den Namen der versicherten Person in Rechnung gestellt. Für einen achtjährigen Sohn wird die Rechnung in der Regel an die Eltern oder den Inhaber der elterlichen Sorge gesendet. Wer die Zahlung tätigt, hängt von Ihrer Vereinbarung ab – oft übernehmen beide Elternteile oder einer von ihnen. Die Versicherung erwartet die Zahlung von der Person, die im Vertrag als Zahlungspflichtige genannt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.29,
+   "t": "2026-12-04T19:44:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, dann schaue ich nach, wer auf der Rechnung steht. Merci.",
+   "stt": "okay ähm dann schaue ich nach wer auf der rechnung steht merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Schauen Sie bitte auf der Leistungsabrechnung oder der Prämienrechnung nach, wer dort als Versicherter oder Zahlungspflichtiger aufgeführt ist. Das ist der entscheidende Hinweis. Falls Sie unsicher sind, hilft Ihnen das Kundenportal myCSS oder eine CSS-Agentur in Ihrer Nähe weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T19:44:32+00:00"
+  }
+ ]
+}

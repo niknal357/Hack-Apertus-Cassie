@@ -1,0 +1,180 @@
+{
+ "conv_id": "P222-c07",
+ "persona_id": "P222",
+ "scenario": "Leistungsabrechnung prüfen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:25:18+00:00",
+ "ended": "2026-12-04T20:29:01+00:00",
+ "labels": {
+  "szenario": "Marta versucht ihre Leistungsabrechnung und die aufgeteilte Kostenbeteiligung zu verstehen.",
+  "edge_cases": [
+   "stille",
+   "stt_wortfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt den auf der Rechnung angerechneten Franchisebetrag mit der gewählten Jahresfranchise und gibt eine falsche Prüfrechnung; sinnvoller Verweis an CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:25:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf meiner Leistungsabrechnung stehen zwei Beträge. Was ist der Unterschied zur Arztrechnung?",
+   "stt": "ähm auf meiner leistungsabrechnung stehen zwei beträge was ist der unterschied zur arztrechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf der Leistungsabrechnung deiner Versicherung siehst du meist zwei Beträge: den Gesamtbetrag der Leistung und den Betrag, der zu deinen Lasten geht. Der Gesamtbetrag ist das, was der Arzt oder das Spital in Rechnung stellt. Dein Anteil sind Franchise und Selbstbehalt (je 10 Prozent auf den Teil nach der Franchise), plus allfällige Spitalbeiträge. Der Rest übernimmt deine Grundversicherung. Wenn du die Abrechnung nicht verstehst, schau im Kundenportal myCSS nach oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.55,
+   "t": "2026-12-04T20:25:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, was bedeutet Franchise auf diesem Papier? Ich habe fünfhundert gewählt.",
+   "stt": "also ähm was bedeutet frankreich auf diesem papier ich habe fünf hundert gewählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist der Betrag, den du pro Jahr selbst an deine Gesundheitskosten bezahlst, bevor die Versicherung einspringt. Hast du CHF 500 gewählt, zahlst du die ersten CHF 500 deiner Arzt-, Apotheken- oder Spitalkosten in diesem Kalenderjahr selbst. Erst wenn deine Kosten die Franchise übersteigen, beteiligt sich die CSS an den Kosten – abzüglich 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Deine Prämie ist bei einer höheren Franchise tiefer, dein Eigenanteil bei einer Behandlung aber höher. Die genauen Werte findest du auch in deiner Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.53,
+   "t": "2026-12-04T20:26:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie eine Frage zur Franchise, zur Kostenbeteiligung oder zu Ihrer Leistungsabrechnung? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich suche die Rechnung. Was bedeutet dann der Betrag zu meinen Lasten?",
+   "stt": "ja äh ich suche die rechnung was bedeutet dann der betrag zu meinen lasten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Betrag zu Ihren Lasten auf der Leistungsabrechnung ist das, was Sie selbst bezahlen müssen. Dazu gehören zuerst die Franchise (der Betrag, den Sie pro Jahr selbst tragen, bis er erreicht ist) und danach der Selbstbehalt von 10 Prozent auf den Restbetrag der Rechnung. Zusätzlich kommen allfällige Spitalbeiträge (CHF 15 pro Tag) dazu. Alles zusammen ergibt den Betrag, den Sie direkt bezahlen oder der von Ihrem Konto abgebucht wird. Die CSS übernimmt den Rest der gedeckten Kosten. Wenn etwas unklar ist, helfen wir Ihnen gerne im Kundenportal myCSS oder telefonisch weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.54,
+   "t": "2026-12-04T20:26:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf der Arztrechnung steht 800, auf der Abrechnung mein Anteil 200. Wieso?",
+   "stt": "ähm auf der arztrechnung steht 800 auf der abrechnung mein anteil 200 wieso",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das liegt an der Reihenfolge der Kostenbeteiligung: Zuerst zahlen Sie die Franchise selbst. Wenn Sie beispielsweise CHF 500 Franchise gewählt haben und die Rechnung CHF 800 beträgt, übernehmen Sie die ersten CHF 500 als Franchise. Von den verbleibenden CHF 300 zahlen Sie 10 Prozent Selbstbehalt, also CHF 30. Zusammen sind das CHF 530. Wenn auf Ihrer Abrechnung jedoch nur CHF 200 zu Ihren Lasten stehen, könnte das bedeuten, dass Ihre Franchise bereits im laufenden Jahr bereits teilweise oder vollständig erreicht war und nur noch der Selbstbehalt anfällt – oder es handelt sich um eine andere Leistung (z. B. Mutterschaft, bei der keine Franchise anfällt). Prüfen Sie auf Ihrer Abrechnung, ob der Betrag explizit als Franchise oder als Selbstbehalt ausgewiesen ist. Falls Sie unsicher sind, nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS-Beratung an – dort können wir anhand Ihrer Versichertennummer die Abrechnung genau erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.09,
+   "t": "2026-12-04T20:27:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, ich sehe hier Franchise 180 und Selbstbehalt 20. Wie kann ich das kontrollieren?",
+   "stt": "also ähm ich sehe hier frankreich 180 und selbst behalten 20 wie kann ich das kontrollieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die beiden Beträge auf Ihrer Abrechnung zeigen Ihre Kostenbeteiligung: Die CHF 180 sind Ihre Franchise (der Betrag, den Sie pro Jahr selbst tragen), und die CHF 20 sind der Selbstbehalt von 10 % auf den Teil der Rechnung, der über die Franchise hinausgeht.\n\nUm das zu kontrollieren, gehen Sie so vor:\n\n1. **Rechnungsbetrag prüfen**  \n   Schauen Sie auf die Originalrechnung des Leistungserbringers (Arztpraxis, Spital etc.). Dort steht der gesamte Betrag, den die Leistung kostet.\n\n2. **Franchise abziehen**  \n   Ziehen Sie Ihre gewählte Franchise (hier CHF 180) vom Rechnungsbetrag ab. Was übrig bleibt, ist der Betrag, auf den der Selbstbehalt von 10 % anfällt.\n\n3. **Selbstbehalt berechnen**  \n   Multiplizieren Sie den Rest mit 10 % (also 0,10). Das Ergebnis sollte dem auf der Abrechnung ausgewiesenen Selbstbehalt entsprechen (hier CHF 20).\n\n   Beispiel (nur zur Veranschaulichung):  \n   Rechnung = CHF 400  \n   Franchise = CHF 180 → Rest =",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.73,
+   "t": "2026-12-04T20:27:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, meine gewählte Franchise ist 500, nicht 180. Das ist nur der Rest, oder?",
+   "stt": "aber äh meine gewählte franchise ist 500 nicht 180 das ist nur der rest oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre gewählte Franchise CHF 500 beträgt, dann ist der Betrag von CHF 180 auf Ihrer Abrechnung wahrscheinlich **nicht** die Franchise, sondern bereits ein Teil davon, der bereits abgezogen wurde – oder es handelt sich um etwas anderes (z. B. einen bereits geleisteten Teilbetrag aus einer früheren Rechnung, oder ein Spitalbeitrag).\n\n**So prüfen Sie es Schritt für Schritt:**\n\n1. **Finden Sie Ihre aktuelle Franchise**  \n   - Im Kundenportal myCSS oder in Ihrer Versicherungspolice steht, welche Franchise Sie gewählt haben (hier CHF 500).\n\n2. **Schauen Sie auf die Leistungsabrechnung**  \n   - Der Betrag, der als **Franchise** ausgewiesen ist, sollte maximal CHF 500 betragen – er wird pro Kalenderjahr nur einmal angerechnet, solange er nicht überschritten ist.\n\n3. **Berechnen Sie selbst (vereinfacht)**  \n   - Nehmen wir an, die aktuelle Rechnung beträgt CHF X.  \n   - Wenn Sie bereits CHF Y an Franchise im laufenden Jahr bezahlt haben, wird zuerst Y abgezogen.  \n   - Der Rest wird mit 10 % Selbstbehalt belastet.\n\n   Beispiel (nur",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.28,
+   "t": "2026-12-04T20:28:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, soll ich bei CSS fragen, wie viel von den 500 schon angerechnet ist?",
+   "stt": "also ähm soll ich bei css fragen wie viel von den 500 schon angerechnet ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau das ist der einfachste Weg. Die CSS kann Ihnen exakt sagen, wie viel von Ihrer gewählten Franchise von CHF 500 bereits im aktuellen Kalenderjahr angerechnet wurde. Da ich keinen Zugriff auf Ihre persönlichen Versicherungsdaten habe, kann ich das nicht selbst prüfen.\n\n**Wie Sie das schnell herausfinden:**\n\n1. **Kundenportal myCSS**  \n   - Loggen Sie sich ein → „Meine Versicherung“ → „Franchise & Kostenbeteiligung“. Dort sehen Sie den aktuellen Stand Ihrer Franchise.\n\n2. **CSS-Beratung**  \n   - Telefon: 058 800 80 80 (Mo–Fr, 08:00–18:00 Uhr)  \n   - Oder eine CSS-Agentur in Ihrer Nähe (Adresse auf css.ch).\n\n3. **Mit Ihrer Versichertennummer**  \n   - Wenn Sie anrufen, halten Sie Ihre Versichertennummer bereit. Dann kann man Ihnen sofort sagen, wie viel von den CHF 500 bereits verbraucht ist.\n\nSo sehen Sie genau, ob die CHF 180 auf Ihrer Abrechnung bereits als Franchise verbucht wurden oder etwas anderes darstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.94,
+   "t": "2026-12-04T20:28:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich frage dort nach. Danke, auf Wiederhören.",
+   "stt": "okay ähm ich frage dort nach danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie bei der CSS nachfragen, erhalten Sie die exakte Auskunft zu Ihrer Franchise‑Entwicklung. Sobald Sie Klarheit haben, helfe ich Ihnen gerne weiter, falls noch Fragen zur Abrechnung, zum Selbstbehalt oder zu den nächsten Schritten bleiben.\n\nAuf Wiederhören und alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T20:28:53+00:00"
+  }
+ ]
+}

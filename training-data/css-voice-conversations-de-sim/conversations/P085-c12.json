@@ -1,0 +1,189 @@
+{
+ "conv_id": "P085-c12",
+ "persona_id": "P085",
+ "scenario": "Nadia erläutert ihrer Nachbarin eine Leistungsabrechnung und fragt, was bezahlt werden muss",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:33:10+00:00",
+ "ended": "2026-12-04T19:35:25+00:00",
+ "labels": {
+  "szenario": "Nadia fragt für die Nachbarin nach einer Leistungsabrechnung und dem Zahlungsweg.",
+  "edge_cases": [
+   "stt_fehler",
+   "zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet widersprüchlich, Franchise sei noch nicht erreicht obwohl Selbstbehalt anfällt; ignoriert zunächst Korrektur des Betrags; behauptet unbelegt, ein Coupon müsse eingesendet werden und nennt unbestätigte Nummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:33:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Nachbarin hat eine Leistungsabrechnung, da steht Selbstbehalt. Was ist das?",
+   "stt": "hm meine nachbarin hat eine leistungs abrechnung da steht selbst behalten was ist das",
+   "pause_before_s": 2.0,
+   "noise": "Radio und Knistern am alten Telefon",
+   "t": "2026-12-04T19:33:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt ist der Teil einer Arztrechnung, den Sie selbst bezahlen müssen, nachdem die Franchise erreicht ist. Sie zahlen immer 10 Prozent der Kosten, die über Ihrer Franchise liegen. Pro Jahr ist dieser Betrag auf maximal CHF 700 bei Erwachsenen oder CHF 350 bei Kindern begrenzt.\n\nBeispiel: Bei einer Rechnung von CHF 1'500 und einer Franchise von CHF 300 zahlen Sie CHF 300 Franchise plus 10 Prozent von CHF 1'200, also CHF 120 Selbstbehalt. Die Versicherung übernimmt den Rest.\n\nHaben Sie eine konkrete Rechnung vorliegen? Dann kann ich Ihnen anhand des Betrags und Ihrer Franchise zeigen, wie sich die Kostenbeteiligung genau aufteilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.14,
+   "t": "2026-12-04T19:33:30+00:00",
+   "heard_text": "Selbstbehalt ist der Teil einer Arztrechnung, den Sie selbst bezahlen müssen, nachdem",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, da steht achtzig Franken Selbstbehalt, und Franchise null. [Pause 3 s] Heisst das, sie ist durch?",
+   "stt": "hm da steht achtzehn franken selbst behalten und frankreich null heisst das sie ist durch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:37+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Selbstbehalt ist ein Prozentsatz auf den Kosten, die über der Franchise liegen. Wenn auf der Rechnung «Selbstbehalt CHF 18» steht und die Franchise bereits erreicht ist, dann haben Sie diese 18 Franken selbst zu tragen. «Franchise CHF 0» bedeutet, dass die Franchise im laufenden Jahr noch nicht erreicht ist, aber der Selbstbehalt wird trotzdem fällig, sobald die Franchise überschritten wurde.\n\nFür eine genaue Aufteilung benötige ich den Rechnungsbetrag und die gewählte Franchise. Möchten Sie diese Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.25,
+   "t": "2026-12-04T19:33:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, achtzig, nicht achtzehn. Hm, ich weiss ihre gewählte Franchise gerade nicht.",
+   "stt": "nein achtzig nicht acht zehn hm ich weiss ihre gewählte frankreich gerade nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Rechnung «Selbstbehalt CHF 18» steht, dann haben Sie diesen Betrag selbst zu bezahlen. Ob Ihre Franchise bereits erreicht ist, hängt von Ihrer gewählten Franchise ab (z. B. CHF 300, 500, 1000, 1500, 2000 oder 2500).\n\nOhne den Rechnungsbetrag und Ihre gewählte Franchise kann ich nicht berechnen, wie viel Sie tatsächlich selbst tragen müssen. Haben Sie diese beiden Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.13,
+   "t": "2026-12-04T19:33:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Möchten Sie die Zahlen noch nennen oder haben Sie eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T19:34:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, ich suche. Es sind ACHTZIG Franken, nicht achtzehn. Ich möchte nicht rechnen.",
+   "stt": "ja hm ich suche es sind achtzig franken nicht achtzehn ich möchte nicht rechnen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn es CHF 80 Selbstbehalt sind, dann zahlen Sie diesen Betrag selbst. Ob Ihre Franchise bereits erreicht ist, hängt von Ihrer gewählten Franchise ab.\n\nOhne den Rechnungsbetrag und Ihre gewählte Franchise kann ich Ihnen nicht sagen, wie hoch Ihr Anteil genau ist. Die Franchise wird zuerst abgezogen, erst der Rest wird mit 10 Prozent Selbstbehalt belastet.\n\nMöchten Sie die beiden Zahlen trotzdem nennen, damit ich Ihnen die Reihenfolge erkläre?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.01,
+   "t": "2026-12-04T19:34:17+00:00",
+   "heard_text": "Wenn es CHF 80 Selbstbehalt sind, dann zahlen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, hm. Ist so eine Leistungsabrechnung gleich wie ein Einzahlungsschein?",
+   "stt": "nein danke hm ist so eine leistungs ablenkung gleich wie ein ein zahlung schein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:21+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Eine Leistungsabrechnung ist kein Zahlungschein.\n\nDie Leistungsabrechnung zeigt, welche medizinische Leistung Sie erhalten haben, wie hoch die Kosten sind und wie viel Ihre Versicherung übernimmt. Sie enthält Angaben zu Franchise, Selbstbehalt und Spitalbeitrag.\n\nDer Zahlungschein hingegen ist die Rechnung, die Sie begleichen müssen. Er enthält den Betrag, den Sie selbst tragen müssen (nach Abzug von Franchise und Selbstbehalt), und die Bankinformationen für die Überweisung.\n\nHaben Sie noch Fragen zur Abrechnung oder zur Zahlung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.65,
+   "t": "2026-12-04T19:34:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also wir schauen, ob noch ein QR-Zettel dabei ist. Und wenn nicht?",
+   "stt": "hm also wir schauen ob noch ein ku er zettel dabei ist und wenn nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Oft liegt dem Zahlungschein ein Coupon bei, den Sie einsenden müssen, damit die Versicherung Ihre Kostenbeteiligung prüfen und Ihnen den Rest erstatten kann.\n\nFalls kein Coupon dabei ist, finden Sie auf der Leistungsabrechnung oder dem Zahlungschein meist eine Referenznummer oder eine Anleitung, wie Sie die Kostenbeteiligung einreichen. Alternativ können Sie die Rechnung und den Zahlungsbeleg auch digital über das Kundenportal myCSS hochladen.\n\nHaben Sie die Referenznummer gefunden oder benötigen Sie Hilfe, um das Portal zu nutzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.0,
+   "t": "2026-12-04T19:34:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ein Coupon? Hm, das verstehe ich nicht. Wir fragen lieber bei der CSS nach. Danke.",
+   "stt": "ein kupon hm das verstehe ich nicht wir fragen lieber bei der ces es nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:35:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Entscheidung. Die CSS kann Ihnen genau sagen, was zu tun ist und ob ein Coupon nötig ist.\n\nSie erreichen die CSS unter der Telefonnummer 058 860 99 99 (Mo–Fr, 08.00–18.00 Uhr) oder über das Kundenportal myCSS. Dort können Sie Ihre Leistungsabrechnung hochladen und Ihre Frage stellen.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Ich helfe gerne weiter bei allgemeinen Fragen zur Kostenbeteiligung, aber für Ihre konkrete Rechnung ist der direkte Kontakt zur CSS der sicherste Weg.\n\nMöchten Sie noch etwas Allgemeines zur Reihenfolge von Franchise und Selbstbehalt wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.71,
+   "t": "2026-12-04T19:35:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, auf Wiederhören.",
+   "stt": "nein hm auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:35:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie noch Fragen haben – egal ob zu Franchise, Selbstbehalt, Prämien oder dem Kundenportal myCSS – melden Sie sich jederzeit. Ich bin für Sie da.\n\nEine gute Zeit Ihnen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.02,
+   "t": "2026-12-04T19:35:20+00:00"
+  }
+ ]
+}

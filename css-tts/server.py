@@ -1,7 +1,7 @@
 """HTTP service for the Swiss German read-aloud voice. Run: python server.py  (http://127.0.0.1:8020)"""
 import itertools, os, re
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 from urllib.parse import quote
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -11,6 +11,7 @@ from pydantic import BaseModel
 
 import dialect_text
 import engine as eng
+import english_text
 
 HERE = Path(__file__).parent
 MAX_TEXT = 1000                  # characters a client may send
@@ -65,7 +66,8 @@ class SpeakRequest(BaseModel):
     values: dict[str, int] = {}
     voice: Optional[str] = None
     raw: bool = False
-    dialect: bool = True  # false: the text is Standard German, so numbers and dates are spoken in Standard German
+    lang: Literal['de', 'en'] = 'de'  # language of "text"; fixed sentences are always German
+    dialect: bool = True  # only for German. false: the text is Standard German, so numbers and dates are spoken in Standard German
     seed: Optional[int] = None
     stream: bool = True  # false: whole file with exact sizes in the header (simplest for clients that buffer anyway)
 
@@ -74,6 +76,7 @@ class SpeakRequest(BaseModel):
 def speak(req: SpeakRequest):
     if (req.text is None) == (req.sentence is None):
         raise HTTPException(400, 'Send either "text" or "sentence" (with "values"), not both.')
+    if req.sentence is not None and req.lang != 'de': raise HTTPException(400, 'The fixed sentences exist in German only. Send "text".')
     display = None
     if req.sentence is not None:
         if req.sentence not in dialect_text.SENTENCES: raise HTTPException(404, f'Unknown sentence "{req.sentence}". See GET /sentences.')
@@ -85,14 +88,14 @@ def speak(req: SpeakRequest):
     else:
         if not req.text.strip(): raise HTTPException(400, 'The text is empty.')
         if len(req.text) > MAX_TEXT: raise HTTPException(413, f'The text has {len(req.text)} characters; at most {MAX_TEXT} are allowed. Split it.')
-        spoken = req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect)
+        spoken = req.text.strip() if req.raw else english_text.prepare(req.text) if req.lang == 'en' else dialect_text.prepare(req.text, req.dialect)
     voice = req.voice or default_voice()
     if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
     if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')
     # fixed sentences: same take every time, so it can be checked and cached; a sentence may name its checked take
     seed = req.seed if req.seed is not None or req.sentence is None else dialect_text.SENTENCES[req.sentence].get('seed', 0)
     try:
-        chunks, n = engine.speak(spoken, voice, seed)
+        chunks, n = engine.speak(spoken, voice, seed, req.lang)
         first = next(chunks, b'')  # surfaces model errors as a 500 before the 200 header goes out; costs nothing, the client waits for it anyway
     except ValueError as e:
         raise HTTPException(400, str(e))
@@ -103,7 +106,8 @@ def speak(req: SpeakRequest):
     except Exception as e:
         raise HTTPException(500, f'Speech generation failed: {e.__class__.__name__}: {e}')
     # percent-encoded: HTTP headers are not UTF-8; cut so that header limits (8 KB) hold even for the longest text
-    headers = {'X-Spoken-Text': quote(spoken if len(spoken) <= 600 else spoken[:600] + '…'), 'Cache-Control': 'no-store'}
+    headers = {'X-Spoken-Text': quote(spoken if len(spoken) <= 600 else spoken[:600] + '…'), 'Cache-Control': 'no-store',
+               'Content-Language': req.lang}  # how a client knows that this server understood "lang"
     if display: headers['X-Display-Text'] = quote(display)
     if req.stream and n is None:
         return StreamingResponse(itertools.chain([eng.wav_header(engine.sr), first], chunks), media_type='audio/wav', headers=headers)

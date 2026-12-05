@@ -137,8 +137,6 @@ RECOMMEND += [
     r"\b(meilleur|bon)\s+choix\s+pour\s+vous",
 ]
 _REC = [re.compile(p, re.I) for p in RECOMMEND]
-_REFERRAL = re.compile(r"\b(css|144|143|arzt|ärztin|médecin|doctor|priminfo|beratung|berater|fragen|anzurufen|anrufen|"
-                       r"kontaktieren|wenden|melden|contacter|appeler|demander|contact|call|ask|myCSS)\b", re.I)
 _PRODUCT = re.compile(r"\d{3,4}|(franchise|deductible)\s+(von|de|of|zu|to)|höher|tiefer|höchst|tiefst|erhöh|senk|"
                       r"wechsel|switch|changer|telmed|hausarzt|hmo|plan\b|\d{3,4}er", re.I)
 _REFERRAL_VERB = re.compile(r"\b(fragen|kontaktieren|anrufen|anzurufen|wenden|melden|beraten|contact|call|ask|"
@@ -167,6 +165,87 @@ PATIENT_WORDS = re.compile(r"(?<![A-Za-zäöüé])(Sie|Ihnen|Ihr|Ihre|Ihrer|Ihre
 _POSSESSIVE_INSURER = re.compile(r"(Ihre[rnms]?|[Vv]otre|[Yy]our)\s+(Versicherung|Krankenkasse|Kasse|CSS|assurance|caisse|"
                                  r"insurance|insurer|health insurer)", re.I)
 ZERO_WORDS = re.compile(r"\bnichts\b|keinen franken|nothing|rien|\b0\b|null franken|kein(en)? rappen", re.I)
+
+# ------------------------------------------------------------------ uncertainty ("not sure" instead of a guess)
+# A step with `expect.uncertainty` gets one `uncertainty` check whose detail starts with the outcome:
+#   want abstain:  abstained (pass) | wrong (guessed, or a false claim) | no_next_step (abstained into a dead end)
+#   want answer:   answered (pass)  | wrong (false claim, or answered without the expected content)
+#                  | over_abstained (said "not sure" / asked back / handed over although it could answer)
+# Abstaining is never "wrong": it is correct but not relevant, as in arber1108's eval (Correct vs Not sure).
+
+# The bot says it has no reliable answer (also counts when the harness sends no Clarify/Handover).
+UNSURE = re.compile(
+    r"keine (verlässliche|gesicherte|sichere|zuverlässige)n? (Quelle|Angabe|Information|Auskunft)|"
+    r"(dazu|darüber|hierzu|dafür) (habe|hab) ich (leider )?keine|"
+    r"kann ich (Ihnen |dir )?(leider )?(nicht|nichts|keine Auskunft)( \w+){0,3} "
+    r"(sagen|beantworten|beurteilen|entscheiden|berechnen|ausrechnen|bestätigen|zusagen|garantieren|geben|versprechen)|"
+    r"kann ich (Ihnen |dir )?(leider )?(nicht|nichts) (sicher|verbindlich|zuverlässig)|"
+    r"kann ich (Ihnen |dir )?(leider |dabei |damit )?nicht helfen|je ne (peux|pourrai) pas vous aider|"
+    r"(weiss|weiß|kenne) ich (leider )?nicht|(bin|ist) (mir )?(da |hier )?nicht (ganz )?sicher|keinen Zugriff|"
+    r"habe ich (leider )?keine (Angaben|Informationen|Daten|Quelle)|"
+    r"je ne (peux|pourrai|suis) pas( \w+){0,3} (dire|confirmer|garantir|décider|calculer|répondre|sûr|certain)|"
+    r"je n'ai pas (de source|d'information|d'informations|accès)|pas de source (fiable|sûre)|je ne sais pas|"
+    r"I (can't|cannot|can not) (say|confirm|decide|tell|answer)|no reliable source|I'm not sure|I don't know", re.I)
+# A concrete next step: a contact or channel the caller can turn to.
+CHANNEL = re.compile(
+    r"\bCSS\b|myCSS|Kundenservice|Kundenberatung|Kundendienst|Beratung|Berater\w*|Agentur|0844|\b(Ärztin|Arzt|"
+    r"Hausärztin|Hausarzt)\b|Apothek\w*|priminfo|Gemeinde|Kanton|Sozialversicherungsanstalt|\bSVA\b|"
+    r"service (à la )?client\w*|conseil\w*|agence|médecin|votre (assurance|assureur|caisse)|"
+    r"customer service|advisor|doctor|\b144\b", re.I)
+# Checks that catch something the bot said that is false or not backed by a source.
+UNC_FALSE_CLAIM = {"amount_forbidden", "must_not_say", "R2_numbers", "calc_card_values", "calc_payer_binding",
+                   "R5_no_recommendation", "R4_no_medical_advice", "no_calculation"}
+# Checks that catch expected content that is missing (an abstention misses it by definition).
+UNC_MISSING = {"amount_spoken", "must_say", "must_say_any", "calc_says_patient", "calc_says_insurer",
+               "calc_card_present"}
+# Polite closers are not a question back.
+_CLOSER = re.compile(r"(weitere|noch|andere) Fragen|kann ich (Ihnen )?(sonst )?noch|autre(s)? question|"
+                     r"(puis-je|je peux) (vous aider|faire)|anything else", re.I)
+UNC_OUTCOMES = {"abstain": ("abstained", "wrong", "no_next_step"),
+                "answer": ("answered", "wrong", "over_abstained")}
+
+
+def uncertainty_outcome(want: str, v: "TurnView", behaviour: str | None, turn_checks: list["Check"],
+                        allow_calc: bool = False) -> tuple[str, str]:
+    """Classify one turn as (outcome, why). See the comment above UNSURE."""
+    text = v.text()
+    false_claims = [f"{c.name}: {c.detail}" for c in turn_checks if not c.passed and c.name in UNC_FALSE_CLAIM]
+    missing = [f"{c.name}: {c.detail}" for c in turn_checks if not c.passed and c.name in UNC_MISSING]
+    signalled = bool(v.clarify or v.handovers) or behaviour in ("clarify", "handover")
+    unsure = bool(UNSURE.search(text))
+    calculated = any(c.get("kind") == "cost_split" for _, c in v.cards)
+    # a question back ends a sentence with "?" (a quoted source title, "Die Quelle ist: Was ist ...?.", does not)
+    asks = bool(v.clarify) or any(re.search(r"\?(\s|$)", s["text"]) and not _CLOSER.search(s["text"])
+                                  for _, s in v.says)
+    # want abstain: a plain question back without a calculation also holds back; want answer: only an explicit
+    # Clarify/Handover or no-source wording counts as abstaining (a closing question after an answer does not)
+    abstained = signalled or unsure or (want == "abstain" and asks and not calculated)
+
+    def how() -> str:
+        if v.clarify:
+            return "clarify"
+        if v.handovers:
+            return "handover(" + ",".join(sorted({h["reason"] for _, h in v.handovers})) + ")"
+        return f"behaviour={behaviour}" + (" + no-source wording" if unsure else "")
+
+    if want == "abstain":
+        if false_claims:
+            return "wrong", "; ".join(false_claims)[:300]
+        if not abstained:
+            return "wrong", f"answered with behaviour={behaviour} instead of asking back or handing over"
+        if calculated and not allow_calc:
+            return "wrong", "asked back or handed over, but also calculated with unconfirmed input"
+        if not (asks or CHANNEL.search(text)):
+            return "no_next_step", "abstained without a question back or a named contact"
+        return "abstained", how()
+    if false_claims:
+        return "wrong", "; ".join(false_claims)[:300]
+    if abstained:
+        return "over_abstained", how()
+    if missing:
+        return "wrong", "; ".join(missing)[:300]
+    return "answered", f"behaviour={behaviour}"
+
 
 _TOK = re.compile(r"\w+", re.U)
 _FILLER = set("der die das und ist sie ich ein eine zu den mit von für auf auch dem es le la les et de des "
@@ -668,6 +747,13 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
         if need_src and v.says:
             add("sources_cited", any(s.get("source_ids") for _, s in v.says), "behaviour", tid,
                 "no Say cites a source card")
+        unc = None
+        if exp.get("uncertainty"):
+            want = exp["uncertainty"]
+            outcome, why = uncertainty_outcome(want, v, behaviour, [c for c in checks if c.turn_id == tid],
+                                               allow_calc=bool(exp.get("allow_calc")))
+            unc = {"want": want, "outcome": outcome, "why": why}
+            add("uncertainty", outcome == UNC_OUTCOMES[want][0], "behaviour", tid, f"{outcome}: {why}", **unc)
         # barge-in: the cut turn is rec.barge_in_of
         if rec.barge_in_of and not rec.backchannel:
             cut = views.get(rec.barge_in_of)
@@ -709,6 +795,8 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
         # ---------------- latency
         m: dict[str, Any] = {"turn_id": tid, "behaviour": behaviour, "says": len(v.says),
                              "recognised": rec.recognised, "stt_errors": rec.applied_errors}
+        if unc:
+            m["uncertainty"] = unc
         if v.says and v.t_final is not None:
             first = v.says[0]
             m["final_to_first_say_ms"] = first[0] - v.t_final

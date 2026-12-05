@@ -1,0 +1,152 @@
+{
+ "conv_id": "P224-c04",
+ "persona_id": "P224",
+ "scenario": "Rechnung einreichen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:15:34+00:00",
+ "ended": "2026-12-04T20:20:34+00:00",
+ "labels": {
+  "szenario": "Marek fragt nach Einreichung und Rückerstattung einer bereits bezahlten ambulanten Spitalrechnung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst, die gesamte Rechnung gelte als Franchise, korrigiert die Berechnung später."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, äh, ich habe die Rechnung vom Spital selbst bezahlt. Wie bekomme ich Geld zurück?",
+   "stt": "hallo äh ich habe die rechnung vom spital selbst bezahlt wie bekomme ich geld zurück",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Falls Sie eine Rechnung für eine Leistung der obligatorischen Grundversicherung selbst bezahlt haben, können Sie sich diese Kosten unter Anrechnung von Franchise und Selbstbehalt erstatten lassen. Rechnen Sie nicht selbst, sondern reichen Sie die Originalrechnung bei Ihrer CSS-Krankenversicherung ein. Sie erhalten eine Leistungsabrechnung mit dem Anteil der Versicherung. Für eine konkrete Abrechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T20:15:37+00:00",
+   "heard_text": "Hallo. Falls Sie eine Rechnung für eine Leistung der obligatorischen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Es sind äh eintausendachthundert, meine Franchise tausend, vorher keine Kosten.",
+   "stt": "es sind äh 1800 meine frankreich tausend vorher keine kosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:46+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Sie haben eine Rechnung über CHF 1'800. Da Sie bisher keine Franchise bezahlt haben, gilt die gesamte Summe zunächst als Franchise. Danach kommt der Selbstbehalt von 10 Prozent auf den Restbetrag. Der Spitalbeitrag von CHF 15 pro Tag wird separat fällig, wenn es ein stationärer Aufenthalt war. Für eine genaue Berechnung benötige ich den Betrag, der bereits als Franchise im Jahr verbraucht wurde und ob es ein Spitalaufenthalt war. Für Ihre persönliche Abrechnung wenden Sie sich bitte mit der Rechnung an die CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T20:15:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, tausend ist die Franchise, nicht achtzehnhundert. Wieviel von den achthundert Rest?",
+   "stt": "nein tausend ist die frankreich nicht 1800 wie viel von den 800 rest",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:15:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe. Von den CHF 800, die über der Franchise liegen, zahlen Sie 10 Prozent als Selbstbehalt. Das sind CHF 80. Die Versicherung übernimmt den Rest. Falls es ein Spitalaufenthalt war, kommen zusätzlich CHF 15 pro Tag als Spitalbeitrag hinzu. Diese Berechnung ist ein Beispiel; Ihre konkrete Abrechnung hängt von Ihrer gewählten Franchise und bereits bezahlten Beiträgen ab. Prüfen Sie Ihre Leistungsabrechnung oder kontaktieren Sie die CSS für die definitive Auszahlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.35,
+   "t": "2026-12-04T20:16:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, das waren nur ambulante Untersuchungen. Wo lade ich die Rechnung hoch?",
+   "stt": "gut äh das waren nur ambulante untersuchungen wo lade ich die rechnung hoch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Einreichung von Rechnungen nutzen Sie bitte das Kundenportal myCSS oder senden Sie die Originalrechnung per Post an die CSS Kranken-Versicherung AG, Abteilung Leistungsabrechnung, Postfach, 6002 Luzern. Scannen oder fotografieren Sie die Rechnung nicht einfach irgendwo hoch; das offizielle Portal oder der Postweg ist sicher und datenschutzkonform. Haben Sie Ihre Versichertennummer und die Rechnungsdetails griffbereit, damit die Abrechnung schnell erfasst werden kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T20:16:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Einreichung der Rechnung oder zu Ihrer Franchise? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.84,
+   "t": "2026-12-04T20:16:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich schaue zuerst in myCSS. Brauche ich den Zahlungsbeleg auch?",
+   "stt": "ja äh ich schaue zuerst in my css brauche ich den zahlungsbeleg auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Einreichung im myCSS-Portal reichen meist die Originalrechnung und der Zahlungsbeleg aus. Es ist gut, wenn Sie beide Dokumente hochladen, damit wir den Betrag eindeutig zuordnen können. Falls Sie unsicher sind, ob etwas fehlt, können Sie die Rechnung vorab per E-Mail oder Post an die CSS senden; wir prüfen dann, was benötigt wird. Möchten Sie noch wissen, wie Sie im Portal die Rechnung hochladen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.89,
+   "t": "2026-12-04T20:20:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich versuche es selber. Auf Wiederhören.",
+   "stt": "nein danke äh ich versuche es selber auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Auf Wiederhören. Wenn Sie später noch Fragen haben, sind Sie bei der CSS jederzeit willkommen – per Telefon, im Portal myCSS oder in einer Agentur in Ihrer Nähe. Alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T20:20:19+00:00"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "conv_id": "P071-c22",
+ "persona_id": "P071",
+ "scenario": "Selbständige prüft Kostenbeteiligung bei Physiotherapie und Überweisung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:43:04+00:00",
+ "ended": "2026-12-04T22:44:42+00:00",
+ "labels": {
+  "szenario": "Selbständige klärt eine verordnete Physiotherapie und eine geschätzte Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_wortfehler",
+   "stille",
+   "unterbrechung",
+   "kind_im_hintergrund"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Berechnet zunächst fälschlich 1988 Franken bei einer Rechnung von 840 und korrigiert erst nach Einwand; übergeht wiederholt die Frage und die genannte Schätzung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:43:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe neun Physiositzungen, kostet das alles meine Franchise?",
+   "stt": "ähm ich habe neun physiositzungen kostet das alles meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann nicht vorhersagen, wie viel genau an Ihre Franchise geht, ohne den Rechnungsbetrag zu kennen. Bitte nennen Sie mir den Gesamtbetrag der neun Physiotherapiesitzungen. Dann kann ich Ihnen mit dem offiziellen Werkzeug der CSS zeigen, wie sich Franchise und Selbstbehalt berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.61,
+   "t": "2026-12-04T22:43:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, achthundertvierzig ungefähr, aber die Verordnung ist vom Hausarzt.",
+   "stt": "ähm acht hundert vierzig ungefähr aber die verordnung ist vom haus art",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen darüber, dass eine Verordnung vom \"Haus Art\" existiert oder Einfluss auf Ihre Franchise hätte. Die aktuellen Regeln kommen vom Bundesamt für Gesundheit (BAG) und der Krankenversicherungsverordnung (KVV). Bitte nennen Sie mir den genauen Rechnungsbetrag der acht Hundert vierzig Franken, damit ich die Kostenbeteiligung mit dem offiziellen Werkzeug berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T22:43:18+00:00",
+   "heard_text": "Ich habe keine Informationen darüber, dass eine Verordnung vom \"Haus Art\" existiert",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hausarzt! Mein Arzt hat Physio verordnet. Die Rechnung ist noch nicht da.",
+   "stt": "hausarzt mein arzt hat physio verordnet die rechnung ist noch nicht da",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:22+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ihr Arzt hat die Physiotherapie verordnet, aber die Rechnung liegt noch nicht vor. Ohne den genauen Betrag kann ich keine Berechnung vornehmen. Sobald die Rechnung da ist, nennen Sie mir bitte den Gesamtbetrag und Ihre gewählte Franchise. Ich zeige Ihnen dann, wie viel Sie selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T22:43:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, aber ähm geht verordnete Physio grundsätzlich über die Grundversicherung?",
+   "stt": "ja aber ähm geht verordnete physio grundsätzlich über die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, verordnete Physiotherapie wird grundsätzlich von der obligatorischen Grundversicherung übernommen. Die Kostenbeteiligung (Franchise und Selbstbehalt) hängt jedoch von Ihrer gewählten Franchise ab. Sobald die Rechnung da ist, nennen Sie mir bitte den Betrag und Ihre Franchise. Ich berechne Ihnen dann konkret, wie viel Sie selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T22:43:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie den Rechnungsbetrag nennen, sobald er eintrifft, oder haben Sie eine andere Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.05,
+   "t": "2026-12-04T22:43:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, sorry, mein Sohn. Ähm, ich habe zweitausendfünfhundert Franchise und bisher sechshundert bezahlt.",
+   "stt": "ja sorry mein sohn ähm ich habe 2000 500 frankreich und bisher 600 bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Kind spricht im Hintergrund",
+   "t": "2026-12-04T22:43:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 und bereits bezahlten CHF 600 im laufenden Jahr sind noch CHF 1400 Franchise offen. Sobald die Physiotherapie-Rechnung kommt, berechne ich Ihnen gerne, wie viel Sie selbst tragen müssen. Nennen Sie mir bitte den Gesamtbetrag der neun Sitzungen, dann zeige ich Ihnen die Aufteilung mit Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.6,
+   "t": "2026-12-04T22:43:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert! Dann sind noch neunzehnhundert offen, oder?",
+   "stt": "nein zweitausendfünfhundert dann sind noch neunzehnhundert offen oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 und bereits bezahlten CHF 600 sind noch CHF 1900 Franchise offen. Sobald die Rechnung da ist, nennen Sie mir bitte den Gesamtbetrag der neun Sitzungen. Dann berechne ich Ihnen genau, wie viel Sie selbst bezahlen müssen (Franchise plus 10 Prozent Selbstbehalt auf den Restbetrag).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T22:43:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm bei geschätzten achthundertvierzig wäre das noch ganz in den neunzehnhundert?",
+   "stt": "also ähm bei geschätzten 840 wäre das noch ganz in den 1900",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Rechnung CHF 840 beträgt und Sie noch CHF 1900 Franchise offen haben, wären die ersten CHF 1900 vollständig von Ihnen zu tragen. Der Restbetrag von CHF 840 − CHF 1900 wäre negativ, was nicht möglich ist. Das bedeutet: Die Franchise ist bereits erreicht. Für die restlichen CHF 840 bezahlen Sie dann nur noch den Selbstbehalt von 10 Prozent, also CHF 84. Zusammen wären es CHF 1988 von Ihrer Seite. \n\nBitte beachten Sie: Das ist eine grobe Schätzung ohne Rechnung. Der tatsächliche Betrag hängt von der genauen Rechnung ab. Nutzen Sie für Ihre persönliche Abrechnung das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.59,
+   "t": "2026-12-04T22:44:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, die Rechnung ist doch kleiner als die offene Franchise. Wie können es mehr als die Rechnung sein?",
+   "stt": "moment äh die rechnung ist doch kleiner als die offene franchise wie können es mehr als die rechnung sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:44:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, das ist ein Missverständnis. Die Franchise ist ein fester Betrag pro Jahr, den Sie zuerst selbst bezahlen – bis zu diesem Betrag übernehmen wir nichts. Wenn die Rechnung kleiner ist als der noch offene Teil Ihrer Franchise, dann werden die gesamten Kosten der Rechnung zuerst von der Franchise abgezogen. Der Rest der Franchise verfällt für dieses Jahr nicht.\n\nBeispiel mit Ihren Zahlen: Franchise CHF 2500, bereits bezahlt CHF 600 → noch offen CHF 1900. Rechnung CHF 840.\n\n- Sie zahlen die ersten CHF 840 der Rechnung selbst (weil die Franchise noch nicht erreicht ist).\n- Der Rest der Rechnung (CHF 0) wird von uns übernommen.\n\nSie bezahlen also nur CHF 840, nicht CHF 1988. Die Franchise wird nur aufgebraucht, wenn die Rechnung höher ist als der noch offene Betrag.\n\nHaben Sie noch Fragen zur Reihenfolge Franchise zuerst, dann Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.34,
+   "t": "2026-12-04T22:44:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, zählt eine zweite Serie auch dazu, wenn der Arzt sie nochmals verordnet?",
+   "stt": "gut ähm zählt eine zweite serie auch dazu wenn der arzt sie nochmals verordnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:44:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich ja. Die Franchise und der Selbstbehalt gelten pro Kalenderjahr. Wenn der Arzt eine zweite Serie verordnet, wird die Franchise nicht neu gestartet – Sie zahlen weiterhin bis zur Höhe Ihrer gewählten Franchise selbst. Sobald diese erreicht ist, bezahlen Sie nur noch den 10-Prozent-Selbstbehalt für jede weitere Leistung im selben Jahr.\n\nWichtig: Nach dem 1. Januar beginnt die Franchise wieder bei null. Wenn die neue Serie im nächsten Jahr stattfindet, zählen die Kosten dann wieder von vorne.\n\nFür Ihre aktuelle Situation: Wenn die erste Serie die Franchise noch nicht aufgebraucht hat, zahlen Sie die Kosten der zweiten Serie nach derselben Regel. Sobald die Franchise erreicht ist, zahlen Sie nur noch den Selbstbehalt.\n\nHaben Sie den Rechnungsbetrag der aktuellen Serie noch nicht genannt? Dann kann ich Ihnen nicht sagen, wie viel Sie konkret bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.15,
+   "t": "2026-12-04T22:44:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, geschätzt achthundertvierzig hatte ich gesagt. Ähm, ich warte jetzt die Rechnung ab. Merci.",
+   "stt": "ja geschätzt 840 hatte ich gesagt ähm ich warte jetzt die rechnung ab merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:44:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, gerne geschehen. Sobald die Rechnung da ist, nennen Sie mir bitte den genauen Betrag. Dann berechne ich Ihnen mit dem offiziellen Werkzeug der CSS, wie viel Sie selbst bezahlen müssen (Franchise plus 10 Prozent Selbstbehalt auf den Rest). Bis dahin bleibt es bei der Schätzung: Bei Ihrer aktuellen Franchise von CHF 2500 und noch offenen CHF 1900 würden Sie die ersten CHF 840 selbst tragen, da die Franchise noch nicht erreicht ist.\n\nSie können die Rechnung auch direkt im Kundenportal myCSS hochladen, sobald sie eintrifft. Merci und bis bald.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T22:44:36+00:00"
+  }
+ ]
+}

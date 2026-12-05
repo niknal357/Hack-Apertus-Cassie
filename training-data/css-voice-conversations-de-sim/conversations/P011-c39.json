@@ -1,0 +1,132 @@
+{
+ "conv_id": "P011-c39",
+ "persona_id": "P011",
+ "scenario": "Kostenbeteiligung bei Akupunktur während Schwangerschaft",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:28:48+00:00",
+ "ended": "2026-12-04T23:29:44+00:00",
+ "labels": {
+  "szenario": "Mara fragt stotternd nach Akupunktur und Kostenbeteiligung in der achtzehnten Schwangerschaftswoche.",
+  "edge_cases": [
+   "stottern",
+   "stt_fehler",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt trotz Korrektur die achtzehnte mit der achten Woche; besondere Mutterschaftsleistungen vor der 13. Woche pauschal falsch beschrieben und Akupunktur nicht konkret eingeordnet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:28:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich ich ich möchte wissen, zahlt die Grundversicherung Akupunktur in der Schwangerschaft?",
+   "stt": "ähm ich möchte wissen zahlt die grund versicherung akku punktur in der schwanger schaft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf medizinische Fachinformationen oder individuelle Versicherungsfälle. Die Grundversicherung übernimmt Leistungen nach KVG, wenn sie medizinisch notwendig sind. Ob und wie eine Akupunktur in der Schwangerschaft übernommen wird, hängt vom konkreten medizinischen Grund und der Beurteilung der behandelnden Ärztin ab. Für Ihre persönliche Situation wenden Sie sich bitte an Ihre behandelnde Ärztin oder an den Kundendienst der CSS unter der Nummer auf Ihrer Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T23:28:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, macht es einen Unterschied, ob eine Ärztin oder eine Therapeutin behandelt?",
+   "stt": "äh macht es einen unterschied ob eine ärztin oder eine therapäutin behandelt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenübernahme durch die Grundversicherung ist entscheidend, ob die Leistung medizinisch notwendig ist und von einer zugelassenen Leistungserbringerin erbracht wird. Ärztinnen sind automatisch zugelassen. Therapäutinnen (z. B. Physiotherapeutinnen, Ergotherapeutinnen) benötigen in der Regel eine ärztliche Verordnung, damit die Kosten von der Grundversicherung übernommen werden. Ohne ärztliche Verordnung müssen Sie die Kosten meist selbst tragen. Die Qualifikation der Person allein ist nicht der entscheidende Faktor, sondern die medizinische Indikation und die ärztliche Anordnung. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre CSS-Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.55,
+   "t": "2026-12-04T23:28:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und die F-F-Franchise, ähm, fällt die in der achtzehnten Woche weg?",
+   "stt": "und die frank schiese äh fällt die in der acht zehnten woche weg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Die Befreiung von der Kostenbeteiligung (Franchise und Selbstbehalt) für die besonderen Leistungen bei Mutterschaft beginnt erst ab der 13. Schwangerschaftswoche und dauert bis acht Wochen nach der Geburt. Vor der 13. Woche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet. Die Franchise fällt also nicht in der achten Schwangerschaftswoche weg. Für Ihre persönliche Situation und die korrekten Fristen schauen Sie bitte in Ihrer Versicherungspolice nach oder kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T23:29:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Achtzehn, nicht acht, ähm. Also wenn gedeckt, dann ohne Selbstbehalt?",
+   "stt": "acht zehn nicht acht äh also wenn gedeckt dann ohne selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn eine Leistung medizinisch notwendig ist und von der Grundversicherung gedeckt wird, zahlen Sie die Franchise und den Selbstbehalt nur, wenn Sie diese Beträge im laufenden Kalenderjahr noch nicht erreicht haben.\n\nIst die Franchise bereits erreicht, zahlen Sie nur noch den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Ist auch der jährliche Höchstbetrag des Selbstbehalts erreicht (für Erwachsene CHF 700, für Kinder CHF 350), übernehmen Sie für gedeckte Leistungen bis Ende Jahr keine Kostenbeteiligung mehr.\n\nOb eine Leistung gedeckt ist, hängt vom konkreten Fall und der medizinischen Indikation ab. Für Ihre persönliche Situation wenden Sie sich bitte an Ihre behandelnde Ärztin oder an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.43,
+   "t": "2026-12-04T23:29:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ich bin schwanger, ähm, achtzehnte Woche. Gilt nicht die Befreiung ab der dreizehnten?",
+   "stt": "aber ich bin schwanger äh acht zehnte woche gilt nicht die befreiung ab der drei zehnten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Befreiung von Franchise und Selbstbehalt für die besonderen Leistungen bei Mutterschaft gilt erst ab der 13. Schwangerschaftswoche. In der 8. bis zur 12. Woche werden Leistungen normal mit Franchise und Selbstbehalt abgerechnet, sofern sie nicht als Komplikation oder Krankheit gelten, die unabhängig von der Schwangerschaft versichert ist.\n\nFür Ihre aktuelle Situation und die korrekten Fristen schauen Sie bitte in Ihrer Police nach oder kontaktieren Sie die CSS-Kundenberatung. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T23:29:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage die CSS direkt, das war widersprüchlich. Danke.",
+   "stt": "äh ich frage die ces es direkt das war wider sprüchlich danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:29:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich korrigiere mich gerne. Sie haben recht, die Befreiung von Franchise und Selbstbehalt beginnt erst ab der 13. Schwangerschaftswoche.\n\nFür Ihre aktuelle Situation in der 8. Woche gilt noch die normale Kostenbeteiligung. Wenn Sie eine Behandlung benötigen, werden die Kosten nach der Reihenfolge Franchise zuerst, dann Selbstbehalt berechnet.\n\nFür Details zu Ihrer konkreten Police und Ihrer Situation wenden Sie sich bitte direkt an die CSS unter der Nummer auf Ihrer Versicherungskarte oder im Kundenportal myCSS. Ich habe keinen Zugriff auf persönliche Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.0,
+   "t": "2026-12-04T23:29:38+00:00"
+  }
+ ]
+}

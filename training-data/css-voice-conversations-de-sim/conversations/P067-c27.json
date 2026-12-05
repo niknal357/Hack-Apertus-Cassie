@@ -1,0 +1,86 @@
+{
+ "conv_id": "P067-c27",
+ "persona_id": "P067",
+ "scenario": "Fremdsprachiger Begriff deductible auf einem Vergleichsformular",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:43:54+00:00",
+ "ended": "2026-12-04T22:44:15+00:00",
+ "labels": {
+  "szenario": "Martin klärt englische Begriffe auf einem Versicherungsformular.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Erklärt Selbstbehalt, bestätigt aber die englische Übersetzung coinsurance nicht ausdrücklich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:43:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf dem englischen Formular steht deductible. Ist das die Franchise?",
+   "stt": "ähm auf dem englischen formular steht die daktibel ist das die franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die «deductible» auf dem englischen Formular entspricht der Franchise in der Schweiz. Es ist der Betrag, den du pro Jahr selbst trägst, bevor deine Krankenversicherung die Kosten übernimmt. Hast du eine Frage dazu, zum Beispiel wie hoch sie sein kann oder wie sie sich auf deine Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.54,
+   "t": "2026-12-04T22:43:59+00:00",
+   "heard_text": "Ja, das ist korrekt. Die «deductible» auf dem",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, und coinsurance ist dann der Selbstbehalt?",
+   "stt": "moment ähm und koin schurens ist dann der selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:44:03+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt ist der Anteil von 10 Prozent an den Kosten, der nach Erreichen der Franchise pro Jahr auf dich entfällt. Er ist auf maximal CHF 700 pro Jahr für Erwachsene begrenzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T22:44:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, danke, dann kann ich das Formular lesen. Auf Wiederhören.",
+   "stt": "ah ähm danke dann kann ich das formular lesen auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:44:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, viel Erfolg beim Ausfüllen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.16,
+   "t": "2026-12-04T22:44:10+00:00"
+  }
+ ]
+}

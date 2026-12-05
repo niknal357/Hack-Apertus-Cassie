@@ -1,0 +1,152 @@
+{
+ "conv_id": "P003-c23",
+ "persona_id": "P003",
+ "scenario": "Noah versteht eine Mahnung und Zahlungsschwierigkeiten nicht",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:44:28+00:00",
+ "ended": "2026-12-04T21:45:14+00:00",
+ "labels": {
+  "szenario": "Noah erhält eine Prämienmahnung vor dem Lohneingang und fragt nach Raten und Versicherungsschutz.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "zahlungsprobleme"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Missversteht die Frage nach Schutz bei Zahlungsverzug wiederholt und suggeriert irreführend, die obligatorische Deckung hänge direkt von pünktlicher Zahlung ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:44:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich habe Mahnung für Prämie, aber Lohn kommt erst nächste Woche. Was mache ich?",
+   "stt": "äh ich habe mahnung für premiere aber lohn kommt erst nächste woche was mache ich",
+   "pause_before_s": 0.0,
+   "noise": "Küche, Geschirrklappern",
+   "t": "2026-12-04T21:44:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Mahnung wegen Prämien ist ärgerlich. Die Prämien sind monatlich fällig und müssen bezahlt werden, auch wenn der Lohn noch nicht da ist. Ich kann keine Zahlungsfristen ändern oder Mahngebühren erlassen.\n\nBitte zahlen Sie den offenen Betrag so schnell wie möglich, um weitere Kosten zu vermeiden. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS-Kundenberatung, um eine Ratenzahlung oder eine Lösung zu besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T21:44:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Ratenzahlung heisst ich gebe bisschen jetzt, bisschen später?",
+   "stt": "äh ratten zahlung heisst ich gebe bisschen jetzt bisschen später",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Teilzahlung ist oft möglich, aber nicht garantiert. Das hängt von der Höhe der offenen Prämien und der aktuellen Situation ab.\n\nBitte rufen Sie die CSS-Kundenberatung unter der Nummer auf Ihrer Police oder im myCSS-Portal an. Dort können Sie Ihre individuelle Situation besprechen und eine Ratenzahlung vereinbaren, falls das angeboten wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T21:44:41+00:00",
+   "heard_text": "Eine Teilzahlung ist oft möglich, aber nicht garantiert.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah okay, äh, [Pause 3 s] ich kann das hier mit dir machen?",
+   "stt": "ah okay äh ich kann das hier mit dir machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:44+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie können Ihre Fragen hier stellen. Ich helfe Ihnen gerne mit allgemeinen Informationen zu Franchise, Selbstbehalt, Prämien und offiziellen Quellen. Für Ihre persönliche Abrechnung oder eine Zahlungsvereinbarung kontaktieren Sie bitte direkt die CSS-Kundenberatung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T21:44:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.62,
+   "t": "2026-12-04T21:44:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Entschuldigung, Chef hat gerufen. Äh, bin ich jetzt nicht mehr versichert?",
+   "stt": "ja entschuldigung chef hat gerufen äh bin ich jetzt nicht mehr versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht der Fall. Eine Versicherung endet nicht, weil Sie kurz weg sind oder jemand ruft. Solange Sie Ihre Prämien bezahlen und keine Kündigung eingereicht haben, bleibt der Versicherungsschutz bestehen.\n\nWenn Sie unsicher sind, ob alles bezahlt ist, prüfen Sie im Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T21:44:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh weil ich die Mahnung nicht zahlen kann, nicht weil Chef ruft.",
+   "stt": "nein äh weil ich die mahnung nicht zahlen kann nicht weil chef ruft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Mahnung wegen unbezahlter Prämien ändert sich nicht, weil der Chef ruft. Die Prämien sind fällig und müssen bezahlt werden, um den Versicherungsschutz aufrechtzuerhalten.\n\nWenn Sie aktuell nicht zahlen können, kontaktieren Sie bitte direkt die CSS-Kundenberatung. Sie können gemeinsam eine Lösung suchen, zum Beispiel eine Ratenzahlung oder eine Nachfrist. Ich habe keinen Zugriff auf Ihre Daten und kann keine Zahlungen entgegennehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.95,
+   "t": "2026-12-04T21:45:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh das macht mir Angst. Ich rufe Beratung an. Merci.",
+   "stt": "okay äh das macht mir angst ich rufe beratung an merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die CSS-Beratung kann Ihnen genau sagen, was jetzt möglich ist und wie Sie den Versicherungsschutz sichern können.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen. Rufen Sie die CSS-Kundenberatung an oder nutzen Sie myCSS. Ich bin hier, falls Sie später noch Fragen zu Franchise, Selbstbehalt oder offiziellen Quellen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T21:45:09+00:00"
+  }
+ ]
+}

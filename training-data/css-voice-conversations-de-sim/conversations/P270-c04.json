@@ -1,0 +1,185 @@
+{
+ "conv_id": "P270-c04",
+ "persona_id": "P270",
+ "scenario": "Rechnung und Selbstbehalt in lauter Werkstatt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:51:17+00:00",
+ "ended": "2026-12-04T20:52:18+00:00",
+ "labels": {
+  "szenario": "Matthias rechnet zwei hypothetische Arztkosten mit Franchise und Selbstbehalt durch und fragt nach dem Spitalbeitrag.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Fragte nach unklarer STT-Zahl sinnvoll nach; die Aussage vollständiger Kostenübernahme nach Selbstbehalt lässt separate Spitalbeiträge zunächst aus."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:51:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe zweitausendfünfhundert Franchise und eine Rechnung von dreitausend Franken.",
+   "stt": "äh ich habe 2000 500 frankreich und eine rechnung von 300 franken",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor läuft",
+   "t": "2026-12-04T20:51:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Zahlen verstanden: Sie erwähnen eine Franchise von CHF 2000 und CHF 500 sowie eine Rechnung von CHF 300. Das ist etwas unklar formuliert. Meinen Sie, dass Ihre Franchise CHF 2000 beträgt und Sie zusätzlich CHF 500 bereits bezahlt haben? Oder meinen Sie eine Rechnung von CHF 500 und eine Franchise von CHF 2000?\n\nBitte nennen Sie mir genau:\n1. Ihre gewählte Jahresfranchise (z.B. CHF 2000 oder CHF 500)\n2. Den Betrag der aktuellen Rechnung (z.B. CHF 300 oder CHF 500)\n\nSo kann ich Ihre Kostenbeteiligung korrekt berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.4,
+   "t": "2026-12-04T20:51:22+00:00",
+   "heard_text": "Ich habe Ihre Zahlen verstanden: Sie erwähnen eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert, und die Rechnung ist dreitausend, nicht dreihundert!",
+   "stt": "nein 2500 und die rechnung ist 3000 nicht 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:27+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Franchise von CHF 2500 und eine Arztrechnung von CHF 3000. Da die Rechnung höher ist als Ihre Franchise, zahlen Sie zunächst die volle Franchise von CHF 2500 selbst. Vom Rest (CHF 500) zahlen Sie 10 % Selbstbehalt, also CHF 50. Zusammen sind das CHF 2550 von Ihrer Seite. Die CSS übernimmt den Rest.\n\nFür eine genaue Berechnung benötige ich den bereits bezahlten Teil der Franchise und den bereits bezahlten Selbstbehalt in diesem Jahr. Haben Sie diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T20:51:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, angenommen das sind meine ersten gedeckten Kosten in diesem Jahr.",
+   "stt": "äh angenommen das sind meine ersten gedeckten kosten in diesem jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn das Ihre ersten gedeckten Kosten in diesem Jahr sind, dann haben Sie bisher weder Franchise noch Selbstbehalt bezahlt.\n\nBei einer Rechnung von CHF 3000 und einer Franchise von CHF 2500 zahlen Sie:\n- Franchise: CHF 2500\n- Selbstbehalt (10 % auf den Rest CHF 500): CHF 50\n\nInsgesamt tragen Sie CHF 2550 selbst, die CSS übernimmt den Rest.\n\nMöchten Sie wissen, wie sich das auf Ihre Franchise und Ihren Selbstbehalt im Jahresverlauf auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T20:51:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wenn dann noch eine Rechnung über tausend kommt, wie viel davon?",
+   "stt": "ja äh wenn dann noch eine rechnung über tausend kommt wie viel davon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie nach der ersten Rechnung von CHF 3000 bereits CHF 2500 Franchise und CHF 50 Selbstbehalt bezahlt haben, ist Ihre Franchise für dieses Jahr bereits erreicht.\n\nBei einer weiteren Rechnung von CHF 1000 zahlen Sie nur noch den Selbstbehalt von 10 % auf den Betrag, der über der Franchise liegt – also auf die gesamten CHF 1000.\n\nDas sind CHF 100 Selbstbehalt. Die CSS übernimmt den Rest.\n\nIhr jährlicher Selbstbehalts-Höchstbetrag liegt bei CHF 700 (Erwachsene). Sie haben bisher CHF 50 + CHF 100 = CHF 150 Selbstbehalt bezahlt. Es bleibt Ihnen noch ein Spielraum von CHF 550 Selbstbehalt für das laufende Jahr.\n\nHaben Sie weitere Fragen zu Ihrer Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.01,
+   "t": "2026-12-04T20:51:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wo ist bei Erwachsenen die Obergrenze für den Selbstbehalt?",
+   "stt": "und wo ist bei erwachsenen die obergrenze für den selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene beträgt die Obergrenze für den Selbstbehalt pro Kalenderjahr CHF 700. Sobald Sie diesen Betrag erreicht haben, übernimmt die Grundversicherung die gedeckten Kosten für den Rest des Jahres vollständig.\n\nIn Ihrem Beispiel haben Sie bisher CHF 150 Selbstbehalt bezahlt. Es verbleibt Ihnen also noch ein Spielraum von CHF 550, bevor die Versicherung alle Kosten übernimmt.\n\nMöchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T20:51:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, [Pause 3 s] und ein Spitalbeitrag ist da extra, oder?",
+   "stt": "äh und ein spital beitrag ist da extra oder",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag ist extra. Er beträgt CHF 15 pro Tag und wird zusätzlich zur Franchise und zum Selbstbehalt fällig, wenn Sie stationär im Spital sind.\n\nEr wird nicht an die Franchise oder den jährlichen Höchstbetrag des Selbstbehalts angerechnet. Das bedeutet: Sie zahlen die Franchise zuerst, dann den Selbstbehalt bis zur Jahresobergrenze (CHF 700 für Erwachsene) und zusätzlich jeden Tag im Spital CHF 15.\n\nKinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag. Für Leistungen rund um die Mutterschaft entfällt er ebenfalls.\n\nHaben Sie noch Fragen zu den Kosten bei einem Spitalaufenthalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T20:52:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zum Spitalbeitrag wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T20:52:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, danke, der Kompressor war zu laut. Gilt das auch für ambulant?",
+   "stt": "ja danke der kompressor war zu laut gilt das auch für ambulant",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag von CHF 15 pro Tag gilt nur für stationäre Aufenthalte im Spital. Für ambulante Behandlungen, Arztbesuche, Therapien oder Medikamente im Rahmen der Grundversicherung fällt kein zusätzlicher Spitalbeitrag an.\n\nDort zahlen Sie nur Franchise und Selbstbehalt nach der üblichen Reihenfolge. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft zahlen den Spitalbeitrag ebenfalls nicht.\n\nHaben Sie noch Fragen zu ambulanten Kosten oder zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T20:52:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich prüfe die Abrechnung selber. Danke.",
+   "stt": "gut ich prüfe die abrechnung selber danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie die Abrechnung selbst prüfen, achten Sie darauf, dass zuerst Ihre Franchise abgezogen wird, dann 10 % Selbstbehalt auf den Restbetrag. Der Spitalbeitrag kommt nur bei stationären Spitalaufenthalten dazu.\n\nFalls Sie Zahlen nicht nachvollziehen können oder eine Rechnung nicht korrekt erscheint, hilft Ihnen das Kundenportal myCSS oder eine CSS-Agentur in Ihrer Nähe weiter. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.\n\nHaben Sie noch etwas anderes zur Versicherung, das ich klären kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T20:52:18+00:00"
+  }
+ ]
+}

@@ -70,7 +70,11 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       const card = any as KeyFactsCard;
       // The first fact the orb can write.
       for (const fact of Array.isArray(card.facts) ? card.facts : []) {
-        const spec: OrbFigureSpec = { kind: 'amount', text: String(fact.value), caption: fact.label };
+        const spec: OrbFigureSpec = {
+          kind: 'amount',
+          text: String(fact.value),
+          caption: fact.label,
+        };
         if (readFigureSpec(spec)) return spec;
       }
       return null;
@@ -97,14 +101,20 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       // The orb draws one line at most. A comparison of franchises is told by where it tips.
       const marker = card.markers?.[0];
       if (marker && Number.isFinite(marker.x)) {
-        const amount = card.unit && card.unit !== 'CHF' ? `${marker.x} ${card.unit}` : money(marker.x);
-        const label = marker.label && readFigureSpec({ kind: 'amount', text: marker.label }) ? marker.label : amount;
+        const amount =
+          card.unit && card.unit !== 'CHF' ? `${marker.x} ${card.unit}` : money(marker.x);
+        const label =
+          marker.label && readFigureSpec({ kind: 'amount', text: marker.label })
+            ? marker.label
+            : amount;
         return {
           kind: 'amount',
           text: label,
           icon: 'statistics',
           // The amount is a point on the x axis: say what it measures.
-          caption: card.x_label ? `${card.x_label}: ${card.title ?? ''}`.replace(/: $/, '') : card.title,
+          caption: card.x_label
+            ? `${card.x_label}: ${card.title ?? ''}`.replace(/: $/, '')
+            : card.title,
         };
       }
       // Without a point where it tips, the orb's single line or bars would tell only part of the
@@ -125,9 +135,54 @@ export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | nul
   return null;
 }
 
-/** The publishers named by a `sources` card. */
-export function sourcesOf(cards: readonly StageCard[]): string[] {
-  const card = cards.find((item) => item.type === 'sources') as SourcesCard | undefined;
-  if (!card) return [];
-  return (card.items ?? []).map((item) => item.title).filter(Boolean);
+/** A source of an answer: its short name and, where there is one, the page it can be read on. */
+export interface ShownSource {
+  name: string;
+  url?: string;
+}
+
+/** The address as a link may carry it: a web page (http or https), else none. */
+export function webLink(address: unknown): string | undefined {
+  if (typeof address !== 'string' || !/^https?:\/\//i.test(address.trim())) return undefined;
+  try {
+    const url = new URL(address.trim());
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The newest `sources` card: an answer that comes sentence by sentence sends its sources again, each time complete. */
+function sourcesCard(cards: readonly StageCard[]): SourcesCard | undefined {
+  for (let at = cards.length - 1; at >= 0; at--) {
+    if (cards[at].type === 'sources') return cards[at] as SourcesCard;
+  }
+  return undefined;
+}
+
+/** The word a `sources` card puts before its sources ("Quellen"), in the customer's language; none: ''. */
+export function sourcesWord(cards: readonly StageCard[]): string {
+  const card = sourcesCard(cards);
+  const word = typeof card?.title === 'string' ? card.title.trim() : '';
+  return word.length <= 24 ? word : '';
+}
+
+/** The sources named by a `sources` card, each once, with its page where the card gives one. */
+export function sourcesOf(cards: readonly StageCard[]): ShownSource[] {
+  const card = sourcesCard(cards);
+  if (!card || !Array.isArray(card.items)) return [];
+  const sources: ShownSource[] = [];
+  for (const item of card.items) {
+    const name = typeof item?.title === 'string' ? item.title.trim() : '';
+    if (!name) continue;
+    const url = webLink(item.url);
+    const known = sources.find((source) => source.name === name);
+    if (known) {
+      // Named twice: the first page it gives is its link.
+      if (url && !known.url) known.url = url;
+      continue;
+    }
+    sources.push(url ? { name, url } : { name });
+  }
+  return sources;
 }

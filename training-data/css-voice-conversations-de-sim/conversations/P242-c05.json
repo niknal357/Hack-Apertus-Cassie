@@ -1,0 +1,153 @@
+{
+ "conv_id": "P242-c05",
+ "persona_id": "P242",
+ "scenario": "Müde und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:28:24+00:00",
+ "ended": "2026-12-04T20:31:39+00:00",
+ "labels": {
+  "szenario": "Der müde Martin versucht eine erste Rechnung mit Franchise und Selbstbehalt nachzurechnen.",
+  "edge_cases": [
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widersprüchliche Berechnung: 1030 Eigenanteil, aber CSS 0 bei Rechnung 1300."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:28:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin etwas müde, aber diese Rechnung: was ist eigentlich der Selbstbehalt?",
+   "stt": "ähm ich bin etwas müde aber diese rechnung was ist eigentlich selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt ist der Anteil, den du nach der Franchise selbst bezahlst. Es sind 10 Prozent der Kosten, die über deiner gewählten Franchise liegen. Pro Jahr ist dieser Betrag auf maximal CHF 700 für Erwachsene und CHF 350 für Kinder begrenzt. Erst wenn du diesen Höchstbetrag erreicht hast, übernimmt die Versicherung den Rest der Kosten für das Jahr. Hast du eine konkrete Rechnung vorliegen? Dann kann ich dir gerne zeigen, wie sich die Kostenbeteiligung genau aufteilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T20:28:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, die Rechnung war dreizehnhundert, nein, [Pause 3 s] eintausenddreihundert genau.",
+   "stt": "ja äh die rechnung war drei hundert nein ein tausend drei hundert genau",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, bei einer Rechnung von CHF 1'300 und deiner Franchise muss ich zuerst wissen, welche Franchise du gewählt hast. Erst dann kann ich berechnen, wie viel Franchise, wie viel Selbstbehalt und wie viel die CSS übernimmt. Welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.61,
+   "t": "2026-12-04T20:28:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Tausend, äh, Franchise tausend. Bisher noch keine Rechnung dieses Jahr.",
+   "stt": "tausend äh frankreich tausend bisher noch keine rechnung dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe dich nicht ganz verstanden. Meinst du CHF 1'000 Franchise? Oder dass du bisher noch keine Rechnung dieses Jahr bezahlt hast?\n\nBitte präzisiere: Welche Franchise hast du gewählt (zum Beispiel CHF 300, CHF 500, CHF 1'000 etc.)? Und ist diese Rechnung von CHF 1'300 die erste des Jahres?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T20:29:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, genau. Tausend Franchise und erste Rechnung. Was zahle ich denn?",
+   "stt": "ja genau tausend franchise und erste rechnung was zahle ich denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer ersten Rechnung des Jahres und einer Franchise von CHF 1'000 zahlst du die ersten CHF 1'000 selbst. Da die Franchise noch nicht erreicht ist, fällt aktuell kein Selbstbehalt an. Du trägst also die gesamten CHF 1'300. Die Versicherung übernimmt nichts davon, solange die Franchise nicht überschritten ist.\n\nHast du noch weitere Fragen zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T20:29:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu Ihrer Rechnung? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T20:30:15+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber tausend plus dreihundert sind doch dreizehnhundert. Muss ich auf die dreihundert zehn Prozent zahlen?",
+   "stt": "ähm aber tausend plus drei hundert sind doch dreizehn hundert muss ich auf die drei hundert zehn prozent zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:44+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht ganz. Die Reihenfolge ist eindeutig: Zuerst zahlst du die Franchise vollständig selbst. Erst was darüber liegt, wird mit dem Selbstbehalt von 10 Prozent berechnet.\n\nBei CHF 1'000 Franchise und einer Rechnung von CHF 1'300 zahlst du die gesamten CHF 1'000 Franchise. Der Rest von CHF 300 wird mit dem Selbstbehalt von 10 Prozent berechnet.\n\nDas wären CHF 30 Selbstbehalt. Du zahlst also CHF 1'030 selbst (CHF 1'000 Franchise + CHF 30 Selbstbehalt). Die CSS übernimmt CHF 0 für diese Rechnung, da die Franchise noch nicht erreicht ist.\n\nHaben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.91,
+   "t": "2026-12-04T20:30:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, Sie rechnen tausenddreissig und sagen CSS null? Das passt nicht.",
+   "stt": "moment äh sie rechnen tausend dreissig und sagen css null das passt nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe CHF 30 berechnet (10 Prozent von CHF 300). Das ergibt CHF 1'030 zu deinen Lasten. Die CSS übernimmt für diese Rechnung tatsächlich CHF 0, weil die Franchise von CHF 1'000 noch nicht erreicht ist.\n\nWenn du CHF 1'330 erwartet hast, dann liegt wahrscheinlich ein Missverständnis vor: Die Franchise wird immer zuerst komplett bezahlt. Erst der Betrag darüber wird mit dem Selbstbehalt verrechnet.\n\nHaben Sie die Franchise vielleicht mit dem Selbstbehalt verwechselt? Oder ist die Rechnung niedriger als CHF 1'300?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.21,
+   "t": "2026-12-04T20:31:19+00:00"
+  }
+ ]
+}

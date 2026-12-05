@@ -1,0 +1,150 @@
+{
+ "conv_id": "P236-c04",
+ "persona_id": "P236",
+ "scenario": "Unfallversicherung nach Pensionierung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:25:58+00:00",
+ "ended": "2026-12-04T20:29:46+00:00",
+ "labels": {
+  "szenario": "Jon Duri fragt nach Unfallschutz und Nachdeckung nach seiner Pensionierung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie verneint wiederholt die gesetzliche UVG-Nachdeckung und stellt die Unfalldeckung der Grundversicherung irreführend als freiwillige Privatversicherung dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, bald gehe ich in Pension. Wie ist dann die Unfallversicherung?",
+   "stt": "grüezi äh bald gehe ich in pension wie ist dann die unfallversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Pensionierte oder Pensionierter bleibt die obligatorische Krankenversicherung bestehen. Die Unfallversicherung ändert sich: Sie sind nicht mehr automatisch bei der obligatorischen Unfallversicherung (Suva oder Privatversicherer) versichert. \n\nFür Unfälle sind Sie dann über die Krankenversicherung (für medizinische Folgen) und über eine private Unfallversicherung (für Invalidität oder Tod) abgesichert, falls Sie eine abgeschlossen haben. Prüfen Sie Ihren aktuellen Schutz und besprechen Sie eine private Unfallversicherung bei Ihrer CSS-Agentur oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.69,
+   "t": "2026-12-04T20:26:29+00:00",
+   "heard_text": "Grüezi. Als Pensionierte oder Pensionierter bleibt die obligatorische Krankenversicherung bestehen. Die Unfallversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, und muss ich den Unfall bei der Krankenkasse selber wieder einschliessen?",
+   "stt": "aha äh und muss ich den unfall bei der krankenkasse selber wieder einschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:50+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Die obligatorische Unfallversicherung endet automatisch mit dem letzten Arbeitstag. Nach der Pensionierung sind Unfälle nicht mehr automatisch über die Krankenkasse gedeckt. Dafür gibt es eine freiwillige Unfallversicherung bei der Krankenkasse oder eine private Versicherung. Ich kann Ihnen nicht sagen, welche Option für Sie die beste ist – das hängt von Ihrer Situation ab. Für eine persönliche Beratung wenden Sie sich bitte an die CSS oder prüfen Sie die Angebote auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.41,
+   "t": "2026-12-04T20:26:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das verstehe ich nicht. Wenn Unfall ausgeschlossen war, muss ich das nicht ändern?",
+   "stt": "äh das verstehe ich nicht wenn unfall ausgeschlossen war muss ich das nicht ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie nach der Pensionierung weiterhin einen umfassenden Versicherungsschutz wünschen, müssen Sie eine Deckung für Unfälle aktiv neu abschliessen. Die obligatorische Unfallversicherung endet mit dem letzten Arbeitstag und wird nicht automatisch wieder eingeschaltet.\n\nSie müssen also aktiv eine Lösung suchen, zum Beispiel eine freiwillige Unfallversicherung bei Ihrer Krankenkasse oder eine private Police. Diese muss explizit abgeschlossen werden.\n\nIch kann Ihnen nicht sagen, ob Sie das tun müssen – das hängt davon ab, ob Sie im Alltag Risiken eingehen möchten, die Sie selbst tragen wollen oder nicht. Für eine Empfehlung, die auf Ihre persönliche Situation zugeschnitten ist, kontaktieren Sie bitte die CSS direkt oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.71,
+   "t": "2026-12-04T20:27:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bun, äh, ich rufe besser CSS an. Wann muss ich das melden, vor dem letzten Arbeitstag?",
+   "stt": "bund äh ich rufe besser css an wann muss ich das melden vor dem letzten arbeitstag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Für den Wechsel oder die Ergänzung der Versicherungen ist der Kontakt mit der CSS direkt am besten.\n\nFür den Unfallschutz muss die freiwillige Versicherung in der Regel vor dem Ende des Arbeitsverhältnisses abgeschlossen werden, damit sie nahtlos weiterläuft. Idealerweise melden Sie sich einige Wochen vor dem letzten Arbeitstag bei der CSS.\n\nKontaktieren Sie die CSS am besten telefonisch oder über das Kundenportal myCSS. Dort können Sie Ihre Situation genau schildern und die passende Lösung finden. Ich habe keinen Zugriff auf Ihre persönlichen Daten, um dies für Sie zu erledigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.96,
+   "t": "2026-12-04T20:27:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, grazcha. Was ist mit den ersten Tagen nach Arbeitsende, gibt es da eine Nachdeckung?",
+   "stt": "äh grascha was ist mit den ersten tagen nach arbeitsende gibt es da eine nachdeckung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die obligatorische Unfallversicherung endet der Schutz mit dem letzten Arbeitstag. Eine automatische Nachdeckung gibt es nicht.\n\nFür die freiwillige Unfallversicherung bei der Krankenkasse gilt meist: Wenn Sie diese vor dem Arbeitsende abschliessen, beginnt der Schutz sofort. Wenn Sie sie erst danach abschliessen, kann eine Wartefrist oder kein Schutz ab dem ersten Tag nach der Pensionierung bestehen.\n\nDas hängt aber vom konkreten Produkt der CSS ab. Diese Details finden Sie nicht hier, sondern in Ihrer Police oder bei der CSS direkt. Melden Sie sich bitte zeitnah bei der CSS, um eine Unterbrechung des Schutzes zu vermeiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.53,
+   "t": "2026-12-04T20:28:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte es gibt einunddreissig Tage Nachdeckung. Ich muss das klären, oder?",
+   "stt": "hm ich dachte es gibt einunddreissig tage nachdeckung ich muss das klären oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine gesetzliche Nachdeckung für die obligatorische Unfallversicherung nach dem letzten Arbeitstag. Diese endet definitiv mit der Beendigung des Arbeitsverhältnisses.\n\nEine freiwillige Unfallversicherung bei der Krankenkasse muss aktiv abgeschlossen werden; sie läuft nicht automatisch weiter. Ob es spezielle Übergangsfristen oder Ausnahmen bei der CSS gibt, kann ich nicht mit Sicherheit sagen – das hängt von den jeweiligen Vertragsbedingungen ab.\n\nDa die Fristen und Möglichkeiten je nach Person und Vertrag unterschiedlich sind, sollten Sie das dringend direkt bei der CSS klären. Rufen Sie die CSS am besten noch heute an oder kontaktieren Sie sie über myCSS. Ich kann keine verbindliche Auskunft zu Ihrer konkreten Police geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.76,
+   "t": "2026-12-04T20:28:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bun, ich frage den Arbeitgeber und CSS. Ähm, muss ich meine Frau separat informieren?",
+   "stt": "bund ich frage den arbeitgeber und css äh muss ich meine frau separat informieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Unfallversicherung nach der Pensionierung müssen Sie Ihre Frau nicht separat informieren oder anmelden. Der Unfallschutz ist eine individuelle Versicherung, die auf Ihre persönliche Situation abzielt.\n\nWenn Sie eine freiwillige Unfallversicherung abschliessen möchten, geht das direkt über Ihr eigenes Versicherungsverhältnis bei der CSS. Ihr Arbeitgeber ist für die obligatorische Unfallversicherung bis zum letzten Arbeitstag zuständig; danach ist er nicht mehr involviert.\n\nKlären Sie die Details bitte direkt mit der CSS – zum Beispiel per Telefon oder im Kundenportal myCSS. Dort können Sie Ihre persönliche Situation besprechen und die passende Lösung für Sie finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.92,
+   "t": "2026-12-04T20:29:06+00:00"
+  }
+ ]
+}

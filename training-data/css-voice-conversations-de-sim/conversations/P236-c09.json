@@ -1,0 +1,136 @@
+{
+ "conv_id": "P236-c09",
+ "persona_id": "P236",
+ "scenario": "Medikamentenrechnung und erhöhter Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:32:20+00:00",
+ "ended": "2026-12-04T20:33:27+00:00",
+ "labels": {
+  "szenario": "Jon Duri fragt nach erhöhtem Selbstbehalt bei Medikamenten und widerspricht einer falschen Franchiseberechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "inline_pause",
+   "sprachwechsel"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie behauptet bei ungenutzter Franchise fälschlich, die Versicherung übernehme die gesamte Rechnung, und wiederholt dies trotz Widerspruch. Die Ausnahme bei medizinischer Begründung für ein teureres Medikament wird verkehrt dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:32:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, warum steht auf meinem Medikament vierzig Prozent Selbstbehalt statt zehn?",
+   "stt": "grüezi äh warum steht auf meinem medikament vierzig prozent selbst behalten statt zehn",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:32:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das liegt wahrscheinlich daran, dass es sich um ein Arzneimittel handelt, das deutlich teurer ist als ein gleichwertiges Präparat mit demselben Wirkstoff. Für solche Medikamente gilt ein erhöhter Selbstbehalt von 40 Prozent statt 10 Prozent. Das ist in der Krankenversicherung so geregelt, wenn die Ärztin oder der Arzt das teurere Mittel aus medizinischen Gründen verschreibt. Für die Berechnung zählt der Rechnungsbetrag des Medikaments. Möchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt, oder haben Sie eine bestimmte Arztrechnung vorliegen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.26,
+   "t": "2026-12-04T20:32:30+00:00",
+   "heard_text": "Das liegt wahrscheinlich daran, dass es sich um ein Arzneimittel handelt, das deutlich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn der Arzt medizinische Gründe hatte? Ich dachte dann nicht.",
+   "stt": "äh auch wenn der arzt medizinische gründe hatte ich dachte dann nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:35+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Für bestimmte Arzneimittel gilt tatsächlich ein Selbstbehalt von 40 Prozent statt 10 Prozent. Das ist der Fall, wenn der Arzt oder die Ärztin ein teureres Originalpräparat verschreibt, obwohl ein gleichwertiges, günstigeres Generikum mit demselben Wirkstoff verfügbar ist. Aus medizinischen Gründen (zum Beispiel Unverträglichkeiten oder spezifische Indikationen) kann das Original trotzdem sinnvoll sein. Die Franchise und der normale Selbstbehalt von 10 Prozent werden dann nicht angewendet. Prüfen Sie die Details in Ihrer Leistungsabrechnung oder fragen Sie bei Ihrer CSS-Agentur nach, wenn Sie unsicher sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.9,
+   "t": "2026-12-04T20:32:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, [Pause 3 s] meine Franchise ist dreihundert. Das Mittel kostete hundertzwanzig Franken.",
+   "stt": "hm meine frankreich ist 300 das mittel kostete 120 franken",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T20:32:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 120 und einer Franchise von CHF 300 musst du nichts selbst bezahlen, da die Rechnung unter deiner Franchise liegt. Es wird weder Franchise noch Selbstbehalt fällig. Die Versicherung übernimmt den gesamten Betrag nach Abzug der Kostenbeteiligung, hier also CHF 120. Hast du noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.76,
+   "t": "2026-12-04T20:32:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nichts? Ich dachte die ersten dreihundert zahle ich selber, oder?",
+   "stt": "äh nichts ich dachte die ersten 300 zahle ich selber oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, die ersten CHF 300 pro Jahr zahlst du selbst – das ist deine Franchise. Da deine Rechnung nur CHF 120 beträgt, ist deine Franchise noch nicht erreicht. Du musst also nichts aus dieser Rechnung selbst bezahlen. Erst wenn deine Gesundheitskosten in einem Kalenderjahr zusammen CHF 300 oder mehr betragen, trägst du den Anteil über deiner Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.05,
+   "t": "2026-12-04T20:33:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, das ist widersprüchlich. Wer zahlt die hundertzwanzig jetzt?",
+   "stt": "aber äh das ist widersprüchlich wer zahlt die 120 jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:33:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 120 und einer Franchise von CHF 300 musst du nichts selbst bezahlen. Die Krankenversicherung übernimmt den gesamten Betrag von CHF 120 nach Abzug der Kostenbeteiligung – hier also nichts. Du trägst die ersten CHF 300 erst, wenn deine Kosten im Jahr insgesamt diese Summe erreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T20:33:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage bei der CSS nach. Grazcha, auf Wiederhören.",
+   "stt": "nein äh ich frage bei der ces es nach grascha auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:33:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen über den Begriff «Grascha» in Bezug auf die CSS oder die Krankenversicherung. Das Wort ist mir nicht bekannt. Falls es sich um einen Namen, einen Fachbegriff oder einen Tippfehler handelt, kann ich Ihnen nicht weiterhelfen. Möchten Sie etwas anderes zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T20:33:20+00:00"
+  }
+ ]
+}

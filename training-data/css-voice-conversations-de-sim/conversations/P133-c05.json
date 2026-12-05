@@ -1,0 +1,221 @@
+{
+ "conv_id": "P133-c05",
+ "persona_id": "P133",
+ "scenario": "Psychiatrischer Klinikaufenthalt über Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:55:02+00:00",
+ "ended": "2026-12-04T19:56:57+00:00",
+ "labels": {
+  "szenario": "Mara fragt nach Klinikaufenthalt über den Jahreswechsel und Kosten der Tagesklinik.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet erst falsch, dass bei Tagesklinik ein Spitalbeitrag anfalle, und korrigiert sich erst später; sagt ferner fälschlich 40 Prozent bei teuren Arzneimitteln."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:55:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Klinikaufenthalt geht über Neujahr. Fängt die Franchise dann noch mal an?",
+   "stt": "äh mein klinik aufenthalt geht über neu jahr fängt die frankreich dann nochmal an",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T19:55:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise beginnt jedes Jahr am 1. Januar neu bei null. Wenn Ihr Klinikaufenthalt im Dezember endet und die Behandlung im Dezember stattfindet, zählt sie zum alten Jahr. Ab dem 1. Januar startet die Franchise für das neue Jahr wieder von vorne. Für Details zu Ihrer persönlichen Police wenden Sie sich bitte an die CSS-Kundenberatung oder myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.85,
+   "t": "2026-12-04T19:55:24+00:00",
+   "heard_text": "Ja. Die Franchise beginnt jedes Jahr am",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ich bin ja im Dezember drin und im Januar noch da. Ähm, wird die Rechnung aufgeteilt?",
+   "stt": "aber ich bin im dezember drin im januar noch da äh wird die rechnung geteilt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:30+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise wird pro Kalenderjahr berechnet. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt. Der Januar-Aufenthalt wird also separat abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T19:55:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Ich hab dieses Jahr schon fünfzehnhundert bezahlt, nächstes Jahr dreihundert gewählt.",
+   "stt": "hm ich hab dieses jahr schon 15 100 bezahlt nächstes jahr drei hundert gewählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du nächstes Jahr eine Franchise von CHF 300 wählst, beginnt diese am 1. Januar bei null. Die bereits bezahlten CHF 1'500 aus diesem Jahr werden nicht übertragen. Für den neuen Jahresbetrag zahlst du dann die Kosten bis CHF 300 selbst, bevor die Versicherung einspringt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T19:55:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, der Selbstbehalt startet auch neu? [Pause 3 s] Oder bleibt der bestehen?",
+   "stt": "und äh selbst behalten startet auch neu oder bleibt der bestehen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt startet ebenfalls jedes Jahr am 1. Januar bei null. Dein bisheriger Anteil von CHF 1'500 wird nächstes Jahr nicht angerechnet. Du zahlst dann wieder neu 10 Prozent auf die Kosten über der Franchise, bis maximal CHF 700 erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T19:55:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, und bei der Psychiatrie sind das fünfzehn Franken pro Nacht oder pro Tag?",
+   "stt": "okay äh und bei der psychiatrie sind das 50 franken pro nacht oder pro tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für psychiatrische stationäre Behandlungen gilt der normale Spitalbeitrag von CHF 15 pro Tag. Der höhere Selbstbehalt von 40 Prozent statt 10 Prozent gilt nur für bestimmte, deutlich teurere Arzneimittel, nicht für die stationäre Behandlung selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T19:55:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, Tag. Und ähm, wenn ich am selben Tag wieder heimgehe, zählt das auch?",
+   "stt": "ah tag und ähm wenn ich am selben tag wieder heim gehe zählt das auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag von CHF 15 pro Tag wird pro Kalendertag eines stationären Aufenthalts erhoben. Gehst du am selben Tag wieder nach Hause, zahlst du trotzdem CHF 15 für diesen einen Tag. Er wird nicht pro Nacht, sondern pro Aufenthaltstag berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.02,
+   "t": "2026-12-04T19:56:03+00:00",
+   "heard_text": "Ja. Der Spitalbeitrag von CHF 15",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch wenn das nur tagesklinisch ist? Das wäre ja ohne Übernachtung.",
+   "stt": "hm auch wenn das nur tages klinisch ist das wäre ja ohne übernachtung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:07+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Auch bei einem tagesklinischen Aufenthalt (ohne Übernachtung) fällt der Spitalbeitrag von CHF 15 pro Tag an. Er hängt vom Behandlungsdatum ab, nicht davon, ob du übernachtest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T19:56:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T19:56:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, sorry. Ähm, ich dachte ambulant gibt es keinen Spitalbeitrag?",
+   "stt": "ja sorry ähm ich dachte ambulant gibt es keinen spital beitrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei ambulanten Behandlungen in einer Klinik oder einem Spital fällt kein Spitalbeitrag an. Der CHF 15 pro Tag gilt nur für stationäre Aufenthalte (also wenn du übernachtest). Für Arztbesuche, Therapien oder ambulante Eingriffe zahlst du nur Franchise und den 10 Prozent Selbstbehalt, wenn diese erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T19:56:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also eben, Tagesklinik ist ambulant? You are confusing me, ähm.",
+   "stt": "also eben tagesklinik ist ambulant ju ar kon fjusing mi ähm",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Eine Tagesklinik ist ambulant. Du übernachtest nicht, daher fällt der Spitalbeitrag von CHF 15 pro Tag nicht an. Du zahlst dort lediglich deine Franchise und den Selbstbehalt, falls diese im laufenden Jahr noch nicht erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.13,
+   "t": "2026-12-04T19:56:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, das war vorher anders. Ich frage die Klinik. Tschüss.",
+   "stt": "gut ähm das war vorher anders ich frage die klinik tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Falls Sie später noch Fragen zu Ihrer Versicherung haben, sind Sie bei der CSS jederzeit willkommen. Einen schönen Abend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.16,
+   "t": "2026-12-04T19:56:51+00:00"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "conv_id": "P193-c03",
+ "persona_id": "P193",
+ "scenario": "Prämienerhöhung und Presse",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:12+00:00",
+ "ended": "2026-12-04T20:08:14+00:00",
+ "labels": {
+  "szenario": "Die Kundin droht wegen steigender Prämien mit der Presse und fragt nach den Faktoren und Modellen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "beleidigung",
+   "unterbrechung",
+   "stt_fachwort",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wiederholt Frage zum Modell mit Franchise verwechselt und am Schluss fälschlich behauptet, niedrigere Franchise senke die Prämie."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Prämie steigt schon wieder. Wenn niemand antwortet, gehe ich zur Zeitung!",
+   "stt": "ähm meine premiere steigt schon wieder wenn niemand antwortet gehe ich zur zeitung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich bin hier, um zu helfen. Es ist normal, dass Prämien steigen können. Möchten Sie wissen, welche Faktoren Prämien beeinflussen, wie Sie die Prämien vergleichen können oder haben Sie eine spezifische Frage zu Ihrer aktuellen Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.28,
+   "t": "2026-12-04T20:01:26+00:00",
+   "heard_text": "Verstanden. Ich bin hier, um zu helfen. Es",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm ja, welche Faktoren denn? Und ich will eine Antwort auf meinen Brief!",
+   "stt": "ähm ja welche faktoren denn und ich will eine antwort auf meinen brief",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:06+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Briefe entgegennehmen oder beantworten. Ich bin ein Sprachassistent für Fragen zur Krankenversicherung. Welche Faktoren für die Wahl der Franchise interessieren Sie konkret? Ich helfe Ihnen gerne mit allgemeinen Informationen oder erkläre, wie Sie die Prämien offiziell vergleichen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.78,
+   "t": "2026-12-04T20:02:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, nicht die Franchise! Die Prämienerhöhung, warum steigt sie?",
+   "stt": "nein nicht die frankreich die prämien erhöhung warum steigt sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienhöhe wird nicht von mir festgelegt. Sie wird vom Bundesamt für Gesundheit (BAG) genehmigt und hängt von verschiedenen Faktoren ab: den Kosten im Gesundheitswesen, den Leistungen der Grundversicherung, den Risikogemeinschaften der Versicherer und kantonalen Unterschieden. Für Details zu Ihrer konkreten Prämie wenden Sie sich bitte an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.65,
+   "t": "2026-12-04T20:03:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also der Kanton auch. [Pause 2 s] Heisst das, meine Nachbarin zahlt genau gleich viel?",
+   "stt": "also der kanton auch heisst das meine nachbarin zahlt genau gleich viel",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Die Prämien hängen vom Kanton und der Gemeinde ab, in der Sie wohnen. Auch die Versicherungsmodelle und die gewählte Franchise beeinflussen den Betrag. Ihre Nachbarin zahlt höchstens ähnlich viel, aber nicht zwingend genau gleich viel, denn jeder Vertrag ist individuell. Für Ihre exakte Prämie schauen Sie bitte in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.5,
+   "t": "2026-12-04T20:04:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Äh, wenn ich ein anderes Modell nehme, sinkt die Prämie dann immer?",
+   "stt": "aha äh wenn ich ein anderes modell nehme sinkt die premiere dann immer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich gilt: Eine höhere Franchise senkt die monatliche Prämie. Je mehr Sie selbst tragen wollen (höhere Franchise), desto weniger kostet die Versicherung im Monat. Der Rabatt darf aber höchstens 70 Prozent der Differenz zur ordentlichen Franchise betragen. Der genaue Prämienunterschied hängt von Ihrer Versicherung, Ihrem Kanton und dem Modell ab. Prüfen Sie die Unterschiede offiziell auf priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.49,
+   "t": "2026-12-04T20:05:37+00:00",
+   "heard_text": "Ja, grundsätzlich gilt: Eine höhere Franchise senkt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nicht die Franchise, das Modell! Ähm, deductible kenne ich, aber Hausarztmodell meine ich.",
+   "stt": "nicht die frankreich das modell ähm die daktibel kenne ich aber hausarzt modell meine ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:59+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Das Hausarztmodell (auch Hausarztmodell oder Gatekeeper-Modell) hat andere Regeln als eine höhere Franchise. Es ist kein Modell, das automatisch die Prämie senkt.\n\nIm Hausarztmodell wählen Sie einen Hausarzt oder eine Hausärztin als erste Anlaufstelle. Dieser koordiniert Ihre Versorgung und überweist Sie bei Bedarf an Spezialisten. Der Vorteil liegt oft in einer besseren Koordination und weniger Doppeluntersuchungen.\n\nDie Prämie für das Hausarztmodell ist nicht automatisch tiefer als bei anderen Modellen. Sie hängt von Ihrer Franchise und dem Versicherer ab. Oft ist der Unterschied in der Prämie jedoch gering.\n\nFür Ihre konkrete Prämie und Franchise vergleiche ich am besten die Angebote auf priminfo.admin.ch oder Sie fragen Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 38.0,
+   "t": "2026-12-04T20:06:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dieser Scheissroboter! Erst reden Sie über Franchise, jetzt über Modelle. Ich vergleiche selber. Tschüss.",
+   "stt": "dieser scheissroboter erst reden sie über frankreich jetzt über modelle ich vergleiche selber tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden, ich habe Sie missverstanden. Entschuldigung.\n\nIch helfe gerne mit konkreten Fakten, wenn Sie möchten:\n\nFranchise senken → Prämie sinkt.\nModell wechseln (z.B. Hausarzt) → Prämie ändert sich, aber nicht automatisch.\n\nWenn Sie Ihre Prämie vergleichen möchten, nutzen Sie priminfo.admin.ch (offiziell) oder fragen Sie Ihre CSS-Agentur. Ich habe keinen Zugriff auf Ihre persönlichen Daten.\n\nHaben Sie noch eine konkrete Frage zur Franchise, zum Selbstbehalt oder zu den Modellen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.74,
+   "t": "2026-12-04T20:08:03+00:00"
+  }
+ ]
+}

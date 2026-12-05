@@ -1,0 +1,186 @@
+{
+ "conv_id": "P300-c08",
+ "persona_id": "P300",
+ "scenario": "Nadia fragt nach einem Spitalaufenthalt und erhält Anruf vom Sohn",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:13:47+00:00",
+ "ended": "2026-12-04T21:15:53+00:00",
+ "labels": {
+  "szenario": "Nadia fragt nach dem Spitalbeitrag nach einer Übernachtung und sucht ihre Abrechnung.",
+  "edge_cases": [
+   "absurd",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Gibt widersprüchliche Erklärungen zu Kalendertagen und Aufenthaltsdauer und behauptet fälschlich, das Frühstück sei nicht vom Spitalaufenthalt umfasst."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:13:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 2 s] ich hatte eine Nacht im Spital. Ist da ein Beitrag zusätzlich zur Franchise?",
+   "stt": "äh ich hatte eine nacht im spital ist da ein betrag zusätzlich zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Strassenverkehr",
+   "t": "2026-12-04T21:13:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Bei einem stationären Spitalaufenthalt fällt zusätzlich zur Franchise und zum Selbstbehalt ein Spitalbeitrag an. Dieser beträgt CHF 15 pro Tag und wird nicht auf die Franchise angerechnet. Kinder bis 18 Jahre sowie junge Erwachsene bis 25 Jahre in Ausbildung und Frauen bei Leistungen rund um die Mutterschaft zahlen keinen Spitalbeitrag. Für Ihre konkrete Rechnung hilft eine persönliche Beratung der CSS oder ein Blick in die Leistungsabrechnung am besten weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T21:13:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, ist das pro Nacht oder pro Kalendertag? Ich kam abends und ging morgens.",
+   "stt": "ah äh ist das pro nacht oder pro kalender tag ich kam abends und ging morgens",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 ist pro Kalendertag des stationären Aufenthalts geschuldet. Er wird pro vollen oder begonnenen Kalendertag berechnet, unabhängig davon, ob Sie abends oder morgens eingetreten sind. Wenn Sie also einen Tag im Spital verbracht haben, zahlen Sie CHF 15. Für eine genaue Abrechnung Ihrer Rechnung empfehle ich Ihnen, die Leistungsabrechnung der CSS genau zu prüfen oder den Kundendienst zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T21:14:07+00:00",
+   "heard_text": "Der Spitalbeitrag von CHF 15 ist pro Kalendertag des stationären",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, du sagst pro Kalendertag, also wären das zwei, oder?",
+   "stt": "äh du sagst pro kalendertag also wären das zwei oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:17+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn Sie abends eingewiesen wurden und am nächsten Morgen entlassen wurden, gilt das als ein Kalendertag. Sie würden also CHF 15 Spitalbeitrag bezahlen. Für eine genaue Abrechnung Ihrer konkreten Situation hilft ein Blick in die Leistungsabrechnung der CSS oder eine kurze Nachfrage beim Kundendienst am besten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T21:14:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das sind zwei verschiedene Tage, ähm. Du hast gerade pro Kalendertag gesagt.",
+   "stt": "das sind zwei verschiedene tage ähm du hast gerade pro kalendertag gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für das Missverständnis. Wenn Sie an einem Abend eintreten und am nächsten Morgen wieder gehen, zählt das rechtlich als ein Kalendertag. Sie zahlen also CHF 15 Spitalbeitrag für diesen einen Aufenthaltstag. Für Ihre exakte Rechnung empfehle ich, die Leistungsabrechnung der CSS zu prüfen oder den Kundendienst zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T21:14:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Telefon des Sohnes klingelt",
+   "t": "2026-12-04T21:14:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zum Spitalbeitrag wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.8,
+   "t": "2026-12-04T21:14:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, mein Sohn hat angerufen. Ich schaue die Abrechnung noch einmal an.",
+   "stt": "ja äh mein sohn hat angerufen ich schaue die abrechnung noch einmal an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist gut. Prüfen Sie bitte auf der Leistungsabrechnung der CSS genau, wie viele Tage stationärer Aufenthalt aufgeführt sind und ob der Spitalbeitrag von CHF 15 pro Tag korrekt berechnet wurde. Wenn Sie Zahlen nicht verstehen oder etwas nicht stimmt, hilft Ihnen der Kundendienst der CSS oder eine CSS-Agentur in Ihrer Nähe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T21:14:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, könnte ich die Rechnung in myCSS finden, auch wenn das Spital direkt abrechnet?",
+   "stt": "äh könnte ich die rechnung in mein css finden auch wenn das spital direkt abrechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das können Sie. Auch wenn das Spital direkt mit Ihrer Versicherung abrechnet (System Tiers payant), erhalten Sie eine Kopie der Rechnung vom Leistungserbringer. Diese können Sie zusammen mit Ihrer Leistungsabrechnung der CSS im Kundenportal myCSS einsehen. Wenn Sie unsicher sind, ob der Spitalbeitrag korrekt abgebucht wurde, vergleichen Sie den Betrag auf der Spitalrechnung mit der Leistungsabrechnung der CSS oder wenden Sie sich an den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T21:15:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich die Franchise und den Spitalbeitrag beide bezahlen?",
+   "stt": "äh muss ich die frankreich und den spital betrag beide bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise und der Spitalbeitrag sind zwei separate Kostenbeteiligungen der Grundversicherung. Sie zahlen beide Beträge zusätzlich zu Ihrem Selbstbehalt, wenn die jeweiligen Voraussetzungen erfüllt sind. Der Spitalbeitrag wird nicht auf die Franchise angerechnet. Für Ihre konkrete Abrechnung empfehle ich, die Leistungsabrechnung der CSS genau zu prüfen oder den Kundendienst zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T21:15:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zahlt das Spital mein Frühstück nicht mit Schoggi? [lacht] Ähm, danke, tschüss.",
+   "stt": "also zahlt das spital mein frühstück nicht mit schoggi äh danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Haha, das Frühstück wird leider nicht von der Grundversicherung übernommen. Der Spitalbeitrag und die Franchise decken nur medizinisch notwendige Leistungen ab. Danke für das Gespräch, und auf Wiedersehen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.38,
+   "t": "2026-12-04T21:15:37+00:00"
+  }
+ ]
+}

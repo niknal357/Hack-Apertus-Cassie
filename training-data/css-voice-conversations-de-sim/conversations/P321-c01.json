@@ -1,0 +1,83 @@
+{
+ "conv_id": "P321-c01",
+ "persona_id": "P321",
+ "scenario": "Hält Cassie für eine Radiosendung und fragt nach Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:17:22+00:00",
+ "ended": "2026-12-04T21:17:45+00:00",
+ "labels": {
+  "szenario": "Elisabeth verwechselt Cassie mit dem Radio und erkundigt sich nach der Franchise.",
+  "edge_cases": [
+   "absurd",
+   "falsche_identitaet"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Wiederholt die Erklärung unnötig beim Abschied."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:17:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, bin ich jetzt beim Radio? Ich wollte ein Lied wünschen.",
+   "stt": "grüezi ähm bin ich jetzt beim radio ich wollte ein lied wünschen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi! Das tut mir leid, aber ich bin ein Sprachassistent der CSS für Fragen zur Krankenversicherung. Ich kann keine Radiosendungen bedienen oder Musikwünsche entgegennehmen. Möchten Sie etwas zu Franchise, Prämien oder Kostenbeteiligung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T21:17:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach CSS? Ähm, dann sind Sie gar nicht die Frau am Radio. Was ist denn Franchise?",
+   "stt": "ach css ähm dann sind sie gar nicht die frau am radio was ist denn franchise",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi! Richtig, ich bin kein Radio. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst an Ihre Gesundheitskosten bezahlen – erst wenn diese Summe erreicht ist, übernimmt die Versicherung ihren Anteil. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr; höhere Wahlfranchisen sind möglich und senken die Prämie, erhöhen aber Ihren Eigenanteil. Für Details und die passende Franchise für Ihre Situation nutzen Sie priminfo.admin.ch oder kontaktieren Sie die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T21:17:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, dreihundert selber zuerst. Merci, dann suche ich mein Radio nochmal.",
+   "stt": "aha dreihundert selber zuerst merci dann suche ich mein radio nochmal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi! Gerne, die Franchise ist also der Betrag, den Sie zuerst selbst tragen – erst danach beteiligt sich die Versicherung. Die ordentliche Franchise für Erwachsene liegt bei CHF 300 pro Jahr. Für eine passende Franchise und Prämienvergleich empfehle ich priminfo.admin.ch oder die Beratung der CSS. Ich wünsche Ihnen weiterhin viel Erfolg beim Finden Ihres Radios!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T21:17:37+00:00"
+  }
+ ]
+}

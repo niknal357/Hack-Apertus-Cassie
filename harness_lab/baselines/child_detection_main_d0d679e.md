@@ -1,5 +1,7 @@
 # Child detection baseline: main @ d0d679e
 
+Result after the prompt optimisation: [prompt_optimisation.md](prompt_optimisation.md).
+
 Run on 4 Dec 2026 against `css_harness:create_session` (Apertus 70B reader, live calls recorded to
 `harness_lab/cache/llm`, so `--llm replay` reproduces it). Full numbers: `child_detection_main_d0d679e.summary.json`.
 

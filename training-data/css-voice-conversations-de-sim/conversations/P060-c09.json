@@ -1,0 +1,130 @@
+{
+ "conv_id": "P060-c09",
+ "persona_id": "P060",
+ "scenario": "Rechnung nahe Selbstbehaltmaximum",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:32:14+00:00",
+ "ended": "2026-12-04T19:35:22+00:00",
+ "labels": {
+  "szenario": "Noah prüft die Kosten einer Rechnung kurz vor dem Selbstbehaltsmaximum.",
+  "edge_cases": [
+   "stille",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Berechnung von 20 bei angenommenen gedeckten Leistungen und regulärem Selbstbehalt korrekt; zunächst unnötige Nachfrage zur bereits erreichten Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:32:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Franchise erreicht, Selbstbehalt bisher sechshundertachtzig. Jetzt eine gedeckte Rechnung über dreihundert.",
+   "stt": "ähm franchise erreicht selbstbehalt bisher sechshundertachtzig jetzt eine gedeckte rechnung über dreihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann die Kostenbeteiligung nur berechnen, wenn ich die gewählte Franchise kenne. Bitte nennen Sie mir Ihre gewählte Franchise (300, 500, 1000, 1500, 2000 oder 2500 Franken). Dann sage ich Ihnen, wie viel Sie selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.54,
+   "t": "2026-12-04T19:32:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweitausend Franchise und zweitausend bezahlt. Ähm, Selbstbehalt sechshundertachtzig, Rechnung dreihundert.",
+   "stt": "zweitausend franchise und zweitausend bezahlt ähm selbstbehalt sechshundertachtzig rechnung dreihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2'000 und einem bereits bezahlten Selbstbehalt von CHF 680 sind Sie noch CHF 20 vom jährlichen Selbstbehalt-Höchstbetrag von CHF 700 entfernt. Bei dieser Rechnung von CHF 300 bezahlen Sie noch CHF 20 Selbstbehalt. Die Versicherung übernimmt den Rest. Quelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.83,
+   "t": "2026-12-04T19:33:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, dreissig wäre die normale Quote, aber der Deckel begrenzt auf zwanzig?",
+   "stt": "gut ähm dreissig wäre die normale quote aber der deckel begrenzt auf zwanzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig verstanden. Bei CHF 2'000 Franchise und bereits CHF 680 Selbstbehalt bezahlt, sind Sie nahe dem jährlichen Limit von CHF 700. Bei einer Rechnung von CHF 300 zahlen Sie noch CHF 20 Selbstbehalt – danach übernimmt die Versicherung die gedeckten Kosten bis Ende Jahr vollständig. Quelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.35,
+   "t": "2026-12-04T19:33:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T19:33:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, was passiert bei einer weiteren gedeckten Rechnung in diesem Kalenderjahr?",
+   "stt": "ja ähm was passiert bei einer weiteren gedeckten rechnung in diesem kalenderjahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist der jährliche Selbstbehalt von CHF 700 (für Erwachsene) bereits erreicht, übernimmt die Grundversicherung ab dann die medizinischen Kosten vollständig – ohne weitere Franchise und ohne weiteren Selbstbehalt bis zum 31. Dezember. Nur der Spitalbeitrag von CHF 15 pro Tag fällt weiterhin an, sofern er anwendbar ist. Quelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.91,
+   "t": "2026-12-04T19:34:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, Prämie kommt weiterhin separat dazu. Danke für die Erklärung.",
+   "stt": "gut ähm prämie kommt weiterhin separat dazu danke für die erklärung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Die Prämie ist eine monatliche Zahlung, die unabhängig davon fällig wird, ob Sie medizinische Leistungen in Anspruch nehmen oder nicht. Franchise und Selbstbehalt sind die Kostenbeteiligung, die erst anfallen, wenn Sie Leistungen beziehen. Wenn Sie die Franchise erhöhen, sinkt zwar die Prämie, aber Ihr eigener Anteil bei einer Behandlung steigt. Lassen Sie sich die konkreten Prämienunterschiede für Ihr Modell und Ihre Region auf priminfo.admin.ch ansehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.1,
+   "t": "2026-12-04T19:34:54+00:00"
+  }
+ ]
+}

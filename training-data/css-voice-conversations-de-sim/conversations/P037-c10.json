@@ -1,0 +1,138 @@
+{
+ "conv_id": "P037-c10",
+ "persona_id": "P037",
+ "scenario": "Adrian fragt nach Selbstbehalt bei hoher Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:26:48+00:00",
+ "ended": "2026-12-04T19:29:23+00:00",
+ "labels": {
+  "szenario": "Adrian möchte die maximale Höhe des Selbstbehalts bei seiner Franchise wissen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "strassenlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt das Selbstbehaltsmaximum richtig, versteht wegen STT die Franchise wiederholt falsch und setzt danach einen Betrag voraus."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:26:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, Franchise zweitausendfünfhundert erreicht, wie viel Selbstbehalt ist höchstens noch drin?",
+   "stt": "also äh frankreich 2000 500 erreicht wie viel selbst behalten ist höchstens noch drin",
+   "pause_before_s": 2.0,
+   "noise": "Lastwagen und Strassenlärm",
+   "t": "2026-12-04T19:26:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Meinen Sie die Franchise von CHF 2000 oder CHF 500? Und meinen Sie den noch verbleibenden Selbstbehalt oder die maximale Grenze?\n\nDer Selbstbehalt für Erwachsene ist pro Jahr auf CHF 700 begrenzt. Falls Sie bereits CHF 500 Selbstbehalt bezahlt haben, sind noch maximal CHF 200 Selbstbehalt drin. Für genaue Berechnungen benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.8,
+   "t": "2026-12-04T19:27:14+00:00",
+   "heard_text": "Ich verstehe Sie nicht ganz. Meinen Sie die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, zweitausendfünfhundert, und ich meine die maximale Grenze pro Jahr.",
+   "stt": "äh 2000 500 und ich meine die maximale grenze pro jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:24+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene beträgt der maximale Selbstbehalt pro Kalenderjahr CHF 700. Wenn Sie bereits einen Teil davon bezahlt haben, hängt der Rest davon ab, wie viel Sie bereits selbst bezahlt haben. Ich kann keine Berechnung machen, ohne den bereits bezahlten Betrag zu kennen. Wieviel haben Sie bereits selbst bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.49,
+   "t": "2026-12-04T19:27:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, noch gar nichts. Ich will nur wissen, was maximal kommt.",
+   "stt": "äh noch gar nichts ich will nur wissen was maximal kommt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene ist der maximale Selbstbehalt pro Kalenderjahr CHF 700. Das heisst, selbst wenn Sie in diesem Jahr viele medizinische Leistungen beanspruchen, zahlen Sie maximal CHF 700 zusätzlich zu Ihrer Franchise von 2000 Franken an Kostenbeteiligung. Für Kinder liegt die Obergrenze bei CHF 350.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.15,
+   "t": "2026-12-04T19:27:56+00:00",
+   "heard_text": "Für Erwachsene ist der maximale Selbstbehalt pro Kalenderjahr CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich sagte zweitausendfünfhundert. Sind die siebenhundert zusätzlich?",
+   "stt": "nein äh ich sagte 2000 500 sind die 700 zusätzlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:10+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die CHF 700 sind die maximale Obergrenze für den Selbstbehalt pro Kalenderjahr für Erwachsene. Die Franchise von CHF 2000 oder CHF 500 wird davon nicht abgezogen. Wenn Sie also noch nichts bezahlt haben, sind maximal noch CHF 700 Selbstbehalt für das Jahr möglich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.35,
+   "t": "2026-12-04T19:28:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich schaue meine Police an, dort steht zweitausendfünfhundert, nicht fünfhundert.",
+   "stt": "also äh ich schaue meine polizei an da steht 2000 500 nicht 500",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn in Ihrer Police eine Franchise von CHF 2000 aufgeführt ist, dann gilt diese für das laufende Jahr. Der maximale Selbstbehalt für Erwachsene pro Jahr beträgt CHF 700. Das bedeutet, selbst wenn Sie noch nichts bezahlt haben, können maximal noch CHF 700 an Selbstbehalt auf Sie zukommen, bis das Jahr vorbei ist. Die Franchise von CHF 2000 ist bereits Teil Ihrer Kostenbeteiligung und wird zuerst fällig, bevor der Selbstbehalt beginnt. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.68,
+   "t": "2026-12-04T19:28:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich rufe die CSS direkt an. Tschüss.",
+   "stt": "äh ich rufe ces es direkt an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Wenn Sie Fragen haben oder etwas unklar ist, können Sie jederzeit wieder anrufen. Die Telefonnummer der CSS finden Sie auf der Website css.ch. Ich warte hier nicht, bis Sie zurückrufen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T19:29:04+00:00"
+  }
+ ]
+}

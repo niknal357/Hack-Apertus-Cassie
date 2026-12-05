@@ -1,0 +1,168 @@
+{
+ "conv_id": "P033-c09",
+ "persona_id": "P033",
+ "scenario": "Nadia fragt nach der Kostenbeteiligung bei Spitalaufenthalt und nach Prämien",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:16:37+00:00",
+ "ended": "2026-12-04T19:19:53+00:00",
+ "labels": {
+  "szenario": "Nadia fragt nach dem Spitalbeitrag und dessen Verhältnis zur Kostenbeteiligung.",
+  "edge_cases": [
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Übernachtung wird pauschal mit stationär gleichgesetzt; die Einstufung hängt von weiteren Kriterien ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:16:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie funktioniert der Spitalbeitrag bei einem Aufenthalt in der Grundversicherung?",
+   "stt": "ähm wie funktioniert der spitalbeitrag bei einem aufenthalt in der grundversicherung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag beträgt CHF 15 pro Tag. Er wird nur bei einem stationären Spitalaufenthalt fällig. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft zahlen keinen Spitalbeitrag. Quelle: BAG. Möchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.88,
+   "t": "2026-12-04T19:16:53+00:00",
+   "heard_text": "Der Spitalbeitrag beträgt CHF 15 pro Tag. Er wird nur bei einem stationären Spitalaufenthalt fällig. Er",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist das zusätzlich zu Franchise und Selbstbehalt?",
+   "stt": "ähm ist das zusätzlich zu franchise und selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:04+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der Spitalbeitrag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er wird pro Tag berechnet und ist nicht durch die Franchise oder den Selbstbehalt gedeckt. Kinder bis 18 Jahre, junge Erwachsene in Ausbildung bis 25 Jahre und Frauen für Leistungen bei Mutterschaft bezahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T19:17:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und bei drei Tagen wären das fünfundvierzig Franken zusätzlich?",
+   "stt": "ähm und bei drei tagen wären das 45 franken zusätzlich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei drei Tagen wären das CHF 45 zusätzlich. Der Betrag wird pro Tag berechnet und ist nicht durch Franchise oder Selbstbehalt abgedeckt. Gilt für dich eine Ausnahme wie Mutterschaft oder bist du unter 18? Dann fällt der Beitrag weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T19:17:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich bin 52. Gilt das auch bei ambulanter Behandlung im Spital?",
+   "stt": "nein ähm ich bin 52 gilt das auch bei ambulanter behandlung im spital",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Aufenthalt. Bei einer ambulanten Behandlung im Spital oder einer Arztpraxis fällt dieser Beitrag nicht an. Du zahlst hier nur Franchise und den 10-Prozent-Selbstbehalt auf die Kosten über der Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:17:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Verstehe. [Pause 3 s] Ähm, ist eine Nacht im Spital automatisch stationär?",
+   "stt": "verstehe ähm ist eine nacht im spital automatisch stationär",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich ja. Eine Übernachtung im Spital gilt rechtlich als stationärer Aufenthalt. Sobald du für eine Behandlung oder Beobachtung über Nacht aufgenommen wirst, gilt das als stationär. Dann fällt der Spitalbeitrag von CHF 15 pro Tag an, zusätzlich zu Franchise und Selbstbehalt. Bei einer ambulanten Behandlung ohne Übernachtung bezahlst du nur Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T19:18:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Kostenbeteiligung oder zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T19:18:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich frage das Spital nach der Einstufung. Ist der Beitrag bei Kindern auch fällig?",
+   "stt": "ja ähm ich frage das spital nach der einstufung ist der beitrag bei kindern auch fällig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, bei Kindern ist der Spitalbeitrag nicht fällig. Kinder bis 18 Jahre bezahlen keinen Spitalbeitrag. Er gilt nur für Erwachsene. Für Kinder fallen lediglich Franchise und der Selbstbehalt an, sofern keine Mutterschaftsleistungen vorliegen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T19:18:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, das genügt mir. Ich frage wegen des konkreten Aufenthalts nach. Merci.",
+   "stt": "gut ähm das genügt mir ich frage wegen des konkreten aufenthalts nach merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Vielen Dank, dass Sie nachgefragt haben. Wenn Sie später eine Leistungsabrechnung erhalten und sich unsicher sind, wie die Franchise, der Selbstbehalt und allfällige Beiträge berechnet wurden, können Sie diese gerne mit dem Kundenportal myCSS oder einer CSS-Agentur in Ihrer Nähe prüfen. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T19:18:53+00:00"
+  }
+ ]
+}

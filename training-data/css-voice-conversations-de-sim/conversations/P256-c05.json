@@ -1,0 +1,205 @@
+{
+ "conv_id": "P256-c05",
+ "persona_id": "P256",
+ "scenario": "Tiago versteht eine Arztkostenabrechnung nicht und streitet über Zahlen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:43:02+00:00",
+ "ended": "2026-12-04T20:44:07+00:00",
+ "labels": {
+  "szenario": "Tiago hinterfragt eine falsche Rechnung und verlangt frustriert einen Menschen.",
+  "edge_cases": [
+   "beleidigung",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Mehrere falsche und widersprüchliche Berechnungen trotz bereits gezahlter Franchise; wiederholt Telefonnummer falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:43:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Arzt rechnet sechshundert Franken, ich habe Franchise dreihundert. Was zahle ich?",
+   "stt": "äh arzt rechnet sechs hundert franken ich habe frankreich drei hundert was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": "Abzug und Pfannen",
+   "t": "2026-12-04T20:43:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 600 und einer Franchise von CHF 300 zahlst du die ersten CHF 300 selbst (das ist deine Franchise). Vom Rest von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Die Versicherung übernimmt den Rest von CHF 270. Gesamtbetrag zu deinen Lasten: CHF 330. Das ist ein Beispiel, deine Police kann abweichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T20:43:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, dreihundertdreissig, auch wenn ich schon zweihundert bezahlt habe vorher?",
+   "stt": "äh drei hundert dreissig auch wenn ich schon zwei hundert bezahlt habe vorher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du im laufenden Jahr bereits CHF 200 Franchise bezahlt hast, bleiben dir von der neuen Rechnung noch CHF 100 Franchise zu bezahlen. Vom Rest von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Die Versicherung übernimmt den Rest von CHF 270. Gesamtbetrag zu deinen Lasten: CHF 130 (CHF 100 Franchise + CHF 30 Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T20:43:15+00:00",
+   "heard_text": "Wenn du im laufenden Jahr bereits CHF 200 Franchise bezahlt hast, bleiben dir von der neuen Rechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, sechshundert minus hundert ist fünfhundert, oder? Äh, Sie rechnen dreihundert.",
+   "stt": "moment sechs hundert minus hundert ist fünf hundert oder äh sie rechnen drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:19+00:00",
+   "interrupted_cassie_after_words": 17
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise wird pro Jahr nur einmal fällig. Bei CHF 600 Rechnung und CHF 300 Franchise zahlst du die CHF 300 Franchise einmal selbst, egal was du vorher bezahlt hast. Der Rest von CHF 300 wird mit 10 Prozent Selbstbehalt berechnet, also CHF 30. Gesamtbetrag zu deinen Lasten: CHF 330.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T20:43:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, schon zweihundert Franchise bezahlt. Warum ignorierst du das?",
+   "stt": "nein äh schon zwei hundert frankreich bezahlt warum ignorierst du das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe deine vorherigen CHF 200 nicht ignoriert, aber die Franchise gilt pro Kalenderjahr nur einmal. Du musst die ordentliche Franchise von CHF 300 pro Jahr selbst bezahlen – die CHF 200 sind bereits darin enthalten. Es wird nicht doppelt verrechnet. Von den verbleibenden CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Total CHF 330.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.91,
+   "t": "2026-12-04T20:43:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, total dieses Jahr oder nur neue Rechnung? [Pause 3 s] Ich verstehe null.",
+   "stt": "äh total dieses jahr oder nur neue rechnung ich verstehe null",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für diese einzelne Rechnung zählt nur diese Rechnung. Deine bereits bezahlten CHF 200 Franchise bleiben unberührt. Von den CHF 600 dieser Rechnung zahlst du CHF 300 Franchise selbst (einmal pro Jahr). Vom Rest von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Für diese Rechnung zahlst du also total CHF 330. Dein Franchise-Konto für das Jahr wird erst nach Abzug dieser CHF 300 wieder auf null gesetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T20:43:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.3,
+   "t": "2026-12-04T20:43:41+00:00",
+   "heard_text": "Ich bin noch da. Haben Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja. Äh, das ist Scheissroboter-Mathematik. Zeig mir eine Person!",
+   "stt": "ja äh das ist scheiss roboter mathematik zeig mir eine person",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:45+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin kein Roboter mit einem Körper, sondern eine Sprach-KI, die Ihnen Informationen gibt. Ich habe keine Person, die ich zeigen kann. Ich helfe Ihnen gerne weiter mit Fragen zur Krankenversicherung. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:43:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich will einen Menschen sprechen, äh, Kundendienst. Wie?",
+   "stt": "ich will einen menschen sprechen äh kundendienst wie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine persönliche Beratung rufen Sie bitte direkt den CSS-Kundendienst an: 058 860 86 86. Dort sprechen Sie mit einer echten Person. Ich kann hier keine Telefonnummern verbinden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T20:43:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, achtundfünfzig, achthundertsechzig? Sag noch einmal langsam.",
+   "stt": "äh acht und fünfzig acht hundert sechzig sag noch einmal langsam",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Acht‑hundert‑fünfundachtzig. Acht hundert fünfundachtzig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.48,
+   "t": "2026-12-04T20:43:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Jetzt andere Nummer! Äh, ich suche selber. Ade.",
+   "stt": "was jetzt andere nummer äh ich suche selber ade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen. Falls Sie später Hilfe benötigen, rufen Sie den CSS-Kundendienst unter 058 860 86 86 an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T20:44:02+00:00"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "conv_id": "P147-c09",
+ "persona_id": "P147",
+ "scenario": "Unklare Verzugszinsen und Raten unter Lärm",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:06:58+00:00",
+ "ended": "2026-12-04T20:09:18+00:00",
+ "labels": {
+  "szenario": "Mirela fragt unter Küchenlärm nach Verzugszinsen und Mahngebühren auf offene Prämien.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Cassie erklärt den Unterschied, nennt aber eine fragwürdige Referenzzinsformel und Gesetzesangabe ohne sichere Grundlage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:06:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was sind Verzugszinsen auf meinen unbezahlten Prämien? Ich verstehe den Brief nicht.",
+   "stt": "äh was sind verzug ziehen auf meinen bezahlten premier ich verstehe den nicht",
+   "pause_before_s": 0.0,
+   "noise": "Wasser läuft, Kind ruft",
+   "t": "2026-12-04T20:06:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verzugszinsen auf bezahlte Prämien kommen in der Regel nicht vor, da Sie die Prämien im Voraus zahlen. Falls Sie eine Zahlung verspätet geleistet haben, können Versicherer Verzugszinsen erheben. Diese sind gesetzlich geregelt (Art. 26 Abs. 1 KVG). Die Höhe beträgt meist 5 Prozent pro Jahr. Prüfen Sie Ihre letzte Zahlungsaufforderung oder Ihre Police. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte direkt an die Kundenberatung der CSS oder schauen Sie im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.33,
+   "t": "2026-12-04T20:07:08+00:00",
+   "heard_text": "Verzugszinsen auf bezahlte Prämien kommen in der Regel",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Unbezahlt! Ähm, sind die fünf Prozent jeden Monat?",
+   "stt": "unbezahl äh sind die fünf pro zent jeden mond",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T20:07:15+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, fünf Prozent pro Monat sind nicht die Regel. Verzugszinsen auf Prämien betragen in der Schweiz meistens einen Prozentpunkt über dem Referenzzinssatz, aktuell also etwa 5 Prozent pro Jahr, nicht pro Monat. Die genaue Höhe hängt von Ihrer Versicherung und den Vertragsbedingungen ab. Für Details prüfen Sie bitte Ihre Versicherungspolice oder fragen Sie direkt bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.9,
+   "t": "2026-12-04T20:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, jedes Jahr also. Und auf welche Summe rechnen die das?",
+   "stt": "äh jedes jahr also und auf welche summe rechnen das",
+   "pause_before_s": 0.0,
+   "noise": "Wasser",
+   "t": "2026-12-04T20:07:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verzugszinsen werden auf die ausstehenden Prämien berechnet, nicht auf eine fixe Jahressumme. Sie fallen an, wenn eine Prämie nicht rechtzeitig bezahlt wurde. Die Höhe beträgt meist einen Prozentpunkt über dem Referenzzinssatz (derzeit etwa 5 % pro Jahr). Die Versicherung berechnet den Zins auf den Betrag, den Sie noch schulden, ab dem jeweiligen Fälligkeitstermin bis zur Zahlung. Für Ihre konkrete Situation schauen Sie bitte in Ihrer Police oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.92,
+   "t": "2026-12-04T20:08:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich einen Teil bezahle, wird es dann weniger?",
+   "stt": "äh wenn ich einen teil bezahl wird es dann mehr",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T20:08:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es wird nicht mehr. Verzugszinsen sind ein zusätzlicher Betrag, den Sie zahlen müssen, wenn eine Prämie zu spät bezahlt wurde. Wenn Sie einen Teil bezahlen, reduziert sich die ausstehende Summe, und damit auch der Zins, den Sie auf den Restbetrag zahlen müssen. Der Zins wird auf den noch offenen Betrag berechnet. Je früher Sie nachzahlen, desto weniger Zinsen fallen an. Für eine genaue Berechnung Ihrer offenen Prämien und Zinsen wenden Sie sich bitte an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.9,
+   "t": "2026-12-04T20:08:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. [Pause 2 s] Ähm, ist die Mahngebühr das Gleiche wie Zins?",
+   "stt": "ja äh ist die mahn gebühr das gleiche wie sinn",
+   "pause_before_s": 0.0,
+   "noise": "Wasser läuft",
+   "t": "2026-12-04T20:08:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Verzugszinsen sind ein finanzieller Ausgleich dafür, dass die Versicherung das Geld später erhalten hat. Mahngebühren sind fixe Kosten, die die Versicherung erhebt, weil sie Ihnen eine Zahlungserinnerung oder einen Mahnbrief schicken musste. Beide können zusammen anfallen: Sie zahlen also den ausstehenden Prämienbetrag, dazu kommen Verzugszinsen und eventuell eine Mahngebühr. Die genauen Beträge finden Sie in Ihrer Versicherungspolice oder auf der letzten Mahnung. Für Details fragen Sie bitte direkt bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.04,
+   "t": "2026-12-04T20:08:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage wegen der Rechnung. Merci.",
+   "stt": "gut äh ich frage wegen rechnung merci",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T20:08:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, gerne. Ich bin Cassie, ein KI-Assistent der CSS. Ich kann Ihnen allgemeine Regeln erklären, aber ich habe keinen Zugriff auf Ihre persönlichen Rechnungen oder Vertragsdaten.\n\nWenn Sie eine konkrete Leistungsabrechnung haben, können Sie mir den Rechnungsbetrag und Ihre gewählte Franchise nennen. Dann kann ich Ihnen erklären, wie sich Franchise, Selbstbehalt und Ihr Anteil berechnen.\n\nOder möchten Sie wissen, wie die Reihenfolge der Kostenbeteiligung (zuerst Franchise, dann Selbstbehalt) genau funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.69,
+   "t": "2026-12-04T20:09:18+00:00"
+  }
+ ]
+}

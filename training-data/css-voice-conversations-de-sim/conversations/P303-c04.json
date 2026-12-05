@@ -1,0 +1,155 @@
+{
+ "conv_id": "P303-c04",
+ "persona_id": "P303",
+ "scenario": "Kostenübernahme einer Physiotherapie und Verordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:10:54+00:00",
+ "ended": "2026-12-04T21:11:51+00:00",
+ "labels": {
+  "szenario": "Marco fragt nach Physiotherapie, Gültigkeit der ärztlichen Verordnung und Vorauszahlung der Franchise.",
+  "edge_cases": [
+   "beleidigung",
+   "unterbrechung",
+   "stt_zahlenfehler",
+   "werkstattlaerm"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt ärztliche Verordnung mit Gesetz, interpretiert 2500 als 2000 und nennt Franchise fälschlich Selbstbehalt; sinnvolle Klärung zur Vorauszahlung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:10:54+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ach Scheisse, schon wieder die Maschine! Äh, bezahlt ihr Physiotherapie überhaupt?",
+   "stt": "ach scheisse schon wieder die maschine äh bezahlt ihr physio therapie überhaupt",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor",
+   "t": "2026-12-04T21:10:58+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die CSS übernimmt Physiotherapie, wenn sie ärztlich verordnet ist und die Grundversicherung die Kosten deckt. Die Franchise und der Selbstbehalt werden wie bei anderen Leistungen abgezogen. Für Details zu deiner konkreten Situation und die aktuelle Franchise empfehle ich dir, deine Police zu prüfen oder dich bei der CSS-Beratung melden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T21:11:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Verordnung ist vom Januar. Wie viele Sitzungen sind denn darauf?",
+   "stt": "äh die verordnung ist vom januar wie viele sitzungen sind denn darauf",
+   "pause_before_s": 0.0,
+   "noise": "Metall klappert",
+   "t": "2026-12-04T21:11:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das hängt von deiner ärztlichen Verordnung ab. Die Verordnung legt die Anzahl und den Zweck der Sitzungen fest. Die CSS prüft die Kostenbeteiligung (Franchise, Selbstbehalt) pro Sitzung. Für die exakte Anzahl und die Kostenbeteiligung benötige ich den Rechnungsbetrag pro Sitzung und deine aktuelle Franchise. Kannst du mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T21:11:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich habe noch keine Rechnung! Ich wollte wissen, ob die Verordnung noch gültig ist.",
+   "stt": "nein äh ich habe noch keine richtung ich wollte wissen ob die verordnung noch gültig ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Verordnung ist grundsätzlich gültig, solange keine neue Version veröffentlicht wurde. Aktuell gelten die Bestimmungen zur Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) unverändert bis Ende Jahr. Änderungen werden frühzeitig angekündigt. Für deine persönliche Situation (Anzahl Sitzungen, Kosten) brauche ich aber die ärztliche Verordnung und deine Franchise. Hast du diese Angaben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T21:11:16+00:00",
+   "heard_text": "Die Verordnung ist grundsätzlich gültig, solange keine neue",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Die ärztliche Verordnung, du dummer Roboter! Äh, nicht ein Gesetz! Wie lange habe ich Zeit?",
+   "stt": "die ärztliche verordnung du dummer roboter äh nicht ein gesetz wie lange habe ich zeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:20+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönlichen Fristen aus deinem Vertrag nennen, da ich keinen Zugriff auf deine Daten habe. Die Gültigkeit einer ärztlichen Verordnung hängt von der Einschätzung der behandelnden Ärztin oder des Arztes ab. Meist gilt sie für einige Wochen bis Monate, danach wird sie bei Bedarf erneuert. Für deine konkrete Situation wende dich bitte direkt an deine Ärztin oder den Arzt oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T21:11:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na super. Äh, und die Franchise von zweitausendfünfhundert muss ich vorher ganz zahlen?",
+   "stt": "na super äh und die fran schiese von 2000 500 muss ich vorher ganz zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Druckluft",
+   "t": "2026-12-04T21:11:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Bei einer Franchise von 2000 Franken trägst du die ersten 2000 Franken deiner Gesundheitskosten pro Jahr selbst. Erst wenn deine Kosten die Franchise von 2000 Franken überschreiten, beteiligt sich die CSS. Davor zahlst du alles bis zu diesem Betrag allein. Für eine genaue Berechnung einer konkreten Rechnung brauche ich den Rechnungsbetrag und deine aktuelle Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T21:11:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert! Äh, muss ich die Summe im Voraus überweisen?",
+   "stt": "nein 2000 500 äh muss ich die summe im voraus überweisen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, du musst die Franchise nicht im Voraus überweisen. Die Franchise ist ein Selbstbehalt pro Kalenderjahr. Du zahlst die Kostenbeteiligung erst, wenn du medizinische Leistungen in Anspruch nimmst. Die Rechnungen gehen direkt an deine Krankenversicherung (bei Tiers payant) oder an dich (bei Tiers garant), und die CSS zieht dann Franchise und Selbstbehalt ab. Du musst also nicht im Voraus Geld einzahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T21:11:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage die Praxis wegen der Verordnung. Tschüss.",
+   "stt": "okay äh ich frage die praxis wegen der verordnung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss, melde dich gerne wieder, wenn du Fragen zur Kostenbeteiligung, zu Franchise oder Prämien hast. Die CSS-Beratung hilft dir gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T21:11:43+00:00"
+  }
+ ]
+}

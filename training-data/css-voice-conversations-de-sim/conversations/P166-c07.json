@@ -1,0 +1,83 @@
+{
+ "conv_id": "P166-c07",
+ "persona_id": "P166",
+ "scenario": "Rechnung im Salon scannen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:38+00:00",
+ "ended": "2026-12-04T19:54:20+00:00",
+ "labels": {
+  "szenario": "Rechnung im lauten Salon hochladen",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fremdsprache"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt mögliche App-Menüs ohne Sicherheit und einen unbestätigten E-Mail-Weg."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich will die Arztrechnung scannen, aber hier im Salon ist es laut. Wie geht das?",
+   "stt": "äh ich will die arzt rechnung scannen aber hier im salon ist es laut wie geht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um eine Arztrechnung zu scannen, brauchen Sie ein Smartphone mit einer Kamera und eine gute Lichtquelle. Stellen Sie die Rechnung flach auf einen hellen Tisch, halten Sie das Gerät ruhig über das Dokument und schauen Sie durch die Kamera-App, bis der Rahmen das Dokument erfasst. Achten Sie darauf, dass keine Schatten oder Spiegelungen das Lesen erschweren. Ist die Rechnung digital gespeichert, können Sie sie per E-Mail an Ihre CSS-Versicherung senden oder über das Kundenportal myCSS hochladen. Für eine persönliche Prüfung Ihrer Abrechnung wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.95,
+   "t": "2026-12-04T19:52:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, und in der myCSS-App selbst, wo drück ich?",
+   "stt": "okay ähm und in der mycss app selbst wo drück ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In der myCSS App finden Sie den Bereich «Meine Leistungen» oder «Abrechnungen». Öffnen Sie die App, loggen Sie sich ein, gehen Sie ins Menü und wählen Sie «Meine Leistungen» bzw. «Leistungsabrechnungen». Dort können Sie Rechnungen einsehen, hochladen oder Fragen zur Kostenbeteiligung stellen. Sollten Sie den Weg nicht finden, nutzen Sie die Suchfunktion in der App oder rufen Sie die Kundenberatung der CSS unter der Nummer auf Ihrer Versicherungspolice an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.08,
+   "t": "2026-12-04T19:52:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci. [zum Kunden:] Bonjour, je suis à vous. Ähm, wo war ich?",
+   "stt": "merci bonjour ich bin zu euch ähm wo war ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie waren gerade in der myCSS App und wollten wissen, wo Sie dort eine Arztrechnung hochladen können. Ich habe Ihnen den Bereich «Meine Leistungen» bzw. «Leistungsabrechnungen» empfohlen. Möchten Sie noch etwas Bestimmtes zu Ihrer Versicherung wissen oder benötigen Sie Hilfe bei einer konkreten Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T19:53:00+00:00"
+  }
+ ]
+}

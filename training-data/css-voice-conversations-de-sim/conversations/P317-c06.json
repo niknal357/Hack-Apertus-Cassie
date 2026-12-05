@@ -1,0 +1,217 @@
+{
+ "conv_id": "P317-c06",
+ "persona_id": "P317",
+ "scenario": "Franchisewechsel zum Jahreswechsel und französischer Gruss",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:22:18+00:00",
+ "ended": "2026-12-04T21:23:48+00:00",
+ "labels": {
+  "szenario": "Walter fragt nach dem Wechsel der Franchise und spricht Cassie freundlich auf Französisch an.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt",
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verneint zunächst fälschlich den Jahreswechsel, behauptet später unveränderte Prämie und missversteht die französische Zuwendung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:22:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, kann ich meine Franchise eigentlich mitten im Jahr ändern?",
+   "stt": "grüezi ähm kann ich meine fran schiese eigentlich mitten im jahr ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie können die Franchise ändern, aber es gibt Fristen. Für eine Senkung gilt meist der 30. November als Stichtag. Für eine Erhöhung können Sie bis zum 31. Dezember wechseln. Die genauen Bedingungen finden Sie in Ihrer Police oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T21:22:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah äh also nicht jetzt, erst ab Januar, habe ich das richtig?",
+   "stt": "ah äh also nicht jetzt erst ab januar habe ich das richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht erst ab Januar. Für eine Senkung der Franchise gilt häufig der 30. November als Frist. Für eine Erhöhung können Sie bis zum 31. Dezember wechseln. Prüfen Sie die genauen Bedingungen in Ihrer Police oder fragen Sie direkt bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.4,
+   "t": "2026-12-04T21:22:40+00:00",
+   "heard_text": "Nein, nicht erst ab Januar. Für eine Senkung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, das sind doch die Fristen zum Melden, wann gilt die neue Zahl?",
+   "stt": "moment äh das sind doch die fristen zum melden wann gilt die neue zahl",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:44+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Fristen gelten für das Inkrafttreten der neuen Franchise. Eine Senkung muss bis spätestens 30. November gemeldet werden, damit sie ab dem 1. Januar gilt. Eine Erhöhung können Sie bis zum 31. Dezember melden – sie gilt dann ebenfalls ab dem 1. Januar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T21:22:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich hab dreihundert. Wenn ich höher gehe, wird die Prämie kleiner?",
+   "stt": "gut äh ich hab drei hundert wenn ich höher gehe wird die premiere kleiner",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Bei einer höheren Franchise sinkt die monatliche Prämie, weil Sie mehr Kosten selbst tragen. Der genaue Prämienunterschied hängt aber von Ihrer Versicherung, Ihrem Wohnkanton und dem Modell ab. Vergleichen Sie die konkreten Zahlen am besten auf priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T21:22:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn ich dann krank werde, zahl ich zuerst mehr selber, ja?",
+   "stt": "und äh wenn ich dann krank werde zahl ich zuerst mehr selber ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Bei einer höheren Franchise tragen Sie die Kosten bis zur neuen Franchisehöhe vollständig selbst. Erst danach übernimmt die CSS den Rest, abzüglich des Selbstbehalts von 10 Prozent (bis maximal CHF 700 pro Jahr). Wenn Sie also häufiger medizinische Leistungen brauchen, kann eine höhere Franchise teurer werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T21:23:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] welche Höhe würden Sie denn für mich nehmen?",
+   "stt": "ähm welche höhe würden sie denn für mich nehmen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:23:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich darf keine Empfehlung abgeben, da ich Ihre persönliche Situation nicht kenne. Die passende Franchise hängt von Ihren Gesundheitskosten, Ihrer finanziellen Sicherheit und dem konkreten Prämienunterschied ab. Vergleichen Sie die Zahlen offiziell auf priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T21:23:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Frau hat früher alles gerechnet. Vous êtes très gentille, Cassie.",
+   "stt": "hm meine frau hat früher alles gerechnet wo set trä schanti kassi",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher leise",
+   "t": "2026-12-04T21:23:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf frühere Berechnungen Ihrer Frau oder auf Ihre persönlichen Daten. Als KI-Assistent der CSS kann ich keine individuellen Berechnungen für Sie speichern oder vergleichen. Für eine aktuelle und persönliche Berechnung benötige ich den Rechnungsbetrag und Ihre gewünschte Franchise. Möchten Sie eine konkrete Rechnung durchrechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T21:23:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich sagte nur Sie sind sehr nett. Haben Sie eigentlich auch Familie?",
+   "stt": "nein äh ich sagte nur sie sind sehr nett haben sie eigentlich auch familie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:23:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keine Familie oder ein Privatleben. Ich bin hier, um Ihnen zu helfen. Möchten Sie eine Frage zu Franchise, Prämien oder einer Leistungsabrechnung stellen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T21:23:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so. Äh wenn ich nichts melde, bleibt alles wie es ist?",
+   "stt": "ach so äh wenn ich nichts melde bleibt alles wie es ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:23:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn Sie nichts melden, bleibt Ihre Franchise und damit auch Ihre Prämie unverändert. Die Franchise beginnt jeweils am 1. Januar bei null und läuft bis zum 31. Dezember. Änderungen müssen Sie aktiv bis zu den Fristen (30. November für Senkungen, 31. Dezember für Erhöhungen) bei Ihrer CSS einreichen, damit sie im neuen Jahr wirksam werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T21:23:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh die Prämie kann doch trotzdem steigen, wie letztes Jahr?",
+   "stt": "aber äh die premiere kann doch trotzdem steigen wie letztes jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:23:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Die Prämie kann steigen, auch wenn Sie die Franchise nicht ändern. Die Prämie hängt von vielen Faktoren ab: den gesamten Gesundheitskosten in der Schweiz, den Leistungen der Grundversicherung, Ihrem Alter, Ihrem Wohnkanton und dem Versicherungsmodell. Dass die Prämie steigt, hat nichts mit einer Franchise-Änderung zu tun. Möchten Sie wissen, wie die Prämienentwicklung generell funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.71,
+   "t": "2026-12-04T21:23:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich bespreche es am Sonntag mit meiner Tochter. Adieu.",
+   "stt": "nein danke äh ich bespreche es am sonntag mit meiner tochter adieu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:23:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Adieu und einen schönen Sonntag. Wenn Sie Fragen haben, sind wir für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T21:23:43+00:00"
+  }
+ ]
+}

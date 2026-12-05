@@ -1,0 +1,134 @@
+{
+ "conv_id": "P159-c09",
+ "persona_id": "P159",
+ "scenario": "Lärm bei Frage zu Franchise auf Abrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:54+00:00",
+ "ended": "2026-12-04T19:53:41+00:00",
+ "labels": {
+  "szenario": "Miriam fragt bei schlechter Verbindung zu Franchise und Selbstbehalt auf ihrer Abrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Zahlen und behauptet zunächst falsch, Franchise und Selbstbehalt teilten sich die 700-Franken-Grenze; korrigiert später."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, auf meiner Abrechnung steht Franchise 1500 und Selbstbehalt 70. Was heisst das?",
+   "stt": "grüezi auf meiner abrechnung steht frankreich 15 100 und selbst behalten 70 was heisst das",
+   "pause_before_s": 0.0,
+   "noise": "Radio und schlechte Verbindung",
+   "t": "2026-12-04T19:52:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf der Abrechnung bedeutet das: Sie haben bereits CHF 1'510 an Franchise und CHF 70 an Selbstbehalt für dieses Jahr bezahlt. Die Franchise ist Ihr fester jährlicher Selbstbehalt, der zuerst anfällt. Der Selbstbehalt ist 10 Prozent der Kosten, die über der Franchise liegen. Sobald Franchise und Selbstbehalt zusammen CHF 700 (als Erwachsener) erreicht sind, übernimmt die Versicherung die restlichen Kosten der Grundversicherung für den Rest des Jahres. Falls Sie Fragen zu Ihrer konkreten Abrechnung haben, nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T19:52:10+00:00",
+   "heard_text": "Grüezi. Auf der Abrechnung bedeutet das: Sie haben bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, 1500, nicht 1510. Und zählt die Franchise wirklich zu den 700?",
+   "stt": "moment äh 15 100 nicht 15 10 und zählt die frankreich wirklich zu den 700",
+   "pause_before_s": 0.0,
+   "noise": "Radio und schlechte Verbindung",
+   "t": "2026-12-04T19:52:20+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Betrag von CHF 1'510 wird zuerst an Ihre Franchise angerechnet. Da die ordentliche Franchise CHF 300 beträgt, sind CHF 300 davon Franchise. Der Rest von CHF 1'210 wird als Selbstbehalt berechnet, bis das jährliche Maximum von CHF 700 erreicht ist. Da Sie bereits CHF 70 bezahlt haben, verbleiben noch CHF 630 Selbstbehalt. Die Versicherung übernimmt den Rest. Prüfen Sie die Angaben auf der Abrechnung genau und kontaktieren Sie die CSS-Beratung, falls etwas nicht stimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.71,
+   "t": "2026-12-04T19:52:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, meine Franchise ist 1500! Wie viel Selbstbehalt kommt danach höchstens dazu?",
+   "stt": "nein äh meine frankreich ist 15 100 wie viel selbst behalten kommt danach höchstens dazu",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T19:52:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 1'500 und einem Rechnungsbetrag von CHF 1'510 gilt: Zuerst werden CHF 1'500 Franchise abgezogen. Der verbleibende Betrag von CHF 10 wird mit 10 Prozent Selbstbehalt belegt, also CHF 1. Da das jährliche Maximum für Erwachsene CHF 700 beträgt und Sie noch nicht so viel bezahlt haben, kommen maximal noch CHF 699 hinzu. Die Versicherung übernimmt dann den Rest der gedeckten Kosten. Für Ihre individuelle Situation und die genauen Zahlen wenden Sie sich bitte an die CSS-Beratung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T19:52:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich wollte gar keine Rechnung berechnen. Sind die 700 zusätzlich zur Franchise?",
+   "stt": "äh ich wollte gar keine rechnung berechnen sind die 700 zusätzlich zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Die CHF 700 Selbstbehalt kommen zusätzlich zur Franchise. Sie zahlen also zuerst Ihre Franchise (z. B. CHF 300 oder CHF 1'500), und erst danach zahlen Sie noch 10 Prozent von den restlichen Kosten bis maximal CHF 700 pro Jahr. Beide Beträge (Franchise und Selbstbehalt) tragen Sie selbst. Falls Sie unsicher sind, wie viel Sie in diesem Jahr bereits bezahlt haben, finden Sie das in Ihrem Kundenportal myCSS oder fragen Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T19:52:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm, vorhin klang das anders. Wo sehe ich den Stand meines Selbstbehalts?",
+   "stt": "aha äh vorhin klang das anders wo sehe ich den stand meines selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Den aktuellen Stand Ihres Selbstbehalts finden Sie im Kundenportal myCSS oder auf Ihrer letzten Leistungsabrechnung. Dort ist aufgelistet, wie viel Franchise und wie viel Selbstbehalt bereits für dieses Kalenderjahr angerechnet wurden. Alternativ können Sie die CSS-Kundenberatung anrufen oder eine Agentur in Ihrer Nähe besuchen; dort schauen wir gemeinsam in Ihr Versicherungsdossier. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann den Stand nicht abrufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.33,
+   "t": "2026-12-04T19:53:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich schaue nach. Danke, tschüss.",
+   "stt": "gut äh ich schaue nach danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Schauen Sie im Kundenportal myCSS oder auf der letzten Abrechnung nach. Wenn Sie später noch Fragen haben, bin ich für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T19:53:17+00:00"
+  }
+ ]
+}

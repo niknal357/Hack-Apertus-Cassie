@@ -1,0 +1,167 @@
+{
+ "conv_id": "P336-c08",
+ "persona_id": "P336",
+ "scenario": "Prämie im Voraus und Zahlungsrhythmus",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:44:51+00:00",
+ "ended": "2026-12-04T21:45:49+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach Jahreszahlung der Prämie und einem möglichen Ausgleich bei Umzug.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt wiederholt Prämie mit Franchise und behauptet ohne Grundlage pauschal, eine Rückerstattung bei Umzug sei nicht vorgesehen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:44:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, wenn ich die ganze Jahresprämie auf einmal zahle, gibt es dann einen Rabatt?",
+   "stt": "grüezi äh wenn ich die ganze jahres premiere auf einmal zahle gibt es dann einen rabatt",
+   "pause_before_s": 0.0,
+   "noise": "Markt und Wind",
+   "t": "2026-12-04T21:44:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das kommt auf Ihre Versicherung an. Manche Versicherer gewähren einen kleinen Rabatt, wenn Sie die Jahresfranchise im Voraus bezahlen. Andere verrechnen sie nur monatlich. Die genauen Bedingungen und den Betrag finden Sie in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Agentur oder im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T21:44:57+00:00",
+   "heard_text": "Grüezi. Das kommt auf Ihre Versicherung an. Manche Versicherer gewähren einen kleinen Rabatt, wenn Sie die Jahresfranchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nicht die Franchise, die Prämie. Die bezahle ich jeden Monat.",
+   "stt": "nein äh nicht die frankreich die premiere die bezahle ich jeden monat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:02+00:00",
+   "interrupted_cassie_after_words": 17
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die monatlichen Prämien werden nicht reduziert, wenn Sie die Franchise im Voraus bezahlen. Die Prämie hängt von Modell, Kanton und Franchise ab. Für Ihre persönliche Prämie und mögliche Rabatte prüfen Sie priminfo.admin.ch oder fragen Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T21:45:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach du liebe Zeit! Äh, wenn ich zwölf Monate Prämie im Januar vorauszahle?",
+   "stt": "ach du liebe zeit äh wenn ich zwölf monate premiere im januar voraus zahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ändert nichts an Ihrer monatlichen Prämie. Diese bleibt gleich, egal ob Sie die Franchise im Voraus bezahlen oder nicht. Für Ihre individuelle Prämie und mögliche Ersparnisse prüfen Sie priminfo.admin.ch oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T21:45:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie hören mir nicht zu! [Pause 2 s] Kann ich die Zahlungsweise von monatlich auf jährlich ändern?",
+   "stt": "sie hören mir nicht zu kann ich die zahlungs weise von monatlich auf jährlich ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Zahlungsweise (monatlich oder jährlich) ändern Sie direkt bei Ihrer CSS-Versicherung. Ich habe keinen Zugriff auf Ihre Vertragsdaten. Nutzen Sie das Kundenportal myCSS oder rufen Sie Ihre CSS-Agentur an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T21:45:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, muss ich dazu die Police kündigen?",
+   "stt": "gut ähm muss ich dazu die polize kündigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen nicht kündigen. Sie können die Zahlungsweise (monatlich oder jährlich) meist ohne Kündigung ändern. Das betrifft nur die Abwicklung der Prämien, nicht Ihren Versicherungsschutz. Fragen Sie die Änderung bitte direkt bei Ihrer CSS-Versicherung oder im Portal myCSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T21:45:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich dann umziehe, wird die Prämie neu berechnet?",
+   "stt": "und äh wenn ich dann umziehe wird die premiere neu berechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise bleibt bestehen, wenn Sie innerhalb der Schweiz umziehen. Sie ist pro Person und pro Kalenderjahr festgelegt. Der Wechsel des Wohnorts ändert nichts an Ihrer gewählten Franchise. Prämien können sich ändern, weil sie kantonal und regional berechnet werden. Fragen Sie Ihre CSS-Agentur oder prüfen Sie priminfo.admin.ch für die aktuelle Prämie in Ihrem neuen Kanton.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T21:45:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich schon alles bezahlt habe und der neue Ort günstiger ist, was passiert mit dem Rest?",
+   "stt": "äh wenn ich schon alles bezahlt habe und der neue ort günstiger ist was passiert mit dem rest",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das kann ich nicht pauschal sagen, da ich keinen Zugriff auf Ihre persönlichen Daten habe. Wenn Sie die Franchise bereits bezahlt haben, ist sie für das laufende Jahr aufgebraucht. Eine Prämienrückerstattung wegen eines Umzugs ist nicht vorgesehen. Prämien richten sich nach Kanton, Region und gewähltem Modell. Prüfen Sie die aktuelle Prämie für Ihren neuen Wohnort auf priminfo.admin.ch oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.84,
+   "t": "2026-12-04T21:45:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagen erst nicht pauschal und dann nie Rückerstattung? Ich kläre das mit der Agentur. Tschüss.",
+   "stt": "äh sie sagen erst nicht pauschal und dann nie rück erstattung ich kläre das mit der agentur tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Tschüss und auf Wiederhören. Falls Sie Fragen zu Franchise, Prämien oder Kostenbeteiligung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.7,
+   "t": "2026-12-04T21:45:43+00:00"
+  }
+ ]
+}

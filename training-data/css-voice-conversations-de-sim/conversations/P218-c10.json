@@ -1,0 +1,279 @@
+{
+ "conv_id": "P218-c10",
+ "persona_id": "P218",
+ "scenario": "Prämienverbilligung bei schwankendem Einkommen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:19:41+00:00",
+ "ended": "2026-12-04T20:23:39+00:00",
+ "labels": {
+  "szenario": "Rafael erkundigt sich bei schwankendem Einkommen nach Prämienverbilligung und Hilfe beim Gesuch.",
+  "edge_cases": [
+   "pause",
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwies wiederholt fälschlich an das Steueramt statt SVA Zürich, widersprach sich bei Rückwirkung und machte unbelegte pauschale Aussagen zu Haushalt und Anspruch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:19:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, äh, mein Lohn schwankt. Was ist Prämienverbilligung überhaupt?",
+   "stt": "bueno äh mein lohn schwankt was ist prämien verbilligung überhaupt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Prämienverbilligung ist eine finanzielle Unterstützung vom Kanton, um die Krankenkassenprämie zu senken. Sie erhalten sie, wenn Ihr steuerbares Einkommen unter einer bestimmten Grenze liegt, die je nach Kanton und Haushaltsgrösse variiert.\n\nDa Ihr Lohn schwankt, ist es wichtig zu wissen: Die Prämienverbilligung wird meist jährlich berechnet und rückwirkend ausbezahlt oder direkt mit der Prämie verrechnet. Sie sollten sich jährlich neu anmelden, sobald Sie Ihre Steuererklärung gemacht haben.\n\nFür Details und die Berechnung Ihrer persönlichen Prämienverbilligung wenden Sie sich an Ihren Kanton oder nutzen Sie das offizielle Tool auf www.priminfo.admin.ch. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.11,
+   "t": "2026-12-04T20:19:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also nicht automatisch für alle? Ich wohne in Winterthur, Kanton Zürich.",
+   "stt": "äh also nicht automatisch für alle ich wohne in winterthur kanton zürich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, die Prämienverbilligung ist nicht automatisch für alle. Sie müssen sich jedes Jahr neu anmelden, wenn Sie Anspruch haben.\n\nFür den Kanton Zürich können Sie das Gesuch online über das Portal des Kantonalen Steueramts Zürich einreichen oder schriftlich. Die Berechnung richtet sich nach Ihrem steuerbaren Einkommen und Ihrer Haushaltsgrösse.\n\nFür die aktuellsten Schritte und das genaue Vorgehen besuchen Sie die Website des Kantonalen Steueramts Zürich oder wenden Sie sich an eine Beratungsstelle in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre Steuerdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.17,
+   "t": "2026-12-04T20:20:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s] muss ich warten bis nächstes Jahr wenn ich jetzt weniger Arbeit habe?",
+   "stt": "äh muss ich warten bis nächstes jahr wenn ich jetzt weniger arbeit habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen nicht bis zum nächsten Jahr warten. Wenn sich Ihre finanzielle Situation geändert hat und Sie wahrscheinlich Anspruch auf Prämienverbilligung haben, können Sie das Gesuch grundsätzlich jederzeit einreichen.\n\nAllerdings wird die Prämienverbilligung meist erst ab dem Zeitpunkt der Anmeldung gewährt (rückwirkend bis zum Beginn des Kalenderjahres), nicht für Monate, in denen Sie noch keine Anmeldung gemacht haben.\n\nDa Ihr Lohn schwankt, lohnt sich eine Anmeldung jetzt. Prüfen Sie auf der Website des Kantonalen Steueramts Zürich, ob Sie die Voraussetzungen erfüllen, oder lassen Sie sich dort persönlich beraten. Ich habe keinen Zugriff auf Ihre Steuerdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.12,
+   "t": "2026-12-04T20:20:29+00:00",
+   "heard_text": "Grüezi. Nein, Sie müssen nicht bis zum nächsten Jahr warten. Wenn sich Ihre finanzielle",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh Sie sagen rückwirkend und dann nicht für Monate davor. Was stimmt?",
+   "stt": "moment äh sie sagen rückwirkend und dann nicht für monate davor was stimmt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:37+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämienverbilligung wird in der Schweiz grundsätzlich für das gesamte abgelaufene Kalenderjahr berechnet und rückwirkend ausbezahlt oder mit der Prämie verrechnet. Sie erhalten also nicht monatlich für die Monate, in denen Sie weniger gearbeitet haben, sondern einmalig für das ganze Jahr, sobald die Steuerdaten vorliegen.\n\nWenn sich Ihr Lohn während des Jahres verändert hat, wird das im Rahmen der jährlichen Neuberechnung berücksichtigt. Für eine aktuelle Einschätzung oder Unterstützung wenden Sie sich an das Kantonale Steueramt Zürich oder nutzen Sie das offizielle Portal priminfo.admin.ch. Ich habe keinen Zugriff auf Ihre persönlichen Steuerdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.69,
+   "t": "2026-12-04T20:20:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, wer macht das im Kanton Zürich? Steueramt oder eine andere Stelle?",
+   "stt": "ah äh wer macht das im kanton zürich steueramt oder eine andere stelle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Im Kanton Zürich ist das Kantonale Steueramt für die Prämienverbilligung zuständig. Sie können das Gesuch dort online einreichen oder schriftlich einreichen.\n\nEs ist die zentrale Stelle für die Berechnung und Auszahlung der Prämienverbilligung im Kanton Zürich. Für Fragen zur Anmeldung oder zum Verfahren wenden Sie sich direkt an das Kantonale Steueramt Zürich.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten, aber die Website des Steueramts Zürich führt Sie sicher durch den Prozess.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.19,
+   "t": "2026-12-04T20:21:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich dachte Sozialversicherungsanstalt macht das. Ist das gleiche wie Steueramt?",
+   "stt": "äh ich dachte sozial versicherungs anstalt macht das ist das gleiche wie steueramt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein häufiges Missverständnis. Für die Prämienverbilligung ist nicht die Sozialversicherungsanstalt (SVA), sondern das Kantonale Steueramt zuständig.\n\nDie SVA verwaltet andere Sozialversicherungen wie AHV, IV oder Ergänzungsleistungen. Die Krankenkassenprämienverbilligung hingegen basiert auf Ihrem steuerbaren Einkommen und wird vom Kanton berechnet und ausbezahlt.\n\nAlso: Wenden Sie sich für die Prämienverbilligung an das Kantonale Steueramt Zürich. Für Fragen zu AHV/IV wenden Sie sich an die SVA Zürich. Ich habe keinen Zugriff auf Ihre Daten, aber die Websites beider Stellen helfen Ihnen weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.53,
+   "t": "2026-12-04T20:21:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, äh, wo finde ich die Adresse? Ich kann nicht gut schreiben auf Deutsch.",
+   "stt": "bueno äh wo finde ich die adresse ich kann nicht gut schreiben auf deutsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das Kantonale Steueramt Zürich finden Sie unter:\n\nKantonales Steueramt Zürich\nWalchestrasse 19\n8090 Zürich\n\nFür die Online-Anmeldung zur Prämienverbilligung im Kanton Zürich gehen Sie auf die Website:\n\nwww.zh.ch → Suche: Prämienverbilligung\n\nDort finden Sie den Link zum Gesuchsformular. Falls Sie Hilfe beim Ausfüllen benötigen, können Sie sich auch an eine Beratungsstelle in Ihrer Nähe wenden. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.24,
+   "t": "2026-12-04T20:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, kann ich bei meiner Gemeinde Hilfe bekommen beim Formular?",
+   "stt": "ah äh kann ich bei meiner gemeinde hilfe bekommen beim formular",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist möglich. Viele Gemeinden im Kanton Zürich bieten Beratung und Unterstützung bei der Anmeldung für die Prämienverbilligung an.\n\nBesuchen Sie das Gemeindebüro in Winterthur oder rufen Sie dort an. Die Mitarbeitenden können Ihnen beim Ausfüllen des Formulars helfen und erklären, welche Unterlagen Sie brauchen.\n\nAlternativ können Sie sich auch an eine Sozialberatungsstelle in Ihrer Region wenden. Die Adresse und Kontaktinformationen finden Sie auf der Website der Stadt Winterthur unter dem Stichwort «Soziale Beratung».\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten, aber die Gemeinde oder eine Beratungsstelle kann Ihnen direkt und unverbindlich weiterhelfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.75,
+   "t": "2026-12-04T20:21:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, welche Papiere nehme ich mit? Steuer, Lohnzettel, was noch?",
+   "stt": "äh welche papiere nehme ich mit steuer lohnzettel was noch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Anmeldung zur Prämienverbilligung im Kanton Zürich benötigen Sie in der Regel folgende Unterlagen:\n\n*   Lohnabrechnungen oder den Lohnausweis des letzten Jahres\n*   Die letzte definitive Steuerveranlagung (oder die provisorische Steuerrechnung)\n*   Ihre Versichertennummer der Krankenkasse\n*   Ausweisdokumente (ID oder Pass)\n\nDa Ihr Lohn schwankt, sind aktuelle Lohnabrechnungen besonders wichtig, um Ihr Einkommen für das laufende Jahr zu belegen.\n\nFür eine vollständige und aktuelle Liste besuchen Sie die Website des Kantonalen Steueramts Zürich unter «Prämienverbilligung» oder kontaktieren Sie das Gemeindebüro in Winterthur. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.32,
+   "t": "2026-12-04T20:22:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Frau und Sohn leben in Spanien. Zählen die zu meinem Haushalt?",
+   "stt": "äh meine frau und sohn leben in spanien zählen die zu meinem haushalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung im Kanton Zürich zählen nur die Personen, die im Kanton Zürich wohnen und hier steuerpflichtig sind.\n\nDa Ihre Frau und Ihr Sohn in Spanien leben, werden sie bei der Berechnung Ihres Anspruchs nicht berücksichtigt. Die Prämienverbilligung wird nach dem Haushalt berechnet, der im Kanton Zürich lebt und hier steuerlich erfasst ist.\n\nFür eine genaue Berechnung Ihrer persönlichen Situation wenden Sie sich an das Kantonale Steueramt Zürich oder nutzen Sie deren Online-Tool. Ich habe keinen Zugriff auf Ihre persönlichen Steuerdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T20:22:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das frage ich lieber persönlich, weil ich verheiratet bin. Kann mein Cousin mitkommen?",
+   "stt": "äh das frage ich lieber persönlich weil ich verheiratet bin kann mein cousin mitkommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung zählt nur Ihr eigener Haushalt. Ob Sie verheiratet sind oder nicht, ändert nichts daran: Es werden nur die Personen berücksichtigt, die tatsächlich im Kanton Zürich wohnen und hier steuerpflichtig sind.\n\nIhr Cousin kann nur dann in Ihren Haushalt einbezogen werden, wenn er bei Ihnen in Zürich lebt und hier gemeldet ist. Wenn er in einem anderen Kanton oder im Ausland lebt, wird er nicht mitgezählt.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an das Kantonale Steueramt Zürich oder eine Beratungsstelle. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.54,
+   "t": "2026-12-04T20:22:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage ob er mit mir kommen kann zum Übersetzen. Nicht ob er Geld bekommt.",
+   "stt": "nein äh ich frage ob er mit mir kommen kann zum übersetzen nicht ob er geld bekommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Natürlich können Sie jemanden mitnehmen, der Ihnen beim Ausfüllen der Formulare hilft oder übersetzt. Das ist völlig in Ordnung und kann sehr hilfreich sein.\n\nIhr Cousin kann mit Ihnen zum Gemeindebüro in Winterthur kommen oder Sie können ihn bei sich zu Hause unterstützen. Er muss keine speziellen Papiere vorweisen, um bei Ihnen zu sein.\n\nFür die Anmeldung selbst benötigen Sie jedoch Ihre eigenen Dokumente (Lohnabrechnungen, Steuerunterlagen, Versichertennummer etc.). Diese müssen Sie selbst einreichen oder zumindest bereithalten.\n\nWenn Sie Unterstützung beim Ausfüllen brauchen, können Sie auch eine Beratungsstelle kontaktieren; viele bieten mehrsprachige Hilfe an. Ich habe keinen Zugriff auf Ihre persönlichen Daten, aber die Gemeinde oder eine Beratungsstelle kann Ihnen weiterhelfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T20:22:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gracias. Äh, muss ich der CSS auch direkt etwas schicken oder macht Kanton das?",
+   "stt": "ah grazias äh muss ich der css auch direkt etwas schicken oder macht kanton das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung müssen Sie nichts direkt an die CSS schicken.\n\nDie Prämienverbilligung wird vom Kanton berechnet und ausbezahlt. Sobald Ihr Anspruch bestätigt ist, wird der Betrag entweder direkt auf Ihr Konto überwiesen oder mit Ihrer Krankenkassenprämie verrechnet.\n\nDie CSS erhält automatisch vom Kanton eine Mitteilung über Ihren Anspruch und passt Ihre Prämie entsprechend an. Sie müssen der CSS also keine Unterlagen zum Einkommen oder zur Prämienverbilligung zusenden.\n\nFür die Anmeldung und Fragen wenden Sie sich ausschliesslich an das Kantonale Steueramt Zürich oder die Gemeinde. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.66,
+   "t": "2026-12-04T20:23:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich noch nichts gehört habe, nach ein paar Monaten, frage ich dort nach?",
+   "stt": "äh und wenn ich noch nichts gehört habe nach ein paar monaten frage ich dort nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Plan. Wenn Sie nach einigen Monaten noch keine Rückmeldung erhalten haben, wenden Sie sich direkt an das Kantonale Steueramt Zürich.\n\nSie können dort nachfragen, ob Ihr Gesuch eingegangen ist und wie der aktuelle Stand ist. Oft lohnt sich ein kurzer Anruf oder ein E-Mail, um sicherzugehen, dass alles vollständig war.\n\nAlternativ können Sie sich auch an eine Beratungsstelle in Winterthur wenden; diese haben oft einen besseren Überblick über die Verfahrensdauer und können Ihnen helfen, falls etwas fehlt.\n\nIch habe keinen Zugriff auf den Status Ihres Gesuchs, aber das Steueramt kann Ihnen verbindlich Auskunft geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.64,
+   "t": "2026-12-04T20:23:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich gehe mit Cousin zur Beratung und kläre zuständige Stelle. Danke, tschüss.",
+   "stt": "gut äh ich gehe mit cousin zur beratung und kläre zuständige stelle danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Mit Unterstützung klärt sich das oft schnell.\n\nWenn Sie Fragen zur Krankenversicherung (CSS) haben, sind wir für Sie da. Für die Prämienverbilligung ist der Kanton zuständig, wie wir besprochen haben.\n\nViel Erfolg bei der Beratung in Winterthur und danke für das Gespräch. Auf Wiederhören!\n\nCassie (CSS)",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T20:23:30+00:00"
+  }
+ ]
+}

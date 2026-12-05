@@ -1,0 +1,155 @@
+{
+ "conv_id": "P026-c11",
+ "persona_id": "P026",
+ "scenario": "Nadine fragt in der lauten Buspause nach einem Wechsel der Franchise zum Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:43:17+00:00",
+ "ended": "2026-12-04T19:44:29+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach der Senkung ihrer Franchise und ob ihr Hausarztmodell bestehen bleibt.",
+  "edge_cases": [
+   "laerm",
+   "stt_zahlenfehler",
+   "inline_pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, das Hausarztmodell sei eine Zusatzversicherung; vermischt es zuvor mit halbprivater Deckung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:43:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich will die Franchise nächstes Jahr senken. Bis wann muss ich das melden?",
+   "stt": "äh ich will frankreich nächstes jahr senken bis wann muss ich melden",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor und Verkehr",
+   "t": "2026-12-04T19:43:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise gilt immer ab dem 1. Januar. Damit die Versicherung die Franchise senkt, muss die Mitteilung bis spätestens 30. November bei der CSS eingehen. Für eine verbindliche Bestätigung und den genauen Prämienunterschied prüfen Sie bitte im Kundenportal myCSS oder lassen Sie sich von einer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.28,
+   "t": "2026-12-04T19:43:26+00:00",
+   "heard_text": "Eine Senkung der Franchise gilt immer ab",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also dreissigster November, nicht Poststempel? [Pause 2 s] Muss das dort sein?",
+   "stt": "also 30 november nicht post stellen muss das dort sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:31+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise gilt ab dem 1. Januar. Sie muss spätestens am 30. November bei Ihrer Krankenversicherung eingereicht sein, damit sie für das neue Jahr wirksam wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.8,
+   "t": "2026-12-04T19:43:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe zweitausendfünfhundert. Wenn ich auf dreihundert gehe, wieviel mehr Prämie?",
+   "stt": "äh ich habe 25 100 wenn ich auf 300 gehe wie viel mehr premiere",
+   "pause_before_s": 0.0,
+   "noise": "Fahrgast spricht im Hintergrund",
+   "t": "2026-12-04T19:43:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann diese Zahl nicht berechnen, da ich keine aktuellen Prämien der CSS habe. Der Prämienunterschied hängt von Kanton, Region und Versicherungsmodell ab. Vergleichen Sie die konkreten Prämien für Ihre Situation auf priminfo.admin.ch oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T19:43:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, muss ich beim Wechsel auch das Hausarztmodell kündigen? Ich möchte das behalten.",
+   "stt": "hm muss ich beim wechsel auch das haus art modell kündigen ich möchte behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Wechsel der Franchise ist kein Modellwechsel. Sie kündigen Ihr Versicherungsmodell nicht. Sie ändern nur den Betrag der Franchise innerhalb desselben Modells. Ihr Hausarztmodell, Halbprivat oder Privat bleibt bestehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T19:43:50+00:00",
+   "heard_text": "Nein, der Wechsel der Franchise ist kein Modellwechsel.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Halbprivat? Äh, das ist doch eine Zusatzversicherung, nicht Hausarztmodell!",
+   "stt": "halb privat äh das ist zusatz versicherung nicht haus art modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, die Franchise ist ein Element der Grundversicherung. Zusatzversicherungen und das Hausarztmodell sind separate Produkte. Diese ändern sich durch eine Franchise-Anpassung nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.04,
+   "t": "2026-12-04T19:44:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also jetzt verwirren Sie mich. Äh, das Hausarztmodell gehört schon zur Grundversicherung, oder?",
+   "stt": "also jetzt verwirren sie mich äh haus art modell gehört zur grund versicherung oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Hausarztmodell gehört nicht zur Grundversicherung. Es ist eine Zusatzversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.73,
+   "t": "2026-12-04T19:44:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach komm! Äh, ich prüfe das selber, mein Bus fährt. Tschüss.",
+   "stt": "ach komm äh ich prüfe selber mein bus fährt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden, ich wünsche Ihnen einen schönen Tag. Falls Sie später noch Fragen zur Grundversicherung haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T19:44:22+00:00"
+  }
+ ]
+}

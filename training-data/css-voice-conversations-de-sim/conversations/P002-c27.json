@@ -1,0 +1,270 @@
+{
+ "conv_id": "P002-c27",
+ "persona_id": "P002",
+ "scenario": "Kostengutsprache für Hilfsmittel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:56:06+00:00",
+ "ended": "2026-12-04T21:58:11+00:00",
+ "labels": {
+  "szenario": "Alina fragt nach gemieteten Krücken und Zuständigkeit nach einem Unfall auf dem Arbeitsweg.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "laerm",
+   "pause",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschale Deckungszusagen und widersprüchliche Aussagen zur Franchise und Zuständigkeit von Unfallversicherung und CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:56:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich brauch Krücken nach einer Verletzung. Muss ich die kaufen?",
+   "stt": "äh ich brauch brücken nach einer verletzung muss ich die laufen",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor",
+   "t": "2026-12-04T21:56:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf medizinische Befunde oder Ihre persönliche Krankengeschichte. Ob und wie lange Sie nach einer Verletzung Gehhilfen benötigen, entscheidet Ihr behandelnder Arzt oder Ihre behandelnde Ärztin. Fragen Sie direkt dort nach. Die CSS übernimmt Kosten für medizinisch notwendige Hilfsmittel nach KVG. Für Details zu Ihrer Kostenbeteiligung wenden Sie sich bitte an Ihre Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T21:56:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, die Ärztin hat sie verordnet. Äh, kann ich die auch mieten?",
+   "stt": "ja die ärztin hat sie verordnet äh kann ich die auch bieten",
+   "pause_before_s": 0.0,
+   "noise": "Ansage",
+   "t": "2026-12-04T21:56:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn die Ärztin oder der Arzt Gehhilfen medizinisch verordnet hat, übernimmt die Grundversicherung (obligatorische Krankenpflegeversicherung) die Kosten dafür. Der Betrag wird nach Abzug von Franchise und Selbstbehalt erstattet, sofern diese noch nicht erreicht sind. Fragen Sie Ihre Versicherung oder schauen Sie in Ihrer Police nach den genauen Bedingungen. Für Details zu Ihrer aktuellen Franchise und Ihrem Selbstbehalt nutzen Sie bitte myCSS oder kontaktieren Sie den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T21:56:22+00:00",
+   "heard_text": "Ja, wenn die Ärztin oder der Arzt Gehhilfen medizinisch verordnet",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, mieten statt kaufen, geht das in der Apotheke?",
+   "stt": "aber äh mieten statt laufen geht das in der apotheke",
+   "pause_before_s": 0.0,
+   "noise": "Wind am Mikrofon",
+   "t": "2026-12-04T21:56:26+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apotheke ist für die Abgabe von Medikamenten zuständig. Für die Verordnung und die Abwicklung von medizinischen Hilfsmitteln wie Gehhilfen ist in der Regel die orthopädische Abteilung eines Sanitätshauses oder ein spezialisierter Händler zuständig. Fragen Sie direkt bei Ihrer Ärztin oder Ihrem Arzt nach einer Empfehlung für einen Lieferanten. Die CSS übernimmt die Kosten für medizinisch notwendige Hilfsmittel nach KVG, sobald die Verordnung vorliegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T21:56:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, meine Apotheke vermietet doch Krücken. Ähm, gilt das Rezept dort?",
+   "stt": "hä meine apotheke vermietet doch brücken äh gilt das rezept dort",
+   "pause_before_s": 0.0,
+   "noise": "Motor läuft",
+   "t": "2026-12-04T21:56:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönliche Apotheke oder deren Angebote. In der Regel sind Apotheken für die Abgabe von Medikamenten und gewissen Verbandmaterialien zuständig. Für Gehhilfen oder Brücken ist oft ein Sanitätshaus oder ein spezialisierter Händler der richtige Ansprechpartner. Fragen Sie direkt bei Ihrer Apotheke nach, ob sie solche Hilfsmittel vermieten, oder rufen Sie Ihre Ärztin oder Ihren Arzt an. Die CSS übernimmt die Kosten nach KVG, wenn die Verordnung vorliegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T21:56:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, brauch ich vorher eine Kostengutsprache? [Pause 2 s]",
+   "stt": "und äh brauch ich vorher eine kosten gutscheine",
+   "pause_before_s": 0.0,
+   "noise": "Tür piept",
+   "t": "2026-12-04T21:56:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinisch notwendige Hilfsmittel wie Gehhilfen benötigen Sie in der Regel keine separate Kostengutsprache der CSS. Die Verordnung durch Ihre Ärztin oder Ihren Arzt ist meist ausreichend. Die CSS prüft die Kostenübernahme direkt anhand der Verordnung und der Rechnung des Lieferanten. Fragen Sie in der Apotheke oder beim Händler nach, ob sie eine Kopie der Verordnung benötigen. Für Details zu Ihrer Kostenbeteiligung wenden Sie sich bitte an Ihre Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.14,
+   "t": "2026-12-04T21:56:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, aber äh, wenn ich nur drei Wochen brauche, zahle ich jeden Tag?",
+   "stt": "okay aber äh wenn ich nur zwei wochen brauche zahle ich jeden tag",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt an",
+   "t": "2026-12-04T21:56:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Miete von Hilfsmitteln werden in der Regel Pauschalen pro Mietzeitraum (zum Beispiel pro Woche oder Monat) verrechnet. Die genaue Abrechnung hängt vom Vermieter ab. Fragen Sie direkt bei der Apotheke oder dem Sanitätshaus nach, wie sie für eine Mietdauer von zwei Wochen abrechnen. Die CSS übernimmt die Kosten nach KVG, sobald die medizinische Notwendigkeit durch die Verordnung nachgewiesen ist. Für Details zu Ihrer Kostenbeteiligung wenden Sie sich bitte an Ihre Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.6,
+   "t": "2026-12-04T21:56:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Drei Wochen! Äh, zahle ich dann meine Franchise zuerst?",
+   "stt": "drei wochen äh zahle ich dann meine frankreich zuerst",
+   "pause_before_s": 0.0,
+   "noise": "Leute reden",
+   "t": "2026-12-04T21:57:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise wird pro Kalenderjahr berechnet und ist nicht an die Mietdauer eines Hilfsmittels gebunden. Sie zahlen die Franchise erst ab, wenn Sie medizinische Leistungen in Anspruch nehmen und die Kosten die Franchise übersteigen. Für die Miete der Gehhilfen zahlen Sie die vereinbarten Mietkosten direkt an den Vermieter. Die Franchise und der Selbstbehalt kommen erst zum Tragen, wenn Sie beispielsweise Arztkonsultationen, Medikamente oder Spitalaufenthalte haben, die in diesem Jahr anfallen. Fragen Sie bei Ihrer Versicherung nach, wie sich Franchise und Selbstbehalt auf Ihre Kostenbeteiligung auswirken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.18,
+   "t": "2026-12-04T21:57:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? Du hast gerade gesagt die Kasse zahlt die Krücken, oder?",
+   "stt": "wie bitte du hast gerade gesagt die kasse zahlt die brücken oder",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr rauscht",
+   "t": "2026-12-04T21:57:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe mich missverständlich ausgedrückt. Die Krankenkasse (CSS) zahlt nicht die Gehhilfen selbst, sondern erstattet Ihnen einen Teil der Kosten zurück, sobald die medizinische Notwendigkeit durch eine Verordnung Ihrer Ärztin oder Ihres Arztes nachgewiesen ist. Sie bezahlen die Miete zunächst direkt an den Vermieter (Apotheke, Sanitätshaus). Danach reichen Sie die Rechnung bei Ihrer CSS ein. Die CSS prüft, ob die Kosten nach KVG übernommen werden, zieht Ihre Franchise und den Selbstbehalt ab und erstattet Ihnen den Restbetrag. Fragen Sie bei Ihrer Versicherung nach den genauen Rückerstattungsmodalitäten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.19,
+   "t": "2026-12-04T21:57:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, es war ein Sturz auf dem Arbeitsweg. Ist das überhaupt die CSS?",
+   "stt": "okay äh es war ein sturz auf dem arbeits weg ist das überhaupt die ces es",
+   "pause_before_s": 0.0,
+   "noise": "Buslärm",
+   "t": "2026-12-04T21:57:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Unfälle auf dem Arbeitsweg werden in der Regel von der obligatorischen Krankenversicherung (KVG) übernommen, wenn Sie bei der CSS versichert sind. Die CSS übernimmt die Kosten für die medizinische Behandlung und für notwendige Hilfsmittel wie Gehhilfen, sofern diese ärztlich verordnet sind. Die Franchise und der Selbstbehalt kommen wie gewohnt zur Anwendung. Melden Sie den Unfall jedoch umgehend Ihrem Arbeitgeber und der Unfallversicherung (Suva oder Privatversicherung), da diese je nach Situation ebenfalls Leistungen erbringen können. Für Details zu Ihrer Kostenbeteiligung wenden Sie sich bitte an Ihre Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.24,
+   "t": "2026-12-04T21:57:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Chefin sagte, der Unfallversicherer sei zuständig. Was denn jetzt?",
+   "stt": "äh meine chefin sagte der anfall versicherer sei zuständig was denn jetzt",
+   "pause_before_s": 0.0,
+   "noise": "Motor brummt",
+   "t": "2026-12-04T21:57:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie auf dem Arbeitsweg verunfallt sind, ist der Unfallversicherer (in der Regel die Suva oder eine Privatversicherung) primär zuständig – dies gilt für Unfälle und Berufskrankheiten. Die Krankenversicherung (CSS) kommt für die medizinische Behandlung auf, aber die Kostenbeteiligung (Franchise, Selbstbehalt) bleibt bestehen. Es kann sein, dass der Unfallversicherer die Kosten zunächst übernimmt und die CSS erstattet wird – oder umgekehrt, je nach Vereinbarung. Wichtig: Melden Sie den Vorfall umgehend sowohl der Suva/dem Unfallversicherer als auch Ihrer Ärztin oder Ihrem Arzt und Ihrer CSS. Lassen Sie sich nicht zwischen zwei Stellen hin- und herwerfen – holen Sie sich klare Rückmeldungen, wer was übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.13,
+   "t": "2026-12-04T21:57:39+00:00",
+   "heard_text": "Wenn Sie auf dem Arbeitsweg verunfallt sind, ist der Unfallversicherer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Boah, du sagst alles gleichzeitig. Soll ich meiner Chefin den Unfall melden?",
+   "stt": "boah du sagst alles gleichzeitig soll ich meiner chefin den anfall melden",
+   "pause_before_s": 0.0,
+   "noise": "Bus quietscht",
+   "t": "2026-12-04T21:57:43+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, melden Sie den Sturz auf dem Arbeitsweg unbedingt Ihrer Chefin und dem Arbeitgeber. Auch wenn Sie bei der CSS krankenversichert sind, ist für Unfälle auf dem Arbeitsweg in der Regel die Unfallversicherung (Suva oder Ihre private Unfallversicherung) zuständig. Diese übernimmt die Kosten für Heilbehandlungen und allenfalls für Hilfsmittel. Die CSS kommt für die medizinische Behandlung nach KVG auf, aber die Unfallversicherung ist der erste Ansprechpartner für Arbeitsunfälle. Melden Sie den Vorfall so schnell wie möglich, damit die Abwicklung reibungslos klappt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T21:57:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder den Schritten nach einem Arbeitsunfall?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.11,
+   "t": "2026-12-04T21:57:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Bus hält. Kann ich die Apotheke fragen, wohin die Rechnung geht?",
+   "stt": "ja äh bus hält kann ich die apotheke fragen wohin die rechnung geht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist eine gute Idee. Fragen Sie in der Apotheke direkt nach, wohin Sie die Rechnung für die Gehhilfen senden müssen. Oft reicht eine Kopie der Rechnung an Ihre Krankenkasse (CSS), manchmal muss sie direkt an die CSS gehen. Die Apotheke kennt ihre Abläufe und kann Sie genau informieren. Für die Kostenbeteiligung (Franchise, Selbstbehalt) ist es wichtig, dass die Rechnung korrekt bei der CSS eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T21:57:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich frag erst die Chefin. Äh, merci, tschüss.",
+   "stt": "ich frag erst die chefin äh merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Melden Sie den Sturz auf dem Arbeitsweg Ihrer Chefin und klären Sie den Weg der Rechnung direkt mit der Apotheke. Bei weiteren Fragen zur Kostenbeteiligung sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T21:58:05+00:00"
+  }
+ ]
+}

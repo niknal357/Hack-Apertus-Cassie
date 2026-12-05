@@ -1,0 +1,117 @@
+{
+ "conv_id": "P222-c02",
+ "persona_id": "P222",
+ "scenario": "Telmed und bereits gebuchter Arzttermin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:15:45+00:00",
+ "ended": "2026-12-04T20:16:21+00:00",
+ "labels": {
+  "szenario": "Marta klärt, ob sie vor einem bereits vereinbarten Termin ihre Telmed-Stelle kontaktieren muss.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_fehler",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert wiederholt das Telmed-Modell und behauptet pauschal, ein Anruf vor dem Termin sei nicht nötig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:15:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ähm, ich habe Telmed und morgen einen Termin beim Arzt. Habe ich etwas vergessen?",
+   "stt": "hallo ähm ich habe tell met und morgen einen termin beim arzt habe ich etwas vergessen",
+   "pause_before_s": 0.0,
+   "noise": "Küchenlüftung",
+   "t": "2026-12-04T20:15:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Das ist gut, dass Sie morgen zum Arzt gehen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Ihren Versicherungsvertrag. Was möchten Sie wissen? Zum Beispiel, wie die Kostenbeteiligung bei einer Arztrechnung funktioniert oder was Sie für den Termin mitbringen sollten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:15:48+00:00",
+   "heard_text": "Hallo. Das ist gut, dass Sie morgen zum",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ich meine, äh, muss ich diese Telefonstelle vorher anrufen? Ich habe Termin schon gemacht.",
+   "stt": "ich meine äh muss ich diese telefon stelle vorher anrufen ich habe termin schon gemacht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:52+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen vor einem Arzttermin normalerweise nicht anrufen, wenn der Termin bereits vereinbart ist. Falls Sie unsicher sind, ob etwas Besonderes nötig ist (zum Beispiel eine Überweisung oder ein Rezept), fragen Sie direkt bei Ihrer Arztpraxis nach. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder den Termin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T20:15:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber das ist doch äh Telmed? [Pause 2 s] Muss ich nicht zuerst die Gesundheitsberatung fragen?",
+   "stt": "aber das ist doch äh tell med muss ich nicht zuerst die gesundheits beratung fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für eine normale Vorsorgeuntersuchung oder einen regulären Arzttermin müssen Sie nicht vorher bei der Gesundheitsberatung anrufen. Die Gesundheitsberatung ist eher für Fragen zu Prävention, Ernährung oder allgemeinen Gesundheitsfragen da. Gehen Sie einfach zum vereinbarten Termin. Wenn Sie sich unsicher sind, fragen Sie direkt bei Ihrer Arztpraxis nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T20:16:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also ich habe ein Versicherungsmodell mit Telefon zuerst, nicht bloss Beratung über Essen.",
+   "stt": "ähm also ich habe ein versicherungs modell mit telefon zuerst nicht bloss beratung über essen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ändert nichts an der Regel: Für einen vereinbarten Arzttermin müssen Sie nicht vorher bei der Gesundheitsberatung anrufen. Die Beratung ist für allgemeine Fragen gedacht, nicht für die Koordination von medizinischen Terminen. Gehen Sie einfach zum Termin. Wenn Sie Fragen zu Ihrer Versicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T20:16:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch. Äh, ich rufe lieber die Nummer auf meiner Karte an. Tschüss.",
+   "stt": "das klingt komisch äh ich rufe lieber die nummer auf meiner karte an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Wenn Sie sich unsicher sind, ist ein kurzer Anruf bei Ihrer Arztpraxis immer die sicherste Lösung. Ich wünsche Ihnen einen guten Termin und alles Gute für Ihre Gesundheit. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.59,
+   "t": "2026-12-04T20:16:15+00:00"
+  }
+ ]
+}
