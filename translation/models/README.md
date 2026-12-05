@@ -15,7 +15,11 @@ The manifest's `dialect_id` section names the optional dialect classifier's head
 
 ## Run the translator (any computer with an NVIDIA GPU, about 9 GB VRAM)
 
-1. Install llama.cpp with CUDA, so that `llama-server` is on the `PATH`, or set `LLAMA_SERVER` to its path.
+1. Install llama.cpp with CUDA, so that `llama-server` is on the `PATH`, or set `LLAMA_SERVER` to its path. The
+   build's CUDA must match the NVIDIA driver: a CUDA 13 build (`cudart64_13.dll`) needs driver 580 or newer
+   (`nvidia-smi` shows it); with an older driver it quietly runs on the CPU at about 9 tokens/s instead of about 80
+   (RTX 5080), 2 to 3 s per sentence instead of 0.2 s. Use the CUDA 12 build then, or update the driver. The serve
+   output must say `offloaded 33/33 layers to GPU`.
 2. Start the voicebot with it:
 
    ```bash
