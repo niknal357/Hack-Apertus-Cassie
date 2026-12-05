@@ -3,7 +3,7 @@
 //
 // Like test-orb.mjs: bundled with esbuild and tested with Node's own test runner:  npm test
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,6 +21,9 @@ await build({
       export * from './live/word-times';
       export * from './live/service-address';
       export { CONTACT } from './live/contact';
+      export { EchoCanceller } from './live/echo-canceller';
+      export { echoWords, looksLikeEcho } from './live/echo-text';
+      export { echoWorkletSource, ECHO_PROCESSOR } from './live/echo-worklet';
       export {
         appendFrame,
         configMessage,
@@ -680,4 +683,176 @@ test('captions without a readable sound, or with pauses that do not fit the text
   // Letters count, digits and spelled-out capitals count for more.
   assert.ok(spokenLength('700') > spokenLength('Jahr'));
   assert.ok(spokenLength('CSS') > spokenLength('Css'));
+});
+
+// ------------------------------------------------------------------ echo canceller (live/echo-canceller.ts)
+// Real voices: two recordings of the repository's question set (data/, 16 kHz PCM) play Cassie and the caller.
+// The room is simulated (seeded), so the numbers repeat.
+
+function seeded(seed) {
+  let s = seed >>> 0;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+
+/** A 16 kHz mono PCM WAV of data/ as floats, scaled to `level` peak. */
+function recording(name, level = 0.3) {
+  const buf = readFileSync(join(root, '..', '..', 'data', name));
+  let pos = 12;
+  while (buf.toString('ascii', pos, pos + 4) !== 'data') pos += 8 + buf.readUInt32LE(pos + 4);
+  const n = buf.readUInt32LE(pos + 4) / 2;
+  const out = new Float32Array(n);
+  let peak = 1e-9;
+  for (let i = 0; i < n; i++) {
+    out[i] = buf.readInt16LE(pos + 8 + 2 * i) / 32768;
+    peak = Math.max(peak, Math.abs(out[i]));
+  }
+  for (let i = 0; i < n; i++) out[i] *= level / peak;
+  return out;
+}
+
+/** What the microphone hears of `ref`: delayed, through a small room, a distorting loudspeaker, plus noise. */
+function room(ref, fs, { delayMs, gain = 2, drive = 3, seed = 7 }) {
+  const r = seeded(seed);
+  const taps = [[0, 1]];
+  const tail = Math.round(0.25 * fs);
+  for (let i = 1; i < tail; i += 1 + Math.floor(r() * 60)) {
+    taps.push([i, (r() * 2 - 1) * 0.35 * Math.exp((-6.9 * i) / tail)]);
+  }
+  const d = Math.round((delayMs / 1000) * fs);
+  const out = new Float32Array(ref.length);
+  for (let n = 0; n < ref.length; n++) {
+    let acc = 0;
+    for (const [i, h] of taps) {
+      const k = n - d - i;
+      if (k >= 0) acc += h * (Math.tanh(drive * ref[k]) / drive);
+    }
+    out[n] = gain * acc + 1e-4 * (r() * 2 - 1);
+  }
+  return out;
+}
+
+function run(ec, mic, ref) {
+  const b = ec.blockSize;
+  const out = new Float32Array(mic.length);
+  const o = new Float32Array(b);
+  for (let s = 0; s + b <= mic.length; s += b) {
+    ec.process(mic.subarray(s, s + b), ref.subarray(s, s + b), o);
+    out.set(o, s);
+  }
+  return out;
+}
+
+const power = (a, from, to) => {
+  let p = 0;
+  for (let i = from; i < to; i++) p += a[i] * a[i];
+  return p / (to - from);
+};
+const dB = (x) => 10 * Math.log10(x + 1e-20);
+
+test('the echo canceller finds the delay and removes most of her voice from the microphone', () => {
+  const { EchoCanceller } = lib;
+  const fs = 16000; // the recordings' rate; the browser runs it at 44.1 or 48 kHz
+  const ref = recording('01_basel_frage01.wav');
+  for (const delayMs of [30, 60, 120, 250]) {
+    const mic = room(ref, fs, { delayMs });
+    const ec = new EchoCanceller(fs);
+    const out = run(ec, mic, ref);
+    const late = [Math.round(8 * fs), ref.length - ec.blockSize];
+    const reduction = dB(power(mic, ...late)) - dB(power(out, ...late));
+    assert.ok(reduction > 20, `${delayMs} ms: echo only ${reduction.toFixed(1)} dB down`);
+    // the delay it applies is a little short of the real one, never longer (the filter covers the rest)
+    const applied = (ec.delaySamples() / fs) * 1000;
+    assert.ok(applied <= delayMs + 1 && applied >= delayMs - 60, `${delayMs} ms: applied ${applied} ms`);
+    assert.equal(ec.stats().trained, true);
+  }
+});
+
+test('the caller talking over her stays in the microphone', () => {
+  const { EchoCanceller } = lib;
+  const fs = 16000;
+  const ref = recording('01_basel_frage01.wav');
+  const echo = room(ref, fs, { delayMs: 120 });
+  const caller = recording('05_bern_frage05.wav', 0.1).subarray(Math.round(2 * fs), Math.round(3.5 * fs));
+  const at = Math.round(9 * fs);
+  const mic = echo.slice();
+  for (let i = 0; i < caller.length; i++) mic[at + i] += caller[i];
+  const out = run(new EchoCanceller(fs), mic, ref);
+  // how much of the caller is in the output (projection on the caller's signal, one block late)
+  const lag = new EchoCanceller(fs).blockSize;
+  let sxy = 0;
+  let sxx = 0;
+  for (let i = 0; i < caller.length; i++) {
+    sxy += caller[i] * out[at + i + lag];
+    sxx += caller[i] * caller[i];
+  }
+  const kept = dB((sxy / sxx) ** 2);
+  assert.ok(kept > -8, `caller kept at ${kept.toFixed(1)} dB`);
+  // and what is not the caller is far below the echo it replaces
+  const echoLevel = dB(power(echo, at, at + caller.length));
+  const residual = dB(power(out, at + lag, at + lag + caller.length) - (sxy / sxx) ** 2 * (sxx / caller.length));
+  assert.ok(echoLevel - residual > 15, `residual ${residual.toFixed(1)} dB vs echo ${echoLevel.toFixed(1)} dB`);
+});
+
+test('before it has heard her, the canceller assumes her echo is loud (nothing gets through)', () => {
+  const { EchoCanceller } = lib;
+  const fs = 16000;
+  const ref = recording('01_basel_frage01.wav').subarray(0, Math.round(1.5 * fs));
+  const mic = room(ref, fs, { delayMs: 40 });
+  const out = run(new EchoCanceller(fs), mic, ref);
+  const span = [Math.round(0.3 * fs), Math.round(1.4 * fs)];
+  assert.ok(dB(power(mic, ...span)) - dB(power(out, ...span)) > 10);
+});
+
+test('the echo canceller passes the microphone unchanged while she is silent', () => {
+  const { EchoCanceller } = lib;
+  const fs = 16000;
+  const caller = recording('05_bern_frage05.wav', 0.1).slice(0, Math.round(3 * fs));
+  const out = run(new EchoCanceller(fs), caller, new Float32Array(caller.length));
+  const b = new EchoCanceller(fs).blockSize;
+  const span = [b * 4, caller.length - 2 * b];
+  let err = 0;
+  for (let i = span[0]; i < span[1]; i++) err += (out[i + b] - caller[i]) ** 2;
+  assert.ok(dB(err / (span[1] - span[0])) - dB(power(caller, ...span)) < -40);
+});
+
+test('the worklet source is self-contained and registers the processor', () => {
+  const { echoWorkletSource, ECHO_PROCESSOR } = lib;
+  const registered = {};
+  class AudioWorkletProcessor {
+    constructor() {
+      this.port = { postMessage() {}, onmessage: null };
+    }
+  }
+  const factory = new Function(
+    'AudioWorkletProcessor',
+    'registerProcessor',
+    'sampleRate',
+    echoWorkletSource(),
+  );
+  factory(AudioWorkletProcessor, (name, cls) => (registered[name] = cls), 48000);
+  const Processor = registered[ECHO_PROCESSOR];
+  assert.ok(Processor);
+  const p = new Processor();
+  const mic = new Float32Array(128).fill(0.01);
+  const out = new Float32Array(128);
+  for (let i = 0; i < 8; i++) assert.equal(p.process([[mic], [new Float32Array(128)]], [[out]]), true);
+  assert.ok(out.some((v) => v !== 0), 'the microphone comes out, one block late');
+  assert.equal(p.process([[], []], [[out]]), true, 'no input yet (not connected): no failure');
+});
+
+test('the caller\'s words are taken for her echo only when they are mostly her recent words', () => {
+  const { looksLikeEcho } = lib;
+  const said = [
+    'Die Franchise ist der Betrag, den Sie jedes Jahr selbst bezahlen, bevor die Versicherung zahlt.',
+    'D Franchise isch dr Betrag, wo Sie jedes Jahr sälber zahle.',
+    'Okay.',
+  ];
+  assert.equal(looksLikeEcho('den Sie jedes Jahr selbst bezahlen bevor', said), true);
+  assert.equal(looksLikeEcho('Franchise Betrag jedes Jahr', said), true);
+  // the caller, even when they use her words
+  assert.equal(looksLikeEcho('Nein, ich meine die Franchise für meine Tochter', said), false);
+  assert.equal(looksLikeEcho('Stopp', said), false);
+  assert.equal(looksLikeEcho('Franchise?', said), false, 'too short to be taken for echo');
+  assert.equal(looksLikeEcho('Wie hoch ist der Selbstbehalt im Spital', said), false);
+  assert.equal(looksLikeEcho('anything at all', []), false);
 });
