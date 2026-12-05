@@ -157,14 +157,19 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     f = BillFigures(
         bill=r.bill if r.bill is not None else base.bill,
         franchise=r.franchise if r.franchise is not None else base.franchise,
-        franchise_used=r.franchise_used if r.franchise_used is not None else base.franchise_used,
-        franchise_left=r.franchise_left if r.franchise_left is not None else base.franchise_left,
+        # Used and remaining say the same thing. The one stated now replaces the other one from an earlier
+        # turn, so the two are only checked against each other when the caller gives both in one turn.
+        franchise_used=r.franchise_used if r.franchise_used is not None else (
+            base.franchise_used if r.franchise_left is None else None),
+        franchise_left=r.franchise_left if r.franchise_left is not None else (
+            base.franchise_left if r.franchise_used is None else None),
         franchise_all_used=r.franchise_all_used or (base.franchise_all_used and r.franchise_used is None
                                                     and r.franchise_left is None),
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
         hospital_days=r.hospital_days if r.hospital_days is not None else (base.hospital_days if same_bill else None),
-        # about the caller, not about one bill: kept for the next bill, like `child`
-        hospital_exempt=_hospital_exempt(text, base.hospital_exempt),
+        # About the caller, not about one bill: kept for the next bill, also when that bill restates the
+        # deductible (a complete new case). Not taken over from a made-up example.
+        hospital_exempt=_hospital_exempt(text, base.hospital_exempt or (old.hospital_exempt and not old.example)),
         child=r.child or base.child,
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
