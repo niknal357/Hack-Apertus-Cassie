@@ -108,8 +108,12 @@ def speak(req: SpeakRequest):
     else:
         if not req.text.strip(): raise HTTPException(400, 'The text is empty.')
         if len(req.text) > MAX_TEXT: raise HTTPException(413, f'The text has {len(req.text)} characters; at most {MAX_TEXT} are allowed. Split it.')
-        spoken = (req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect) if req.lang == 'de' else
-                  {'en': english_text, 'fr': french_text, 'it': italian_text}[req.lang].prepare(req.text))
+        try:
+            spoken = (req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect) if req.lang == 'de' else
+                      {'en': english_text, 'fr': french_text, 'it': italian_text}[req.lang].prepare(req.text))
+        except Exception as e:  # a normaliser bug must not cost the caller the voice: read the text as written
+            print(f'prepare failed, speaking raw text: {e.__class__.__name__}: {e}', flush=True)
+            spoken = req.text.strip()
     voice = req.voice or default_voice(req.lang)
     if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
     if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')

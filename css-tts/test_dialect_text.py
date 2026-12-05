@@ -173,4 +173,22 @@ for said, want in {
 eq(prepare('Ab dem 18. Altersjahr, die 3. Säule.', dialect=False), 'Ab dem achtzehnten Altersjahr, die dritte Säule.')
 eq(prepare('Seit 1996 und CHF 1 Mio.', dialect=False), 'Seit neunzehnhundertsechsundneunzig und eine Million Franken.')
 
+# phone numbers: digit by digit in their groups; "061 123" used to crash _spell, "0800 444 333" became thousands
+eq(prepare('Rüefed Si a: 061 123 45 67.'), 'Rüefed Si a: null sächs eis, eis zwöi drü, vier füf, sächs sibe.')
+eq(prepare('Rufen Sie an: 061 123 45 67.', dialect=False), 'Rufen Sie an: null sechs eins, eins zwei drei, vier fünf, sechs sieben.')
+eq(prepare('Tel. 058 277 11 11'), 'Tel. null füf acht, zwöi sibe sibe, eis eis, eis eis')
+eq(prepare('Tel. 058 277 11 11', dialect=False), 'Tel. null fünf acht, zwei sieben sieben, eins eins, eins eins')
+eq(prepare('+41 61 123 45 67', dialect=False), 'plus vier eins, sechs eins, eins zwei drei, vier fünf, sechs sieben')
+for said in ('Kids Line: 0800 444 333.', 'Die CSS: 0844 277 277.'):
+    for d in (True, False):
+        got = prepare(said, dialect=d)
+        assert 'null acht' in got and not re.search('tuusig|tausend|hundert', got), got
+eq(prepare('Kids Line: 0800 444 333.'), 'Kids Line: null acht null null, vier vier vier, drü drü drü.')
+for d in (True, False):  # amounts, dates and customer numbers as before
+    eq(prepare('CHF 10 000', dialect=d), 'zähtuusig Franke' if d else 'zehntausend Franken')
+    eq(prepare('In 2026 300 Fälle.', dialect=d), 'In zwöituusigsächsezwänzg drühundert Fälle.' if d else 'In zweitausendsechsundzwanzig dreihundert Fälle.')
+eq(prepare('Am 01.01.2026'), 'Am erschte Januar zwöituusigsächsezwänzg')
+for odd in ('1 000,5', '10 000.5%', '9\xa0066.8', '5.640,33'):  # used to crash _spell on the separator
+    prepare(odd), prepare(odd, dialect=False)
+
 print('OK')

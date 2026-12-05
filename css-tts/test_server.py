@@ -53,6 +53,14 @@ assert r.headers['content-language'] == 'it' and r.headers['x-spoken-text'] == '
 import shutil  # noqa: E402
 shutil.rmtree(it)
 
+# ---- a normaliser bug reads the raw text instead of a 500 (two 500s switch the voice off for every caller)
+real_prepare, server.dialect_text.prepare = server.dialect_text.prepare, lambda *a: int(' ')
+try:
+    r = server.speak(server.SpeakRequest(text=' Tel. 058 277 11 11 ', stream=False))
+    assert r.status_code == 200 and r.headers['x-spoken-text'] == 'Tel.%20058%20277%2011%2011', r.headers
+finally:
+    server.dialect_text.prepare = real_prepare
+
 # ---- admin token on POST /voices and DELETE /voices/{name}
 for route in server.app.routes:
     if getattr(route, 'path', '') in ('/voices', '/voices/{name}') and route.methods & {'POST', 'DELETE'}:

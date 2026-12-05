@@ -80,11 +80,11 @@ def _spell(num: str, dialect: bool) -> str:
     whole, _, dec = re.sub(r"['’]", '', num).replace(',', '.').partition('.')
     ones = (_ZH if dialect else _DE)[0]
     if not grouped and (len(whole) > 6 or (len(whole) > 1 and whole[0] == '0')):
-        out = ' '.join(ones[int(c)] for c in whole)  # phone or customer numbers: digit by digit
+        out = ' '.join(ones[int(c)] for c in whole if c.isdecimal())  # phone or customer numbers: digit by digit
     else:
-        out = _words(int(whole), dialect)
+        out = _words(int(re.sub(r'\D', '', whole)), dialect)  # '1 000,5': never int() a separator
     if dec:
-        out += ' Komma ' + ' '.join(ones[int(c)] for c in dec)
+        out += ' Komma ' + ' '.join(ones[int(c)] for c in dec if c.isdecimal())
     return out
 
 
@@ -161,6 +161,11 @@ def prepare(text: str, dialect: bool = True) -> str:
 
     for pattern, de, zh in _ABBREV:
         text = re.sub(pattern, zh if dialect else de, text, flags=re.I)  # also 'Z. B.', 'Ca.' at a sentence start
+
+    # phone numbers, digit by digit in their groups: 0844 277 277, +41 58 277 77 77; before amounts, which read "0800 444 333" as thousands
+    ones = (_ZH if dialect else _DE)[0]
+    text = re.sub(r"(?<![\w.,'’])(\+|0)(\d[\d  \xa0]{7,}\d)\b",
+                  lambda m: ('plus ' if m[1] == '+' else '') + ', '.join(' '.join(ones[int(c)] for c in g) for g in m[0].lstrip('+').split()), text)
 
     # millions: CHF 1 Mio. -> e Million Franke; the dot stays when it also ends the sentence
     def millions(m):
