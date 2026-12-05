@@ -16,6 +16,8 @@ class FakeLlama(BaseHTTPRequestHandler):
     reply = {"content": " Grüezi mitenand.\n", "stop_type": "word", "tokens_evaluated": 61,
              "timings": {"predicted_n": 7, "cache_n": 50}}
     seen: list = []
+    auth: list = []
+    key = ""  # llama-server --api-key: /completion needs the bearer token, /health does not
 
     def log_message(self, *a):
         pass
@@ -40,6 +42,9 @@ class FakeLlama(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         type(self).seen.append((self.path, body))
+        type(self).auth.append(self.headers.get("Authorization"))
+        if type(self).key and self.headers.get("Authorization") != f"Bearer {type(self).key}":
+            return self._send(401, {"error": {"code": 401, "message": "Invalid API Key"}})
         if type(self).status != 200:
             return self._send(type(self).status, {"error": {"code": type(self).status}})
         self._send(200, type(self).reply)
@@ -47,7 +52,7 @@ class FakeLlama(BaseHTTPRequestHandler):
 
 @pytest.fixture
 def server():
-    FakeLlama.status, FakeLlama.seen = 200, []
+    FakeLlama.status, FakeLlama.seen, FakeLlama.auth, FakeLlama.key = 200, [], [], ""
     srv = ThreadingHTTPServer(("127.0.0.1", 0), FakeLlama)
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
@@ -164,3 +169,21 @@ def test_a_server_that_trickles_is_cut_at_the_deadline():
         assert time.monotonic() - t0 < 1.5
     finally:
         srv.shutdown()
+
+
+def test_api_key_is_sent_as_a_bearer_token(server, monkeypatch):
+    FakeLlama.key = "s3cret"
+    monkeypatch.delenv("TRANSLATOR_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="401.*TRANSLATOR_API_KEY"):
+        LlamaServerTranslator(server).translate("Guten Tag.", "zh")
+    assert LlamaServerTranslator(server).health() == "ok"  # /health stays open, as on llama-server
+    assert LlamaServerTranslator(server, api_key="s3cret").translate("Guten Tag.", "zh") == "Grüezi mitenand."
+    monkeypatch.setenv("TRANSLATOR_API_KEY", "s3cret")
+    assert LlamaServerTranslator(server).translate("Guten Tag.", "zh") == "Grüezi mitenand."
+    assert FakeLlama.auth == [None, "Bearer s3cret", "Bearer s3cret"]
+
+
+def test_no_key_sends_no_authorization(server, monkeypatch):
+    monkeypatch.delenv("TRANSLATOR_API_KEY", raising=False)
+    LlamaServerTranslator(server).translate("Guten Tag.", "zh")
+    assert FakeLlama.auth == [None]

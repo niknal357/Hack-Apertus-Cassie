@@ -69,3 +69,36 @@ def test_a_service_that_is_away_raises_and_the_turn_has_no_evidence():
 
 def test_labels_come_from_the_head_in_the_repository():
     assert set(CODES) <= set(RemoteDialectID("http://127.0.0.1:9").labels)
+
+
+@pytest.fixture
+def locked():
+    model = FakeModel()
+    srv = make_server(model, "127.0.0.1", 0, token="s3cret")
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield model, f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+    srv.server_close()
+
+
+def test_a_token_locks_score_but_not_health(locked):
+    model, url = locked
+    assert RemoteDialectID(url, labels=LABELS, token="").health()["ok"]  # /health stays open
+    with pytest.raises(RuntimeError, match="401.*DIALECT_ID_TOKEN"):
+        RemoteDialectID(url, labels=LABELS, token="").score(np.zeros(16000, np.float32))
+    with pytest.raises(RuntimeError, match="401"):
+        RemoteDialectID(url, labels=LABELS, token="wrong").score(np.zeros(16000, np.float32))
+    assert model.seen == []
+    s = RemoteDialectID(url, labels=LABELS, token="s3cret").score(np.zeros(16000, np.float32))
+    assert s.logprobs is not None and model.seen == [16000]
+
+
+def test_the_token_comes_from_the_environment(locked, monkeypatch):
+    _, url = locked
+    monkeypatch.setenv("DIALECT_ID_TOKEN", "s3cret")
+    assert RemoteDialectID(url, labels=LABELS).score(np.zeros(16000, np.float32)).logprobs is not None
+
+
+def test_no_token_on_the_server_means_open(service):
+    _, url = service
+    assert RemoteDialectID(url, labels=LABELS, token="anything").score(np.zeros(16000, np.float32)).logprobs is not None

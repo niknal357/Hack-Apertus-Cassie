@@ -77,9 +77,27 @@ service scored. A turn the service does not score within `DIALECT_ID_TIMEOUT_S` 
 | `DIALECT_ID_RETRY_S` | 30 | pipeline | after a failed request the service is not asked (and no answer waits for it) for this long |
 | `DIALECT_ID_HOST`, `DIALECT_ID_PORT` | 127.0.0.1, 8093 | service | where `serve` listens (also `--host`, `--port`) |
 | `DIALECT_ID_DEVICE` | cuda if present | service | `cpu` to keep the GPU free |
+| `DIALECT_ID_TOKEN` | — | both | shared secret: the service answers `POST /score` only with `Authorization: Bearer <token>`, the pipeline sends it |
 
 Measured on the RTX 5080 through the service: 27 to 48 ms per turn. On a handful of clips, two real Swiss German speakers
 and four synthetic voices, Swiss German scored 0.01 to 0.14 for "Other" and synthetic Standard German 0.92 to 0.97.
+
+### Over a Cloudflare quick tunnel
+
+When the two computers are on different networks (or different tailnets): keep the service on `127.0.0.1` and put
+a quick tunnel in front of it. The address is public, so set a token on both ends:
+
+```powershell
+# on the GPU computer
+$env:DIALECT_ID_TOKEN = "<shared secret>"
+.venv-did\Scripts\python.exe -m dialect_id serve --port 8093
+cloudflared tunnel --url http://127.0.0.1:8093          # prints https://<name>.trycloudflare.com
+```
+
+On the voicebot's computer, in `demo-one/.env`: `DIALECT_ID_URL=https://<name>.trycloudflare.com` and the same
+`DIALECT_ID_TOKEN`. `POST /score` without the token answers 401 (the pipeline logs "set DIALECT_ID_TOKEN"); `/health`
+stays open. The address changes every time `cloudflared` restarts. Measured through a quick tunnel: about 0.08 s per
+turn.
 
 ## Weights
 
