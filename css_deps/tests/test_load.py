@@ -412,3 +412,40 @@ def test_memory_session_store_ttl_and_lru():
         now["t"] = 100.0
         assert len(s) == 0
     asyncio.run(go())
+
+
+def test_trace_close_between_start_and_enqueue(tmp_path, monkeypatch):
+    path = tmp_path / "trace"
+    trace = JsonlTrace(path)
+    start = trace._start
+
+    def start_and_close():
+        start()
+        trace.close()
+
+    monkeypatch.setattr(trace, "_start", start_and_close)
+    trace.write({"stage": "saved"})
+    assert path.exists() and "saved" in path.read_text()
+
+
+def test_trace_timed_out_close_drains_later_write(tmp_path, monkeypatch):
+    path = tmp_path / "trace"
+    trace = JsonlTrace(path)
+    entered, release = threading.Event(), threading.Event()
+    write = trace._write_lines
+
+    def blocked(lines):
+        entered.set()
+        assert release.wait(3)
+        write(lines)
+
+    monkeypatch.setattr(trace, "_write_lines", blocked)
+    trace.write({"i": 1})
+    assert entered.wait(3)
+    writer = trace._thread
+    trace.close(timeout=0)
+    trace.write({"i": 2})
+    release.set()
+    writer.join(3)
+    trace.close()
+    assert [json.loads(line)["i"] for line in path.read_text().splitlines()] == [1, 2]
