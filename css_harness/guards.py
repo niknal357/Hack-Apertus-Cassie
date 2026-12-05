@@ -62,7 +62,7 @@ _HEART = (r"herzinfarkt|herzinfarct|herzattacke|herzstillstand|infarctus|crise c
 _HEART_ATTACK = re.compile(
     r"\b(?:ich|er|är|mein\w*|mis|mini|my|je|j'ai|elle|mon|ma|he|she|i'm|i am|i ha[nb]?|i have|i think|i gl[ao]u?b\w*|"
     r"(?:sie|si) (?:hat|het|hät|hett)|il (?:fait|a|est))\b.{0,30}?(?:" + _HEART + r")", re.I)
-# said as happening now: this wins over the words below ("I think I just had a heart attack")
+# said as happening now: this wins over a past form ("I think I just had a heart attack"), not over "if"
 _HEART_NOW = re.compile(r"\b(?:grad|grade|gerade|jetzt|jetz|soeben|just|now|maintenant|en train)\b", re.I)
 _HEART_PAST = re.compile(
     r"\bhatte[nt]?\b|\bhätt\w*|\bgha\b|\bgehabt\b|\bgsi\b|\bgewesen\b|\bwar\b|\bhad\b|\bj'ai eu\b|\ba eu\b|"
@@ -86,16 +86,15 @@ def heart_attack(text: str) -> bool:
     comma: a cost question that follows the emergency ("... was kostet der Notfall") must not hide it, also when
     the transcript has no punctuation."""
     for m in _HEART_ATTACK.finditer(text):
-        if _HEART_NOW.search(m[0]):
-            return True
         start = max(max(text.rfind(c, 0, m.start()) for c in ".!?;,") + 1, m.start() - 80)
         ends = [i for i in (text.find(c, m.end()) for c in ".!?;,") if i >= 0]
         before, after = text[start:m.end()], text[m.end():min(ends) if ends else len(text)]
         stops = [i for i in (text.find(c, m.end()) for c in ".!?") if i >= 0]
         question = bool(stops) and text[min(stops)] == "?"
-        if not (_HEART_PAST.search(before) or _HEART_IF.search(before) or _HEART_PAST.search(after)
-                or (question and _HEART_COVER.search(before))):
-            return True
+        if _HEART_IF.search(before) or (question and _HEART_COVER.search(before)):
+            continue  # "Was zahle ich, wenn ich jetzt einen Herzinfarkt habe?": a question, also with "jetzt"
+        if _HEART_NOW.search(m[0]) or not (_HEART_PAST.search(before) or _HEART_PAST.search(after)):
+            return True  # "now" wins over a past form: "I think I just had a heart attack"
     return False
 
 

@@ -204,6 +204,8 @@ def test_open_question_for_the_copayment_survives_the_round_trip():
     "Mein Vater war beim Joggen, er hat einen Herzinfarkt",
     "Ich bin bei Ihnen versichert, mein Mann hat einen Herzinfarkt",
     "Ich bin bei der CSS versichert und ich habe einen Herzinfarkt",
+    "Meine Franchise ist 300 Franken, mein Mann hat einen Herzinfarkt!",
+    "Ich war letzte Woche beim Arzt, mein Mann hat einen Herzinfarkt",
 ])
 def test_a_cost_or_past_word_in_an_earlier_clause_does_not_hide_a_heart_attack(text):
     assert guards.emergency(text)
@@ -212,6 +214,8 @@ def test_a_cost_or_past_word_in_an_earlier_clause_does_not_hide_a_heart_attack(t
 @pytest.mark.parametrize("text", [
     "Bin ich versichert, wenn ich einen Herzinfarkt habe?",
     "Ist das gedeckt, mein Vater hat einen Herzinfarkt gehabt?",
+    "Was zahle ich, wenn ich jetzt einen Herzinfarkt habe?",
+    "Falls mein Mann jetzt einen Herzinfarkt hätte, wer zahlt?",
 ])
 def test_a_cover_question_about_a_heart_attack_is_no_emergency(text):
     assert not guards.emergency(text)
@@ -220,6 +224,7 @@ def test_a_cover_question_about_a_heart_attack_is_no_emergency(text):
 @pytest.mark.parametrize("text", [
     "Die App ist abgestürzt, sie ist komplett zusammengebrochen",
     "Der Server war langsam, er ist zusammengebrochen",
+    "Die Webseite war langsam, sie ist zusammengebrochen",
     "Die App ist abgestürzt. Sie ist komplett zusammengebrochen.",
 ])
 def test_a_pronoun_for_an_earlier_technical_noun_is_no_emergency(text):
