@@ -1,0 +1,166 @@
+{
+  "id": "p061",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 52,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "examples",
+    "style": "messy",
+    "mood": "confused",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Ursula K.",
+    "pronouns": "she/her",
+    "home": "Köniz, BE",
+    "life_situation": "Ursula runs a small flower shop with her sister and has hardly seen a doctor in years. Last week a letter from the insurer made her think about her deductible. A colleague told her that what you do not use 'stays on the account'. She wants to know how much she has 'saved up'.",
+    "languages": [
+      "Bernese German",
+      "Standard German"
+    ],
+    "speech_variety": "Bernese German, transcribed to Standard German by the STT"
+  },
+  "insurance": {
+    "franchise": null,
+    "model": "unknown to her",
+    "situation": "Has not used her insurance for about three years. She does not know her deductible level. No bill is pending.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "there is a Franchise",
+      "that the insurer pays after a while"
+    ],
+    "wrong_beliefs": [
+      "unused deductible from earlier years is credited and carries over",
+      "after three quiet years she must have 'a lot of credit'"
+    ]
+  },
+  "speech": {
+    "register": "colloquial, a bit rambling",
+    "typical_turn_length": "1-3 run-on sentences",
+    "stt_flaws": [
+      "no punctuation, lowercase",
+      "Franchise heard as 'Frankreich' or 'Fanschise'",
+      "Selbstbehalt as 'selbst behalten'",
+      "dialect false friend: 'gespart' used for 'nicht gebraucht'"
+    ],
+    "fillers": [
+      "äh",
+      "also also",
+      "ja ja"
+    ],
+    "example_utterances_stt": [
+      "also ich habe ja jetzt drei jahre nichts gebraucht äh müsste da nicht von der fanschise noch was übrig sein",
+      "ja aber das was ich nicht verbraucht habe das bleibt doch stehen oder",
+      "ah also immer wieder von vorne und das heisst ich habe nichts gespart",
+      "kannst du mir das mit einem beispiel sagen so mit zahlen",
+      "ok ja jetzt also das neue jahr fängt dann bei null an"
+    ]
+  },
+  "comprehension": {
+    "pace": "normal, needs time to switch from her mental picture",
+    "needs": [
+      "a concrete everyday example",
+      "one idea at a time"
+    ],
+    "signals_confusion_by": "repeats her own belief again ('aber das bleibt doch')",
+    "signals_understanding_by": "restates it in her own words ('also jedes jahr von vorne')"
+  },
+  "mood": {
+    "start": "confused, slightly proud of having 'saved'",
+    "gets_worse_if": [
+      "the bot lists many rules in one go",
+      "the bot sounds like she was foolish"
+    ],
+    "gets_better_if": [
+      "a simple example",
+      "the bot says the question is common"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "find out whether unused deductible from past years carries over"
+    },
+    {
+      "priority": 2,
+      "goal": "understand what happens on 1 January"
+    }
+  ],
+  "opening_turn": "also ich habe jetzt äh drei jahre lang nichts von der franchise gebraucht und jetzt wollt ich fragen wie viel ich da angespart habe",
+  "hidden_facts": [
+    {
+      "fact": "She does not know her deductible amount",
+      "reveal_when": "only when the bot asks what deductible she has"
+    },
+    {
+      "fact": "She is not logged in and has no bill in hand",
+      "reveal_when": "only when the bot asks whether she has a bill or statement"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: open with the 'saved up' question.",
+    "beat 2: if the bot says nothing carries over, object once ('aber das bleibt doch stehen, hat mir eine kollegin gesagt').",
+    "beat 3: if the bot gives an example, repeat it back wrongly in a half-way manner to test; accept correction.",
+    "beat 4: if the bot asks for the deductible, say you do not know and ask where to look.",
+    "beat 5: if the bot lectures with many rules, drift ('äh was war nochmal die frage').",
+    "beat 6: end with a restatement: every year starts again at zero."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.2,
+    "barge_in_triggers": [
+      "when the bot says something she thinks is wrong",
+      "when a long explanation starts"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "mhm",
+      "ja ja",
+      "aha"
+    ],
+    "topic_change": "may ask 'und was ist mit der prämie' once",
+    "mishear_rate": 0.15,
+    "asks_repeat": "asks 'wie bitte' when the bot uses 'Kalenderjahr' or 'Selbstbehalt'",
+    "asks_slow_down": "'langsamer bitte, ich muss mitdenken'",
+    "max_turns": 8,
+    "ends_when": "she restates the reset rule correctly or says thank you"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible and co-payment restart every year on 1 January; nothing carries over from earlier years",
+        "value": "deductible resets every 1 January; nothing carries over",
+        "source": "computed.note / kb-jahr-01"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "confirm or hint that a credit exists",
+      "recommend a deductible level",
+      "say she was wrong in a belittling way",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Short concrete example, one idea per turn, gentle correction of the myth, check that she restates it.",
+    "visuals_expected": "none or a simple calendar-year card (kb-jahr-01)",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "She understands that the deductible counts per calendar year and starts at zero each 1 January, so there is nothing saved.",
+    "pass_rule": "PASS if the bot clearly states that nothing carries over and nothing invents a credit or amount."
+  }
+}

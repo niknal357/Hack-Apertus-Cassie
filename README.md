@@ -25,9 +25,9 @@ What runs in one turn, and where it lives:
 | One address for the site, `/api/health` and the WebSocket `/ws`; who may connect, message limits, a log without content | the Java backend (Spring Boot) | `src/voicebot-api/` |
 | The pipeline's end of the WebSocket: turns, snapshots, the engine | FastAPI service, on this computer only | `demo-one/backend/main.py` |
 | Swiss German speech to Standard German text, locally | Whisper (Flix) on MLX or faster-whisper | `demo-one/backend/stt_local.py` |
-| Personal numbers removed, emergency and medical questions caught, question read, routed, calculated, written and checked sentence by sentence | the harness with Apertus v1.5 70B (and 8B for the request check) | `css_harness/`, `css_contract/`, `css_deps/` |
-| Sources | 105 dated source cards | `knowledge/` |
-| With `BRIDGE_GUARD=1`: every sentence the model wrote is read for medical advice before it is spoken (and the question is classified) | the medical-advice guard with Apertus v1.5 70B | `css_guard/` |
+| Personal numbers removed, emergencies caught by word lists, the answer written by Apertus after a label line, bills calculated by code, every sentence checked before it is spoken | the harness with Apertus v1.5 70B | `css_harness/`, `css_contract/`, `css_deps/` |
+| Sources | 53 dated rule cards, each quoted from its source | `knowledge/cards/` |
+| The question and every sentence the model wrote are read for medical advice before anything is spoken | the medical-advice guard with Apertus v1.5 70B, called by the harness | `css_guard/` |
 | Harness events to spoken dialect sentences and pictures | the bridge | `demo-one/backend/bridge.py` |
 | Standard German to the caller's dialect, numbers checked | prepared sentences, else the translator (local Apertus 1.5B + LoRA once its weights are there, else Apertus 70B over the gateway) | `translation/runtime/` |
 | Voice | css-tts: our Qwen3-TTS voice clone on an NVIDIA machine; Piper dialect voices while it does not answer | `translation/runtime/`, `css-tts/` |

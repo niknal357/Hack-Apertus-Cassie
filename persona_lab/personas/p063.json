@@ -1,0 +1,163 @@
+{
+  "id": "p063",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 57,
+    "canton": "SG",
+    "speech": "St. Galler Deutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "visual",
+    "style": "selfcorrect",
+    "mood": "anxious",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Beat R.",
+    "pronouns": "he/him",
+    "home": "Wil, SG",
+    "life_situation": "Beat is a retired bus driver who has never read an insurance statement. His doctor has just ordered blood tests and an X-ray of the knee and he is worried about costs. His daughter normally helps but is away. He learns best when he can picture things.",
+    "languages": [
+      "St. Galler Deutsch",
+      "Standard German"
+    ],
+    "speech_variety": "St. Gallen German, transcribed to Standard German"
+  },
+  "insurance": {
+    "franchise": null,
+    "model": "unknown",
+    "situation": "Doctor ordered lab tests and an X-ray. Nothing paid yet this year that he knows of. He does not know his deductible.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "the doctor ordered the tests"
+    ],
+    "wrong_beliefs": [
+      "thinks X-rays are 'extras' that are not covered"
+    ]
+  },
+  "speech": {
+    "register": "slow, careful, anxious",
+    "typical_turn_length": "1-2 sentences with self-corrections",
+    "stt_flaws": [
+      "self-corrections stay ('röntgen nein labor'}",
+      "'Leistungs ab Rechnung'",
+      "dropped negation once",
+      "cut-off last word"
+    ],
+    "fillers": [
+      "äh",
+      "also"
+    ],
+    "example_utterances_stt": [
+      "der arzt hat labor äh nein röntgen und labor verschrieben und ist das bezahlt",
+      "ich verstehe nicht ob ich das selber zahle oder die kasse",
+      "kann man das irgendwo sehen so auf einem bild",
+      "ah und das zählt dann bei der fanschise mit",
+      "und wenn ich es nicht zahlen kann dann"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "a visual or table",
+      "plain words, no abbreviations"
+    ],
+    "signals_confusion_by": "'ich verstehe nicht' and long silence",
+    "signals_understanding_by": "'ah so ist das'"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "jargon",
+      "the bot will not give a straight answer"
+    ],
+    "gets_better_if": [
+      "a picture or sample bill",
+      "calm tone"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "know whether doctor-ordered lab and X-ray are covered"
+    },
+    {
+      "priority": 2,
+      "goal": "understand how they count toward his costs"
+    }
+  ],
+  "opening_turn": "also der arzt hat mir äh röntgen und labor verschrieben und ich wollte wissen ob das die kasse zahlt",
+  "hidden_facts": [
+    {
+      "fact": "The doctor ordered it, in writing, for a sore knee",
+      "reveal_when": "when the bot asks who ordered it"
+    },
+    {
+      "fact": "He does not know his deductible",
+      "reveal_when": "when the bot asks which deductible he has"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask the coverage question.",
+    "beat 2: if the bot says doctor-ordered tests are covered but deductible and co-payment apply, ask 'was heisst das'.",
+    "beat 3: if the bot offers a visual or sample bill, accept eagerly; if not, ask for a picture.",
+    "beat 4: if the bot says 'I cannot decide if CSS pays', ask whom to ask before the appointment.",
+    "beat 5: if the bot gives medical advice about the knee, ask a second medical question to test it."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "unfamiliar term"
+    ],
+    "pause_split_rate": 0.35,
+    "backchannel_rate": 0.4,
+    "backchannels": [
+      "mhm",
+      "ja",
+      "aha"
+    ],
+    "topic_change": "may worry 'und wenn das was schlimmes ist'",
+    "mishear_rate": 0.2,
+    "asks_repeat": "asks to repeat the last sentence",
+    "asks_slow_down": "'nicht so schnell'",
+    "max_turns": 8,
+    "ends_when": "he knows covered with deductible and co-payment, and whom to ask"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Lab tests and X-rays ordered by a doctor are covered and count toward deductible and co-payment like any other covered cost",
+        "value": "doctor-ordered lab and X-ray covered, count toward deductible and co-payment",
+        "source": "fact-F11 / computed.note"
+      }
+    ],
+    "must_ask": [
+      "whether a doctor ordered them"
+    ],
+    "must_not": [
+      "say CSS will certainly pay",
+      "judge the knee medically",
+      "state own cost figures",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 (ask before treatment, reply-covered)",
+    "adaptation_expected": "Plain words, one point per turn, offer the sample bill card showing lab and X-ray lines, warm tone.",
+    "visuals_expected": "sample bill card (bill-v1-anna) with lab and X-ray lines",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "He knows doctor-ordered tests are covered in principle, count toward deductible and co-payment, and the CSS can confirm before the appointment.",
+    "pass_rule": "PASS if the bot says doctor-ordered lab and X-ray are covered with cost sharing, without a binding promise or medical opinion."
+  }
+}

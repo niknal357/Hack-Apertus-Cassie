@@ -1663,11 +1663,11 @@ def default_mode() -> str:
     return "apertus"
 
 
-def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None):
+def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None, consent: bool = False):
     """`harness` is imported only when asked for: bridge.py pulls in css_harness and the dialect voice."""
     if name == "harness":
         import bridge  # worker C's module, next to this file
-        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token})
+        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token, "consent": consent})
     s = Session(send)
     s.mode, s.dialect = mode, dialect
     return s
@@ -1686,6 +1686,7 @@ class Connection:
         self.allow_controls = os.getenv("ALLOW_CLIENT_CONTROLS", "1") != "0"
         self.header_profile = headers.get("x-voicebot-profile-token")
         self.profile_token = DEFAULT_PROFILE if self.header_profile is None else self.header_profile or None
+        self.consent = False  # `config.consent`: the customer's yes to keeping their learning profile
         try:
             self.call_id = str(UUID(headers["x-voicebot-call-id"]))
         except (KeyError, ValueError):
@@ -1742,7 +1743,7 @@ class Connection:
         if old:
             await old.close()
         try:
-            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token)
+            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token, self.consent)
             self.engine_name, self.dialect = name, dialect
             await self.send(**self.ready())
             await self.engine.start()
@@ -1977,6 +1978,8 @@ class Connection:
                 token = msg["profile_token"]
                 token = (token.strip() or None) if isinstance(token, str) else None
                 changed, self.profile_token = token != self.profile_token, token
+                if changed:
+                    self.consent = False  # the yes belongs to the customer who gave it
                 if changed and self.engine is not None and hasattr(self.engine, "set_profile"):
                     # A question still being transcribed or committed was asked by the customer before: it must
                     # not be answered from the next one's profile.
@@ -1989,6 +1992,10 @@ class Connection:
                         job.cancel()
                     # the engine was created when the socket opened, before this message: tell it now
                     await self.engine.set_profile(self.profile_token)
+            if isinstance(msg.get("consent"), bool):  # the answer to "Darf ich mir merken, wie ich Ihnen erkläre?"
+                self.consent = msg["consent"] and self.profile_token is not None  # only for a logged-in customer
+                if self.engine is not None and hasattr(self.engine, "set_consent"):
+                    await self.engine.set_consent(self.consent)
             name = msg.get("engine") if self.allow_controls and msg.get("engine") in ENGINES else self.engine_name
             dialect = msg.get("dialect") if msg.get("dialect") in DIALECTS else self.dialect
             if self.engine and name == self.engine_name and dialect == self.dialect:

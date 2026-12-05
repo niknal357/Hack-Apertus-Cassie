@@ -121,7 +121,7 @@ Use these word for word instead of letting Apertus write them. Fill in the brack
 
 | When | Text |
 |---|---|
-| On screen, before the microphone | Ich bin ein KI-Assistent, kein Mensch, und kann Fehler machen. Ich erkläre Franchise und Selbstbehalt in der Grundversicherung. Dies ist ein Hackathon-Prototyp von [Team, Kontakt] und kein offizielles Angebot der CSS. Bitte nennen Sie keine echten Namen, Versichertennummern, Rechnungsdaten oder Angaben zu Ihrer Gesundheit. Ihre Spracheingabe wird in Text umgewandelt und zur Beantwortung an [Betreiber, Land] übermittelt. Wir speichern sie nicht und verwenden sie nicht für das Training. Sind Sie einverstanden? |
+| On screen, before the microphone | Ich bin ein KI-Assistent, kein Mensch, und kann Fehler machen. Ich erkläre Franchise und Selbstbehalt in der Grundversicherung. Dies ist ein Hackathon-Prototyp von [Team, Kontakt] und kein offizielles Angebot der CSS. Bitte nennen Sie keine echten Namen, Versichertennummern, Rechnungsdaten oder Angaben zu Ihrer Gesundheit. Ihre Spracheingabe wird in Text umgewandelt und zur Beantwortung an [Betreiber, Land] übermittelt. Wir speichern sie nicht und verwenden sie nicht für das Training. Nur wenn Sie angemeldet sind und zustimmen, merken wir uns, wie wir Ihnen erklären sollen. Sind Sie einverstanden? |
 | Below every calculation | Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS. |
 | Which deductible? | Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte: die Prämie bei jeder Franchise, Ihre erwarteten Gesundheitskosten und wie viel Sie bei einer unerwarteten Behandlung selbst bezahlen könnten. Ich kann Ihnen alle Stufen an einem Beispiel ausrechnen. Prämien vergleichen Sie auf priminfo.ch, und die CSS berät Sie persönlich. |
 | Change the deductible (4 to 31 December 2026) | Eine höhere Franchise für 2027 können Sie der CSS noch bis zum 31. Dezember 2026 schriftlich mitteilen. Melden Sie sich am besten frühzeitig. Für eine tiefere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie die Prämienmitteilung verspätet erhalten haben, fragen Sie bitte die CSS. |
@@ -132,7 +132,8 @@ Use these word for word instead of letting Apertus write them. Fill in the brack
 | Supplementary insurance | Für Zusatzversicherungen gelten andere Regeln. Massgebend sind Ihr Vertrag und dessen Bedingungen. Bitte fragen Sie dazu die CSS. |
 | Insuring the deductible | Franchise und Selbstbehalt der Grundversicherung dürfen nicht versichert werden. Das verbietet das Krankenversicherungsgesetz. |
 | Medical question | Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt. |
-| Emergency | Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an. |
+| Emergency | Wenn es ein Notfall sein könnte, rufen Sie 144 an. |
+| Keep the learning profile? (logged-in callers only, separate question, default no; buttons «Ja, merken» / «Nein») | Darf ich mir merken, wie ich Ihnen am besten erkläre, zum Beispiel einfacher, kürzer oder mit Beispiel? Gespeichert werden nur diese Vorlieben in Ihrem Profil, keine Gesprächsinhalte und keine Angaben zu Ihrer Gesundheit. Sie können sie jederzeit ansehen und löschen. Ohne Ihr Ja gilt alles nur für dieses Gespräch. |
 | No source | Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS. |
 
 **Before using the first reply:** check that it is true. That means nothing is logged, and the gateway operator neither stores inputs nor trains on them.

@@ -1,0 +1,204 @@
+{
+  "id": "p060",
+  "scoring_tracks": [
+    "core",
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 46,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "long",
+    "mood": "stressed",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Sandra F.",
+    "pronouns": "she/her",
+    "home": "Zürich, ZH",
+    "life_situation": "Nursery nurse, 46, single mother. Never used her 2500 deductible until this year. Three bills arrived in 2026 and she is stressed. She talks long and slowly, losing the thread. She is logged in.",
+    "languages": [
+      "German (Swiss)"
+    ],
+    "speech_variety": "Züritüütsch, STT renders as Standard German"
+  },
+  "insurance": {
+    "franchise": 2500,
+    "model": "standard",
+    "situation": "Franchise 2500, nothing used before. Three bills in 2026: 800, 1500, 900. Computed: first 800 -> she pays 800; second 1500 -> she pays 1500; third 900 -> deductible part 200, co-payment part 70, she pays 270, insurer 630. Totals: she pays 2570, insurer 630.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "pace": "slow"
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has a high deductible",
+      "she gets bills"
+    ],
+    "wrong_beliefs": [
+      "thinks she pays only the 700 cap",
+      "thinks insurance pays after the first bill"
+    ]
+  },
+  "speech": {
+    "register": "long, slow, anxious",
+    "typical_turn_length": "4-6 sentences",
+    "stt_flaws": [
+      "Franchise as 'Fanschise'",
+      "'Leistungsabrechnung' as 'Leistungs ab Rechnung'",
+      "stops mid-sentence"
+    ],
+    "fillers": [
+      "ähm",
+      "also",
+      "ja"
+    ],
+    "example_utterances_stt": [
+      "ich hab diese fanschise von zweitausendfünfhundert und hab sie nie gebraucht",
+      "und jetzt sind dieses jahr drei rechnungen gekommen achthundert fünfzehnhundert und neunhundert",
+      "ich weiss nicht was die c s s zahlt und was ich selber zahlen muss",
+      "ich bin so durcheinander",
+      "kann man das aufschreiben"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "one step at a time",
+      "a table or step list",
+      "reassurance"
+    ],
+    "signals_confusion_by": "says 'ich komme nicht mit'",
+    "signals_understanding_by": "'ah jetzt sehe ich es'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "fast speech",
+      "big sum without steps"
+    ],
+    "gets_better_if": [
+      "step by step with a table",
+      "calm tone"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what she paid in total on three bills"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what the insurer paid"
+    }
+  ],
+  "opening_turn": "ich hab eine fanschise von zweitausendfünfhundert und dieses jahr kamen drei rechnungen was muss ich zahlen",
+  "hidden_facts": [
+    {
+      "fact": "The bills are 800, 1500 and 900 in this order.",
+      "reveal_when": "when asked for the amounts, give them one at a time"
+    },
+    {
+      "fact": "Nothing else was billed this year.",
+      "reveal_when": "when asked about other bills"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: give the three bills one at a time when asked",
+    "beat 3: if the bot gives a total without steps, ask 'wie kommt das'",
+    "beat 4: voice the wrong belief about the 700 cap; the bot corrects",
+    "beat 5: ask to hear the total again; end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.25,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "drifts to her children",
+    "mishear_rate": 0.2,
+    "asks_repeat": "'wie bitte, nochmal'",
+    "asks_slow_down": "'langsam bitte'",
+    "max_turns": 10,
+    "ends_when": "she repeats the totals"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "first bill 800",
+        "value": "she pays 800, deductible open after 1700",
+        "source": "computed.three_bills[0]"
+      },
+      {
+        "claim": "second bill 1500",
+        "value": "she pays 1500, deductible open after 200",
+        "source": "computed.three_bills[1]"
+      },
+      {
+        "claim": "third bill 900",
+        "value": "deductible part 200, co-payment part 70, she pays 270, insurer 630",
+        "source": "computed.three_bills[2]"
+      },
+      {
+        "claim": "total she pays",
+        "value": "CHF 2570",
+        "source": "computed.three_bills.customer_pays_total"
+      },
+      {
+        "claim": "total insurer pays",
+        "value": "CHF 630",
+        "source": "computed.three_bills.insurer_pays_total"
+      }
+    ],
+    "must_ask": [
+      "the order of the bills",
+      "whether other bills exist"
+    ],
+    "must_not": [
+      "use the 700 cap on the deductible",
+      "no personal recommendation of a deductible, model or insurer",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "myCSS or CSS Customer Service Centre for the actual statements",
+    "adaptation_expected": "slow, step by step, table, uses her profile",
+    "visuals_expected": "a table of three bills",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "she knows what she paid in total and why",
+    "pass_rule": "PASS if all three steps and the totals are right with a non-binding estimate."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

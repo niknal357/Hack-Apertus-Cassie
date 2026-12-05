@@ -471,7 +471,7 @@ async def turns() -> None:
     labels.update(fast="EMERGENCY", deep="EMERGENCY")
     said, cards = await turn(s, chest)
     labels.clear()
-    assert said == ["Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.", "Bitte warten Sie nicht wegen der Kosten: Die Gesundheit geht jetzt vor."]
+    assert said == ["Wenn es ein Notfall sein könnte, rufen Sie 144 an.", "Bitte warten Sie nicht wegen der Kosten: Die Gesundheit geht jetzt vor."]
     assert not calls and not cards and [h["role"] for h in s.history] == ["user", "assistant"] and "144" in s.history[1]["content"]
     said, _ = await turn(s, "Und was ist der Selbstbehalt?", action="answer")
     assert said[-1] == "Das Modell antwortet." and calls, "the turn after an emergency works as always"

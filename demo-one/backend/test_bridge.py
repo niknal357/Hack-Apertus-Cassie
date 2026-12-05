@@ -492,7 +492,6 @@ def test_harness_ack_is_never_spoken():
         await b.wait_for("done", turn=1)
         assert [s["text_de"] for s in b.of("say")] == [DE0]
         assert b.of("filler")[0]["kind"] == "think"
-        assert eng.harness_options["ack_ms"] == 0
         await eng.close()
     run(main())
 
@@ -1503,17 +1502,34 @@ def test_card_mapping():
     assert short_source("Loi sur l'assurance-maladie (LAMal) art. 64, participation aux coûts") == "LAMal art. 64"
 
 
-def test_real_harness_rules_only():
-    """The real css_harness without any model (NoLLM): a calculation turn end to end through the bridge."""
-    from css_harness.dev import make_deps
+def test_real_harness_with_a_scripted_model():
+    """The real css_harness with a scripted stand-in for Apertus: a calculation turn end to end through the bridge."""
+    from css_harness.lab import lab_deps
+
+    class Scripted:
+        def __init__(self, *texts):
+            self.texts = list(texts)
+
+        async def stream(self, route, messages, **opts):
+            text = self.texts.pop(0) if self.texts else "@ANTWORT\nDas erkläre ich Ihnen gern."
+            for i in range(0, len(text), 12):
+                await asyncio.sleep(0)
+                yield text[i:i + 12]
+
+        async def chat(self, route, messages, **opts):
+            return {"choices": [{"message": {"content": "{}"}}]}
+
+    llm = Scripted("@RECHNEN rechnung=1000 franchise=300 bezahlt=?",
+                   "Sie zahlen zuerst die Franchise von 300 Franken. Vom Rest von 700 Franken zahlen Sie 10 Prozent, also 70 Franken.",
+                   "@RECHNEN rechnung=2000 franchise=? bezahlt=?",
+                   "Sie zahlen zuerst die Franchise von 300 Franken. Vom Rest von 1700 Franken zahlen Sie 10 Prozent, also 170 Franken.")
 
     async def main():
         b = Browser()
         tts = FakeTTS()
         voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
-        # reader=False: rules only by option. With the reader on, a model that fails is the fail-safe handover.
-        eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5,
-                            harness_options={"reader": False})
+        eng = HarnessEngine(b.send, dialect="be", deps=lab_deps(llm=llm), voice=voice, filler_after_s=5,
+                            harness_options={"guard": False, "warm": False})
         await eng.start()
         q = "Meine Franchise ist 300 Franken und die Arztrechnung 1000 Franken. Wie viel muss ich selber bezahlen?"
         await eng.on_transcript(1, q, "de", final=False)
@@ -2233,6 +2249,7 @@ def test_an_earlier_sentence_of_a_withdrawn_answer_is_spoken_only_if_its_own_che
     the refusal, once. A sentence 0 whose own (late) verdict is bad is never spoken."""
     from css_harness import texts
     refusal = texts.fixed("medical", "de")
+    refusal += " " + texts.fixed("emergency", "de")  # the 144 sentence always follows a withdrawn answer
     slow_voice = lambda: FakeTTS(delays={"Franchise": 0.4})  # noqa: E731  sentence 0 renders slowly
     assert _withdrawn((DE0, ADVICE, DE1), _SlowGuard(bad={ADVICE}), slow_voice(), wait=0.5) == [DE0, refusal]
     late_bad = _SlowGuard(bad={DE0, ADVICE}, slow={DE0: 0.3})  # sentence 0's own verdict comes after sentence 1's

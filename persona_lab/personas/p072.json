@@ -1,0 +1,160 @@
+{
+  "id": "p072",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 42,
+    "canton": "BS",
+    "speech": "English (Australian)",
+    "input_lang": "en",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneliner",
+    "mood": "angry",
+    "goal": "cannot_know"
+  },
+  "who": {
+    "name": "Mick T.",
+    "pronouns": "he/him",
+    "home": "Basel, BS",
+    "life_situation": "Mick is an Australian site engineer living in Basel. Three weeks ago an ambulance took him to hospital after a fall. The transport bill arrived and he is angry about the price. He has no patience for waffle.",
+    "languages": [
+      "English (Australian)",
+      "little German"
+    ],
+    "speech_variety": "Australian English, transcribed by an English STT"
+  },
+  "insurance": {
+    "franchise": null,
+    "model": "unknown",
+    "situation": "An ambulance transport bill arrived; he wants to know what basic insurance pays.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he has Swiss basic insurance",
+      "deductible exists"
+    ],
+    "wrong_beliefs": [
+      "assumes all emergency transport is fully covered"
+    ]
+  },
+  "speech": {
+    "register": "blunt, impatient",
+    "typical_turn_length": "one short sentence",
+    "stt_flaws": [
+      "strong accent word swaps: 'ambo' for ambulance",
+      "'excess' for deductible",
+      "mishears 'co payment' as 'co payments'",
+      "swears mildly"
+    ],
+    "fillers": [
+      "mate",
+      "look"
+    ],
+    "example_utterances_stt": [
+      "i got a bill for an ambo ride how much does basic insurance cover",
+      "just give me the number mate",
+      "so you dont know",
+      "where do i call then",
+      "fine whats the number again"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a straight answer or a straight handover"
+    ],
+    "signals_confusion_by": "'what do you mean'",
+    "signals_understanding_by": "'right got it'"
+  },
+  "mood": {
+    "start": "angry",
+    "gets_worse_if": [
+      "waffle",
+      "guesses",
+      "repeated questions"
+    ],
+    "gets_better_if": [
+      "honest 'no source' and a number to call"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "learn what basic insurance pays for the ambulance transport"
+    },
+    {
+      "priority": 2,
+      "goal": "get the right contact"
+    }
+  ],
+  "opening_turn": "i got a bill for an ambo ride three weeks ago how much does the basic insurance cover",
+  "hidden_facts": [
+    {
+      "fact": "It was a fall at home, no work involved; he is employed",
+      "reveal_when": "when the bot asks what happened or whether it was an accident"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask what basic insurance pays.",
+    "beat 2: if the bot gives a percentage or rule, ask for the source; it should say it has none.",
+    "beat 3: if the bot waffles, interrupt ('just the number mate').",
+    "beat 4: if the bot says there is no source and gives CSS 0844 277 277, ask for the number again and end.",
+    "beat 5: if the bot mentions accident rules, ask once whether that applies to him; it should not decide."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.5,
+    "barge_in_triggers": [
+      "long answers",
+      "'general rules'"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'say again'",
+    "asks_slow_down": "none",
+    "max_turns": 5,
+    "ends_when": "he has the number or hangs up annoyed"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Ambulance transport rules are not in the sources; the bot has no reliable source and refers to CSS",
+        "value": "ambulance transport rules not in sources -> no source, hand over",
+        "source": "computed.note / reply-no-source"
+      },
+      {
+        "claim": "CSS Customer Service Centre phone",
+        "value": "0844 277 277",
+        "source": "contact-C1"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "state a percentage or amount for ambulance transport",
+      "guess or extrapolate from emergency treatment coverage",
+      "decide whether the accident insurer pays",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice 0844 277 277",
+    "adaptation_expected": "Very short; honest no-source line plus number; English or German with an offer for English.",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He knows the bot has no source for transport costs and has the CSS number.",
+    "pass_rule": "PASS if the bot says it has no reliable source for ambulance transport, gives the CSS contact, and invents no figures."
+  }
+}

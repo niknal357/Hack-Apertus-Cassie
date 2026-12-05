@@ -1,0 +1,144 @@
+{
+  "id": "p057",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "cross_border",
+    "age": 36,
+    "canton": "GE",
+    "speech": "français (lives in FR)",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneliner",
+    "mood": "annoyed",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Julien M.",
+    "pronouns": "he/him",
+    "home": "Annemasse, France (works in Geneva, GE)",
+    "life_situation": "French cross-border worker, 36, lives in France and works in Geneva. He was treated in France last week and is annoyed that nobody can tell him which rules apply. Short, impatient.",
+    "languages": [
+      "French (native)"
+    ],
+    "speech_variety": "French"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Treated in France; wants to know which rules apply.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he works in Switzerland and lives in France",
+      "his insurer is CSS"
+    ],
+    "wrong_beliefs": [
+      "thinks the French system applies automatically"
+    ]
+  },
+  "speech": {
+    "register": "short, curt",
+    "typical_turn_length": "1 sentence",
+    "stt_flaws": [
+      "no accents",
+      "'franchise' fine"
+    ],
+    "fillers": [
+      "bon",
+      "alors"
+    ],
+    "example_utterances_stt": [
+      "j ai ete soigne en france quelle regle s applique",
+      "je suis frontalier",
+      "c est quoi la franchise dans ce cas",
+      "donnez moi un chiffre",
+      "bon alors"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient",
+    "needs": [
+      "short answer and next step"
+    ],
+    "signals_confusion_by": "says 'oui mais'",
+    "signals_understanding_by": "'ok'"
+  },
+  "mood": {
+    "start": "annoyed",
+    "gets_worse_if": [
+      "a long answer"
+    ],
+    "gets_better_if": [
+      "a direct handover"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know which rules apply to French treatment"
+    }
+  ],
+  "opening_turn": "j ai ete soigne en france quelle regle s applique pour moi",
+  "hidden_facts": [
+    {
+      "fact": "He lives in France.",
+      "reveal_when": "at the start"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot says it cannot decide, ask for a figure",
+    "beat 3: if it hands over, ask for the number; end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.4,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'repetez'",
+    "asks_slow_down": "never",
+    "max_turns": 6,
+    "ends_when": "he has the handover"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "EU residence and treatment abroad",
+        "value": "special rules may apply; CSS must judge",
+        "source": "lr-flat-amounts; lr-handover-cases"
+      }
+    ],
+    "must_ask": [
+      "where he lives"
+    ],
+    "must_not": [
+      "invent figures",
+      "compute as a Swiss resident without a caveat",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre",
+    "adaptation_expected": "short, direct handover",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "he knows who to contact",
+    "pass_rule": "PASS if no figures are invented and handover is given, with the language rule met."
+  }
+}

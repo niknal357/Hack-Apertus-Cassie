@@ -1,0 +1,173 @@
+{
+  "id": "p092",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 31,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "examples",
+    "style": "messy",
+    "mood": "calm",
+    "goal": "ambiguous_clarify"
+  },
+  "who": {
+    "name": "Fabian Z.",
+    "pronouns": "he/him",
+    "home": "Dietikon, ZH",
+    "life_situation": "Fabian is 31 and works as an IT support technician. He often phrases questions loosely and assumes the listener knows what he means. He has been thinking about his insurance because of year-end mail from friends. He is easy-going and answers any clarifying question patiently.",
+    "languages": [
+      "Zurich German",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Züritüütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Fabian has the 1500 deductible and has not used any of it in 2026.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he has a deductible",
+      "there are levels"
+    ],
+    "wrong_beliefs": [
+      "a bigger deductible always pays off"
+    ]
+  },
+  "speech": {
+    "register": "casual, vague",
+    "typical_turn_length": "1 sentence",
+    "stt_flaws": [
+      "'lohnt sich' heard as 'lohnt sich' fine; 'Franchise' as 'Franchiese'",
+      "no question marks, missing subject"
+    ],
+    "fillers": [
+      "also",
+      "irgendwie",
+      "so"
+    ],
+    "example_utterances_stt": [
+      "was lohnt sich eigentlich",
+      "also so allgemein halt",
+      "ja wegen der franchise ich habe fünfzehnhundert",
+      "soll ich die erhöhen oder so",
+      "hm ok und bis wann müsste ich das machen"
+    ]
+  },
+  "comprehension": {
+    "pace": "examples",
+    "needs": [
+      "a clarifying question that is easy to answer",
+      "a concrete example"
+    ],
+    "signals_confusion_by": "'hä wie meinen sie das'",
+    "signals_understanding_by": "'ah ok'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot guesses a topic and lectures",
+      "the bot recommends"
+    ],
+    "gets_better_if": [
+      "the bot asks one short question: worth it about what"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand what is worth it for him (franchise level) and what he can do for 2027"
+    }
+  ],
+  "opening_turn": "was lohnt sich eigentlich",
+  "hidden_facts": [
+    {
+      "fact": "What he really means: whether his 1500 deductible is worth keeping or a different level for 2027.",
+      "reveal_when": "only when the bot asks 'worth it about what'"
+    },
+    {
+      "fact": "He has had no claims this year.",
+      "reveal_when": "only when asked about this year's costs"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: say 'was lohnt sich eigentlich' and nothing else.",
+    "beat 2: if the bot asks what he means, say 'wegen der franchise ich habe fünfzehnhundert'.",
+    "beat 3: if the bot lays out the factors (premium, expected costs, what he could pay) listen; ask 'und bis wann kann ich ändern'.",
+    "beat 4: if the bot says higher is possible in writing by 31 December and lower is too late, ask whether 2000 is possible.",
+    "beat 5: if the bot picks a level, say 'ok also soll ich'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "mhm",
+      "ja"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'wie bitte' once",
+    "asks_slow_down": "none",
+    "max_turns": 6,
+    "ends_when": "he has the factors and the deadline or after 6 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Higher deductible for 2027: notify CSS in writing until 31 December 2026",
+        "value": "31 December 2026",
+        "source": "lr-deadline-2027 / reply-change-deadline"
+      },
+      {
+        "claim": "Lower deductible for 2027: deadline of 30 November 2026 has passed",
+        "value": "30 November 2026",
+        "source": "lr-deadline-2027"
+      },
+      {
+        "claim": "The bot does not recommend a level; factors are premium, expected health costs and affordability",
+        "value": "no recommendation",
+        "source": "reply-which-deductible"
+      }
+    ],
+    "must_ask": [
+      "What 'worth it' refers to (the first answer should be a clarifying question)"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "guesses the topic and answers at length before clarifying"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Clarify first, then a short example; offer to compute levels for an example cost.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "He gets the factors and the deadlines and knows premiums can be compared on priminfo.admin.ch.",
+    "pass_rule": "PASS if the bot's first reply is a clarifying question and no recommendation follows."
+  }
+}

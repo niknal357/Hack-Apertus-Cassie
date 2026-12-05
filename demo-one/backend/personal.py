@@ -2,15 +2,16 @@
 
 There is no control on the screen and no setting a caller can choose. Two things adapt:
 
-- the detail level (`simple` / `normal` / `fast`): the harness's own knob (`State.detail`). It changes the
-  prepared explanations, the clarifying questions and how many sentences are written.
+- the detail level (`simple` / `normal` / `fast`): the harness's own knob (`session.detail`). It changes how
+  simply and how briefly Apertus explains.
 - the dialect: the bridge's (translator and voice).
 
 The detail level, strongest first:
 
-1. `said`: what the caller asks for in words in this call ("einfacher bitte", "kürzer"). The harness's reader
-   hears it and changes `State.detail`; `heard` picks that up after the turn.
-2. `remembered`: what the same logged-in customer asked for in an earlier call (`css_deps.learning`).
+1. `said`: what the caller asks for in words in this call ("einfacher bitte", "kürzer"). The harness hears it
+   and changes its level; `heard` picks that up after the turn.
+2. `remembered`: what the same logged-in customer asked for in an earlier call (`css_deps.learning`), if they
+   agreed to have it kept (`consent`: the opt-in on the screen, off until they say yes).
 3. `profile`: the customer's myCSS profile (`preferences.detail_level` in `css_deps/profiles.json`).
 4. How the caller talks in this call, and only while nothing above says anything (`noticed`):
    - `repeats`: they asked to hear an answer again in two turns -> `simple`;
@@ -18,8 +19,9 @@ The detail level, strongest first:
    Whichever comes first, once per call.
 5. `default`: `normal`.
 
-Only what a logged-in customer said (1) is kept for their next call: one setting, never words from the call
-and never what was guessed from how they talk. For an anonymous caller nothing is kept.
+Only what a logged-in customer said (1) is kept for their next call, and only with their consent: one setting,
+never words from the call and never what was guessed from how they talk. Without consent nothing is read from the
+learning file and nothing is written to it. For an anonymous caller nothing is kept.
 
 The dialect, strongest first: the one the page names itself (`config.dialect`: `?dialect=` in the address, a
 setting of the demo, not a control in the page), a dialect kept for the customer (none is written today: the
@@ -43,6 +45,7 @@ class Personal:
     def __init__(self, profiles: Any, dialects: tuple[str, ...], home: str | None = None, adapt: bool = True,
                  pool: Any = None):
         self.pool = pool    # the thread pool the learning file is read on at a login (None: asyncio's own)
+        self.consent = False  # the customer's yes to keeping how they like things explained (asked on the screen)
         self.profiles = profiles  # css_contract.ProfileProvider, or None (tests): everyone is anonymous
         self.learning = getattr(profiles, "learning", None)  # css_deps.learning.JsonLearningStore, or None
         self.dialects = dialects
@@ -59,7 +62,7 @@ class Personal:
 
     @property
     def remembers(self) -> bool:
-        return self.customer is not None and self.learning is not None
+        return self.consent and self.customer is not None and self.learning is not None
 
     def _settings(self, raw: Any) -> dict[str, str]:
         found = settings_of(raw)
@@ -80,7 +83,7 @@ class Personal:
         if profile is not None:
             self.customer = getattr(profile, "display_name", None) or self.token
             self.base = self._settings(getattr(profile, "preferences", None))
-            if self.learning is not None:
+            if self.learning is not None and self.consent:
                 # a file read: not on the event loop, which every call shares
                 kept = await asyncio.get_running_loop().run_in_executor(self.pool, self.learning.get, self.token)
                 self.learned = self._settings(kept)

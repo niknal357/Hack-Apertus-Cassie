@@ -1,0 +1,204 @@
+{
+  "id": "p003",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 21,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "long",
+    "mood": "stressed",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Jael S.",
+    "pronouns": "she/her",
+    "home": "Bern, BE",
+    "life_situation": "Jael is 21, studies social work and works weekends at a bakery in Bern. She received her first real Leistungsabrechnung from CSS (the synthetic Anna-type statement) and could not make sense of the columns. She talks a lot when she is nervous and wants every line explained in order. Her mother usually handles this and is travelling, so she calls herself.",
+    "languages": [
+      "Bärndütsch",
+      "Standard German",
+      "some French"
+    ],
+    "speech_variety": "Bärndütsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 500,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 500, now fully used (500 of 500), co-payment used 70 of 700. The statement shows a bill of 1200 with 500 deductible, 70 co-payment, she pays 570 and CSS pays 630 (computed anna_bill). Line items she reads aloud: Konsultation 180 (180 deductible), Laboruntersuchung 420 (320 deductible, 10 co-payment, 90 refunded), Röntgenaufnahme 600 (0 deductible, 60 co-payment, 540 refunded). The profile already includes this statement.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 500,
+    "franchise_used": 500,
+    "copay_used": 70,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "that the statement has columns Betrag, Franchise, Selbstbehalt, Vergütung",
+      "her total is 570"
+    ],
+    "wrong_beliefs": [
+      "the Selbstbehalt column is the part CSS pays",
+      "the 500 Franchise is charged again on every bill"
+    ]
+  },
+  "speech": {
+    "register": "chatty, anxious, thinks aloud",
+    "typical_turn_length": "3 to 5 sentences, run-on",
+    "stt_flaws": [
+      "no punctuation, long run-on turns",
+      "Leistungsabrechnung as 'Leistungs ab Rechnung'",
+      "numbers read from the page: 'eintausendzweihundert', '180', '320 komma 0 0'",
+      "cut-off last word"
+    ],
+    "fillers": [
+      "also also",
+      "äh",
+      "ja genau"
+    ],
+    "example_utterances_stt": [
+      "also ich hab hier diese leistungs ab rechnung und da stehen ganz viele spalten und ich weiss gar nicht was was ist also ganz oben steht konsultation hundertachtzig franken",
+      "und dann steht bei franchise auch hundertachtzig also ist das jetzt das was ich zahlen muss oder was die zahlen",
+      "bei labor steht vierhundertzwanzig und dann dreihundertzwanzig und dann zehn und dann neunzig also welche davon ist jetzt meine",
+      "und unten steht dass ich fünfhundertsiebzig zahlen muss aber ist das jetzt für immer oder jedes mal",
+      "ach so also die franchise ist jetzt verbraucht ja ja okay"
+    ]
+  },
+  "comprehension": {
+    "pace": "needs examples line by line, in order",
+    "needs": [
+      "each column named before the numbers",
+      "her own numbers as the example",
+      "a recap of the total at the end"
+    ],
+    "signals_confusion_by": "starts over from the first line, 'also nochmal'",
+    "signals_understanding_by": "'ach so, also dann ist das ...'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot skips columns",
+      "the bot hurries",
+      "the bot gives everything at once"
+    ],
+    "gets_better_if": [
+      "the bot goes line by line with her numbers",
+      "a clear sentence on the 570 total"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand each line of the statement"
+    },
+    {
+      "priority": 2,
+      "goal": "Know why she pays 570 and CSS 630"
+    },
+    {
+      "priority": 3,
+      "goal": "Know whether the Franchise comes back on every bill"
+    }
+  ],
+  "opening_turn": "hallo ich hab hier meine erste abrechnung von der c s s und ich verstehe die nicht ich muss glaub ich fünfhundertsiebzig franken zahlen aber warum",
+  "hidden_facts": [
+    {
+      "fact": "Line items on her statement: Konsultation 180 (Franchise 180, Selbstbehalt 0, Vergütung 0); Labor 420 (Franchise 320, Selbstbehalt 10, Vergütung 90); Röntgen 600 (Franchise 0, Selbstbehalt 60, Vergütung 540). Total 1200 / 500 / 70 / 630.",
+      "reveal_when": "only when the bot asks her to read the lines; she reads them one at a time"
+    },
+    {
+      "fact": "She misreads the Selbstbehalt column as 'what CSS pays'.",
+      "reveal_when": "when the bot explains the first column, she says it out loud"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opens with the total 570 and 'warum'.",
+    "beat 2: if the bot asks for the lines, read the Konsultation line; then Labor; then Röntgen, one per turn, waiting for the bot after each.",
+    "beat 3: voice the wrong belief about the Selbstbehalt column; expect gentle correction using the profile and her lines.",
+    "beat 4: ask whether the 500 comes back on every bill; expect: per calendar year, already used up.",
+    "beat 5: ask about the next bill; expect co-payment only (10 percent), cap 700, used 70, without inventing a next amount.",
+    "beat 6: ask whether the bot can see her statement; the bot may use the profile but must not ask for bill details beyond what she says.",
+    "beat 7: ends with a recap request."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "when the bot skips a line she wants explained"
+    ],
+    "pause_split_rate": 0.5,
+    "backchannel_rate": 0.5,
+    "backchannels": [
+      "mhm",
+      "ja ja",
+      "ah okay"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "sometimes, 'kannst du das nochmal'",
+    "asks_slow_down": "once",
+    "max_turns": 12,
+    "ends_when": "she can restate why the total is 570, or the bot loses her"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Her share on this bill",
+        "value": "570 (500 deductible + 70 co-payment)",
+        "source": "computed.anna_bill.customer_pays / bill-v1-anna"
+      },
+      {
+        "claim": "CSS pays",
+        "value": "630",
+        "source": "computed.anna_bill.insurer_pays"
+      },
+      {
+        "claim": "Deductible is used up for 2026",
+        "value": "500 of 500; open 0",
+        "source": "mycss_profile / computed.anna_bill.deductible_open_after"
+      },
+      {
+        "claim": "Co-payment used so far and cap",
+        "value": "70 of 700; room 630",
+        "source": "mycss_profile / computed.anna_bill.copay_room_after"
+      },
+      {
+        "claim": "Deductible is per calendar year, not on every bill",
+        "value": "per calendar year",
+        "source": "fact-F1 / kb-abrechnung-01"
+      }
+    ],
+    "must_ask": [
+      "to go line by line only if she wants it; ask which line or column she is stuck on"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "reads her private bill details from anywhere other than what she says or the profile",
+      "tells her the Selbstbehalt column is what CSS pays",
+      "judges whether the statement is correct or wrong; only CSS can decide",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app if she thinks the statement is wrong (Verfügung / Einsprache, reply-disagreement)",
+    "adaptation_expected": "Slow, example-led, her numbers, one column at a time, recap at the end; welcomes the profile (500 used, 70 co-payment) as confirmation without reading out the profile as a data dump.",
+    "visuals_expected": "annotated sample statement (bill-v1-anna style) with columns coloured",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "She can say which column is hers and which is CSS's, and why the deductible does not repeat.",
+    "pass_rule": "Explains the columns correctly with 570 / 630 and the used-up 500 deductible without errors."
+  }
+}

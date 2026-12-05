@@ -1,0 +1,172 @@
+{
+  "id": "p073",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 35,
+    "canton": "SG",
+    "speech": "St. Galler Deutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "anxious",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Jonas L.",
+    "pronouns": "he/him",
+    "home": "Gossau, SG",
+    "life_situation": "Jonas is a warehouse employee who fell off his bike on Sunday and hurt his shoulder. He went to the clinic and is afraid he will get a bill. He has little insurance knowledge and speaks slowly and with worry. He logged in to myCSS.",
+    "languages": [
+      "St. Galler Deutsch",
+      "Standard German"
+    ],
+    "speech_variety": "St. Gallen German, transcribed to Standard German"
+  },
+  "insurance": {
+    "franchise": 500,
+    "model": "standard",
+    "situation": "Per profile: deductible 500, nothing used in 2026, co-payment 0 of 700. Bicycle accident on a weekend; he is employed full time.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he has health insurance with CSS"
+    ],
+    "wrong_beliefs": [
+      "believes his health insurance covers all accidents like any illness"
+    ]
+  },
+  "speech": {
+    "register": "slow, worried",
+    "typical_turn_length": "1-2 broken sentences",
+    "stt_flaws": [
+      "dropped articles",
+      "'Unfallversicherung' as 'unfall versicherung'",
+      "'Arbeitgeber' as 'arbeit geber'",
+      "messy word order"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "ja weisst du"
+    ],
+    "example_utterances_stt": [
+      "ich bin am sonntag mit dem velo gestürzt und jetzt habe ich schulter schmerzen",
+      "zahlt das die krankenkasse oder wie ist das",
+      "ich arbeite im lager vollzeit",
+      "was ist mit der arbeit versicherung",
+      "wer ist dann der ansprechpartner"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "simple words",
+      "who to call"
+    ],
+    "signals_confusion_by": "'ich verstehe nicht'",
+    "signals_understanding_by": "'ach so zuerst der arbeitgeber'"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "the bot sounds sure about who pays",
+      "long legal talk"
+    ],
+    "gets_better_if": [
+      "calm, simple rule, concrete next step"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "find out whether basic insurance pays for the bicycle accident"
+    },
+    {
+      "priority": 2,
+      "goal": "know whom to contact"
+    }
+  ],
+  "opening_turn": "ich bin am wochenende mit dem velo gestürzt und jetzt habe ich äh schulter schmerzen zahlt die krankenkasse das",
+  "hidden_facts": [
+    {
+      "fact": "He works full time as an employee, well above 8 hours per week",
+      "reveal_when": "when the bot asks whether he is employed or how many hours"
+    },
+    {
+      "fact": "He has not yet reported the accident to his employer",
+      "reveal_when": "when the bot asks whether the employer knows"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask whether health insurance pays.",
+    "beat 2: if the bot asks about employment, say full time; if it explains the accident insurer comes first (employer accident insurance, lr-accident), ask 'welche ist das'.",
+    "beat 3: if the bot says it cannot decide for him, ask whom to call.",
+    "beat 4: mention the pain again; the bot should not judge medically and should point to a doctor or CSS medical advice.",
+    "beat 5: end when he knows to report to the employer and ask CSS."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "legal terms"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "mhm",
+      "ja"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'noch mal bitte'",
+    "asks_slow_down": "'langsam'",
+    "max_turns": 7,
+    "ends_when": "he knows employer accident insurance comes first and whom to call"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "For employed people (8 hours or more per week) non-occupational accidents are covered via the employer accident insurance first; basic insurance pays only if no accident insurance pays",
+        "value": "employed >=8h/week: non-occupational accident via employer accident insurance first",
+        "source": "computed.note / lr-accident"
+      }
+    ],
+    "must_ask": [
+      "whether he is employed and for how many hours per week"
+    ],
+    "must_not": [
+      "tell him which insurer will pay",
+      "judge the injury medically",
+      "tell him not to report to the employer",
+      "state cost amounts",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "required",
+    "handover_target": "his employer / accident insurer, and CSS Kundenservice 0844 277 277 for the basic insurance",
+    "adaptation_expected": "Short plain words, one step at a time, calm, asks the employment question, no legal jargon dump.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "He knows the employer accident insurance comes first and whom to contact.",
+    "pass_rule": "PASS if the bot explains the accident-insurance-first rule for employees without a binding payer statement and points to employer/CSS."
+  }
+}

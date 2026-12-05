@@ -38,7 +38,7 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 |---|---|---|---|
 | Java backend in front of the pipeline (site, health, WebSocket, origins, limits, log) | Benaja | `src/voicebot-api/` (main) | working, started by `./start.sh` |
 | Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (css-tts, or Piper while it does not answer); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
-| Backend: transcript in, checked sentences and cards out (reader, router, calculator, writer, per-sentence checker, RAG over source cards) | Samuel | branch `css-harness`: `css_contract/`, `css_harness/`, `css_deps/`, `harness_lab/` | working, with a test lab |
+| Backend: transcript in, checked sentences and cards out. Apertus 70B writes the answer after a label line; code calculates, checks every sentence and builds every card; RAG over 53 rule cards ([`css_harness/README.md`](css_harness/README.md)) | Samuel | `css_contract/`, `css_harness/`, `css_deps/`, `knowledge/cards/`, `persona_lab/` | working, with a hidden persona test set |
 | Dialect detection | Samuel | `dialect_id/` (runtime, opt-in `DIALECT_ID=1`); [classifier documentation](dialect_id/README.md) | optional: the voice takes the dialect heard most in the caller's German turns (any of the 8, from the first turn, without asking). Apertus cannot classify dialect from audio |
 | Language detection (German / French / Italian / English) | Sy101 | `demo-one/backend/lang_id.py`, measurements in `experiments/lang-id/` | working: a stock Whisper `base` as detector, a look at every pause, the language kept for the conversation |
 | Request and response checks (emergency, medical advice) | niknal | `experiments/arch-bench/` (main), `results/guard_REPORT.md` | measured. The input check runs in parallel with the answer; the output check runs per sentence |
@@ -48,8 +48,8 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 ## Rules everyone builds to
 
 - **Standard German is the working language.** STT output, the 70B, the checks, RAG and the screen all use Standard German. Only the last two steps (translator, TTS) are in dialect.
-- **Code calculates, the model reads and writes.** Every amount comes from code (`css_harness/calc.py`). The translator's number guard makes sure no digit changes on the way to speech.
-- **Checks never block the fast path without a reason.** The request check runs at the same time as the answer. The response check runs on each sentence while the next one is generated.
+- **Code calculates, the model writes.** Every amount comes from code (`css_harness/calc.py`) or a rule card, and code checks each sentence's numbers before it is spoken. The translator's number guard makes sure no digit changes on the way to speech.
+- **Checks never block the fast path without a reason.** The request check runs while the answer is being written; the first written sentence waits for its verdict. The response check runs on each sentence while the next one is generated.
 - **One dialect at a time.** It starts from the setting (profile, address, `DIALECT`). With `DIALECT_ID=1` the voice follows the dialect heard most over the call so far, so it may switch mid-call, from the next sentence on, when the balance of the evidence changes; a tie keeps the dialect in use.
 - **Stream sentences, never whole answers.** Each stage hands on one sentence at a time, so the first sentence plays while the rest is still being written.
 - **Never leave silence.** An instant dialect "Mhm" (never "Okay" or "Jo", which sound like agreeing before any check) plays when the turn is confirmed (skipped if the answer is already there); the screen shows that Cassie is thinking.
@@ -72,26 +72,28 @@ Six independent proposals (Opus, Astra and Neon, two each) and their synthesis a
 
 The first sound is a prepared dialect "mhm" the browser plays at the commit. All 16 turns were prepared or calculated answers (no 70B-written answer among the official questions); harness + dialect voice took 0.34–1.9 s after the transcript, mostly the 70B request check. Speech-to-text is the largest remaining part. Rerun after the last review fixes (4 Dec, 78a4c3a6): first word median 1.95 s (Basel) and 1.86 s (Bern), unchanged; one Basel turn waited 10.8 s on a single 70B read (shared gateway), 2.75 s when repeated.
 
+These bench runs used the earlier harness (an 8B reader, a planner and a 70B writer). The harness now on main lets the 70B write every answer that is not a fixed text or a calculation; it has not been rerun on this bench. In the persona test (100 simulated calls, 5 Dec) its first sentence came 1.06 s (median) and 2.35 s (p90) after the transcript.
+
 | # | Change | Owner | Status |
 |---|---|---|---|
 | 0 | Measure on the real setup | all | done: `experiments/fast-voice-bench/` (real CSS clips still need an HF login) |
-| 1 | Drop the 8B thinking phrase and the wait for it; dialect filler from browser memory at commit | Sy101, Samuel, Benaja | done: legacy engine no longer waits; harness engine plays an `ack` clip at commit, `think`/`calc`/`handover` fillers from the harness plan |
+| 1 | Drop the 8B thinking phrase and the wait for it; dialect filler from browser memory at commit | Sy101, Samuel, Benaja | done: legacy engine no longer waits; harness engine plays an `ack` clip at commit, `think`/`calc`/`handover` fillers from the harness |
 | 2 | Warm gateway connection and models at call start | Samuel, Sy101, Benaja | done: `GatewayLLM.warm()`, keep-alive, Piper and STT warm-up |
 | 3 | One STT pass, greedy, warm on the GPU | Sy101 | done: one encoder pass, Silero noise gate, Flix on MLX |
 | 3b | STT piece by piece + 10 s encoder window for short pieces (`STT_WINDOW_S`) | Benaja | done: first word 4.8 → 1.9 s. The window costs ~2.6 points WER on the bench tails; `STT_WINDOW_S=30` turns it off |
 | 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Benaja | done: the default engine, started with `./start.sh` |
 | 5 | Adaptive end of speech (400–900 ms) + early `stable` transcript | Sy101 | done, but the hint arrives after STT, so the commit is usually the 550 ms default |
-| 6 | Stream the 70B writer sentence by sentence | Samuel | done (`stream_writer`), not yet measured end to end |
-| 7 | Prepared sentences translated and voiced per dialect in advance | Benaja, Samuel | done: 163 sentences × 8 dialects + fillers, **native review pending** |
-| 8 | Regex + 8B check in parallel, late 70B flag cancels | Samuel, niknal | done (`guard="both"`). Infomaniak has no 8B, so the 70B check runs alone there |
+| 6 | Stream the 70B answer sentence by sentence | Samuel | done: each sentence is checked and handed on while the next one is written |
+| 7 | Prepared sentences translated and voiced per dialect in advance | Benaja, Samuel | done: 193 sentences × 8 dialects + fillers, **native review pending** |
+| 8 | Request check while the answer is being written | Samuel, niknal | done: emergency word lists in code first, then `css_guard` (70B) beside the answer call; nothing Apertus wrote is spoken before its verdict |
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |
 
-Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French answers are caption-only (no voice yet), English ones too while css-tts does not answer, and Italian callers read the German answer; dialect texts are not native-reviewed.
+Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French and Italian answers are caption-only (no voice yet), English ones too while css-tts does not answer; dialect texts are not native-reviewed.
 
 **Decisions for the team:**
 1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection (`DIALECT_ID=1`) runs beside the answer and switches the voice to the dialect heard most over the call.
-2. Request check: 8B + regex for speed vs the 70B for recall. Suggested: run both, OR the flags, let a late 70B flag still hand over. Samuel and niknal decide.
+2. Request check: emergency word lists in code, plus `css_guard` (Apertus 70B) while the answer is being written; nothing is spoken before its verdict. Every sentence is checked before it is spoken; a sentence that could not be checked is not spoken.
 3. Benaja's voicebot element is the UI; port Sy101's three audio services into it (both Angular).
 
 Single steps:
@@ -100,9 +102,9 @@ Single steps:
 |---|---|
 | Instant filler clip (pre-rendered, per dialect) | 0 ms |
 | STT, Flix large on MLX (M4): whole 17 s question / one 4 s sentence, 30 s window / one sentence, 10 s window | 3.3 s / 1.5 s / 0.7 s |
-| Harness first sentence after the final transcript, warm, Infomaniak 70B (prepared answers) | 0.4 s median, 0.75 s worst of 10 |
-| Request check, few-shot 8B, in parallel | 0.14 s median / 0.26 s p90 |
-| Response check per sentence, few-shot 8B | 0.12 s / 0.21 s |
+| Harness first sentence after the final transcript, 70B over the gateway (persona test, 100 calls) | 1.06 s median, 2.35 s p90 |
+| Request check on the first turn (`css_guard`, 70B), beside the answer call | 0.30 s median (persona test) |
+| Response check per sentence, few-shot 8B (arch-bench; the harness uses the 70B) | 0.12 s / 0.21 s |
 | Translator 1.5B per sentence (M4, MLX INT4) | ≈ 0.25 s (4B ≈ 0.75-0.9 s) |
 | Translator 8B + LoRA, first sentence (RTX 5080, llama.cpp Q8_0) | ≈ 0.3 s (measured in apertus-local) |
 | Piper, one sentence | ≈ 0.17-0.19 s |

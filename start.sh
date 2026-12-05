@@ -19,7 +19,6 @@
 #   DIALECT=be                  the dialect Cassie speaks: ag be bs gr lu sg vs zh (also ?dialect=zh in the address)
 #   PROFILE=lea                 every caller is this synthetic myCSS customer (css_deps/profiles.json); unset: anonymous
 #   ENGINE=legacy               the first demo's own engine instead of the harness
-#   BRIDGE_GUARD=1              css_guard reads every sentence the model wrote for medical advice before it is spoken
 #   TTS_URL=http://127.0.0.1:8020   the css-tts service that speaks (Qwen3-TTS, NVIDIA GPU). Start it first, see
 #                               css-tts/README.md; Piper speaks while it does not answer
 #   TTS=piper                   Piper speaks, css-tts is not asked
@@ -260,7 +259,7 @@ case "${1:-}" in
     if site_is_stale; then build_site; fi
     ;;
   *)
-    sed -n '2,35p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,33p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac

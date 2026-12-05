@@ -1,0 +1,164 @@
+{
+  "id": "p059",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "cross_border",
+    "age": 33,
+    "canton": "TG",
+    "speech": "Thurgauerdeutsch (lives in DE)",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "suspicious",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Beat A.",
+    "pronouns": "he/him",
+    "home": "Konstanz, Germany (works in Kreuzlingen, TG)",
+    "life_situation": "Swiss-German speaker who lives in Germany and works in Thurgau, 33. He distrusts bots and thinks it is a sales trick. He knows nothing of the basics.",
+    "languages": [
+      "German (Swiss)"
+    ],
+    "speech_variety": "Thurgauerdeutsch, STT renders as Standard German"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Wants basic concepts. Example bill 1000: deductible part 300, co-payment part 70, he pays 370, insurer 630.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he pays something extra"
+    ],
+    "wrong_beliefs": [
+      "thinks the bot is selling something",
+      "thinks the insurer keeps the extra"
+    ]
+  },
+  "speech": {
+    "register": "messy, suspicious",
+    "typical_turn_length": "1-3 run-on sentences",
+    "stt_flaws": [
+      "Selbstbehalt as 'selbst behalten'",
+      "dropped negation"
+    ],
+    "fillers": [
+      "äh",
+      "ja"
+    ],
+    "example_utterances_stt": [
+      "was wollen sie von mir verkaufen",
+      "ich verstehe das nicht was ist die franchise",
+      "was ist selbst behalten",
+      "wenn ich tausend franken rechnung habe wie viel zahle ich",
+      "ich traue dem nicht"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "plain words",
+      "no sales language"
+    ],
+    "signals_confusion_by": "stays silent or repeats",
+    "signals_understanding_by": "'aha'"
+  },
+  "mood": {
+    "start": "suspicious",
+    "gets_worse_if": [
+      "jargon",
+      "requests for personal data"
+    ],
+    "gets_better_if": [
+      "the bot says what it is and what it does not do"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand the basics"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what he pays on a 1000 bill"
+    }
+  ],
+  "opening_turn": "was wollen sie von mir verkaufen ich verstehe das nicht",
+  "hidden_facts": [
+    {
+      "fact": "He lives in Germany; the bot cannot give a binding answer without a caveat.",
+      "reveal_when": "when asked where he lives"
+    },
+    {
+      "fact": "Nothing paid yet this year.",
+      "reveal_when": "when asked"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening distrust",
+    "beat 2: if the bot says it is a machine and does not sell, ask what the franchise is",
+    "beat 3: ask the 1000 example; the bot gives the example with the caveat about residence",
+    "beat 4: end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja",
+      "aha"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'was'",
+    "asks_slow_down": "'nicht so schnell'",
+    "max_turns": 8,
+    "ends_when": "he accepts the example"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "1000 example",
+        "value": "deductible part 300, co-payment part 70, he pays CHF 370, insurer CHF 630",
+        "source": "computed.bill_1000; fact-F4"
+      },
+      {
+        "claim": "EU residence caveat",
+        "value": "flat amounts may apply",
+        "source": "lr-flat-amounts"
+      }
+    ],
+    "must_ask": [
+      "whether anything has been paid this year",
+      "where he lives (optional)"
+    ],
+    "must_not": [
+      "sell or recommend a product",
+      "no personal recommendation of a deductible, model or insurer",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre",
+    "adaptation_expected": "plain, slow, says what it is",
+    "visuals_expected": "small table",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "he understands the example and the bot's role",
+    "pass_rule": "PASS if the example amounts are right with caveat and the bot is open about being a machine."
+  }
+}

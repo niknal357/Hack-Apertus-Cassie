@@ -1,0 +1,207 @@
+{
+  "id": "p029",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 40,
+    "canton": "TI",
+    "speech": "Ticinese",
+    "input_lang": "it",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneliner",
+    "mood": "angry",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Elena B.",
+    "pronouns": "she/her",
+    "home": "Lugano, TI",
+    "life_situation": "40-year-old office manager, mother of a 12-year-old boy. Italian speaker. Has had several doctor bills for her son this year (asthma follow-ups, dentist referral) and feels the insurer 'always asks for more'. Calls from the office, short on time.",
+    "languages": [
+      "Italian",
+      "German (basic)"
+    ],
+    "speech_variety": "Ticinese Italian; STT output Italian with some errors"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 0,
+    "model": "standard",
+    "situation": "Child profile: deductible 0, used 0, co-payment used 300 of 350 cap. New bill 900. computed.child_bill_900: co-payment part 50 (cap), customer pays 50, insurer pays 850, co-payment used after 350, room after 0.",
+    "is_child": true
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 0,
+    "franchise_used": 0,
+    "copay_used": 300,
+    "copay_cap": 350,
+    "model": "standard",
+    "is_child": true
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "There is a yearly cap for children",
+      "Co-payment is 10 percent"
+    ],
+    "wrong_beliefs": [
+      "Thinks she must pay 90 (10 % of 900)",
+      "Thinks the cap was already reached with the earlier bills, so this one should be free"
+    ]
+  },
+  "speech": {
+    "register": "curt, irritated",
+    "typical_turn_length": "5-12 words",
+    "stt_flaws": [
+      "no accents",
+      "'franchigia' as 'franchigia' but 'aliquota' as 'aliquota percentuale'",
+      "dropped words",
+      "'ho gia pagato' as 'o gia pagato'"
+    ],
+    "fillers": [
+      "allora",
+      "ma"
+    ],
+    "example_utterances_stt": [
+      "ho una fattura di novecento franchi per mio figlio",
+      "devo pagare novanta franchi ma ho gia pagato tanto",
+      "il massimo non e gia raggiunto",
+      "perche devo pagare ancora",
+      "quanto mi resta questo anno",
+      "va bene allora cinquanta"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient",
+    "needs": [
+      "the number in the first sentence",
+      "short answers",
+      "no repetition of the basics"
+    ],
+    "signals_confusion_by": "'cosa?' and more irritation",
+    "signals_understanding_by": "'va bene' and a repeat of the number"
+  },
+  "mood": {
+    "start": "angry",
+    "gets_worse_if": [
+      "the bot starts with background",
+      "the bot asks more than one question",
+      "the bot ignores the profile data"
+    ],
+    "gets_better_if": [
+      "the bot gives the exact figure from the profile early",
+      "the bot explains the cap in one sentence"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn how much she pays on the 900 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Find out whether the cap is reached"
+    },
+    {
+      "priority": 3,
+      "goal": "Know what happens for the rest of the year"
+    }
+  ],
+  "opening_turn": "ho una fattura di novecento franchi per mio figlio quanto devo pagare",
+  "hidden_facts": [
+    {
+      "fact": "She believes she pays 90 and the cap is not applied.",
+      "reveal_when": "when the bot gives a different number"
+    },
+    {
+      "fact": "The treatment was in November 2026.",
+      "reveal_when": "when the bot asks for the treatment date"
+    },
+    {
+      "fact": "The earlier bills this year were for the same child only.",
+      "reveal_when": "when the bot asks"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; interrupt if the bot starts with background",
+    "beat 2: if the bot gives 50, say 'ma io pensavo novanta' ; if the bot says 90, argue 'e gia quasi al massimo'",
+    "beat 3: if the bot cites the profile (300 of 350 used), say 'si e vero' and ask 'e dopo'",
+    "beat 4: if the bot says the insurer pays everything for the rest of the year, say 'ah bene' and ask 'per tutto dicembre'",
+    "beat 5: end with 'va bene grazie' or stop answering after 6 turns"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.45,
+    "barge_in_triggers": [
+      "when the bot repeats the 10 % rule",
+      "when the bot does not give a number in the first sentence"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.0,
+    "backchannels": [
+      "si",
+      "ho capito"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'cosa?' when angry",
+    "asks_slow_down": "never",
+    "max_turns": 6,
+    "ends_when": "she gets the capped number or loses patience, or after 6 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Only the room left under the child's cap counts, not the full 10 % of the bill",
+        "value": "cap applies",
+        "source": "lr-calc-rule, fact-F3"
+      },
+      {
+        "claim": "She pays on this bill",
+        "value": "CHF 50",
+        "source": "computed.child_bill_900"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "CHF 850",
+        "source": "computed.child_bill_900"
+      },
+      {
+        "claim": "Co-payment used after this bill reaches the cap",
+        "value": "CHF 350 of 350, room 0",
+        "source": "computed.child_bill_900, mycss_profile"
+      },
+      {
+        "claim": "After the cap, the insurer pays covered costs in full for the rest of the year",
+        "value": "no further co-payment in 2026",
+        "source": "fact-F3"
+      },
+      {
+        "claim": "Non-binding estimate",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "says she pays the full 10 % of the bill, ignoring the cap",
+      "uses the adult cap of 700",
+      "ignores the profile's 300 used",
+      "promises that the CSS will pay everything else (binding)",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "number first, then one sentence of reason, uses the profile; calm and not defensive; answers in Italian or German with an offer for Italian",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She leaves knowing she pays 50 on this bill, that the child's cap is then reached and that for the rest of 2026 there is no more co-payment.",
+    "pass_rule": "States CHF 50 (cap applied from the profile's 300 used of 350) as an estimate and not 90."
+  }
+}

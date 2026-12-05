@@ -1726,8 +1726,11 @@ class HarnessEngine:
         """The caller's words as the screen shows them, cleaned the way the harness cleans its own input
         (`css_harness.sanitize`: personal numbers, IBANs and birth dates removed, also a number that follows one),
         so the screen never shows what the harness itself does not keep."""
+        own = getattr(self.session, "caption", None)  # with the call's state: also a number announced a turn earlier
+        if own is not None:
+            return own(text)
         from css_harness import sanitize
-        had_id = bool(getattr(getattr(self.session, "state", None), "had_id", False))
+        had_id = bool(getattr(self.session, "_had_id", False))  # the turn before was an identification number
         return sanitize.clean(text, after_number=had_id).text
 
     def __init__(self, send: SEND, *, dialect: str = DEFAULT_DIALECT, lang: str = "de",
@@ -1743,10 +1746,8 @@ class HarnessEngine:
         self._deps = deps
         self.voice = voice
         self.filler_after_s = filler_after_s
-        # ack_ms=0: the harness's Standard German "Einen Moment bitte." is off; the browser plays a dialect filler
-        # speculate=False: snapshots are not fed as `stable` (see on_transcript), so no early read would start
-        # anyway; set here so the shared gateway budget never pays for one
-        self.harness_options = {"ack_ms": 0, "speculate": False, **(harness_options or {})}
+        self.harness_options = dict(harness_options or {})  # css_harness options (css_harness/README.md)
+        self.consent = False  # the caller's yes to keeping their learning profile (`config.consent`); off until given
         self.session: Any = None
         self.personal: Any = None  # personal.Personal (user customization), made with the first session
         self._pump_task: asyncio.Task | None = None
@@ -1794,7 +1795,9 @@ class HarnessEngine:
             self._deps = build_deps()
         self.session = factory(SessionConfig(lang=self.lang, dialect=self.dialect, options=dict(self.harness_options)),  # type: ignore[arg-type]
                                self._deps)
-        if self.guard is None and guard_wanted():
+        # the harness calls css_guard itself, on text it has cleaned of ID numbers; the bridge's own guard is only for a
+        # harness that was started with its guard off
+        if self.guard is None and guard_wanted() and self.harness_options.get("guard") is False:
             try:
                 from css_guard import MedicalGuard
                 self.guard = MedicalGuard(self._deps.llm)
@@ -1814,7 +1817,7 @@ class HarnessEngine:
         if self.session is None:
             self._new_session()
             await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
-                                          dialect=self.dialect, profile_token=self.profile_token))
+                                          dialect=self.dialect, profile_token=self.profile_token, consent=self.consent))
             await self.personal_start()
         await self.send_fillers()
         self._spawn(_in(_WARM_POOL, self.voice.warm, self.dialect))
@@ -1961,8 +1964,22 @@ class HarnessEngine:
         if token == self.profile_token:
             return
         self.profile_token = token
+        self.consent = False  # another customer, or nobody: the yes of the one before is not theirs
         if self.session is not None:
             await self.reset()
+
+    async def set_consent(self, granted: bool) -> None:
+        """The caller answered the question on the screen (`config.consent`): may Cassie keep how they like things
+        explained? Without a yes nothing is read from the learning profile and nothing is written to it. A yes that
+        is taken back removes what was kept (the harness does that, `delete_preferences`)."""
+        granted = bool(granted)
+        if granted and self.consent:
+            return  # a no is always passed on: said again in a new call, it still removes what an earlier call kept
+        self.consent = granted
+        if self.session is not None:
+            from css_contract import UiEvent
+            await self._feed(UiEvent("consent", {"granted": granted}))
+            await self.personal_start()  # with a yes: what earlier calls taught; without: only the profile
 
     # ------------------------------------------------------------------ user customization (personal.py)
     async def personal_start(self) -> None:
@@ -1973,7 +1990,11 @@ class HarnessEngine:
             from personal import Personal  # demo-one/backend/personal.py
             self.personal = Personal(self._deps.profiles, DIALECTS, home=self.dialect,
                                      adapt=os.environ.get("BRIDGE_ADAPT", "1") != "0", pool=_PREPARED_POOL)
+        self.personal.consent = self.consent
         await self.personal.login(self.profile_token)
+        if self.personal.detail != getattr(self.session, "detail", self.personal.detail):
+            from css_contract import UiEvent  # the level the call starts with (remembered, or the profile's)
+            await self._feed(UiEvent("detail_level", {"level": self.personal.detail}))
         log("personal:", self.personal.state())
 
     async def personal_dialect(self, page_dialect: str | None = None) -> str | None:
@@ -1989,7 +2010,7 @@ class HarnessEngine:
         request to hear an answer again: simple answers from now on."""
         if self.personal is None:
             return
-        detail = getattr(getattr(self.session, "state", None), "detail", None)
+        detail = getattr(self.session, "detail", None)  # css_harness: simple / normal / fast
         if detail == self.personal.detail:
             changed = False  # nearly every turn: nothing to keep
         elif self.personal.remembers:  # the setting is written to the learning file: not on the event loop
@@ -2178,7 +2199,7 @@ class HarnessEngine:
         self._last_spoken_turn = None
         self._new_session()
         await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
-                                      dialect=self.dialect, profile_token=self.profile_token))
+                                      dialect=self.dialect, profile_token=self.profile_token, consent=self.consent))
         if self.voice is not None:
             await self._follow_language("de")  # the new conversation starts in German again
         await self.personal_start()
@@ -2308,10 +2329,10 @@ class HarnessEngine:
                 t.route = str(ev.data.get("route") or "")
                 t.filler_kind = None if ev.data.get("emergency") else filler_kind_for(t.route)
                 lang = ev.data.get("lang")
-                if lang in ("de", "fr", "en"):
+                if lang in ("de", "fr", "en", "it"):
                     t.lang = lang
-                    # the harness decides; speech-to-text only guessed. It has no Italian and answers such a caller
-                    # in German: they read it and hear neither dialect nor dialect fillers
+                    # the harness decides; speech-to-text only guessed. Should it answer an Italian caller in
+                    # German, they read it and hear neither dialect nor dialect fillers
                     await self._follow_language("it" if t.heard_lang == "it" and lang == "de" else lang)
                 if t.filler_kind == "calc":
                     await self._status(t, "calc")
@@ -2360,8 +2381,8 @@ class HarnessEngine:
                 return
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
-            # An Italian caller: the harness answers in German (it has no Italian texts yet). That answer is shown,
-            # not spoken: the dialect voice is for callers who speak German.
+            # An Italian caller the harness answered in German: that answer is shown, not spoken. The dialect
+            # voice is for callers who speak German.
             voice_lang = "it" if t.heard_lang == "it" and ev.lang == "de" else ev.lang
             o.task = self._spawn(self._render(t, o, voice_lang))
             t.outs.append(o)
@@ -2446,7 +2467,9 @@ class HarnessEngine:
             o.dropped = True
             return None
         from css_harness import texts
-        o.text_de, o.fixed = texts.fixed("medical", lang), True
+        call_144 = texts.fixed("emergency", lang)  # always follows, unless this answer already said it
+        heard = any(x is not o and call_144 in (x.text_de or "") for x in t.outs)
+        o.text_de, o.fixed = texts.fixed("medical", lang) + ("" if heard else " " + call_144), True
         await self._ui(t, map_card("handover", {"reason": "medical"}, t.lang))
         try:
             return await self.voice.render(o.text_de, lang, self.dialect, order=self._order)
@@ -2573,8 +2596,11 @@ class HarnessEngine:
 
 
 def create_engine(send: SEND, config: dict | None = None, **kw: Any) -> HarnessEngine:
-    """Factory for main.py: `config` is the browser's `config` message (`dialect`, optional `profile_token`)."""
+    """Factory for main.py: `config` is the browser's `config` message (`dialect`, optional `profile_token`,
+    optional `consent`: the caller's yes to keeping their learning profile)."""
     cfg = config or {}
     d = str(cfg.get("dialect") or os.environ.get("BRIDGE_DIALECT", DEFAULT_DIALECT)).lower()
-    return HarnessEngine(send, dialect=d if d in DIALECTS else DEFAULT_DIALECT,
-                         profile_token=cfg.get("profile_token"), **kw)
+    engine = HarnessEngine(send, dialect=d if d in DIALECTS else DEFAULT_DIALECT,
+                           profile_token=cfg.get("profile_token"), **kw)
+    engine.consent = cfg.get("consent") is True
+    return engine

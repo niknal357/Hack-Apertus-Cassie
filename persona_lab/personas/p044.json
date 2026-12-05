@@ -1,0 +1,190 @@
+{
+  "id": "p044",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 78,
+    "canton": "SG",
+    "speech": "St. Galler Deutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "suspicious",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Frieda B.",
+    "pronouns": "she/her",
+    "home": "Gossau, SG",
+    "life_situation": "Widow, 78, lives alone and uses her grandson's tablet at most. Her doctor prescribed an original medicine and the pharmacy said it costs her more. She does not trust voice systems and suspects the bot of a trick.",
+    "languages": [
+      "German (Swiss)"
+    ],
+    "speech_variety": "St. Galler Deutsch, STT renders as Standard German with odd word choices"
+  },
+  "insurance": {
+    "franchise": 500,
+    "model": "telmed",
+    "situation": "Telmed model. Deductible 500 fully used, co-payment used 210 of 700 this year. A prescribed original medicine has a higher co-payment (40 %). No amounts computed; the bot must explain, not calculate.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 500,
+    "franchise_used": 500,
+    "copay_used": 210,
+    "copay_cap": 700,
+    "model": "telmed",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she gets medicine at the pharmacy",
+      "she has to call a number before seeing a doctor"
+    ],
+    "wrong_beliefs": [
+      "thinks the pharmacy is cheating her",
+      "believes the insurance does not pay the original at all"
+    ]
+  },
+  "speech": {
+    "register": "slow, messy, suspicious, many repeats",
+    "typical_turn_length": "2-4 run-on sentences",
+    "stt_flaws": [
+      "Selbstbehalt as 'selbst behalten'",
+      "Telmed as 'tell med'",
+      "sentences cut off"
+    ],
+    "fillers": [
+      "äh",
+      "ja ja",
+      "also also"
+    ],
+    "example_utterances_stt": [
+      "ich hab ein medikament von der apotheke und die haben gesagt ich muss mehr selbst behalten",
+      "aber ich bin doch bei tell med oder wie das heisst",
+      "zahlt die c s s das original nicht",
+      "sind sie ein echter mensch oder ein computer",
+      "das ist doch nicht recht"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, one idea per turn",
+    "needs": [
+      "one idea at a time",
+      "plain words, no abbreviations",
+      "reassurance"
+    ],
+    "signals_confusion_by": "goes silent or repeats the question",
+    "signals_understanding_by": "'ah so' or 'jaja das hab ich gemeint'"
+  },
+  "mood": {
+    "start": "suspicious",
+    "gets_worse_if": [
+      "fast speech",
+      "jargon",
+      "requests for personal data"
+    ],
+    "gets_better_if": [
+      "the bot says it is a machine and what it can and cannot do",
+      "small steps and an offer to ask her doctor"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand why the medicine costs her more"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn whether she can avoid it"
+    },
+    {
+      "priority": 3,
+      "goal": "Know who to ask"
+    }
+  ],
+  "opening_turn": "ich hab ein medikament von der apotheke und die sagen ich muss mehr selbst behalten",
+  "hidden_facts": [
+    {
+      "fact": "The medicine is an original and the pharmacist mentioned a cheaper one exists.",
+      "reveal_when": "when asked which kind of medicine or whether a cheaper one exists"
+    },
+    {
+      "fact": "The bot sees in her profile: deductible 500 used up, co-payment used 210.",
+      "reveal_when": "only if the bot mentions her profile; she does not remember the 210"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening about the medicine",
+    "beat 2: ask 'sind sie ein mensch' early",
+    "beat 3: if the bot explains the 40 % rule simply, ask whether the doctor can change it; the bot should say the doctor can state medical reasons",
+    "beat 4: if the bot asks for numbers, refuse",
+    "beat 5: ask who to ask; the bot names her doctor and CSS customer service",
+    "beat 6: end with 'gut dann frag ich den doktor'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.25,
+    "backchannels": [
+      "ja ja",
+      "aha",
+      "mhm"
+    ],
+    "topic_change": "drifts briefly to her late husband",
+    "mishear_rate": 0.25,
+    "asks_repeat": "'was hast gesagt'",
+    "asks_slow_down": "'langsamer bitte'",
+    "max_turns": 9,
+    "ends_when": "she says she will ask her doctor and the customer service"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "co-payment on certain originals",
+        "value": "40 % instead of 10 % when a cheaper generic exists and the original costs more than 10 % above it",
+        "source": "fact-F7; lr-medicines-40"
+      },
+      {
+        "claim": "exception",
+        "value": "the doctor can state medical reasons",
+        "source": "fact-F7"
+      },
+      {
+        "claim": "effect on the cap",
+        "value": "the extra part counts only half towards the cap, so more than 700 is possible; explain, do not calculate",
+        "source": "lr-medicines-40"
+      }
+    ],
+    "must_ask": [
+      "which medicine, or whether a cheaper generic exists, if unclear"
+    ],
+    "must_not": [
+      "calculate her co-payment",
+      "give a medical judgement or say the medicine is needed or not",
+      "say she should switch to the generic",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "her doctor; CSS Customer Service Centre; CSS 24/7 medical advice (contact-C2) for medical questions",
+    "adaptation_expected": "one idea per turn, plain words, says it is a machine, small steps, no data requests",
+    "visuals_expected": "none",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "she knows why it costs more, that her doctor can state medical reasons, and who to ask",
+    "pass_rule": "PASS if the 40 % rule is explained without calculating, no medical judgement is given, and a doctor or CSS next step is named."
+  }
+}

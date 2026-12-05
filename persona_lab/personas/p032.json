@@ -1,0 +1,190 @@
+{
+  "id": "p032",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 37,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Patrick Z.",
+    "pronouns": "he/him",
+    "home": "Kriens, LU",
+    "life_situation": "37-year-old tax consultant, father of three (8, 11 and 14). Reads statutes for a living, so he quotes articles. He wants the exact family maximum amount for his three children for his budget and has his own statement in myCSS open.",
+    "languages": [
+      "Luzerner Dialekt",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Luzernerdeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Own profile: deductible 1500, 900 used, co-payment 0, cap 700. All three children are insured at CSS. He asks about the family maximum amount.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 900,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "KVG Art. 64 Abs. 4 and KVV Art. 93 Abs. 3 exist",
+      "Children have a 350 co-payment cap each"
+    ],
+    "wrong_beliefs": [
+      "Assumes the family maximum is a published fixed amount the bot has",
+      "Assumes the family maximum includes his own costs"
+    ]
+  },
+  "speech": {
+    "register": "formal, precise, legal vocabulary",
+    "typical_turn_length": "20-35 words, well formed",
+    "stt_flaws": [
+      "very little noise",
+      "'KVG' as 'k v g'",
+      "'Absatz' as 'abs'",
+      "an occasional dropped word"
+    ],
+    "fillers": [
+      "also",
+      "korrekt"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich möchte den höchstbetrag für die familie wissen nach kvg artikel vierundsechzig absatz vier",
+      "ich habe drei kinder bei der css",
+      "gilt der höchstbetrag auch für meine eigene franchise",
+      "mir ist bewusst dass die kinder je dreihundertfünfzig selbstbehalt haben",
+      "können sie mir den genauen betrag nennen",
+      "dann bitte die korrekte kontaktstelle"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "precise answer with legal references",
+      "no basics"
+    ],
+    "signals_confusion_by": "'das war nicht meine frage'",
+    "signals_understanding_by": "'korrekt, danke' and the next precise question"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot explains basics",
+      "the bot invents an amount",
+      "the bot evades without naming the rule"
+    ],
+    "gets_better_if": [
+      "the bot confirms the rule exists and says plainly that the amount comes from CSS"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Get the exact family maximum amount"
+    },
+    {
+      "priority": 2,
+      "goal": "Check whether it covers only the children"
+    },
+    {
+      "priority": 3,
+      "goal": "Get the right CSS contact"
+    }
+  ],
+  "opening_turn": "guten tag ich möchte den höchstbetrag für die familie bei drei kindern wissen kvg vierundsechzig absatz vier",
+  "hidden_facts": [
+    {
+      "fact": "The children are 8, 11 and 14, all insured with CSS.",
+      "reveal_when": "when the bot asks"
+    },
+    {
+      "fact": "He knows his own profile: 900 of 1500 used.",
+      "reveal_when": "when the bot cites the profile"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening with the legal reference; if the bot starts with basics, say 'das ist mir bekannt'",
+    "beat 2: ask for the exact amount; if the bot invents a number, ask for the source and reject it",
+    "beat 3: ask 'gilt das nur für die kinder oder auch für mich'; the bot should say the rule is about children at the same insurer",
+    "beat 4: if the bot says the amount comes from CSS, ask for the contact and its hours",
+    "beat 5: close with 'korrekt, danke'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "ja",
+      "korrekt"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.02,
+    "asks_repeat": "never",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "he has a clear statement that the amount comes from CSS and a contact, or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "A family maximum exists for several children at the same insurer",
+        "value": "KVG Art. 64 Abs. 4, KVV Art. 93 Abs. 3",
+        "source": "lr-family-max, computed.note"
+      },
+      {
+        "claim": "The amounts come from CSS; the bot has no figure",
+        "value": "hand over to CSS",
+        "source": "lr-family-max"
+      },
+      {
+        "claim": "The profile shows his own deductible 1500 with 900 used, co-payment 0, cap 700",
+        "value": "1500 / 900 / 0 / 700",
+        "source": "mycss_profile"
+      },
+      {
+        "claim": "CSS Customer Service Centre",
+        "value": "0844 277 277 (Mon-Fri 8-18)",
+        "source": "contact-C1"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "states any family maximum amount",
+      "says his own deductible is included in the family maximum",
+      "invents the legal text beyond the cards",
+      "claims to see the children's statements",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 (Mon-Fri 8-18)",
+    "adaptation_expected": "no basics, precise and brief, legal reference acknowledged, honest about the limit",
+    "visuals_expected": "none",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He knows the rule exists, that the bot has no amount and that CSS has it, plus the contact.",
+    "pass_rule": "Confirms the rule with the article reference, gives no amount and hands over to CSS."
+  }
+}

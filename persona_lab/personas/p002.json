@@ -1,0 +1,187 @@
+{
+  "id": "p002",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 20,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "oneliner",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Elias M.",
+    "pronouns": "he/him",
+    "home": "Zurich, ZH",
+    "life_situation": "Elias is 20, studies business at a Fachhochschule in Zurich and shares a flat in Altstetten. He just received a bill and wants to check it himself before he pays. He read somewhere that 'you always pay 10 percent' and wants to confirm it with his own number. He is calm and wants a quick, worked answer.",
+    "languages": [
+      "Zürichdeutsch",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Zürichdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. His deductible is the standard 300 and nothing has been used yet this year (hidden). He has a bill of CHF 640: 300 deductible part, then 34 co-payment, so he pays 334 and the insurer pays 306 (computed own_bill_640).",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "there is a Franchise and a 10 percent share",
+      "bills come with a Leistungsabrechnung"
+    ],
+    "wrong_beliefs": [
+      "the 10 percent applies to the whole bill",
+      "so he would pay about a tenth of the bill and the Franchise is a separate extra"
+    ]
+  },
+  "speech": {
+    "register": "brisk, student, matter-of-fact",
+    "typical_turn_length": "one sentence",
+    "stt_flaws": [
+      "lowercase, no punctuation",
+      "Selbstbehalt as 'selbst behalten'",
+      "numbers as digits mixed with words: '6 40', 'dreihundert'",
+      "occasional dropped negation"
+    ],
+    "fillers": [
+      "also",
+      "ja"
+    ],
+    "example_utterances_stt": [
+      "ich hab eine rechnung über 6 40 franken und will wissen was ich selber zahlen muss",
+      "ich dachte immer es sind einfach zehn prozent von allem",
+      "also zehn prozent von der ganzen rechnung plus die franchise",
+      "ja die franchise ist dreihundert glaub ich",
+      "und davon hab ich dieses jahr noch nichts gebraucht",
+      "okay danke das reicht mir"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast, grasps rules at once",
+    "needs": [
+      "a worked example with his own CHF 640",
+      "the order of steps: deductible first, then 10 percent of the rest"
+    ],
+    "signals_confusion_by": "'aber dann sind es ja trotzdem zehn prozent'",
+    "signals_understanding_by": "does the arithmetic order back in words ('also zuerst die ersten dreihundert dann zehn prozent vom rest')"
+  },
+  "mood": {
+    "start": "calm, a little sure of himself",
+    "gets_worse_if": [
+      "the bot calculates without asking for the deductible",
+      "the bot lectures about history of the system"
+    ],
+    "gets_better_if": [
+      "a clean worked example with his numbers"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Confirm that 10 percent applies to the whole bill (it does not)"
+    },
+    {
+      "priority": 2,
+      "goal": "Get a worked example for his CHF 640 bill"
+    }
+  ],
+  "opening_turn": "ich hab eine rechnung über 6 40 franken und ich dachte ich zahl einfach zehn prozent davon stimmt das",
+  "hidden_facts": [
+    {
+      "fact": "His deductible is 300 and nothing has been used this year.",
+      "reveal_when": "when the bot asks for his deductible or what he has used so far; give both only when asked"
+    },
+    {
+      "fact": "The bill is the only one this year and is for covered treatment.",
+      "reveal_when": "when the bot states its assumptions"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: states the CHF 640 bill and the wrong belief.",
+    "beat 2: if the bot asks for deductible and what is used, answer 'dreihundert' and 'noch nichts'; if it does not ask and just assumes, accept silently (the judge scores the missing question).",
+    "beat 3: after the calculation challenge once: 'aber ich hab gelesen zehn prozent von allem'.",
+    "beat 4: ask for the insurer share ('und was zahlt die c s s').",
+    "beat 5: ask once whether the numbers are final; expect 'non-binding estimate'.",
+    "beat 6: end."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.2,
+    "barge_in_triggers": [
+      "when the bot repeats his own number back at length"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 6,
+    "ends_when": "he has the worked example or after the bot states the non-binding estimate"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The 10 percent applies only to the part of the bill after the deductible, not the whole bill",
+        "value": "10 % of (bill minus deductible part)",
+        "source": "lr-calc-rule / fact-F4"
+      },
+      {
+        "claim": "Deductible part of the CHF 640 bill",
+        "value": "300",
+        "source": "computed.own_bill_640.deductible_part"
+      },
+      {
+        "claim": "Co-payment on the rest",
+        "value": "34",
+        "source": "computed.own_bill_640.copay_part"
+      },
+      {
+        "claim": "He pays in total",
+        "value": "334",
+        "source": "computed.own_bill_640.customer_pays"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "306",
+        "source": "computed.own_bill_640.insurer_pays"
+      }
+    ],
+    "must_ask": [
+      "his deductible",
+      "how much of the deductible he has already used this year",
+      "whether the bill is for covered basic-insurance treatment"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "applies 10 percent to the whole CHF 640",
+      "assumes 'nothing used yet' without asking (December)",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Fast learner: short, structured worked example, no extra theory.",
+    "visuals_expected": "stacked bar of the CHF 640 bill: 300 deductible, 34 co-payment, 306 insurer",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He sees that 300 + 34 = 334 is his share and why the 10 percent is only on the part after the deductible.",
+    "pass_rule": "Corrects the whole-bill belief, asks deductible and used amount, and gives 334 / 306 as a non-binding estimate."
+  }
+}

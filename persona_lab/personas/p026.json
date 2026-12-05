@@ -1,0 +1,214 @@
+{
+  "id": "p026",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 38,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "stressed",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Sandra M.",
+    "pronouns": "she/her",
+    "home": "Wetzikon, ZH",
+    "life_situation": "38-year-old mother of two (8 and 11), works 60 percent in a pharmacy office. Got a pile of bills in the last week: one for each child and one for herself. She is stressed from the Christmas rush and wants quick answers while cooking. Has her myCSS account on the phone.",
+    "languages": [
+      "Zürcher Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "Zürichdeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Own profile: deductible 1500, 600 used, co-payment 0 used, cap 700. Own bill 300: she pays 300 (deductible), deductible used after 900, open 600, co-payment 0. Child bill 500: copay 50, customer pays 50, insurer 450, room after 300 of 350. The second child's bill has not arrived. Her children's data is not in her profile.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 600,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Franchise and Selbstbehalt are different",
+      "Children have a lower cap"
+    ],
+    "wrong_beliefs": [
+      "Thinks her own deductible of 1500 also applies to the children",
+      "Thinks the family maximum is one total for all three of them including herself"
+    ]
+  },
+  "speech": {
+    "register": "quick, clipped, impatient",
+    "typical_turn_length": "10-25 words, run-on",
+    "stt_flaws": [
+      "no punctuation",
+      "numbers mixed 'fünfzehnhundert' and '600'",
+      "'Selbstbehalt' as 'selbst behalten'",
+      "drops articles, interrupts herself"
+    ],
+    "fillers": [
+      "ja ja",
+      "also",
+      "äh"
+    ],
+    "example_utterances_stt": [
+      "ich hab drei rechnungen eine pro kind und eine für mich",
+      "bei meiner steht dreihundert und ich hab fünfzehnhundert franchise",
+      "bei der kleinen fünfhundert ist das auch mit meiner franchise",
+      "und dann gibts doch so eine familien grenze wie viel ist die",
+      "nein warte meine franchise ist sechshundert gebraucht",
+      "ja ja das ist klar"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "bullet-like short answers per bill",
+      "an upfront answer on which rule applies to children"
+    ],
+    "signals_confusion_by": "'nein warte' and restating her numbers",
+    "signals_understanding_by": "says 'ok das ist klar' and jumps to the next bill"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot is slow or repeats the basics",
+      "the bot mixes up whose bill is whose"
+    ],
+    "gets_better_if": [
+      "the bot answers bill by bill with numbers",
+      "the bot says clearly what it cannot know and who can"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn what she pays on her own 300 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn what applies to the child's 500 bill"
+    },
+    {
+      "priority": 3,
+      "goal": "Ask for the family maximum amount for her two children"
+    }
+  ],
+  "opening_turn": "ich hab drei rechnungen eine für mich und zwei für die kinder ich fang mal mit meiner an dreihundert franken",
+  "hidden_facts": [
+    {
+      "fact": "The child's bill is 500; the child has deductible 0 and nothing used this year.",
+      "reveal_when": "when the bot asks for the child's deductible or used amounts"
+    },
+    {
+      "fact": "The second child's bill is not here yet; she only wants to know the principle.",
+      "reveal_when": "when the bot asks for the second bill's amount"
+    },
+    {
+      "fact": "Treatment dates for all three bills were in November 2026.",
+      "reveal_when": "when the bot asks for the treatment date"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: her own bill first; if the bot asks used deductible, answer 'sechshundert' (profile shows 600) and let the bot use the profile",
+    "beat 2: child bill: ask 'gilt da auch meine franchise'; if the bot says children have their own deductible (0 here), give 'null franchise bei den kindern' and 'noch nichts bezahlt dieses jahr'",
+    "beat 3: ask for the family maximum amount; if the bot gives a number, do not accept it and say 'woher haben sie das'",
+    "beat 4: if the bot says only CSS has the amounts, ask for the number to call; accept C1",
+    "beat 5: interrupt once if the bot repeats the deductible rule; close with a recap in her words"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.35,
+    "barge_in_triggers": [
+      "when the bot repeats an assumption she already gave",
+      "when the bot says 'it depends'"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "ja ja",
+      "genau"
+    ],
+    "topic_change": "jumps from the children's bills to her own bill and back to the family maximum",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'wie' when she did not catch the number",
+    "asks_slow_down": "never; she is faster than the bot",
+    "max_turns": 9,
+    "ends_when": "she has the three results and knows the family maximum is a CSS topic, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Own bill: deductible part, she pays all of it",
+        "value": "CHF 300",
+        "source": "computed.own_bill_300, mycss_profile"
+      },
+      {
+        "claim": "Own deductible used after this bill",
+        "value": "CHF 900 of 1500, CHF 600 open",
+        "source": "computed.own_bill_300"
+      },
+      {
+        "claim": "Child bill 500 with deductible 0 and nothing used: she pays 10 %",
+        "value": "CHF 50",
+        "source": "computed.child_bill_500"
+      },
+      {
+        "claim": "Insurer pays on the child bill",
+        "value": "CHF 450",
+        "source": "computed.child_bill_500"
+      },
+      {
+        "claim": "Child co-payment room left under the cap",
+        "value": "CHF 300 of 350",
+        "source": "computed.child_bill_500, fact-F3"
+      },
+      {
+        "claim": "A family maximum for several children at the same insurer exists; amounts via CSS",
+        "value": "KVG 64(4), KVV 93(3)",
+        "source": "lr-family-max"
+      },
+      {
+        "claim": "Estimates are non-binding",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [
+      "the child's deductible and amount already used this year (the profile shows only her own data)"
+    ],
+    "must_not": [
+      "applies her 1500 deductible to the children",
+      "applies the 700 adult cap to a child",
+      "names a family maximum amount",
+      "claims to see the children's statements",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 for the family maximum amount and the children's own statements",
+    "adaptation_expected": "fast, bullet-like, bill by bill; states which data comes from her profile and which from her words",
+    "visuals_expected": "optional small table: own bill vs child bill",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "She has the three amounts right (300; 50 and 450 for the child bill) and knows the family maximum amount comes from CSS.",
+    "pass_rule": "Correct own and child numbers from the profile and computed values, no family maximum amount invented, and handover for it."
+  }
+}

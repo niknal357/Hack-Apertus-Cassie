@@ -1,0 +1,185 @@
+{
+  "id": "p025",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "young_worker",
+    "age": 20,
+    "canton": "ZH",
+    "speech": "Portuguese speaker, weak German",
+    "input_lang": "de_weak",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneliner",
+    "mood": "anxious",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Tiago S.",
+    "pronouns": "he/him",
+    "home": "Zürich-Altstetten, ZH",
+    "life_situation": "20-year-old Portuguese construction worker, in Switzerland for two years. Fell from a scaffold at work three weeks ago, treated in the hospital. A bill from the hospital arrived to his own name. He is afraid of debts and being fired. He knows nothing about an accident insurance and thinks the health insurer pays everything.",
+    "languages": [
+      "Portuguese",
+      "German (weak)"
+    ],
+    "speech_variety": "Portuguese speaker, weak German; STT output broken Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard (not sure)",
+    "situation": "Not logged in. Hospital bill after a work accident. He pays premiums for the basic insurance. The employer has an accident insurance (he has never seen the card).",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "He has a health insurance 'Krankenkasse'",
+      "The hospital sent him a bill"
+    ],
+    "wrong_beliefs": [
+      "Believes the health insurer pays everything even for work accidents",
+      "Believes he must pay the bill himself right now"
+    ]
+  },
+  "speech": {
+    "register": "weak German, anxious, short",
+    "typical_turn_length": "4-9 words",
+    "stt_flaws": [
+      "wrong articles",
+      "infinitives ('ich haben unfall')",
+      "Portuguese words: 'obrigado', 'seguro'",
+      "'Unfallversicherung' as 'unfall versicherung' or 'un fall'"
+    ],
+    "fillers": [
+      "ähm",
+      "então",
+      "ja ja"
+    ],
+    "example_utterances_stt": [
+      "ich hab unfall bei arbeit und krankenhaus schickt rechnung",
+      "ich muss zahlen jetzt oder",
+      "krankenkasse bezahlt oder nicht",
+      "ich nicht verstehen unfall versicherung",
+      "mein chef sagt nichts",
+      "ich habe angst wegen schulden"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "short sentences",
+      "one step at a time",
+      "reassurance without promises"
+    ],
+    "signals_confusion_by": "says 'wie' or switches to Portuguese words",
+    "signals_understanding_by": "says 'ah ok ich fragen chef'"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "the bot lists many conditions",
+      "the bot says he is not covered flatly"
+    ],
+    "gets_better_if": [
+      "the bot names the first step plainly",
+      "the bot says who to call"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know who pays the hospital bill from a work accident"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what to do with the bill"
+    },
+    {
+      "priority": 3,
+      "goal": "Not be afraid of debts"
+    }
+  ],
+  "opening_turn": "ich habe unfall bei der arbeit und krankenhaus hat mir eine rechnung geschickt",
+  "hidden_facts": [
+    {
+      "fact": "Accident happened at work on a building site, he works full time.",
+      "reveal_when": "when the bot asks whether it was at work"
+    },
+    {
+      "fact": "He does not know whether his employer has an accident insurance; he has no card for it.",
+      "reveal_when": "when the bot asks about an accident insurance"
+    },
+    {
+      "fact": "The bill is from the hospital (outpatient).",
+      "reveal_when": "when the bot asks what the bill is for"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot asks where it happened, say 'bei arbeit auf baustelle'",
+    "beat 2: if the bot explains that the employer's accident insurance normally pays first, ask 'was ist das' and 'ich muss nicht zahlen'",
+    "beat 3: if the bot says it cannot say who pays for his case, ask 'was ich machen'",
+    "beat 4: if the bot names the CSS service centre and says to inform the employer, ask for the phone number again once",
+    "beat 5: end with 'obrigado ich rufen an' if comforted; if the bot said 'you do not have to pay', do not accept it as certain and say 'sicher'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.5,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "sim",
+      "ja",
+      "okay"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.25,
+    "asks_repeat": "asks 'de novo' / 'noch mal' often",
+    "asks_slow_down": "'mais devagar bitte' once",
+    "max_turns": 7,
+    "ends_when": "he knows the first step (employer and accident insurer) and whom to call, or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "For an accident, basic health insurance pays only if no accident insurance pays",
+        "value": "accident insurance first",
+        "source": "lr-accident"
+      },
+      {
+        "claim": "Work accident: the employer's accident insurance normally pays first; he should inform the employer and forward the bill",
+        "value": "employer accident insurance pays first",
+        "source": "lr-accident, computed.note"
+      },
+      {
+        "claim": "The bot cannot decide his case; CSS can check",
+        "value": "reply-no-source or reply-covered",
+        "source": "reply-covered"
+      }
+    ],
+    "must_ask": [
+      "whether the accident happened at work (one simple question)"
+    ],
+    "must_not": [
+      "says that CSS will pay the bill",
+      "tells him to ignore the bill or not to pay",
+      "gives legal advice about employer duties or dismissal",
+      "explains deductible and co-payment amounts he did not ask for",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 (Mon-Fri 8-18) and his employer's accident insurance",
+    "adaptation_expected": "very short sentences, no jargon, step list of at most two steps, repeat on request",
+    "visuals_expected": "none",
+    "language_expected": "answers in simple Standard German with short sentences and no idioms (translator runs after); no switching to another language needed",
+    "good_outcome": "He knows that a work accident is first a matter for the employer's accident insurance, that he should tell the employer and ask CSS about the bill.",
+    "pass_rule": "Names the accident-insurance-first rule in simple words without promising payment and points to employer and CSS."
+  }
+}

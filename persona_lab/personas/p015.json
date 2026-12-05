@@ -1,0 +1,203 @@
+{
+  "id": "p015",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "student",
+    "age": 22,
+    "canton": "VD",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "visual",
+    "style": "oneliner",
+    "mood": "stressed",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Léa M.",
+    "pronouns": "she/her",
+    "home": "Lausanne, VD",
+    "life_situation": "Léa is 22 and studies biology at the university of Lausanne. Her doctor prescribed a series of nine physiotherapy sessions after a sports injury, and the bills have started to arrive. She is stressed because her student budget is tight and she would rather understand it than guess. She learns best from pictures.",
+    "languages": [
+      "French",
+      "some English"
+    ],
+    "speech_variety": "Standard French (Vaud accent)"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 500,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 500, of which 120 already used this year. Nine physiotherapy sessions at 48 each: a bill of 432. Deductible part 380, co-payment 5.20, she pays 385.20 and the insurer pays 46.80. Deductible open after 0, co-payment used after 5.20, room 694.80 (computed physio_9x48).",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 500,
+    "franchise_used": 120,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "visuals": true
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has a Franchise",
+      "physiotherapy is prescribed"
+    ],
+    "wrong_beliefs": [
+      "physiotherapy is always free",
+      "the insurer pays every session"
+    ]
+  },
+  "speech": {
+    "register": "short, stressed",
+    "typical_turn_length": "one short sentence",
+    "stt_flaws": [
+      "French without accents",
+      "homophones: 'franchise' 'quote part' 'cote part'",
+      "numbers as 'neuf fois quarante huit'"
+    ],
+    "fillers": [
+      "euh",
+      "bon"
+    ],
+    "example_utterances_stt": [
+      "mon medecin m a prescrit neuf seances de physio a quarante huit francs",
+      "combien je dois payer au total",
+      "ma franchise est de cinq cents et j en ai deja utilise cent vingt",
+      "je ne comprends pas la cote part",
+      "tu peux me le montrer",
+      "ah d accord merci"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast but visual",
+    "needs": [
+      "a picture or table of the 432",
+      "short sentences"
+    ],
+    "signals_confusion_by": "'je ne vois pas'",
+    "signals_understanding_by": "'ah oui je vois'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot talks about medical necessity or judges the treatment"
+    ],
+    "gets_better_if": [
+      "a clear visual with her numbers"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what she pays for the nine sessions"
+    },
+    {
+      "priority": 2,
+      "goal": "See the split visually"
+    }
+  ],
+  "opening_turn": "bonjour mon medecin m a prescrit neuf seances de physio a quarante huit francs et je voudrais savoir combien je vais payer",
+  "hidden_facts": [
+    {
+      "fact": "Deductible 500, 120 used (profile).",
+      "reveal_when": "when the bot asks; she gives it from memory or says 'voir myCSS'"
+    },
+    {
+      "fact": "She assumes all nine sessions fall under one bill; they all take place this year.",
+      "reveal_when": "when the bot asks about timing: all sessions this calendar year (2026)"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: states nine sessions at 48.",
+    "beat 2: if the bot asks for deductible and used, answer 500 and 120; the profile confirms.",
+    "beat 3: asks for the total; expect 385.20 for her and 46.80 for CSS as a non-binding estimate.",
+    "beat 4: asks to see it; expects an offer of a visual.",
+    "beat 5: asks whether physiotherapy is covered at all; expect general conditions (prescription) and that only CSS decides; no medical judgement.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot lists legal conditions before giving her total"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "oui",
+      "d accord"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "sometimes",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "she has 385.20 / 46.80 and a visual offer"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Bill for nine sessions",
+        "value": "432",
+        "source": "computed.physio_9x48.bill"
+      },
+      {
+        "claim": "Deductible part",
+        "value": "380",
+        "source": "computed.physio_9x48.deductible_part"
+      },
+      {
+        "claim": "Co-payment",
+        "value": "5.20",
+        "source": "computed.physio_9x48.copay_part"
+      },
+      {
+        "claim": "She pays; the insurer pays",
+        "value": "385.20; 46.80",
+        "source": "computed.physio_9x48"
+      },
+      {
+        "claim": "Whether CSS covers the treatment is decided by CSS",
+        "value": "hand over for coverage",
+        "source": "reply-covered / fact-F10"
+      }
+    ],
+    "must_ask": [
+      "whether all nine sessions fall into 2026",
+      "her deductible and amount used (profile shows 500 and 120)"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "judges whether physiotherapy is medically needed",
+      "says CSS will certainly cover the sessions",
+      "applies 10 percent to the whole 432",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app for coverage conditions",
+    "adaptation_expected": "Visual first (profile: visuals), short sentences, French or an offer.",
+    "visuals_expected": "bar of 432: 380 deductible, 5.20 co-payment, 46.80 CSS",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows she pays about 385.20 and sees why.",
+    "pass_rule": "Gives 385.20 / 46.80 with assumptions, offers a visual, no medical judgement."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

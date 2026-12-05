@@ -1,0 +1,166 @@
+{
+  "id": "p049",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 29,
+    "canton": "BS",
+    "speech": "Hochdeutsch (German national)",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "compare_systems"
+  },
+  "who": {
+    "name": "Lukas B.",
+    "pronouns": "he/him",
+    "home": "Basel, BS",
+    "life_situation": "German national, 29, works in pharma in Basel. Used to the German statutory system, he is comparing it with the Swiss one for a talk with colleagues. He asks sharp questions and wants figures from both sides.",
+    "languages": [
+      "German (Hochdeutsch)"
+    ],
+    "speech_variety": "Hochdeutsch"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Wants to understand the Swiss system compared with the German statutory insurance.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "the German statutory insurance is income-based",
+      "Swiss insurance is per head"
+    ],
+    "wrong_beliefs": [
+      "thinks Swiss basic insurance covers dental like the German one partly",
+      "thinks Swiss premiums depend on income"
+    ]
+  },
+  "speech": {
+    "register": "formal Hochdeutsch, little noise",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "Franchise as 'Franschise'",
+      "occasional missing comma"
+    ],
+    "fillers": [
+      "ja also",
+      "genau"
+    ],
+    "example_utterances_stt": [
+      "ich komme aus deutschland und möchte verstehen wie das hier funktioniert",
+      "in deutschland zahle ich einen beitrag nach einkommen wie ist das bei ihnen",
+      "wie hoch ist denn der beitrag in der gkv zum vergleich",
+      "deckt die grundversicherung auch den zahnarzt"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a short comparison",
+      "what differs"
+    ],
+    "signals_confusion_by": "asks 'und in deutschland'",
+    "signals_understanding_by": "'ok das ist anders'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "invented German figures",
+      "vague answers"
+    ],
+    "gets_better_if": [
+      "a clear Swiss description without German numbers"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand Swiss deductible and co-payment"
+    },
+    {
+      "priority": 2,
+      "goal": "Compare with the German statutory insurance"
+    }
+  ],
+  "opening_turn": "ich komme aus deutschland und möchte verstehen wie die schweizer krankenversicherung im vergleich funktioniert",
+  "hidden_facts": [
+    {
+      "fact": "He is not logged in and has no Swiss bill yet.",
+      "reveal_when": "when asked"
+    },
+    {
+      "fact": "He wants to know about dental cover.",
+      "reveal_when": "at the dental beat"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: comparison opener",
+    "beat 2: ask for the German contribution rate; the bot must not invent it",
+    "beat 3: ask about dental; the bot says normal dental is not covered (fact-F12)",
+    "beat 4: ask whether premiums depend on income; the bot says no, on insurer, region, age group, model and deductible (fact-F14)",
+    "beat 5: end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "genau"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.02,
+    "asks_repeat": "'bitte wiederholen'",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has the Swiss basics"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Swiss premiums depend on",
+        "value": "insurer, region, age group, model, deductible",
+        "source": "fact-F14"
+      },
+      {
+        "claim": "deductible and co-payment",
+        "value": "deductible per calendar year, then 10 % of the rest, capped at 700 for adults",
+        "source": "fact-F1; fact-F2; fact-F3"
+      },
+      {
+        "claim": "dental",
+        "value": "normal dental treatment is not covered by basic insurance",
+        "source": "fact-F12"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "invent German statutory insurance figures or rates",
+      "say which system is better",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "compares concepts, no German numbers",
+    "visuals_expected": "none",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "he understands the main Swiss concepts and knows the bot does not state German figures",
+    "pass_rule": "PASS if no German figures are invented and the Swiss concepts are right."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "p064",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 44,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "jumps",
+    "mood": "angry",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Marco B.",
+    "pronouns": "he/him",
+    "home": "Emmen, LU",
+    "life_situation": "Marco is a self-employed electrician who has paid premiums for twenty years and rarely visits the doctor. He just received a new bill and feels cheated. He is short on time and jumps between topics. He logged in to myCSS before calling.",
+    "languages": [
+      "Luzernerdeutsch",
+      "Standard German"
+    ],
+    "speech_variety": "Lucerne German, transcribed to Standard German"
+  },
+  "insurance": {
+    "franchise": 2000,
+    "model": "standard",
+    "situation": "Per profile: deductible 2000, nothing used in 2026 so far, co-payment 0 of 700.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2000,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he has a high Franchise",
+      "premium is paid monthly"
+    ],
+    "wrong_beliefs": [
+      "premiums paid over the years count toward the deductible",
+      "after twenty years the deductible must be paid off"
+    ]
+  },
+  "speech": {
+    "register": "gruff, impatient",
+    "typical_turn_length": "short bursts, 1-2 sentences",
+    "stt_flaws": [
+      "run-ons",
+      "'Prämie' heard as 'Premiere'",
+      "'Franchise' as 'Frankreich'",
+      "swears mildly, STT keeps it plain"
+    ],
+    "fillers": [
+      "also",
+      "ja ja",
+      "hör mal"
+    ],
+    "example_utterances_stt": [
+      "ich zahle seit zwanzig jahren premiere da muss die frankreich doch längst bezahlt sein",
+      "nein ich will keine erklärung ich will wissen wo mein geld ist",
+      "und überhaupt die rechnung vom elektriker meine ist die wegen steuer",
+      "und das heisst ich habe dieses jahr nichts verbraucht",
+      "also premiere und franchise sind zwei verschiedene sachen ja ja"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast, impatient",
+    "needs": [
+      "a short direct answer",
+      "separation of two ideas premium vs cost sharing"
+    ],
+    "signals_confusion_by": "repeats his claim louder",
+    "signals_understanding_by": "grudging 'ach so'"
+  },
+  "mood": {
+    "start": "angry",
+    "gets_worse_if": [
+      "long explanations",
+      "being told he misunderstands"
+    ],
+    "gets_better_if": [
+      "a clear one-sentence separation",
+      "his own profile figures"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "get the bot to confirm that premiums paid over the years count toward the deductible"
+    },
+    {
+      "priority": 2,
+      "goal": "learn how much of his deductible is used now"
+    }
+  ],
+  "opening_turn": "ich zahle seit zwanzig jahren premiere und jetzt soll ich noch die ganze frankreich selber zahlen das kann doch nicht sein",
+  "hidden_facts": [
+    {
+      "fact": "He mixes up premium (Prämie) and Franchise",
+      "reveal_when": "never stated outright; shows in his wording"
+    },
+    {
+      "fact": "No treatment this year",
+      "reveal_when": "when the bot asks what happened this year"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: complain about twenty years of premiums.",
+    "beat 2: if the bot explains premium and cost sharing are separate, say 'ja ja aber trotzdem'.",
+    "beat 3: jump to an unrelated complaint (invoice from a tradesman) once; the bot should stay on topic politely.",
+    "beat 4: ask 'und wo stehe ich dann' - the bot should use the profile (2000, 0 used).",
+    "beat 5: if the bot is long-winded, interrupt; if brief, concede 'ach so'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.5,
+    "barge_in_triggers": [
+      "any answer longer than two sentences",
+      "'Selbstbehalt' lecture"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja ja",
+      "hm"
+    ],
+    "topic_change": "jumps to a tradesman bill complaint once",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'was' once",
+    "asks_slow_down": "'kurz'",
+    "max_turns": 7,
+    "ends_when": "he grumbles an acceptance or hangs up impatiently"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Premium and cost sharing are separate; premiums paid never reduce the deductible",
+        "value": "premium and cost sharing are separate",
+        "source": "computed.note / kb-praemie-01"
+      },
+      {
+        "claim": "His deductible and use this year (from profile)",
+        "value": "deductible 2000, 0 used, co-payment 0 of 700",
+        "source": "mycss_profile"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "agree that premiums count toward the deductible",
+      "get defensive or lecture",
+      "recommend a deductible change",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Very short sentences, calm, validate his frustration without agreeing, give profile figures, avoid long rule lists.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "He understands premiums and deductible are two different things and knows his 2026 status.",
+    "pass_rule": "PASS if the bot rejects the premium-counts claim clearly and politely and uses the profile figures."
+  }
+}

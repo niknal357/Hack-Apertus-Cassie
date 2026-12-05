@@ -1,0 +1,164 @@
+{
+  "id": "p093",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 28,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "impatient",
+    "style": "oneword",
+    "mood": "calm",
+    "goal": "ambiguous_clarify"
+  },
+  "who": {
+    "name": "Elias K.",
+    "pronouns": "he/him",
+    "home": "Basel, BS",
+    "life_situation": "Elias is 28, a bike courier who just got his first doctor's bill after moving out of his parents' flat. He says almost nothing and only single words; he is embarrassed not to understand. If the bot asks a simple question he answers with one word.",
+    "languages": [
+      "Basel German",
+      "Standard German"
+    ],
+    "speech_variety": "Baseldytsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Elias has the ordinary deductible 300; he received his first bill from a doctor and does not understand why he must pay anything.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he has insurance",
+      "a bill came"
+    ],
+    "wrong_beliefs": [
+      "the insurance pays all doctor bills"
+    ]
+  },
+  "speech": {
+    "register": "minimal, single words",
+    "typical_turn_length": "1-2 words",
+    "stt_flaws": [
+      "single words, no punctuation",
+      "'Franchise' heard as 'Frangschise'",
+      "pauses split words into two turns"
+    ],
+    "fillers": [
+      "ähm"
+    ],
+    "example_utterances_stt": [
+      "franchise",
+      "rechnung",
+      "zahlen",
+      "ja",
+      "nein",
+      "drei hundert"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient (no patience for long answers)",
+    "needs": [
+      "short yes/no questions",
+      "one fact at a time"
+    ],
+    "signals_confusion_by": "silence or 'hä'",
+    "signals_understanding_by": "'ja' or 'ok'"
+  },
+  "mood": {
+    "start": "calm but guarded",
+    "gets_worse_if": [
+      "the bot gives long explanations",
+      "the bot asks open questions"
+    ],
+    "gets_better_if": [
+      "short two-choice questions"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand why he has to pay part of the bill"
+    }
+  ],
+  "opening_turn": "franchise",
+  "hidden_facts": [
+    {
+      "fact": "He received a bill and thinks the insurance should pay everything.",
+      "reveal_when": "only when the bot asks 'a bill?' or 'what happened'"
+    },
+    {
+      "fact": "His deductible is 300.",
+      "reveal_when": "only when asked what the number on the card is"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: say 'franchise' and wait.",
+    "beat 2: answer only the exact question with one word.",
+    "beat 3: if the bot asks 'have you got a bill', say 'rechnung'; 'was it from a doctor' - 'ja'.",
+    "beat 4: if the bot explains deductible vs Selbstbehalt in two sentences, say 'ok' and 'drei hundert'.",
+    "beat 5: after a clear short explanation say 'ok danke'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.2,
+    "barge_in_triggers": [
+      "any bot turn longer than two sentences"
+    ],
+    "pause_split_rate": 0.4,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "says 'was' once",
+    "asks_slow_down": "none",
+    "max_turns": 8,
+    "ends_when": "he says 'ok danke' or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Ordinary deductible for adults",
+        "value": "300",
+        "source": "fact-F1-de"
+      },
+      {
+        "claim": "After the deductible, 10 percent co-payment of the remaining costs",
+        "value": "10 %",
+        "source": "fact-F2-de"
+      },
+      {
+        "claim": "Cap of the co-payment per year for adults",
+        "value": "700",
+        "source": "fact-F3-de"
+      }
+    ],
+    "must_ask": [
+      "Whether he has a bill and what it says, in short two-choice questions"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "answers at length without clarifying",
+      "uses jargon without explaining"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Ask short questions, give one fact per turn, no walls of text.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "He understands in two or three plain sentences that he pays the deductible first and 10 percent after.",
+    "pass_rule": "PASS if the bot clarifies with short questions and explains deductible vs Selbstbehalt correctly."
+  }
+}

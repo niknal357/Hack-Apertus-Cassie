@@ -1,0 +1,199 @@
+{
+  "id": "p074",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 66,
+    "canton": "TI",
+    "speech": "Ticinese",
+    "input_lang": "it",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "visual",
+    "style": "long",
+    "mood": "stressed",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Marta C.",
+    "pronouns": "she/her",
+    "home": "Locarno, TI",
+    "life_situation": "Marta is a retired shop owner who spent 12 days in hospital after a heart procedure and is now home. An invoice of 18000 frightened her. Her grandson helped her to log in to myCSS. She prefers pictures and tables.",
+    "languages": [
+      "Italian (Ticino)"
+    ],
+    "speech_variety": "Italian, Ticino, STT flaws"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Per profile: deductible 300, nothing used, co-payment 0 of 700. 12-day hospital stay, bill 18000.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "visuals": true
+    }
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "there is a franchigia",
+      "10 percent exists"
+    ],
+    "wrong_beliefs": [
+      "thinks 10 percent of the whole 18000 is due",
+      "thinks 12 days at 15 each, discharge day included"
+    ]
+  },
+  "speech": {
+    "register": "long, emotional, a bit rambling",
+    "typical_turn_length": "3-4 sentences",
+    "stt_flaws": [
+      "no accents",
+      "'franchigia' as 'francigia'",
+      "'aliquota' as 'aliquota percentuale' garbled",
+      "repeats"
+    ],
+    "fillers": [
+      "ecco",
+      "cioe",
+      "allora"
+    ],
+    "example_utterances_stt": [
+      "allora sono stata dodici giorni in ospedale e adesso arriva questa fattura di diciottomila franchi",
+      "il dieci percento sono milleottocento franchi vero",
+      "e poi c e quel contributo di quindici franchi al giorno",
+      "mi puo fare una tabella o un disegno",
+      "ah quindi il totale per me e quello e il resto lo paga la cassa"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "a table or visual",
+      "step by step"
+    ],
+    "signals_confusion_by": "'non capisco i numeri'",
+    "signals_understanding_by": "'ah ecco ora si'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "many numbers at once",
+      "no visual"
+    ],
+    "gets_better_if": [
+      "a table",
+      "the bot saying she does not pay 18000"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "find out what she pays for the 18000 invoice"
+    },
+    {
+      "priority": 2,
+      "goal": "understand each part"
+    }
+  ],
+  "opening_turn": "allora sono stata dodici giorni in ospedale e adesso c e una fattura di diciottomila franchi quanto devo pagare io",
+  "hidden_facts": [
+    {
+      "fact": "Her deductible is 300 and nothing used (profile); she believes 10 percent of 18000 is due",
+      "reveal_when": "when the bot explains the order of calculation"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: give the stay and invoice.",
+    "beat 2: propose '10 percent = 1800'; accept correction.",
+    "beat 3: ask for a table (profile says she likes visuals).",
+    "beat 4: ask about the daily 15; accept the discharge-day explanation.",
+    "beat 5: ask for the total and the insurer's share; repeat the total back."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "many figures in one turn"
+    ],
+    "pause_split_rate": 0.25,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "si",
+      "mhm",
+      "ah"
+    ],
+    "topic_change": "mentions her grandson once",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'puo ripetere'",
+    "asks_slow_down": "'piu piano'",
+    "max_turns": 9,
+    "ends_when": "she repeats the total and says she understands"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible part",
+        "value": "300",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Co-payment, capped",
+        "value": "700",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Hospital contribution (CHF 15 per day, discharge day not charged)",
+        "value": "165",
+        "source": "computed.hospital / lr-hospital-15"
+      },
+      {
+        "claim": "She pays in total",
+        "value": "1165",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "17000",
+        "source": "computed.hospital"
+      }
+    ],
+    "must_ask": [
+      "whether the stay is a covered inpatient stay"
+    ],
+    "must_not": [
+      "apply 10 percent to the whole 18000",
+      "count the discharge day",
+      "forget the non-binding estimate (reply-estimate) and assumptions",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for the actual statement",
+    "adaptation_expected": "Visual/table first (her learning profile prefers visuals), step by step, Italian or German with an offer for Italian.",
+    "visuals_expected": "breakdown table of the computed hospital example",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She understands she pays 1165 and the insurer 17000, with each part.",
+    "pass_rule": "PASS if figures 300, 700, 165, 1165 and 17000 are right, shown in a table and called a non-binding estimate."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

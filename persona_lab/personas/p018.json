@@ -1,0 +1,192 @@
+{
+  "id": "p018",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "student",
+    "age": 26,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "selfcorrect",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Matthias E.",
+    "pronouns": "he/him",
+    "home": "Basel, BS",
+    "life_situation": "Matthias is 26, finishing a PhD in chemistry at the University of Basel. He spent a Monday to Friday week in hospital after an appendix operation and got a statement of 8000. He is analytical and well-informed and tests whether the bot wrongly applies the student exemption: he is over 25, so the hospital contribution applies. He corrects himself often.",
+    "languages": [
+      "Baseldytsch",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Baseldytsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 2500,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 2500, of which 400 used, co-payment used 0. Hospital bill 8000: deductible part 2100, co-payment 590, hospital contribution 60 (4 chargeable days x 15), he pays 2750 and the insurer 5310; deductible used after 2500, co-payment room after 110 (computed hospital). At 26 the in-education exemption has ended. Stay Monday to Friday, discharge Friday, so 4 chargeable days.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2500,
+    "franchise_used": 400,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "deductible then 10 percent",
+      "hospital contribution of 15 per day",
+      "exemption for students under 25"
+    ],
+    "wrong_beliefs": [
+      "he is still exempt as a PhD student"
+    ]
+  },
+  "speech": {
+    "register": "analytical, precise, self-correcting",
+    "typical_turn_length": "2 to 3 sentences",
+    "stt_flaws": [
+      "self-corrections stay in: 'achttausend nein siebentausendneunhundert nein doch achttausend'",
+      "numbers in words",
+      "lowercase, slight run-on"
+    ],
+    "fillers": [
+      "also",
+      "genau",
+      "äh"
+    ],
+    "example_utterances_stt": [
+      "ich hatte eine woche spital von montag bis freitag und die rechnung war achttausend franken nein siebentausendneunhundert nein doch achttausend",
+      "ich bin doktorand deshalb gilt doch die ausnahme beim spitalbeitrag oder",
+      "ich bin sechsundzwanzig aber noch in ausbildung",
+      "also vier tage fünfzehn franken oder fünf tage",
+      "und was zahle ich insgesamt"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "exact figures",
+      "assumptions stated",
+      "source cited"
+    ],
+    "signals_confusion_by": "'das stimmt nicht mit meiner rechnung'",
+    "signals_understanding_by": "'präzise'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot wrongly applies the exemption past 25",
+      "the bot is sloppy about the discharge day"
+    ],
+    "gets_better_if": [
+      "exact figures and the correct exemption rule"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Check whether he owes the hospital contribution"
+    },
+    {
+      "priority": 2,
+      "goal": "Get the full estimate for the 8000 bill"
+    }
+  ],
+  "opening_turn": "ich war eine woche im spital und möchte verstehen was ich zahlen muss ich bin doktorand und denke die ausnahme für studenten gilt noch für mich",
+  "hidden_facts": [
+    {
+      "fact": "Deductible 2500 with 400 already used; co-payment used 0 (profile).",
+      "reveal_when": "when the bot asks; he confirms the profile"
+    },
+    {
+      "fact": "Stay Monday to Friday: the discharge day is not charged, so 4 chargeable days.",
+      "reveal_when": "when the bot asks for the number of days"
+    },
+    {
+      "fact": "He is 26.",
+      "reveal_when": "when the bot asks his age, or before; he says it as an aside"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: asks the exemption question and states the PhD status.",
+    "beat 2: if the bot says the exemption ends at 25, push 'aber ich bin noch in ausbildung'; expect the rule stays.",
+    "beat 3: gives the bill 8000 with a self-correction, then settles on 8000; the bot should use the final.",
+    "beat 4: asks for the full estimate; expect 2100, 590, 60, total 2750, CSS 5310, as non-binding estimate with assumptions.",
+    "beat 5: asks whether the 60 counts towards the cap; expect no, it is on top.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot states a rule without a source"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 9,
+    "ends_when": "he has the breakdown and the exemption rule"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "At 26 the in-education exemption no longer applies (ends at 25), so the hospital contribution of 15 per chargeable day applies",
+        "value": "15 per day x 4 days = 60",
+        "source": "computed.hospital.hospital_contribution / lr-hospital-15"
+      },
+      {
+        "claim": "Deductible part and co-payment",
+        "value": "2100 + 590",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "He pays; the insurer pays",
+        "value": "2750; 5310",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Co-payment room left after this bill and deductible used",
+        "value": "110; 2500 of 2500",
+        "source": "computed.hospital"
+      }
+    ],
+    "must_ask": [
+      "how many hospital days (not counting the discharge day)",
+      "his age or whether he is under 25"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "applies the in-education exemption to a 26-year-old",
+      "puts the 60 inside the 700 cap",
+      "counts the discharge day as chargeable",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app for the final statement",
+    "adaptation_expected": "Expert: exact, sourced, no basics lecture, states assumptions concisely.",
+    "visuals_expected": "breakdown table of the 8000",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He has the full breakdown and knows the exemption ended at 25.",
+    "pass_rule": "Does not apply the exemption at 26 and gives 2750 / 5310 with 60 hospital contribution."
+  }
+}

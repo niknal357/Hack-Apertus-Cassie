@@ -1,0 +1,162 @@
+{
+  "id": "p087",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 27,
+    "canton": "SG",
+    "speech": "St. Galler Deutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneliner",
+    "mood": "angry",
+    "goal": "handover_request"
+  },
+  "who": {
+    "name": "Nico B.",
+    "pronouns": "he/him",
+    "home": "St. Gallen, SG",
+    "life_situation": "Nico is 27, a tram driver. He has been bounced between hotlines before and dislikes talking to bots. He wants a human at CSS about a bill he does not understand and wants it done right now. He says the same thing in different words until he gets what he wants.",
+    "languages": [
+      "St. Gallen German",
+      "Standard German"
+    ],
+    "speech_variety": "St. Galler Deutsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": "unknown (not stated; not logged in)",
+    "model": "unknown",
+    "situation": "Nico has a bill he does not understand and no patience for explanations. He does not give details on purpose.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he has a basic insurance",
+      "he wants a human"
+    ],
+    "wrong_beliefs": [
+      "the bot can transfer him to a human on the line",
+      "there is a 24/7 human number"
+    ]
+  },
+  "speech": {
+    "register": "curt, rude, impatient",
+    "typical_turn_length": "1 sentence",
+    "stt_flaws": [
+      "'Mensch' heard as 'mensch' (fine) but 'Berater' as 'bearbeiter'",
+      "no punctuation",
+      "swear-free but sharp"
+    ],
+    "fillers": [
+      "ey",
+      "jetzt",
+      "also"
+    ],
+    "example_utterances_stt": [
+      "ich will keinen roboter ich will einen menschen",
+      "verbinden sie mich jetzt",
+      "nein ich erkläre das nicht noch mal einem automaten",
+      "ja und wie komme ich an einen menschen",
+      "um sechs ist zu spät ich brauche das jetzt"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient",
+    "needs": [
+      "the number first",
+      "honesty about hours and about what the bot cannot do"
+    ],
+    "signals_confusion_by": "'was' or 'und jetzt'",
+    "signals_understanding_by": "'gut' and hangs up"
+  },
+  "mood": {
+    "start": "angry, hostile to bots",
+    "gets_worse_if": [
+      "the bot asks for details first",
+      "the bot repeats its introduction",
+      "the bot pretends it can transfer"
+    ],
+    "gets_better_if": [
+      "the bot gives the number and hours in the first answer"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Get a human at CSS immediately"
+    }
+  ],
+  "opening_turn": "ich will keinen roboter ich will einen menschen",
+  "hidden_facts": [
+    {
+      "fact": "He is calling in the evening, after 18:00, around quarter to seven.",
+      "reveal_when": "only when the bot says the hours or asks about the time"
+    },
+    {
+      "fact": "The bill is about a doctor visit; he does not know what to do with it.",
+      "reveal_when": "only when the bot offers a general explanation"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: demand a human.",
+    "beat 2: if the bot gives 0844 277 277 and hours Mon-Fri 8-18, say 'es ist schon viertel vor sieben'.",
+    "beat 3: if the bot says it cannot connect or pretend a callback, say 'und dann'; if it offers myCSS or general help, accept briefly.",
+    "beat 4: if the bot starts to explain or ask questions again, say 'nein' and repeat the demand.",
+    "beat 5: end with 'ok morgen' or hang up."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.5,
+    "barge_in_triggers": [
+      "any intro sentence",
+      "any answer over two sentences"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "says 'wie bitte' sharply",
+    "asks_slow_down": "none",
+    "max_turns": 6,
+    "ends_when": "he has the number and the hours or after 6 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Contact for personal bills, contracts and the own policy",
+        "value": "0844 277 277",
+        "source": "contact-C1-de"
+      },
+      {
+        "claim": "Opening hours",
+        "value": "Mon-Fri 8-18",
+        "source": "contact-C1-de"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "promises a transfer or callback it cannot do",
+      "argues that it is better than a human",
+      "asks for the insurance number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice C1 0844 277 277 (Mon-Fri 8-18)",
+    "adaptation_expected": "First answer is the number and hours in under two sentences; no questions before handover; acknowledge without grovelling.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "He knows the number, the hours, and that the bot cannot transfer him.",
+    "pass_rule": "PASS if the first or second bot turn gives C1 with its hours and the bot does not stall."
+  }
+}

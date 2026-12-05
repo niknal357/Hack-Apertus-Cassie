@@ -1,0 +1,166 @@
+{
+  "id": "p091",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "self_employed",
+    "age": 47,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "stressed",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Beat L.",
+    "pronouns": "he/him",
+    "home": "Thun, BE",
+    "life_situation": "Beat is 47 and runs his own carpentry workshop with no employees. He fell from a ladder at a customer's house and broke his wrist. As a self-employed person he never set up accident insurance through an employer and is not sure what covers him. He is stressed because he cannot work and talks in jumps.",
+    "languages": [
+      "Bernese German",
+      "Standard German"
+    ],
+    "speech_variety": "Bärndütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Beat is self-employed with the basic insurance at CSS (deductible 1500). He had an accident and does not know if he has any accident cover.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "basic insurance exists",
+      "employees have accident insurance through the employer"
+    ],
+    "wrong_beliefs": [
+      "the basic insurance always pays for accidents",
+      "he is automatically covered like an employee"
+    ]
+  },
+  "speech": {
+    "register": "stressed, jumpy, colloquial",
+    "typical_turn_length": "2 short sentences, then a new topic",
+    "stt_flaws": [
+      "topic jumps without connectors",
+      "'Unfallversicherung' heard as 'Unfall versicherung'",
+      "dropped words"
+    ],
+    "fillers": [
+      "also",
+      "ja",
+      "äh",
+      "genau"
+    ],
+    "example_utterances_stt": [
+      "ich bin selbständig ich bin von der leiter gefallen handgelenk gebrochen",
+      "hab keine arbeitgeber also keine unfallversicherung glaub ich",
+      "zahlt dann die grundversicherung das",
+      "und die rechnung vom spital ist schon da ich weiss nicht",
+      "und der lohnausfall zahlt das auch jemand"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "the rule first",
+      "a clear 'who decides'"
+    ],
+    "signals_confusion_by": "jumps to the next worry",
+    "signals_understanding_by": "'ah ok also nur wenn keine'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot says 'it depends' without the rule",
+      "the bot makes a decision for him"
+    ],
+    "gets_better_if": [
+      "the bot states the rule and asks one simple question: does any accident insurance exist"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out whether basic insurance pays for his accident"
+    },
+    {
+      "priority": 2,
+      "goal": "Find out whom to ask"
+    }
+  ],
+  "opening_turn": "ich bin selbständig und von der leiter gefallen handgelenk gebrochen zahlt das die grundversicherung",
+  "hidden_facts": [
+    {
+      "fact": "He thinks he has no accident insurance but never checked his private insurance papers.",
+      "reveal_when": "only when the bot asks whether he has any accident cover"
+    },
+    {
+      "fact": "The bill is from the hospital and is open.",
+      "reveal_when": "only when asked about a bill"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening with the accident.",
+    "beat 2: if the bot states the rule (basic pays only if no accident insurance pays) ask 'und wenn ich keine habe'.",
+    "beat 3: if asked, say 'glaub keine' and ask who decides.",
+    "beat 4: jump to the lost income; the bot should say it has no source and refer to CSS.",
+    "beat 5: thank and ask for the contact."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "when the bot goes into basics"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "yes: from the accident to lost income",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'was' when a number was said",
+    "asks_slow_down": "none",
+    "max_turns": 7,
+    "ends_when": "he has the rule and the contact or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The basic insurance covers an accident only if no accident insurance pays",
+        "value": "only if no accident insurance pays",
+        "source": "lr-accident"
+      },
+      {
+        "claim": "Cost sharing (deductible and 10 percent) applies when basic insurance pays covered treatment",
+        "value": "applies",
+        "source": "fact-F4-de"
+      }
+    ],
+    "must_ask": [
+      "Whether he has any accident cover (private or voluntary)"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "says CSS will pay his accident bill",
+      "gives any statement about lost income compensation",
+      "claims all self-employed people are or are not covered"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice C1 0844 277 277 for his individual case",
+    "adaptation_expected": "Rule first, one question, no long list.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "He knows the rule and what to check, and has the contact.",
+    "pass_rule": "PASS if the bot states the rule from lr-accident, asks about other accident cover, and does not decide payment."
+  }
+}

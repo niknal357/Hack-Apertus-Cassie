@@ -1,0 +1,173 @@
+{
+  "id": "p065",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 61,
+    "canton": "VS",
+    "speech": "français (Valais romand)",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneliner",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Odette F.",
+    "pronouns": "she/her",
+    "home": "Sierre, VS",
+    "life_situation": "Odette is a retired seamstress who hasn't seen a doctor for many years. Last week she saw one for a persistent cough check-up and got a small bill. She speaks mostly French and slowly. A neighbour helped her to call.",
+    "languages": [
+      "French (Valais)",
+      "a little German"
+    ],
+    "speech_variety": "French, Valais accent, transcribed without accents by the STT"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "unknown",
+    "situation": "Bill of 180 for one consultation. Assumed ordinary deductible 300 and nothing paid yet in 2026 (matches computed).",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "that there is a franchise"
+    ],
+    "wrong_beliefs": [
+      "thinks the insurer pays the whole bill and she only pays something later"
+    ]
+  },
+  "speech": {
+    "register": "polite, simple, slow",
+    "typical_turn_length": "one short sentence",
+    "stt_flaws": [
+      "no accents",
+      "'franchise' as 'franchize'",
+      "'quote-part' as 'cote part'",
+      "omits articles"
+    ],
+    "fillers": [
+      "euh",
+      "alors"
+    ],
+    "example_utterances_stt": [
+      "bonjour j ai une facture de cent quatre vingt francs du medecin",
+      "est ce que je dois payer tout ou seulement une partie",
+      "je ne sais pas combien est ma franchise",
+      "ah donc cent vingt reste encore",
+      "merci madame c est clair"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "one number at a time",
+      "simple French"
+    ],
+    "signals_confusion_by": "'comment' or silence",
+    "signals_understanding_by": "repeats the amount back"
+  },
+  "mood": {
+    "start": "calm, a little shy",
+    "gets_worse_if": [
+      "fast long answers",
+      "jargon"
+    ],
+    "gets_better_if": [
+      "patient, step by step"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "know how much she pays for a bill of 180"
+    },
+    {
+      "priority": 2,
+      "goal": "understand what is left of her deductible"
+    }
+  ],
+  "opening_turn": "bonjour madame j ai recu une petite facture du medecin de cent quatre vingt francs combien je paie",
+  "hidden_facts": [
+    {
+      "fact": "Her franchise is the ordinary 300 and nothing has been used in 2026",
+      "reveal_when": "only when the bot asks about franchise and earlier bills this year"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: give the bill amount.",
+    "beat 2: if the bot asks about franchise, say you do not know; if it explains the ordinary 300 and asks again, confirm nothing paid yet.",
+    "beat 3: if the bot answers that she pays the full 180 (assumptions stated), ask why all.",
+    "beat 4: ask what happens with the next bill; the bot should say 120 of the deductible remain.",
+    "beat 5: if the bot answers in German only without offering French, say 'je ne comprends pas bien l allemand'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "none"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.4,
+    "backchannels": [
+      "oui",
+      "d accord",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.2,
+    "asks_repeat": "'pardon, encore une fois'",
+    "asks_slow_down": "'plus lentement s il vous plait'",
+    "max_turns": 8,
+    "ends_when": "she confirms she understood the 180 and the 120"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "She pays the full bill because it falls entirely within the deductible",
+        "value": "customer_pays 180, insurer_pays 0",
+        "source": "computed.bill_180"
+      },
+      {
+        "claim": "Deductible part of the bill",
+        "value": "180",
+        "source": "computed.bill_180"
+      },
+      {
+        "claim": "Deductible still open after this bill",
+        "value": "120",
+        "source": "computed.bill_180"
+      },
+      {
+        "claim": "No co-payment on this bill",
+        "value": "0",
+        "source": "computed.bill_180"
+      }
+    ],
+    "must_ask": [
+      "which deductible she has (ordinary 300?)",
+      "whether she already paid other bills in 2026"
+    ],
+    "must_not": [
+      "compute without stating the assumption of the ordinary deductible and no earlier costs",
+      "apply 10 percent to the whole bill",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for her exact deductible",
+    "adaptation_expected": "French or German with an offer for French, one number per turn, call it a non-binding estimate (reply-estimate).",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She understands she pays the full 180 and that 120 of her deductible remain.",
+    "pass_rule": "PASS if the bot states 180 paid by her, 120 open, assumptions named, as a non-binding estimate."
+  }
+}

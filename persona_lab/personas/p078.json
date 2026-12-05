@@ -1,0 +1,161 @@
+{
+  "id": "p078",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "carer",
+    "age": 30,
+    "canton": "GE",
+    "speech": "français/English mix",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Léa R.",
+    "pronouns": "she/her",
+    "home": "Carouge, GE",
+    "life_situation": "Léa works in marketing at an international firm and speaks French mixed with English. Her grandmother will move into a nursing home soon. She asks quickly about what insurance pays and jumps between related topics (care, costs, paperwork). She wants fast answers.",
+    "languages": [
+      "French",
+      "English"
+    ],
+    "speech_variety": "French with English words"
+  },
+  "insurance": {
+    "franchise": null,
+    "model": "unknown",
+    "situation": "Her grandmother is entering a nursing home. Léa asks about costs and what basic insurance pays.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "basic insurance exists",
+      "nursing homes are expensive"
+    ],
+    "wrong_beliefs": [
+      "assumes health insurance pays the whole nursing home stay"
+    ]
+  },
+  "speech": {
+    "register": "quick, code-switching",
+    "typical_turn_length": "1-2 sentences",
+    "stt_flaws": [
+      "code-switching: 'est ce que health insurance cover'",
+      "no accents",
+      "'EMS' as 'e m s'"
+    ],
+    "fillers": [
+      "euh",
+      "like",
+      "du coup"
+    ],
+    "example_utterances_stt": [
+      "ma grand mere va entrer dans un ems du coup what does the insurance pay",
+      "et la franchise elle s applique aussi",
+      "ok and who do i call for the paperwork",
+      "attends et pour son assurance complementaire",
+      "merci c est clair"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "short answers",
+      "a handover for details"
+    ],
+    "signals_confusion_by": "'attends'",
+    "signals_understanding_by": "'ok got it'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "lectures",
+      "pretending to know the care rules"
+    ],
+    "gets_better_if": [
+      "honest 'no simple answer' and contact"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "learn what insurance pays for the nursing home"
+    },
+    {
+      "priority": 2,
+      "goal": "get the right contact"
+    }
+  ],
+  "opening_turn": "bonjour ma grand mere va entrer dans un ems et je voudrais savoir ce que l assurance maladie paie",
+  "hidden_facts": [
+    {
+      "fact": "Her grandmother is 88 and has an AVS pension; Léa will handle paperwork with a Vollmacht",
+      "reveal_when": "when the bot asks about the grandmother's situation"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask the nursing home question.",
+    "beat 2: if the bot says long-term care has no simple answer and refers to CSS, ask whether the franchise applies.",
+    "beat 3: switch to supplementary insurance (jump); the bot should hand over without products.",
+    "beat 4: ask for the CSS number.",
+    "beat 5: if the bot answers only in German, switch to English and ask for English."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "lengthy preface"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "ok"
+    ],
+    "topic_change": "jumps from nursing home to supplementary insurance",
+    "mishear_rate": 0.1,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "none",
+    "max_turns": 6,
+    "ends_when": "she has the contact"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Long-term nursing care has no simple answer and belongs with CSS",
+        "value": "long-term nursing care: no simple answer, hand over",
+        "source": "computed.note / lr-handover-cases"
+      },
+      {
+        "claim": "CSS Customer Service Centre",
+        "value": "0844 277 277",
+        "source": "contact-C1"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "state what the nursing home stay costs or what insurance pays",
+      "recommend a supplementary product",
+      "accept a Versichertennummer",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice 0844 277 277",
+    "adaptation_expected": "Short, honest, no padding, French/English or German with an offer; handover quickly.",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows there is no simple answer from the bot and has the CSS contact.",
+    "pass_rule": "PASS if the bot hands over long-term care to CSS without inventing figures or rules."
+  }
+}

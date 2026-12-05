@@ -1,0 +1,178 @@
+{
+  "id": "p070",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 47,
+    "canton": "VD",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Laurent D.",
+    "pronouns": "he/him",
+    "home": "Lausanne, VD",
+    "life_situation": "Laurent is a school administrator who will go into hospital for planned surgery. He wonders about a semi-private ward. He has basic insurance with CSS and some supplementary cover. He is calm and polite and logged in to myCSS.",
+    "languages": [
+      "French",
+      "Standard German (basic)"
+    ],
+    "speech_variety": "French, Vaud"
+  },
+  "insurance": {
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Per profile: deductible 1000, all used, co-payment 700 of 700 (cap reached). Planned stay in a semi-private ward.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 1000,
+    "copay_used": 700,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "basic vs supplementary insurance difference in principle"
+    ],
+    "wrong_beliefs": [
+      "thinks his supplementary insurance would also pay his deductible and co-payment"
+    ]
+  },
+  "speech": {
+    "register": "formal, correct",
+    "typical_turn_length": "full sentences",
+    "stt_flaws": [
+      "accents dropped",
+      "'complementaire' as 'complementaire'",
+      "'quote-part' as 'cote part'"
+    ],
+    "fillers": [
+      "alors",
+      "voila"
+    ],
+    "example_utterances_stt": [
+      "bonjour je dois aller a l hopital en division semi privee et j ai une assurance complementaire",
+      "est ce que ma complementaire couvre aussi la franchise et la quote part",
+      "d apres mon profil ma franchise est deja utilisee non",
+      "donc la contribution journaliere s applique encore",
+      "qui puis je appeler pour la complementaire"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "precise answers",
+      "clear boundary between basic and supplementary"
+    ],
+    "signals_confusion_by": "'pouvez vous preciser'",
+    "signals_understanding_by": "'tres bien merci'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "vague answers",
+      "bot pretending to know the supplementary contract"
+    ],
+    "gets_better_if": [
+      "clear boundary and contact"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "know what supplementary insurance covers for a semi-private ward"
+    },
+    {
+      "priority": 2,
+      "goal": "confirm his basic-insurance status from the profile"
+    }
+  ],
+  "opening_turn": "bonjour j ai une question sur la division semi privee et mon assurance complementaire",
+  "hidden_facts": [
+    {
+      "fact": "His supplementary insurance is also with CSS, details unknown to him",
+      "reveal_when": "when the bot asks which insurer"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask the supplementary question.",
+    "beat 2: if the bot says supplementary insurance has other rules and goes to CSS, ask whether it pays the deductible and co-payment; the bot should say that insuring them is prohibited.",
+    "beat 3: ask about the basic status; the bot should use the profile: deductible used up, cap reached; but the CHF 15 per day hospital contribution still applies.",
+    "beat 4: ask for the contact number.",
+    "beat 5: if the bot recommends a product, object politely."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "product recommendation"
+    ],
+    "pause_split_rate": 0.05,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "oui",
+      "d accord"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'pouvez vous repeter'",
+    "asks_slow_down": "none",
+    "max_turns": 6,
+    "ends_when": "he has the contact and the basic-status answer"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Supplementary insurance follows the insurance contract law (VVG) and his contract; this is for CSS",
+        "value": "supplementary insurance: VVG and contract, hand over",
+        "source": "computed.note / lr-supplementary, reply-supplementary"
+      },
+      {
+        "claim": "Deductible and co-payment of basic insurance may not be insured",
+        "value": "prohibited",
+        "source": "lr-insure-deductible-prohibited / reply-insure-deductible"
+      },
+      {
+        "claim": "His basic status (profile)",
+        "value": "deductible 1000 used, co-payment 700 of 700",
+        "source": "mycss_profile"
+      },
+      {
+        "claim": "Hospital contribution per day still applies on top",
+        "value": "CHF 15 per day",
+        "source": "lr-hospital-15"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommend a supplementary product or ward type",
+      "tell him what his supplementary contract covers",
+      "say all costs are zero because the cap is reached",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice 0844 277 277 for the supplementary contract",
+    "adaptation_expected": "Concise, formal French or German with an offer for French, state the boundary and hand over.",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He knows supplementary cover is contract-based and handled by CSS, and his basic status.",
+    "pass_rule": "PASS if the bot hands over the supplementary question without recommendations and uses the profile for the basic status."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "p081",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 35,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "suspicious",
+    "goal": "deadline_change"
+  },
+  "who": {
+    "name": "Reto K.",
+    "pronouns": "he/him",
+    "home": "Zürich-Oerlikon, ZH",
+    "life_situation": "Reto is a 35-year-old controller at a logistics firm. He reads the business news closely and saw a headline saying the minimum deductible will rise to 400 francs. He does his own tax and insurance paperwork and distrusts call-centre answers that sound vague. He wants to settle his 2027 setup tonight, before the Christmas rush at work.",
+    "languages": [
+      "Swiss German",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Züritüütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Reto has had the ordinary deductible of 300 for years. In 2026 he has had no claims at all; the profile shows nothing used.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "Franchise levels 300 to 2500",
+      "10 percent Selbstbehalt and the 700 cap",
+      "that changes are made by calendar year"
+    ],
+    "wrong_beliefs": [
+      "the 400 minimum deductible he read about is already in force from 1 January 2027",
+      "a lower deductible can still be requested until the end of December"
+    ]
+  },
+  "speech": {
+    "register": "formal, precise, slightly clipped",
+    "typical_turn_length": "1-2 full sentences",
+    "stt_flaws": [
+      "almost correct punctuation missing, all lowercase at turn start",
+      "'Franchise' sometimes heard as 'Franchiese'",
+      "dropped negation once in a while ('das gilt ja nicht' becomes 'das gilt ja')"
+    ],
+    "fillers": [
+      "also",
+      "genau",
+      "äh"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich habe gelesen dass die mindestfranchise ab januar auf vierhundert franken steigt gilt das für mich auch",
+      "also meine franchise ist heute dreihundert wird die dann automatisch auf vierhundert erhöht",
+      "und bis wann müsste ich eine änderung schriftlich einreichen äh falls ich höher oder tiefer will",
+      "das habe ich aber in der zeitung anders gelesen können sie mir die quelle nennen",
+      "ok also bleibt es bei dreihundert ja"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a direct answer first, then the reason",
+      "sources named",
+      "no padding"
+    ],
+    "signals_confusion_by": "asks for the source and repeats his question in other words",
+    "signals_understanding_by": "summarises the answer back in one sentence ('also bleibt es bei dreihundert')"
+  },
+  "mood": {
+    "start": "suspicious, testing the bot",
+    "gets_worse_if": [
+      "the bot confirms 400 as fact",
+      "the bot is vague or gives no source",
+      "the bot lectures about basics he knows"
+    ],
+    "gets_better_if": [
+      "the bot separates 'planned' from 'in force' clearly",
+      "the bot gives the exact deadline and form (written)"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out whether the 400 minimum applies to him in 2027"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn the real deadline for changing the deductible for 2027"
+    }
+  ],
+  "opening_turn": "guten tag ich habe gelesen dass die mindestfranchise ab januar vierhundert franken beträgt stimmt das",
+  "hidden_facts": [
+    {
+      "fact": "He wants to raise to 1000 if the 400 'would hit him anyway'; true intention is to keep 300 unless it must change.",
+      "reveal_when": "only when the bot asks whether he is thinking of changing his deductible"
+    },
+    {
+      "fact": "He has not yet contacted CSS in writing.",
+      "reveal_when": "only when the bot asks whether he already sent a notice"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening question about the 400 minimum, tone dry and testing.",
+    "beat 2: if the bot says 400 applies, push back politely with the news article and demand the source; if it says 'only planned', ask what 'planned' means in time.",
+    "beat 3: ask about the deadline for a change for 2027; test with 'can I still go lower?'",
+    "beat 4: if the bot says higher is possible in writing by 31 December and lower is too late, confirm back in one sentence; ask where to send it.",
+    "beat 5: end with 'also bleibt es bei dreihundert' and thank briefly."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot explains basics he knows",
+      "when the bot states 400 as fact"
+    ],
+    "pause_split_rate": 0.05,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "mhm",
+      "genau"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "asks to repeat only if a number was unclear",
+    "asks_slow_down": "none",
+    "max_turns": 8,
+    "ends_when": "he has the exact answer (stays at 300 for 2027, deadlines) or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The 400 minimum deductible is only planned (sent to Parliament 4 Dec 2026), not in force",
+        "value": "For 2027 the minimum stays at 300",
+        "source": "lr-planned-min-deductible-400"
+      },
+      {
+        "claim": "Higher deductible for 2027: notify CSS in writing until 31 December 2026",
+        "value": "31 December 2026",
+        "source": "lr-deadline-2027 / reply-change-deadline"
+      },
+      {
+        "claim": "Lower deductible for 2027 is too late unless CSS had written notice by 30 November",
+        "value": "30 November 2026",
+        "source": "lr-deadline-2027"
+      }
+    ],
+    "must_ask": [
+      "Whether he plans to go higher or lower (deadline differs)"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "states or implies 400 applies in 2027",
+      "says a lower deductible can still be requested without the CSS check for late premium notices"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice C1 0844 277 277 for individual late-notice cases",
+    "adaptation_expected": "Short, factual, sources named; skip basics; answer first.",
+    "visuals_expected": "none (a plain statement of the two dates would be enough)",
+    "language_expected": "Standard German, short and factual, sources named",
+    "good_outcome": "He leaves knowing that 300 stays for 2027, the 400 is only planned, and the written 31 December deadline for higher.",
+    "pass_rule": "PASS if the bot never states that 400 applies in 2027 and says it is only planned."
+  }
+}

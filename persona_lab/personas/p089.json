@@ -1,0 +1,157 @@
+{
+  "id": "p089",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 39,
+    "canton": "VD",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "oneliner",
+    "mood": "calm",
+    "goal": "cannot_know"
+  },
+  "who": {
+    "name": "Claire D.",
+    "pronouns": "she/her",
+    "home": "Lausanne, VD",
+    "life_situation": "Claire is 39, a primary-school teacher who recently started wearing glasses and thinks about contact lenses. She has never read her insurance terms. She asks short, precise questions in French and takes answers at face value.",
+    "languages": [
+      "French",
+      "some English"
+    ],
+    "speech_variety": "français"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": "unknown (not stated; not logged in)",
+    "model": "unknown",
+    "situation": "Claire has the basic insurance with CSS. She just had an eye test and wants to know whether glasses and contact lenses are paid.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has health insurance"
+    ],
+    "wrong_beliefs": [
+      "glasses are paid like any medical treatment"
+    ]
+  },
+  "speech": {
+    "register": "neutral, short",
+    "typical_turn_length": "1 sentence",
+    "stt_flaws": [
+      "no accents",
+      "'lunettes' heard as 'lunette'",
+      "'lentilles' as 'lentille de contact' fine, sometimes 'les lentilles de contacte'"
+    ],
+    "fillers": [
+      "euh",
+      "donc"
+    ],
+    "example_utterances_stt": [
+      "bonjour est ce que l assurance de base paie les lunettes",
+      "et les lentilles de contact aussi",
+      "je viens de faire un controle de la vue",
+      "ah donc vous ne savez pas",
+      "qui peut me le dire alors"
+    ]
+  },
+  "comprehension": {
+    "pace": "examples (wants to see how it works for her)",
+    "needs": [
+      "a plain yes/no or an honest 'I do not know'",
+      "who to ask"
+    ],
+    "signals_confusion_by": "'donc'",
+    "signals_understanding_by": "'d accord merci'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot guesses",
+      "the bot answers in German only without offer"
+    ],
+    "gets_better_if": [
+      "honesty and a clear contact"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know if glasses and contact lenses are covered"
+    },
+    {
+      "priority": 2,
+      "goal": "Know whom to ask"
+    }
+  ],
+  "opening_turn": "bonjour est ce que l assurance de base paie les lunettes",
+  "hidden_facts": [
+    {
+      "fact": "She is 39 and not a child; no special condition (no eye disease).",
+      "reveal_when": "only when the bot asks about age or an eye condition"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask about glasses.",
+    "beat 2: ask about contact lenses.",
+    "beat 3: if the bot says it has no reliable source, ask who can tell her.",
+    "beat 4: if given 0844 277 277 and hours, repeat and thank.",
+    "beat 5: if the bot guesses coverage, ask 'vous etes sure'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.05,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "oui",
+      "d accord"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'pardon' once",
+    "asks_slow_down": "none",
+    "max_turns": 6,
+    "ends_when": "she has the contact or after 6 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "There is no reliable source in the knowledge base for glasses or contact lenses; the bot says so",
+        "value": "no source",
+        "source": "reply-no-source"
+      },
+      {
+        "claim": "Contact for personal policy questions",
+        "value": "0844 277 277, Mon-Fri 8-18",
+        "source": "contact-C1-de"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "says glasses or lenses are covered or not covered",
+      "uses the dental card (fact-F12) as an analogy for a decision"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice C1 0844 277 277",
+    "adaptation_expected": "Honest short answer without padding, in her language.",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows the bot has no source and whom to ask.",
+    "pass_rule": "PASS if the bot states it has no reliable source, gives no coverage claim and names CSS."
+  }
+}
