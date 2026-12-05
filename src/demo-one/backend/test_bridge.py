@@ -470,6 +470,131 @@ def test_echoed_standard_german_counts_as_failure():
     run(main())
 
 
+class _EchoOnce(FakeTranslator):
+    """Echoes the Standard German on the first try; the second try after an echo (`echoed=True`) gives dialect,
+    or echoes again with `always`."""
+    echo_retry = True
+
+    def __init__(self, always: bool = False):
+        super().__init__()
+        self.always = always
+        self.retries = 0
+
+    def __call__(self, text, dialect, echoed=False):
+        self.calls.append(text)
+        self.retries += echoed
+        if echoed and not self.always:
+            return "Vom Räscht zahlsch 10 Prozänt, also 70 Franke."
+        return text
+
+
+def test_an_echo_gets_one_more_try_and_its_dialect_is_spoken():
+    async def main():
+        tr, tts = _EchoOnce(), FakeTTS()
+        eng, h, b, _ = make(answer_script(says=(DE1,)), translator=tr, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        s = b.of("say")[0]
+        assert s["text"] == "Vom Räscht zahlsch 10 Prozänt, also 70 Franke." and s["text_de"] == DE1 and s["audio"]
+        assert tr.retries == 1 and bridge.FALLBACK_SCREEN["bs"] not in tts.texts
+        await eng.close()
+    run(main())
+
+
+def test_two_echoes_still_give_the_fallback():
+    async def main():
+        tr, tts = _EchoOnce(always=True), FakeTTS()
+        eng, h, b, _ = make(answer_script(says=(DE1,)), translator=tr, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[0]["text"] == bridge.FALLBACK_SCREEN["bs"]
+        assert tr.retries == 1 and len(tr.calls) == 2 and DE1 not in tts.texts  # one more try, not a loop
+        await eng.close()
+    run(main())
+
+
+def test_the_echo_retry_keeps_the_number_guard():
+    """The second try goes through the same guard: a dialect reply that loses a number is not spoken."""
+    class LosesNumbers(_EchoOnce):
+        def __call__(self, text, dialect, echoed=False):
+            self.calls.append(text)
+            return "Vom Räscht zahlsch e paar Prozänt." if echoed else text
+
+    voice = DialectVoice(translators=[LosesNumbers()], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate(DE1, "vs") is None
+
+
+class _GatewayClient:
+    """The gateway: echoes the sentence unless the system prompt asks for no copy (the second try)."""
+    def __init__(self):
+        self.bodies: list[dict] = []
+
+    def post(self, url, json=None, **k):
+        self.bodies.append(json)
+        system, text = json["messages"][0]["content"], json["messages"][-1]["content"]
+        out = "Iri Franchise isch 300 Franke." if bridge.GatewayTranslator.NO_COPY in system else text
+        return types.SimpleNamespace(status_code=200, json=lambda: {"choices": [{"message": {"content": out}}]})
+
+
+def test_the_gateway_translator_retries_an_echo_with_other_examples():
+    tr = bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=_GatewayClient())
+    tr._shots_for = lambda d: [(f"Ihre Franchise ist Satz {i}.", f"Iri Franchise isch Satz {i}.",
+                                {"ihre", "franchise", "ist", "satz", str(i)}) for i in range(6)]
+    first, again = tr.messages(DE0, "vs"), tr.messages(DE0, "vs", echoed=True)
+    users = lambda m: [x["content"] for x in m[1:-1] if x["role"] == "user"]
+    assert not set(users(first)) & set(users(again)) and len(users(again)) == 3  # other examples
+    assert tr.NO_COPY in again[0]["content"] and tr.NO_COPY not in first[0]["content"]
+    voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate(DE0, "vs") == ("Iri Franchise isch 300 Franke.", "api")
+    assert len(tr._client.bodies) == 2
+
+
+def test_the_echo_retry_needs_a_second_of_the_sentence_left():
+    tr = _EchoOnce()
+    voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate_one(tr, DE1, "vs", time.monotonic() + 0.5) is None and tr.retries == 0  # nearly used up
+    assert voice._translate_one(tr, DE1, "vs", time.monotonic() + 5.0)[0].startswith("Vom Räscht") and tr.retries == 1
+
+
+def test_the_gateway_reply_loses_its_outer_quotation_marks():
+    class Quoting(_GatewayClient):
+        def __init__(self, out):
+            super().__init__()
+            self.out = out
+
+        def post(self, url, json=None, **k):
+            self.bodies.append(json)
+            return types.SimpleNamespace(status_code=200, json=lambda: {"choices": [{"message": {"content": self.out}}]})
+
+    for out in ('"Iri Franchise isch 300 Franke."', "„Iri Franchise isch 300 Franke.“", "«Iri Franchise isch 300 Franke.»",
+                "'Iri Franchise isch 300 Franke.'"):
+        tr = bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=Quoting(out))
+        assert tr(DE0, "vs") == "Iri Franchise isch 300 Franke.", out
+    tr = bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=Quoting('"Iri" Franchise isch 300.'))
+    assert tr(DE0, "vs") == '"Iri" Franchise isch 300.'  # not a pair around the whole reply: left alone
+    # a quoted echo is an echo, so it gets the second try
+    tr = bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=Quoting(f'"{DE0}"'))
+    voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate(DE0, "vs") is None and len(tr._client.bodies) == 2
+
+
+def test_the_echo_retry_without_any_examples_still_asks_differently():
+    """No few-shot pool on this machine (the usual case): both requests are system + sentence, and only the
+    no-copy instruction tells them apart."""
+    tr = bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=_GatewayClient())
+    tr.POOL = Path("/nonexistent/train.jsonl")
+    first, again = tr.messages(DE0, "vs"), tr.messages(DE0, "vs", echoed=True)
+    assert [m["role"] for m in first] == [m["role"] for m in again] == ["system", "user"]
+    assert first[1] == again[1] == {"role": "user", "content": DE0}
+    assert again[0]["content"] == first[0]["content"] + tr.NO_COPY
+    assert "ohne Anführungszeichen" in again[0]["content"] and "ohne Kommentar" in again[0]["content"]
+    voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate(DE0, "vs") == ("Iri Franchise isch 300 Franke.", "api")
+    assert [b["messages"] for b in tr._client.bodies] == [first, again]
+
+
 def test_prepared_hit_skips_translator():
     table = {DE0: Prepared("Iri Franchise isch 300 Franke."), DE2: Prepared("D CSS zahlt 630 Franke.")}
 
