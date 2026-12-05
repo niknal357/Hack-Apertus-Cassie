@@ -91,7 +91,7 @@ def check(path: Path) -> tuple[int, int]:
 
 
 if __name__ == "__main__":
-    if not any((KB / "pages").glob("*/*")):
+    if next((KB / "pages").rglob("*.md"), None) is None:
         sys.exit(f"This needs a local crawl of css.ch in {KB / 'pages'}, which is not in the repository. "
                  "Build it first: see knowledge/css-website/README.md, 'Rebuilding the crawl'.")
     total = total_bad = 0

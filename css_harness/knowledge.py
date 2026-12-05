@@ -185,12 +185,12 @@ def shared_rag() -> Any:
 
     Off unless `CASSIE_RAG=1`. It needs the local css.ch crawl in knowledge/css-website/pages; without it, BM25."""
     global _rag
-    if os.environ.get("CASSIE_RAG", "").strip().lower() not in ("1", "true", "on", "yes"):
+    if os.environ.get("CASSIE_RAG", "").strip() != "1":
         return None
     with _rag_lock:
         if _rag is None:
             try:
-                if not any((CRAWL / "pages").glob("*/*")):
+                if next((CRAWL / "pages").rglob("*.md"), None) is None:
                     raise FileNotFoundError(f"no local css.ch crawl in {CRAWL.relative_to(ROOT)}/pages; "
                                             "to build one, see knowledge/css-website/README.md")
                 _rag = Rag()

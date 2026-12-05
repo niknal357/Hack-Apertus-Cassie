@@ -19,8 +19,13 @@ class CrawlMissing(FileNotFoundError):
     """The css.ch crawl (pages/, pdfs/) is not in the repository: it has to be built locally first."""
 
 
+# The files the bench indexed: the German part of the crawl that was in the repository on 4 Dec 2026. A rebuilt crawl
+# holds the whole site in four languages; only these files are read, so the index stays the one the bench measured.
+FILES = set((Path(__file__).with_name("corpus_files.txt")).read_text(encoding="utf-8").split())
+
+
 def need_crawl() -> None:
-    if not any((KB / "pages").glob("*/*")):
+    if next((KB / "pages").rglob("*.md"), None) is None:
         raise CrawlMissing(f"This needs a local crawl of css.ch in {KB / 'pages'}, which is not in the repository. "
                            "Build it first: see knowledge/css-website/README.md, 'Rebuilding the crawl'.")
 
@@ -87,6 +92,8 @@ def load_docs(scope: str = "all") -> list[dict]:
     for sub in ("pages", "pdfs"):
         for p in sorted((KB / sub).rglob("*.md")):
             rel = p.relative_to(KB).as_posix()
+            if rel not in FILES:
+                continue
             if scope == "core" and NOISE.search(rel):
                 continue
             meta, body = _front(p.read_text(encoding="utf-8"))

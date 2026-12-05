@@ -115,6 +115,7 @@ def main() -> int:
     owners: dict[str, str] = {}
     amount_keys: dict[str, list[tuple[str, int, dict]]] = {}
     no_crawl = 0
+    has_crawl = next((ROOT / "knowledge" / "css-website" / "pages").rglob("*.md"), None) is not None
 
     for c in cards:
         cid = c.get("id", "?")
@@ -163,7 +164,7 @@ def main() -> int:
                 if not s.get(k):
                     errs.append(f"{cid}: source without {k}")
             src = load_source(s.get("file", ""))
-            if src is None and CRAWL.search(s.get("file", "")):
+            if src is None and CRAWL.search(s.get("file", "")) and not has_crawl:
                 no_crawl += 1  # the quote's numbers still back the amounts; its wording is checked with the crawl
                 quoted |= quote_numbers(s["quote"])
                 continue

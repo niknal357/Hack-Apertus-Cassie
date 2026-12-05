@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def has_crawl(kb: str | Path) -> bool:
-    return any((Path(kb) / "pages").glob("*/*"))
+    return next((Path(kb) / "pages").rglob("*.md"), None) is not None
 
 
 def need_crawl(kb: str | Path) -> None:
