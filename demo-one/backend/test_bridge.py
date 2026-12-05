@@ -2439,7 +2439,7 @@ def test_dialect_id_decision_goes_to_the_trace_and_changes_nothing():
         eng, h, b, _ = make(answer_script())
         eng._deps = types.SimpleNamespace(trace=Trace_())
         await eng.start()
-        decision = {"dialect": "be", "label": "Bern", "switch": "confirm", "confidence": 0.84, "top": "be", "turns": 3,
+        decision = {"dialect": "be", "label": "Bern", "switch": "auto", "confidence": 0.84, "top": "be", "turns": 3,
                     "probs": {"be": 0.84}, "current": "bs", "evidence": True, "ms": 25}
         await eng.on_dialect_id(3, decision)
         line = eng._deps.trace.lines[-1]

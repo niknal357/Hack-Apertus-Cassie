@@ -664,9 +664,9 @@ LANG_DETECTOR = None
 LANG_POOL = ThreadPoolExecutor(1, thread_name_prefix="lang")
 # Dialect identification from the caller's voice (dialect_id/ at the repository root), off unless DIALECT_ID=1.
 # It hears each committed turn that speech-to-text recognised as German, after speech-to-text and beside the answer,
-# on one thread of its own; at most DIALECT_ID_BACKLOG turns wait for it, further turns are not scored. When its
-# policy names a dialect other than the one in use, the browser gets `dialect_heard` and asks the caller: the
-# profile or the page's choice stays until the caller confirms (a `config` with that dialect).
+# on one thread of its own; at most DIALECT_ID_BACKLOG turns wait for it, further turns are not scored. The voice
+# speaks the dialect heard most over the whole conversation (dialect_id.Policy.most_heard): when that is another one
+# than the dialect in use, the voice switches to it from the next sentence on, and the browser gets `dialect_heard`.
 DIALECT_ID = os.environ.get("DIALECT_ID", "").strip() == "1"
 DIALECT_MODEL = None  # dialect_id.Classifier once loaded (None: off, loading or failed)
 DIALECT_POOL = ThreadPoolExecutor(1, thread_name_prefix="dialect-id")
@@ -1701,10 +1701,9 @@ class Connection:
         self.language = lang_id.Layer(LANG_DETECTOR, LANG_POOL)
         self.inc = IncrementalSTT(transcribe, STT_POOL, self.language)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
-        # dialect from the voice (DIALECT_ID=1): this conversation's evidence, the dialects already offered to the
-        # caller, and the newest German snapshot, scored when its turn is committed
+        # dialect from the voice (DIALECT_ID=1): this conversation's evidence and the newest German snapshot, scored
+        # when its turn is committed
         self.dialect_call = None
-        self.dialect_offered: set[str] = set()
         self.closed_dialect = False  # the socket closed: queued dialect work is skipped
         self.dialect_audio: tuple[int, str] | None = None
         self.dialect_gen = 0
@@ -1876,7 +1875,6 @@ class Connection:
     def forget_dialect(self) -> None:
         """A new conversation: the voice's dialect evidence starts anew; scores still running are dropped."""
         self.dialect_call, self.dialect_audio = None, None
-        self.dialect_offered.clear()
         self.dialect_turns.clear()
         self.dialect_dropped.clear()
         self.dialect_gen += 1
@@ -1910,8 +1908,8 @@ class Connection:
 
     async def dialect_heard(self, turn: int, job, generation: int) -> None:
         """The turn's score joins the call's evidence. The decision goes to the turn trace (the engine's
-        `on_dialect_id`) and, when the policy names a dialect that is not the one in use, to the browser, which asks
-        the caller. Each dialect is offered once per conversation; nothing switches without the caller."""
+        `on_dialect_id`). When the dialect heard most over the conversation is not the one in use, the voice
+        switches to it (`set_dialect`: same conversation, from the next sentence on) and the browser is told."""
         try:
             # shielded: cancelling this task (reset, a new profile, the socket closing) must not cancel the job in
             # the pool, whose worker frees the backlog slot (`dialect_scores`)
@@ -1933,13 +1931,18 @@ class Connection:
         if hasattr(self.engine, "on_dialect_id"):
             await self.engine.on_dialect_id(turn, {**d.as_dict(), "current": self.dialect,
                                                    "evidence": score.logprobs is not None, "ms": round(score.ms)})
-        if d.dialect in DIALECTS and d.dialect != self.dialect and d.dialect not in self.dialect_offered:
-            self.dialect_offered.add(d.dialect)
-            # every named dialect is confirmed with the caller first ("auto" is not used by the shipped policy);
-            # checked again under the send lock: a reset while this waited for the socket drops it
-            msg = {"type": "dialect_heard", "turn": turn, "dialect": d.dialect, "current": self.dialect,
-                   "confidence": round(d.confidence, 3), "switch": "confirm"}
-            async with self.lock:
+        # a tie keeps the dialect in use: the voice changes only for a dialect heard more than it
+        if d.dialect in DIALECTS and d.dialect != self.dialect and d.switch == "auto" and self.engine is not None \
+                and d.probs.get(d.dialect, 0) > d.probs.get(self.dialect, 0) \
+                and generation == self.dialect_gen and not self.closed_dialect:
+            previous, self.dialect = self.dialect, d.dialect
+            if hasattr(self.engine, "set_dialect"):
+                await self.engine.set_dialect(d.dialect)  # keeps the conversation; new voice and fillers
+            else:
+                self.engine.dialect = d.dialect  # the legacy engine: only its css-tts voice uses it
+            msg = {"type": "dialect_heard", "turn": turn, "dialect": d.dialect, "previous": previous,
+                   "confidence": round(d.confidence, 3), "switch": "auto"}
+            async with self.lock:  # checked again under the send lock: a reset while this waited drops it
                 if generation == self.dialect_gen and not self.closed_dialect:
                     await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
 

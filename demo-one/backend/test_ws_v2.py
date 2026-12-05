@@ -654,7 +654,7 @@ class FakeDialectID:
     def __init__(self):
         from dialect_id import Policy
         self.labels = ("Bern", "Zürich", "Other")
-        self.policy = Policy(allow=("Bern",), tau=0.7, min_utts=3)
+        self.policy = Policy.most_heard(self.labels)
         self.scored: list[str] = []
         self.threads: set[str] = set()
 
@@ -677,6 +677,10 @@ class DialectStubEngine(StubEngine):
     async def on_dialect_id(self, turn, decision):
         calls.append(("dialect_id", turn, decision["dialect"], decision["turns"], decision["current"]))
 
+    async def set_dialect(self, dialect):
+        calls.append(("set_dialect", dialect))
+        self.dialect = dialect
+
 
 async def fake_stt_lang(audio: bytes, mime: str):
     """'fr:' marks a turn speech-to-text heard as French."""
@@ -691,7 +695,7 @@ def _snapshot_turn(ws, turn, text):
     return recv_until(ws, "done")
 
 
-def test_dialect_id_offers_a_dialect_heard_in_german_turns():
+def test_dialect_id_switches_to_the_dialect_heard_most():
     calls.clear()
     fake = FakeDialectID()
     bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))
@@ -708,36 +712,38 @@ def test_dialect_id_offers_a_dialect_heard_in_german_turns():
             ws.send_text(json.dumps({"type": "resume", "turn": 1}))
             time.sleep(0.2)
             assert fake.scored == []
+            # the first German turn already switches the voice: no question, same conversation, no new engine
             ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64("Grüessech Bärn, wie geits"), "final": True}))
-            wait_for(lambda: ("dialect_id", 1, None, 1, "zh") in calls)
-            assert fake.scored == ["Grüessech Bärn, wie geits"] and fake.threads == {"dialect-id_0"}
-            # French turns and turns without words are not fed
-            _snapshot_turn(ws, 2, "fr:Bonjour Bärn")
-            _snapshot_turn(ws, 3, "Bärn")
-            wait_for(lambda: ("dialect_id", 3, None, 2, "zh") in calls)
-            ws.send_text(json.dumps({"type": "audio", "turn": 4, "mime": "audio/wav", "data": b64("I bi vo Bärn"), "final": False}))
-            recv_until(ws, "endpoint")
-            ws.send_text(json.dumps({"type": "commit", "turn": 4}))
             got = recv_until(ws, "dialect_heard")
             heard = got[-1]
-            assert heard == {"type": "dialect_heard", "turn": 4, "dialect": "be", "current": "zh", "confidence": heard["confidence"],
-                             "switch": "confirm"} and heard["confidence"] >= 0.7, heard
-            assert ("dialect_id", 4, "be", 3, "zh") in calls
-            assert fake.scored == ["Grüessech Bärn, wie geits", "Bärn", "I bi vo Bärn"]
-            ready = next((m for m in got if m["type"] == "ready"), None)
-            assert ready is None  # nothing switched: the setting stays until the caller confirms
-            # offered once per conversation; the caller's yes is the existing config message
-            _snapshot_turn(ws, 5, "Bärn")
+            assert heard == {"type": "dialect_heard", "turn": 1, "dialect": "be", "previous": "zh",
+                             "confidence": heard["confidence"], "switch": "auto"}, heard
+            assert ("dialect_id", 1, "be", 1, "zh") in calls and ("set_dialect", "be") in calls
+            assert not any(m["type"] == "ready" for m in got) and sum(c[0] == "init" for c in calls) == 1
+            assert fake.scored == ["Grüessech Bärn, wie geits"] and fake.threads == {"dialect-id_0"}
+            # French turns are not fed; the same dialect again changes nothing
+            _snapshot_turn(ws, 2, "fr:Bonjour Züri")
+            _snapshot_turn(ws, 3, "Bärn")
+            wait_for(lambda: ("dialect_id", 3, "be", 2, "be") in calls)
+            assert calls.count(("set_dialect", "be")) == 1
+            # over the whole conversation: Zürich takes over only once it is heard more than Bern
+            _snapshot_turn(ws, 4, "Züri")
+            wait_for(lambda: any(c[:2] == ("dialect_id", 4) for c in calls))
+            _snapshot_turn(ws, 5, "Züri")
             wait_for(lambda: any(c[:2] == ("dialect_id", 5) for c in calls))
-            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "be"}))
-            got = recv_until(ws, "ready")
-            assert got[-1]["dialect"] == "be" and not any(m["type"] == "dialect_heard" for m in got), got
+            assert ("set_dialect", "zh") not in calls  # 2 against 2: a tie keeps the dialect in use
+            ws.send_text(json.dumps({"type": "audio", "turn": 6, "mime": "audio/wav", "data": b64("Züri"), "final": False}))
+            recv_until(ws, "endpoint")
+            ws.send_text(json.dumps({"type": "commit", "turn": 6}))
+            heard = recv_until(ws, "dialect_heard")[-1]
+            assert (heard["dialect"], heard["previous"], heard["turn"]) == ("zh", "be", 6), heard
+            assert fake.scored == ["Grüessech Bärn, wie geits", "Bärn", "Züri", "Züri", "Züri"]
             # reset: a new conversation, new evidence
             ws.send_text(json.dumps({"type": "reset"}))
             wait_for(lambda: ("reset",) in calls)
-            _snapshot_turn(ws, 6, "Züri")
-            wait_for(lambda: ("dialect_id", 6, None, 1, "be") in calls)
-    print("dialect-id: offered after three German turns, once, never switched by itself: ok")
+            _snapshot_turn(ws, 7, "Bärn")
+            wait_for(lambda: ("dialect_id", 7, "be", 1, "zh") in calls)
+    print("dialect-id: the voice takes the dialect heard most over the conversation, without asking: ok")
 
 
 def test_dialect_id_does_not_count_a_merged_turn_twice():
@@ -753,18 +759,21 @@ def test_dialect_id_does_not_count_a_merged_turn_twice():
             recv_until(ws, "ready")
             ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
             recv_until(ws, "fillers")
-            _snapshot_turn(ws, 1, "Bärn")
-            wait_for(lambda: ("dialect_id", 1, None, 1, "zh") in calls)
+            _snapshot_turn(ws, 1, "Züri")
+            wait_for(lambda: ("dialect_id", 1, "zh", 1, "zh") in calls)
             ws.send_text(json.dumps({"type": "interrupt", "turn": 1, "heard": "", "spoken_ms": 0}))
-            _snapshot_turn(ws, 2, "Bärn und no meh")  # turn 1's audio again, with more
+            _snapshot_turn(ws, 2, "Züri und no meh")  # turn 1's audio again, with more
             wait_for(lambda: any(c[:2] == ("dialect_id", 2) for c in calls))
-            assert ("dialect_id", 2, None, 1, "zh") in calls, calls  # one turn of evidence, not two
+            assert ("dialect_id", 2, "zh", 1, "zh") in calls, calls  # one turn of evidence, not two
             # an interrupt of an answer that was heard is a barge-in: the evidence stays
             _snapshot_turn(ws, 3, "Bärn")
             wait_for(lambda: any(c[:2] == ("dialect_id", 3) for c in calls))
             ws.send_text(json.dumps({"type": "interrupt", "turn": 3, "heard": "Ihre Franchise", "spoken_ms": 900}))
             _snapshot_turn(ws, 4, "Bärn")
-            wait_for(lambda: ("dialect_id", 4, "be", 3, "zh") in calls)
+            wait_for(lambda: ("dialect_id", 4, "be", 3, "zh") in calls)  # Bern 2 : Zürich 1
+            wait_for(lambda: ("set_dialect", "be") in calls)
+            # after turn 3 (1 against 1) a tie kept Zürich: the switch came with turn 4
+            assert calls.index(("set_dialect", "be")) > calls.index(("dialect_id", 4, "be", 3, "zh")), calls
     print("dialect-id: a merged turn is not counted twice: ok")
 
 
@@ -838,7 +847,7 @@ def test_dialect_id_in_readiness():
          patch.object(main, "voice_available", AsyncMock(return_value=True)):
         response = TestClient(main.app).get("/api/ready")
         info = response.json()["dialect_id"]
-        assert info["loaded"] and info["model"] == "fake-v5" and info["policy"] == {"allow": ["Bern"], "tau": 0.7, "min_turns": 3}
+        assert info["loaded"] and info["model"] == "fake-v5" and info["policy"] == {"allow": ["Bern", "Zürich"], "tau": 0.0, "min_turns": 1}
         assert "dialect_id" not in [k for k, v in response.json().items() if v is False]  # optional: never a failed check
 
 

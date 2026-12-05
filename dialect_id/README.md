@@ -8,17 +8,18 @@ inference code and our trained head are here.
 turn audio (16 kHz) ─▶ phoneme recogniser ─▶ phoneme 1-3-grams ─▶ our classifier ─▶ 8 regions + "Other"
                        (XLSR-53 espeak)                           (TF-IDF + logistic    │
                                                                    regression, 2.8 MB)  ▼
-                                                    per call: last 10 turns combined ─▶ policy ─▶ dialect or none
+                                                    per call: all turns combined ─▶ policy ─▶ dialect or none
 ```
 
 ## What it says
 
 | | |
 |---|---|
-| Names | only **Bern, Wallis, St. Gallen** (`be`, `vs`, `sg`), from the 3rd turn, at confidence ≥ 0.70 |
-| Never names | Zürich, Basel, Graubünden, Luzern, Aargau, and "Other" (French or Standard German speech) |
-| `switch` | always `confirm`: ask the caller before changing the dialect |
-| Held out (nested, simulated live calls) | FHNW callers: a dialect named for 37 %, 90 % of those right. |
+| Names | the dialect heard most over **all** of the call's German turns: any of the 8 regions, from the 1st turn, no threshold (`Policy.most_heard`, the team's choice) |
+| Never names | "Other" (French or Standard German speech): the dialect in use stays |
+| `switch` | always `auto`: the voice switches without asking; a tie keeps the dialect in use |
+| Held out, top guess after 10 turns | right for about half of the callers: balanced accuracy 0.47 (FHNW); per region on FHNW from 20 % (Basel) to 71 % (Zürich). Fewer turns: less often right |
+| Held out, the research policy | the model's own policy (`.json`: only Bern, Wallis, St. Gallen from the 3rd turn at ≥ 0.70, confirm first) named a dialect for 37 % of FHNW callers (90 % right). Not used by the pipeline |
 | Time | 21-32 ms per turn on a GPU (measured on the CSS clips); slower on a CPU |
 
 The numbers are mildly optimistic (the recipe was chosen on the same folds), and telephone audio was tested on v3 only. Feed it only turns that speech-to-text recognised as
@@ -31,10 +32,9 @@ German.
   the last snapshot when its turn is committed). The answer never waits for it. At most `DIALECT_ID_BACKLOG` (4) turns
   wait; further ones are not scored.
 - Every decision goes to the harness trace (`stage: "dialect_id"`, via `HarnessEngine.on_dialect_id`) and to the log.
-- When the policy names a dialect other than the one in use, the browser gets `dialect_heard`
-  ([protocol](../demo-one/docs/protocol.md)), once per dialect per conversation. Nothing switches: the page asks the
-  caller and sends `config` with the dialect on yes. **Not built yet:** the myCSS voice agent ignores
-  `dialect_heard`; nor does the voice ask (that would be a harness reply).
+- When the dialect heard most is not the one in use, the voice switches to it (`HarnessEngine.set_dialect`: same
+  conversation, new voice and fillers from the next sentence on) and the browser gets `dialect_heard`
+  ([protocol](../demo-one/docs/protocol.md)). Nobody is asked. A tie keeps the dialect in use.
 - `/api/ready` reports `dialect_id: {enabled, loaded, loading, failed, model, device, policy}`. It is optional and
   never makes the pipeline not ready.
 - `reset`, a new profile or a new engine start the evidence anew.

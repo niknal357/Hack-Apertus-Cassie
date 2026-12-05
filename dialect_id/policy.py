@@ -1,13 +1,18 @@
 """The per-call decision: per-turn log-probabilities in, one dialect (or none) out.
 
-The rule is the shipped policy of the classifier (``policy`` in the model's ``.json``), applied exactly as in
-``experiments/dialect-id/src/dialect_id.py`` (``_Session.decision``) on branch ``t3/c29d9263``:
+Two rules, applied exactly as in ``experiments/dialect-id/src/dialect_id.py`` (``_Session.decision``) on branch
+``t3/c29d9263``:
 
-- evidence is the sum of the last ``window`` turns' calibrated log-probabilities, divided by ``sqrt(n)``;
-- a dialect is named only after ``min_utts`` turns with evidence, only if it is on the allow-list (v5: Bern, Wallis,
-  St. Gallen) and only at confidence >= ``tau`` (v5: 0.70);
-- "Other" (French or Standard German speech) is never named; nor are Zürich, Basel and Graubünden in v5;
-- ``switch`` is ``"auto"`` for labels in ``auto_switch`` (none in v5), else ``"confirm"``: ask the caller first.
+- evidence is the sum of the last ``window`` turns' calibrated log-probabilities (``window`` 0: every turn), divided
+  by ``sqrt(n)``;
+- a dialect is named only after ``min_utts`` turns with evidence, only if it is on the allow-list and only at
+  confidence >= ``tau``; "Other" (French or Standard German speech) is never named;
+- ``switch`` is ``"auto"`` for labels in ``auto_switch``, else ``"confirm"``: ask the caller first.
+
+The pipeline uses ``most_heard``: the dialect heard most over the whole conversation, any of the 8, from the first
+turn, switched without asking (the team's choice). The classifier's own research policy (``policy`` in the model's
+``.json``, v5: only Bern, Wallis, St. Gallen at >= 0.70 after 3 turns, always confirm) is the one its precision was
+measured for; ``Policy.from_meta`` reads it.
 
 No numpy-free fallback: numpy is already a pipeline dependency.
 """
@@ -39,6 +44,13 @@ class Policy:
     def from_meta(cls, policy: dict[str, Any]) -> "Policy":
         return cls(allow=tuple(policy["allow"]), tau=float(policy["tau"]), min_utts=int(policy["min_utts"]),
                    window=int(policy.get("window", WINDOW)), auto_switch=tuple(policy.get("auto_switch", ())))
+
+    @classmethod
+    def most_heard(cls, labels: Sequence[str]) -> "Policy":
+        """The voice speaks the dialect heard most over all of the conversation's turns: every dialect region, from
+        the first turn, no threshold, switched without asking. "Other" never switches (the dialect in use stays)."""
+        named = tuple(lab for lab in labels if lab in CODES)
+        return cls(allow=named, tau=0.0, min_utts=1, window=0, auto_switch=named)
 
 
 @dataclass(frozen=True)
@@ -98,7 +110,7 @@ class CallDialect:
         if not self._lps:
             return NO_DECISION
         pol = self.policy
-        ev = self._lps[-pol.window:]
+        ev = self._lps[-pol.window:] if pol.window > 0 else self._lps
         z = np.sum(ev, 0) / max(1.0, len(ev) ** 0.5)
         p = np.exp(z - z.max())
         p /= p.sum()

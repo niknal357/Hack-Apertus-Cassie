@@ -33,7 +33,7 @@
     "default": "dialect-v5",
     "models": {
       "dialect-v5": {
-        "about": "Our phoneme 1-3-gram TF-IDF + logistic regression over 8 dialect regions + Other (French / Standard German) (v5). Shipped policy: names only Bern, Wallis and St. Gallen, at confidence >= 0.70 after 3 turns, always switch=confirm. Held out: FHNW callers named 37 % at 90 % precision.",
+        "about": "Our phoneme 1-3-gram TF-IDF + logistic regression over 8 dialect regions + Other (French / Standard German) (v5). The pipeline uses the dialect heard most over all turns (any of the 8, from the first turn, switch=auto; top guess after 10 turns: balanced accuracy 0.47 FHNW). The research policy in its .json (only Bern, Wallis, St. Gallen at >= 0.70 after 3 turns, confirm) named 37 % of FHNW callers at 90 % precision.",
         "license": "Apache-2.0",
         "front_end": {
           "repo": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",

@@ -2044,7 +2044,7 @@ class HarnessEngine:
 
     async def on_dialect_id(self, turn: int, decision: dict) -> None:
         """main.py, with DIALECT_ID=1, after the dialect classifier heard a final German turn: its decision goes
-        into the turn trace. It changes nothing here; the dialect changes only by `set_dialect` (caller confirmed)."""
+        into the turn trace. It changes nothing here; main.py switches the dialect by `set_dialect`."""
         trace = getattr(self._deps, "trace", None)
         if trace is not None and not self._closed:
             trace.write({"session_id": getattr(self.session, "_session_id", None), "turn_id": turn,

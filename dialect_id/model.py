@@ -132,7 +132,8 @@ class DialectID:
     def __init__(self, head: PhonemeNgramClassifier, recognize: Callable[[np.ndarray], str], name: str = "",
                  device: str = ""):
         self.head, self.recognize = head, recognize
-        self.labels, self.policy = head.labels, head.policy
+        # the pipeline's rule (policy.py): the dialect heard most over the whole call; head.policy is the research one
+        self.labels, self.policy = head.labels, Policy.most_heard(head.labels)
         self.name, self.device = name or head.version, device
 
     def score(self, wav16k: np.ndarray) -> TurnScore:

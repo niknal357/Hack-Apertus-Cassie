@@ -1733,6 +1733,15 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
 
+    // The voice switched to the dialect heard most (DIALECT_ID=1). Not saved in the browser; a later `config` (where
+    // the dialect is chosen in the address or saved) carries it, so it does not switch the voice back.
+    if (msg.type === 'dialect_heard') {
+      if (DIALECTS.includes(msg.dialect)) {
+        this.dialect.set(msg.dialect);
+      }
+      return;
+    }
+
     if (msg.type === 'fillers') {
       void this.loadFillers(msg.clips);
       return;

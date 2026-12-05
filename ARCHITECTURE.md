@@ -39,7 +39,7 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 | Java backend in front of the pipeline (site, health, WebSocket, origins, limits, log) | Benaja | `src/voicebot-api/` (main) | working, started by `./start.sh` |
 | Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (css-tts, or Piper while it does not answer); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
 | Backend: transcript in, checked sentences and cards out (reader, router, calculator, writer, per-sentence checker, RAG over source cards) | Samuel | branch `css-harness`: `css_contract/`, `css_harness/`, `css_deps/`, `harness_lab/` | working, with a test lab |
-| Dialect detection | Samuel | `dialect_id/` (runtime, opt-in `DIALECT_ID=1`); [classifier documentation](dialect_id/README.md) | optional: names Bern, Wallis, St. Gallen from the voice after 3 turns, the caller confirms; the confirm prompt in the UI is still to build. Apertus cannot classify dialect from audio |
+| Dialect detection | Samuel | `dialect_id/` (runtime, opt-in `DIALECT_ID=1`); [classifier documentation](dialect_id/README.md) | optional: the voice takes the dialect heard most in the caller's German turns (any of the 8, from the first turn, without asking). Apertus cannot classify dialect from audio |
 | Language detection (German / French / Italian / English) | Sy101 | `demo-one/backend/lang_id.py`, measurements in `experiments/lang-id/` | working: a stock Whisper `base` as detector, a look at every pause, the language kept for the conversation |
 | Request and response checks (emergency, medical advice) | niknal | `experiments/arch-bench/` (main), `results/guard_REPORT.md` | measured. The input check runs in parallel with the answer; the output check runs per sentence |
 | Translator (Standard German → 8 dialects) and the dialect voice runtime | Benaja | `translation/` (main), training kit `translation/train_gpu/` | data and GPU kit ready, training on teammates' GPUs |
@@ -50,7 +50,7 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 - **Standard German is the working language.** STT output, the 70B, the checks, RAG and the screen all use Standard German. Only the last two steps (translator, TTS) are in dialect.
 - **Code calculates, the model reads and writes.** Every amount comes from code (`css_harness/calc.py`). The translator's number guard makes sure no digit changes on the way to speech.
 - **Checks never block the fast path without a reason.** The request check runs at the same time as the answer. The response check runs on each sentence while the next one is generated.
-- **One dialect per call.** It is decided early in the call and then kept, so the voice does not switch mid-call. The caller can correct it.
+- **One dialect at a time.** It starts from the setting (profile, address, `DIALECT`). With `DIALECT_ID=1` the voice follows the dialect heard most over the call so far, so it may switch mid-call, from the next sentence on, when the balance of the evidence changes; a tie keeps the dialect in use.
 - **Stream sentences, never whole answers.** Each stage hands on one sentence at a time, so the first sentence plays while the rest is still being written.
 - **Never leave silence.** An instant dialect "Mhm" (never "Okay" or "Jo", which sound like agreeing before any check) plays when the turn is confirmed (skipped if the answer is already there); the screen shows that Cassie is thinking.
 - **Prepared sentences are voiced in advance.** Fixed texts, topic explanations and handovers exist per dialect as reviewed WAVs; calculation sentences are dialect templates with code-filled amounts. The live translator is for what the 70B writes freely.
@@ -90,7 +90,7 @@ The first sound is a prepared dialect "mhm" the browser plays at the commit. All
 Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French answers are caption-only (no voice yet), English ones too while css-tts does not answer, and Italian callers read the German answer; dialect texts are not native-reviewed.
 
 **Decisions for the team:**
-1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection (`DIALECT_ID=1`) runs only between turns and only suggests, the caller confirms.
+1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection (`DIALECT_ID=1`) runs beside the answer and switches the voice to the dialect heard most over the call.
 2. Request check: 8B + regex for speed vs the 70B for recall. Suggested: run both, OR the flags, let a late 70B flag still hand over. Samuel and niknal decide.
 3. Benaja's voicebot element is the UI; port Sy101's three audio services into it (both Angular).
 
@@ -116,7 +116,7 @@ The sketch above is generated by [`docs/architecture_sketch.py`](docs/architectu
 ```mermaid
 flowchart TD
   caller([Caller speaks Swiss German]) -->|audio| stt[STT<br/>Swiss German Whisper → Standard German]
-  caller -->|audio| did[Detect dialect / language<br/>dialect: optional, caller confirms]:::wip
+  caller -->|audio| did[Detect dialect / language<br/>dialect: optional, heard most]:::wip
   stt -->|text| rag[RAG<br/>CSS source cards]
   stt -->|text| req[Request checker]:::check
   stt -->|Standard German| llm[Apertus v1.5 70B<br/>code routes and calculates]
@@ -126,8 +126,8 @@ flowchart TD
   llm -->|text| resp[Response checker]:::check
   llm -->|Standard German| tr[Translator<br/>Apertus 8B + LoRA, llama.cpp]
   resp -.->|ok per sentence| tr
-  did -.->|dialect, once confirmed| tr
-  did -.->|dialect, once confirmed| tts
+  did -.->|dialect heard most| tr
+  did -.->|dialect heard most| tts
   tr -->|Swiss German| tts[TTS<br/>dialect voice]
   tts -->|audio| out([Caller hears + sees])
   vis -->|screen| out

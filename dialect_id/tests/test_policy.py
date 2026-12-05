@@ -90,3 +90,29 @@ def test_only_the_window_counts_and_auto_is_kept():
     call.add(lp_for("Wallis", 6.0))
     d = call.add(lp_for("Wallis", 6.0))  # the last two turns only
     assert (d.dialect, d.switch) == ("vs", "auto")
+
+
+def test_most_heard_names_any_dialect_from_the_first_turn_and_switches():
+    pol = Policy.most_heard(LABELS)
+    assert set(pol.allow) == set(CODES) and pol.auto_switch == pol.allow and "Other" not in pol.allow
+    call = CallDialect(LABELS, pol)
+    d = call.add(lp_for("Basel", 0.5))  # one turn, barely ahead: still named, nothing to confirm
+    assert (d.dialect, d.switch, d.turns) == ("bs", "auto", 1)
+
+
+def test_most_heard_counts_the_whole_conversation():
+    call = CallDialect(LABELS, Policy.most_heard(LABELS))
+    for _ in range(12):  # Zürich ahead by 12 x 2.0
+        call.add(lp_for("Zürich", 2.0))
+    for _ in range(10):  # the last ten turns are all Bern (+10), the conversation as a whole is still Zürich
+        d = call.add(lp_for("Bern", 1.0))
+    assert d.dialect == "zh" and d.turns == 22
+    for _ in range(15):  # Bern +25 against Zürich's 24: now heard most
+        d = call.add(lp_for("Bern", 1.0))
+    assert (d.dialect, d.switch) == ("be", "auto")
+
+
+def test_most_heard_never_names_other():
+    call = CallDialect(LABELS, Policy.most_heard(LABELS))
+    d = call.add(lp_for("Other", 5.0))
+    assert d.dialect is None and d.switch is None and d.top == "other"

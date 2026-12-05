@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from dialect_id import DialectID, PhonemeNgramClassifier
+from dialect_id import DialectID, PhonemeNgramClassifier, Policy
 from dialect_id import weights
 
 LABELS = ["Bern", "Wallis", "Other"]
@@ -57,6 +57,7 @@ def test_dialect_id_scores_turns_with_a_fake_recogniser(tmp_path):
     s = did.score(np.zeros(16000, np.float32))
     assert heard == [16000] and s.phonemes == 3 and s.seconds == 1.0 and s.logprobs.shape == (3,)
     call = did.call()
+    assert call.policy == Policy.most_heard(head.labels) and head.policy.tau == 0.5  # the pipeline's rule, not the .json's
     d = call.add(s.logprobs)
     assert d.turns == 1 and d.top in ("be", "vs", "other")
     no_words = DialectID(head, lambda x: "q r s")

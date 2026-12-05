@@ -276,6 +276,19 @@ export interface DoneMessage {
   turn: number;
 }
 
+/**
+ * Only with DIALECT_ID=1: the voice now speaks `dialect`, the dialect heard most in the caller's German turns so
+ * far (`previous` was the one in use). Already switched on the server, in the same conversation: nothing to ask.
+ */
+export interface DialectHeardMessage {
+  type: 'dialect_heard';
+  turn: number;
+  dialect: Dialect;
+  previous: Dialect;
+  confidence: number;
+  switch: 'auto';
+}
+
 export interface ErrorMessage {
   type: 'error';
   turn: number | null;
@@ -296,6 +309,7 @@ export type ServerMessage =
   | CancelMessage
   | UiMessage
   | DoneMessage
+  | DialectHeardMessage
   | ErrorMessage;
 
 export interface CaptionWord {
