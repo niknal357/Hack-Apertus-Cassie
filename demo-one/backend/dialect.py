@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "translation" / "data_gen"
 CODES = tuple(sorted(p.stem for p in (HERE / "dialects").glob("*.json")))
+# css-tts voice per dialect (css-tts/voices/<name>): its accent is copied, so Bern needs a Bernese speaker.
+# Other dialects send no voice and get the service's default (css-lu). A service without the voice answers 404: callers retry without it.
+VOICE = {"be": "css-be"}
 NEG_DE = re.compile(r"\b(nicht|nichts|kein\w*|nie|niemals|niemand\w*|ohne|weder)\b", re.I)
 LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder\w*)", re.I)  # weniger, wäniger, minder
 
@@ -138,8 +141,16 @@ _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the tok
           (re.compile(r"(?:(?<=[ieäöüyIEÄÖÜY])|(?<=[eEäÄ]u))ch(?!s(?!ch|t))"), "hх")]  # х is Cyrillic; not "chs" = ks (sächs), but höchstens
 
 
-def for_voice(text: str) -> str:
-    for rule, new in _VOICE:
+# Bern only, measured with the speech-to-text (5 Dec, 3 voices x 5 takes x 7 words): säuber, mäude, Gäut were understood in 84 of
+# 105 as "äou", and in 103 with the l, as it is also said in the city (sälber). Any other "äu" (schnäu) is said as "äou".
+# "Ching" is said "tsching" in every spelling tried, so the voice says "Chind".
+# shortcut: say "Ching" when a voice can; the screen already shows it.
+_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"),
+                         (re.compile(r"(?<![bklrBKLR])([äÄ])u(?=[bdt]|f[et])"), r"\1l"), (re.compile(r"([äÄ])u"), r"\1ou")]}
+
+
+def for_voice(text: str, d: str = "") -> str:
+    for rule, new in _VOICE + _VOICE_DIALECT.get(d, []):
         text = rule.sub(new, text)
     return text
 
@@ -163,6 +174,9 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
     assert not same_facts("Ich kann das nicht sehen und empfehle keine Franchise.", "Ich cha das gseh und empfihle kei Franchise.", "zh")
     assert (for_voice("Für Chind und ich: d Behandligschöschte sind höchschtens sächs Franke Franchise, auch für euch, höchstens.")
             == "Für chind und ihх: d Behandligs chöschte sind höhхschtens sächs Franke Franchise, auch für euhх, höhхstens.")
+    assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Ching."  # nd -> ng is Bernese itself
     assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
-    assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Chind."
+    assert for_voice("Für Ching, säuber mäude, schnäu, Chingerarzt.", "be") == "Für chind, sälber mälde, schnäou, chinderarzt."
+    assert for_voice("Säuber.", "zh") == "Säuber."
+    assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäut, ihnen isch das alles gliich."
     print("dialect files: ok")

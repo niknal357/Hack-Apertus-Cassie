@@ -1067,6 +1067,22 @@ def test_css_tts_voices_everything_and_the_answer_is_text_while_it_is_away():
         assert isinstance(bridge.default_tts(), bridge.CssTTS)
 
 
+def test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it():
+    """`be` asks for css-tts's Bernese voice (dialect.VOICE), other dialects for none; a service without that
+    voice answers 404 and is asked again without one (its default voice)."""
+    service = FakeCssTts()
+    tts = bridge.CssTTS(url="http://tts.test", client=service)
+    tts.ask("Für Ching.", "be", seed=0)
+    tts.ask("Für Chind.", "zh")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "seed": 0, "voice": "css-be"},
+                              {"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+    post = service.post
+    service.post = lambda url, json=None: _Reply(404) if json.get("voice") else post(url, json)
+    service.bodies.clear()
+    assert tts.ask("Für Ching.", "be")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+
+
 def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
     en = "In total you pay 370 francs."
 
@@ -1119,6 +1135,19 @@ def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
         assert b.of("say")[0]["audio"] is None and not tts.away
         assert not b.of("fillers")[-1]["clips"]  # and no "Mhm, jo" either
         await eng.close()
+    run(main())
+
+
+def test_css_tts_speaks_italian_text_in_italian():
+    """An Italian sentence goes to css-tts as written with `lang: it` (its Italian voice and number words); a
+    service from before Italian would say German numbers, so its answer is dropped."""
+    async def main():
+        for service, voiced in ((FakeCssTts(), True), (FakeCssTts(english=False), False)):
+            tts = bridge.CssTTS(url="http://tts.test", client=service, retry_after_s=60)
+            _, _, _, voice = make(tts=tts)
+            r = await voice.render("Paga 45 franchi.", "it", "zh")
+            assert service.bodies[-1] == {"text": "Paga 45 franchi.", "lang": "it", "stream": False}
+            assert bool(r.wav) == voiced  # text only when the service cannot read Italian
     run(main())
 
 
@@ -2414,7 +2443,12 @@ def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german()
                    TurnDone(ev.turn_id, "answer", {"completed": True}))
 
     async def main():
-        eng, h, b, _ = make(script, tts=FakeTTS())
+        class ItalianCssTts(FakeTTS):  # css-tts speaks Italian: a German answer must still not reach it
+            def ask(self, text, dialect, seed=None):
+                self.texts.append(text)
+                return silent_wav(0.3)
+
+        eng, h, b, _ = make(script, tts=ItalianCssTts())
         await eng.start()
         await eng.on_transcript(1, "Quanto devo pagare?", "it", final=True)
         await b.wait_for("done", turn=1)

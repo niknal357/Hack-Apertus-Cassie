@@ -19,9 +19,14 @@ async def llm_text(mode, tier, system, messages, max_tokens=400):
     return reply
 
 
+voices = {"css-be"}  # the voices the stand-in css-tts has; it answers 404 for others, as server.py does
+
+
 async def answer(req: httpx.Request) -> httpx.Response:
     sent.append(req)
-    return httpx.Response(200, content=b"RIFFwav", headers={"content-language": service_lang})
+    voice = json.loads(req.content).get("voice")
+    return httpx.Response(404 if voice and voice not in voices else 200, content=b"RIFFwav",
+                          headers={"content-language": service_lang})
 
 
 async def check() -> None:
@@ -32,16 +37,27 @@ async def check() -> None:
     de = "Das zahlt die CSS nicht für Kinder, Sie zahlen 370 Franken."
 
     # Bern: its word for "not", its number words, and the voice-only spelling of "Chind"
-    reply = "Das zahlt d CSS nid für Chind, Dir zahlet 370 Franke."
-    assert await main.to_dialect(de, "be") == "Das zahlt d CSS nid für Chind, Dir zahlet drühundertsibezg Franke."
+    reply = "Das zahlt d CSS nid für Ching, Dir zahlet 370 Franke."
+    assert await main.to_dialect(de, "be") == "Das zahlt d CSS nid für Ching, Dir zahlet drühundertsibezg Franke."
     assert await main.tts(de, "de", "be")
     assert str(sent[-1].url) == f"{main.TTS_URL}/speak"
-    assert body() == {"text": "Das zahlt d CSS nid für chind, Dir zahlet drühundertsibezg Franke.", "dialect": True, "stream": False}, body()
+    said = {"text": "Das zahlt d CSS nid für chind, Dir zahlet drühundertsibezg Franke.", "dialect": True, "stream": False}
+    assert body() == {**said, "voice": "css-be"}, body()  # Bern has its own Bernese voice
+
+    # a css-tts without that voice: asked again without one, so its default voice speaks, as before
+    voices.clear(); n = len(sent)
+    assert await main.tts(de, "de", "be")
+    assert [json.loads(r.content) for r in sent[n:]] == [{**said, "voice": "css-be"}, said]
+    voices.add("css-be")
+
+    # other dialects send no voice
+    reply = "Das zahlt d CSS nöd für Chind, Sie zahled 370 Franke."
+    assert await main.tts(de, "de", "zh") and "voice" not in body(), body()
 
     # a changed number, a lost "not", a rate limit: Standard German instead
     for reply in ("Das zahlt d CSS nid für Chind, Dir zahlet 730 Franke.", "Das zahlt d CSS für Chind, Dir zahlet 370 Franke.", ""):
         assert await main.tts(de, "de", "be")
-        assert body() == {"text": de, "dialect": False, "stream": False}, reply
+        assert body() == {"text": de, "dialect": False, "stream": False, "voice": "css-be"}, reply
 
     # the legal notice needs no model
     assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Hey, i bi Cassie, dr KI-Assistänt")
@@ -53,7 +69,14 @@ async def check() -> None:
     service_lang = ""
     assert await main.tts("You pay 370 francs.", "en", "be") is None
 
-    # captions only in French and Italian
+    # Italian as written too: css-tts writes the numbers out in Italian and speaks in its Italian voice
+    service_lang = "it"
+    assert await main.tts("Lei paga 370 franchi.", "it", "be")
+    assert body() == {"text": "Lei paga 370 franchi.", "lang": "it", "stream": False}, body()
+    service_lang = ""
+    assert await main.tts("Lei paga 370 franchi.", "it", "be") is None
+
+    # captions only in French
     sent.clear()
     assert await main.tts("Vous payez 370 francs.", "fr", "be") is None and not sent
 

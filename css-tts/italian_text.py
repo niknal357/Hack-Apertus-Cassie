@@ -1,0 +1,97 @@
+"""Italian text -> text the voice can read: every number, date and amount as Italian words.
+
+The model garbles digits in Italian too ("CHF 1'234.50" was understood in 0 of 3 takes, "1.1.2027" in 0 of 3), words it
+reads well (no number misheard in 73 clips). Swiss amounts (1'234.50) and Italian ones (1.234,50) are both understood.
+"""
+import re
+
+from dialect_text import _plain, _tidy
+
+_ONES = ('zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici '
+         'diciassette diciotto diciannove').split()
+_TENS = 'venti trenta quaranta cinquanta sessanta settanta ottanta novanta'.split()
+_MONTHS = 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split()
+_MONTH = '|'.join(_MONTHS)
+# 1200, 1'200, 1.200 (a dot before exactly three digits groups thousands; 1.5 is a decimal)
+_NUM = r"\d{1,3}(?:(?:['’ \xa0]|\.(?=\d{3}(?!\d)))\d{3})+(?!\d)|\d+"
+_DEC = r"(?:[.,]\d+(?!['’]?\d))?"
+_ABBREV = [(r'\becc\.', 'eccetera'), (r'\bca\.(?=\s*\d)', 'circa'), (r'\bart\.(?=\s*\d)', 'articolo'), (r'\bcpv\.(?=\s*\d)', 'capoverso'),
+           (r'\bn\.(?=\s*\d)', 'numero'), (r'\bp\.\s?es\.', 'per esempio'), (r'\bincl\.', 'incluso')]
+_PER = {'anno': "all'anno", 'mese': 'al mese', 'settimana': 'alla settimana', 'giorno': 'al giorno', 'persona': 'a persona'}
+RESPELL: dict[str, str] = {'myCSS': 'my ci esse esse', 'CSS': 'ci esse esse', 'UFSP': 'u effe esse pi', 'LAMal': 'Lamal'}
+
+
+def words(n: int) -> str:
+    """23 -> 'ventitré', 1998 -> 'millenovecentonovantotto', 2500000 -> 'due milioni cinquecentomila'"""
+    if n < 20: return _ONES[n]
+    if n < 100:
+        t, u = _TENS[n // 10 - 2], n % 10
+        return (t[:-1] if u in (1, 8) else t) + ('tré' if u == 3 else _ONES[u] if u else '')  # ventuno, ventotto, ventitré
+    if n < 1000: return ('' if n < 200 else _ONES[n // 100]) + 'cento' + (words(n % 100) if n % 100 else '')
+    if n < 10**6: return ('mille' if n < 2000 else words(n // 1000) + 'mila') + (words(n % 1000) if n % 1000 else '')
+    for size, one, many in ((10**9, 'un miliardo', 'miliardi'), (10**6, 'un milione', 'milioni')):
+        if n >= size:
+            return (one if n < 2 * size else f'{words(n // size)} {many}') + (f' {words(n % size)}' if n % size else '')
+
+
+def _digits(s: str) -> str:
+    return ' '.join(_ONES[int(c)] for c in s if c.isdecimal())
+
+
+def _number(num: str) -> str:
+    """"1'200", '1.200', '12.5', '4,4', '007' -> words"""
+    m = re.fullmatch(rf'({_NUM})(?:[.,](\d+))?', num)
+    whole, dec = re.sub(r"['’. \xa0]", '', m[1]), m[2]
+    out = _digits(whole) if len(whole) > 12 or (len(whole) > 1 and whole[0] == '0') else words(int(whole))
+    return out + (f' virgola {_digits(dec)}' if dec else '')
+
+
+def _money(num: str, cents: str | None) -> str:
+    c = int((cents or '0').ljust(2, '0'))
+    n = _number(num)
+    out = 'un franco' if n == 'uno' else f'{n} franchi'
+    return out + (f" e {'un centesimo' if c == 1 else words(c) + ' centesimi'}" if c else '')
+
+
+def _date(day: str, month: str, yr: str | None) -> str:
+    return ('primo' if int(day) == 1 else words(int(day))) + f' {month}' + (f' {words(int(yr))}' if yr else '')
+
+
+def _numeric_date(d: str, m: str, y: str, whole: str) -> str:
+    return _date(d, _MONTHS[int(m) - 1], y) if 1 <= int(d) <= 31 and 1 <= int(m) <= 12 else whole
+
+
+def prepare(text: str) -> str:
+    """Make Italian text safe for the speech model. No digit is left over."""
+    text = _plain(text)
+    text = re.sub(r'\b([\w-]+(?:\.[\w-]+)*)\.ch\b', lambda m: m[1].replace('.', ' punto ') + ' punto ci acca', text)
+    for pattern, full in _ABBREV:
+        text = re.sub(pattern, full, text, flags=re.I)
+
+    # phone numbers, digit by digit in their groups: 0844 277 277, +41 58 277 77 77
+    text = re.sub(r'(?<![\w.])(\+|0)(\d[\d \xa0]{7,}\d)\b',
+                  lambda m: ('più ' if m[1] == '+' else '') + ', '.join(_digits(g) for g in m[0].lstrip('+').split()), text)
+
+    # dates: 1.1.2027, 2027-01-01, 1° gennaio, 30 novembre 2026
+    text = re.sub(r'\b(\d{4})-(\d\d)-(\d\d)\b', lambda m: _numeric_date(m[3], m[2], m[1], m[0]), text)
+    text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: _numeric_date(m[1], m[2], m[3], m[0]), text)
+    text = re.sub(rf'\b([12]?\d|3[01])(?:°|º)? ({_MONTH})\b(?: (\d{{4}})\b)?', lambda m: _date(m[1], m[2], m[3]) if int(m[1]) else m[0], text)
+
+    text = re.sub(r"(?<=\d)\s+[-–]\s+(?=[\d'’.,]+\s*=)", ' meno ', text)  # 1000 - 300 = 700
+    text = re.sub(r'(?<=\d)(\s?%)?\s*[-–]\s*(?=\d)', r'\1 a ', text)  # 300-2500, 10%-40%
+    text = re.sub(r"(?<![\w.,'’])[-−–]\s?(?=\d)", ' meno ', text)
+    text = re.sub(r'\b([01]?\d|2[0-3]):([0-5]\d)\b', lambda m: words(int(m[1])) + (f' e {words(int(m[2]))}' if int(m[2]) else ''), text)
+    text = re.sub(r'\s?/\s?(anno|mese|settimana|giorno|persona)\b', lambda m: ' ' + _PER[m[1]], text)
+
+    # amounts: CHF 1'234.50, CHF 300.–, Fr. 45, 370.50 franchi, 1.234,50 CHF
+    cents = r"(?:[.,](\d{1,2})(?!['’]?\d)|\.[-–]{1,2})?"
+    text = re.sub(rf'\b(?:CHF|Fr\.)\s*({_NUM}{_DEC}) (milioni|miliardi)\b', lambda m: f'{_number(m[1])} {m[2]} di franchi', text)
+    text = re.sub(rf'\b(?:CHF|SFr\.|Fr\.)\s*({_NUM}){cents}', lambda m: _money(m[1], m[2]), text)
+    text = re.sub(rf"(?<![\d.,'’])({_NUM}){cents}\s*(?:CHF|franchi\b|franco\b)", lambda m: _money(m[1], m[2]), text)
+    text = re.sub(r'\bCHF\b', 'franchi', text)
+
+    text = re.sub(r'(?<=\d)\s*%', ' per cento', text)
+    text = re.sub(rf'{_NUM}{_DEC}', lambda m: _number(m[0]), text)
+    for sym, word in (('&', 'e'), ('+', 'più'), ('=', 'uguale a'), ('§', 'paragrafo')):
+        text = text.replace(sym, f' {word} ')
+    return _tidy(text, RESPELL)
