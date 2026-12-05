@@ -947,23 +947,32 @@ class GatewayTranslator:
             self._http().get(base.rstrip("/") + "/models", headers={"Authorization": "Bearer " + key},
                              timeout=self.PING_TIMEOUT_S)
 
-    def messages(self, text: str, dialect: str) -> list[dict]:
+    # The second try after an echo (`DialectVoice._translate_one`): the same greedy prompt would give the same echo,
+    # so it gets other examples and says plainly that a copy is wrong. It also forbids quotes and comments: a question
+    # gets no STRICT line, and "say it differently" invites `Auf Walliserdeutsch: ...`, which would be spoken.
+    NO_COPY = (" Gib nur die Übersetzung im Dialekt aus, ohne Kommentar und ohne Anführungszeichen;"
+               " gib den hochdeutschen Satz nie unverändert zurück.")
+    echo_retry = True
+
+    def messages(self, text: str, dialect: str, echoed: bool = False) -> list[dict]:
         from dialect_voice.translator import system_prompt
         q = set(re.findall(r"\w+", text.lower()))
         pool = self._shots_for(dialect)
-        best = sorted(pool, key=lambda r: -len(q & r[2]) / (1 + len(r[2]) ** 0.5))[: self.SHOTS]
+        ranked = sorted(pool, key=lambda r: -len(q & r[2]) / (1 + len(r[2]) ** 0.5))
+        # after an echo: the next most similar examples (the first ones did not help), or the same if there are no more
+        best = (ranked[self.SHOTS: 2 * self.SHOTS] or ranked[: self.SHOTS]) if echoed else ranked[: self.SHOTS]
         strict = "" if text.rstrip().endswith("?") else self.STRICT
-        msgs = [{"role": "system", "content": system_prompt(dialect) + strict}]
+        msgs = [{"role": "system", "content": system_prompt(dialect) + strict + (self.NO_COPY if echoed else "")}]
         for src, tgt, _ in reversed(best):  # most similar example closest to the query
             msgs += [{"role": "user", "content": src}, {"role": "assistant", "content": tgt}]
         msgs.append({"role": "user", "content": text})
         return msgs
 
-    def __call__(self, text: str, dialect: str) -> str:
+    def __call__(self, text: str, dialect: str, echoed: bool = False) -> str:
         if self._settings is None:
             raise RuntimeError("no gateway settings")
         base, key, model = self._settings
-        body = {"model": model, "messages": self.messages(text, dialect), "temperature": 0,
+        body = {"model": model, "messages": self.messages(text, dialect, echoed), "temperature": 0,
                 "max_tokens": 3 * len(text.split()) + 24, "stop": ["\n"]}  # one line: a long reply is a wrong one
         left = _time_left()  # the sentence's budget (`DialectVoice._translate_live`); None: the client's 20 s
         if left is not None and left <= 0.05:
@@ -990,9 +999,20 @@ class GatewayTranslator:
             raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
         content = (r.json()["choices"][0]["message"].get("content") or "").strip()
         line = next((ln.strip() for ln in content.splitlines() if ln.strip()), "")
+        line = _unquote(line)  # a reply in quotes would be spoken with them, and a quoted echo would not count as one
         if not line:
             raise RuntimeError("gateway answered without a translation")  # the next translator, not an empty sentence
         return line
+
+
+_QUOTES = {'"': '"', "„": "“", "“": "”", "«": "»", "»": "«", "'": "'"}
+
+
+def _unquote(line: str) -> str:
+    """One pair of matching quotation marks around the whole reply taken off; anything else as it is."""
+    if len(line) >= 2 and _QUOTES.get(line[0]) == line[-1]:
+        return line[1:-1].strip()
+    return line
 
 
 _FEWSHOT_WARNED = False
@@ -1238,6 +1258,7 @@ class DialectVoice:
     KEEPALIVE_S = 20.0   # between two pings of the translator's gateway connection
     WARM_AGAIN_S = 20.0  # a dialect that was warmed this recently is not warmed again by the next caller
     STEP_SHARE = 2 / 3   # of the time left, for a translator that is not the last one
+    ECHO_RETRY_MIN_S = 1.0  # time the sentence must still have for one more try after an echo
 
     def __init__(self, translators: list[Any] | None = None, tts: Any = None,
                  prepared: Callable[[str], Any] = prepared_voice):
@@ -1355,14 +1376,25 @@ class DialectVoice:
         from dialect_voice.guard import guarded_translate
         name = getattr(tr, "name", "?")
 
+        echoed = False
+
         def translate(text: str):
             if deadline is not None and time.monotonic() >= deadline:
                 raise TimeoutError("no time left for this sentence")
-            return tr(text, dialect)
+            return tr(text, dialect, echoed=True) if echoed else tr(text, dialect)
 
         _BUDGET.deadline = deadline
         try:
             g = guarded_translate(translate, src)
+            # Standard German echoed back: one more try with a prompt that differs (`GatewayTranslator.messages`),
+            # in the same deadline and through the same number guard; measured live, else the sentence was lost
+            # Only with ECHO_RETRY_MIN_S left: a request with a fraction of a second times out anyway, and a connect
+            # timeout leaves the endpoint out for RETRY_AFTER_S for every caller
+            room = deadline is None or deadline - time.monotonic() >= self.ECHO_RETRY_MIN_S
+            if not g.fallback and g.ok and g.identical and getattr(tr, "echo_retry", False) and room:
+                log("translator", name, "echoed Standard German, trying once more")
+                echoed = True
+                g = guarded_translate(translate, src)
         except Exception as e:
             log("translator", name, "error:", type(e).__name__)
             return None
