@@ -96,10 +96,6 @@ interface Texts {
   restarted: string;
   /** Live: the caller spoke longer than 60 s; only the beginning is answered. */
   tooLong: string;
-  /** Live: the name of the group of first questions, for screen readers. Not shown. */
-  invite: string;
-  /** Live: first questions to press instead of saying one. Each can be answered as it stands. */
-  starters: readonly string[];
 }
 
 /** Live: how long the check for a voice service may take before the recorded welcome plays instead. */
@@ -188,12 +184,6 @@ const TEXTS: Record<Locale, Texts> = {
     unavailable: 'The assistant is not available just now',
     restarted: 'Connection lost. A new conversation has started',
     tooLong: 'That was long. I answer the first minute; please ask shorter questions',
-    invite: 'Just ask, in your own words',
-    starters: [
-      'What is the deductible?',
-      'Deductible 300, a bill of 850 francs: what do I pay?',
-      'What is the co-payment?',
-    ],
   },
   de: {
     orb: 'Cassie, die KI-Assistentin der CSS',
@@ -208,12 +198,6 @@ const TEXTS: Record<Locale, Texts> = {
     unavailable: 'Die Assistentin ist gerade nicht verfügbar',
     restarted: 'Verbindung unterbrochen. Ein neues Gespräch hat begonnen',
     tooLong: 'Das war lang. Ich beantworte die erste Minute, bitte fragen Sie kürzer',
-    invite: 'Fragen Sie einfach, so wie Sie reden',
-    starters: [
-      'Was ist die Franchise?',
-      'Franchise 300, Rechnung 850 Franken: Was zahle ich?',
-      'Was ist der Selbstbehalt?',
-    ],
   },
   fr: {
     orb: 'Cassie, l’assistante IA de la CSS',
@@ -228,12 +212,6 @@ const TEXTS: Record<Locale, Texts> = {
     unavailable: 'L’assistante n’est pas disponible pour le moment',
     restarted: 'Connexion perdue. Une nouvelle conversation a commencé',
     tooLong: 'C’était long. Je réponds à la première minute, posez des questions plus courtes',
-    invite: 'Posez votre question, tout simplement',
-    starters: [
-      'C’est quoi, la franchise\u202f?',
-      'Franchise 300, facture de 850 francs\u202f: combien je paie\u202f?',
-      'C’est quoi, la quote-part\u202f?',
-    ],
   },
   it: {
     orb: 'Cassie, l’assistente IA della CSS',
@@ -248,12 +226,6 @@ const TEXTS: Record<Locale, Texts> = {
     unavailable: 'L’assistente non è disponibile al momento',
     restarted: 'Connessione persa. È iniziata una nuova conversazione',
     tooLong: 'Era lungo. Rispondo al primo minuto, faccia domande più brevi',
-    invite: 'Chieda pure, con parole sue',
-    starters: [
-      'Che cos’è la franchigia?',
-      'Franchigia 300, fattura di 850 franchi: quanto pago?',
-      'Che cos’è l’aliquota percentuale?',
-    ],
   },
 };
 
@@ -438,14 +410,8 @@ export class Voicebot implements OnInit {
    */
   private readonly greetingAhead = signal(true);
   private greetingWait?: ReturnType<typeof setTimeout>;
-  /**
-   * The orb is in its upper place: for an answer, for the greeting that is about to come, and
-   * while the first questions are offered, which take the captions' place below it. So the
-   * orb stays where it was for the greeting and does not come down in between.
-   */
-  protected readonly raised = computed(
-    () => this.answering() || this.greetingAhead() || this.invites(),
-  );
+  /** The orb is in its upper place: for an answer and for the greeting that is about to come. */
+  protected readonly raised = computed(() => this.answering() || this.greetingAhead());
   /** The words being said right now, as a list of none or one so the template can swap them. */
   private readonly cue = signal<Cue | null>(null);
   /** The question that stays below the figure once it has been asked. */
@@ -504,30 +470,9 @@ export class Voicebot implements OnInit {
   private readonly probing = new AbortController();
   /** Live: the browser wants a press before the microphone and sound may start. */
   protected readonly needsTap = signal(false);
-  /** Live: the customer has asked something in this conversation, by voice or by a press. */
-  private readonly conversed = signal(false);
   /** Live: the microphone hears the customer right now. The mute button shows it. */
   protected readonly hearing = computed(
     () => this.isLive() && !this.muted() && this.session.isUserSpeaking(),
-  );
-  /**
-   * Live: it is the customer's turn for the first time. The greeting is over, nothing has been
-   * asked and nothing is on the screen: a few first questions can be pressed, and the pressed
-   * one is asked. No line of text with them. Gone for good with the first question.
-   */
-  protected readonly invites = computed(
-    () =>
-      this.isLive() &&
-      !this.needsTap() &&
-      !this.conversed() &&
-      this.session.started() &&
-      this.session.connected() &&
-      this.session.introPhase() === 'docked' &&
-      this.session.orbState() === 'idle' &&
-      !this.session.lastError() &&
-      !this.session.notice() &&
-      this.liveFigure() === null &&
-      this.liveCaptions().length === 0,
   );
   /**
    * Live: the pictures of the answer, in the order they are shown while it is said. (The
@@ -654,8 +599,7 @@ export class Voicebot implements OnInit {
       // The orb rises to make room whenever Cassie's words or a figure are shown below it.
       // Before the greeting it rises first: the greeting is announced a moment before it is said.
       // For a word that is not hers (the press that starts her, no microphone, no connection)
-      // it stays in the middle: that word is shown lower down. The first questions keep it
-      // up too (see `raised`).
+      // it stays in the middle: that word is shown lower down.
       this.answering.set(
         state === 'speaking' ||
           this.session.introPhase() === 'centered' ||
@@ -749,13 +693,6 @@ export class Voicebot implements OnInit {
         state === 'speaking'
       ) {
         this.greetingAhead.set(false);
-      }
-    });
-    // Live: once something was understood or is being answered, the first questions are not offered again.
-    effect(() => {
-      if (!this.isLive()) return;
-      if (this.session.captionState().role !== 'empty' || this.session.isThinking()) {
-        this.conversed.set(true);
       }
     });
     // Live: the captions of the service's greeting are paced by its sound, frame by frame.
@@ -878,7 +815,6 @@ export class Voicebot implements OnInit {
     this.silence();
     this.settle();
     this.isLive.set(true);
-    this.conversed.set(false);
     this.greeted.set(true);
     // Browsers let a page use sound only after a press on it. Opening the element was one
     // where a host opened it from a button; a page opened directly asks for a press first.
@@ -1246,13 +1182,6 @@ export class Voicebot implements OnInit {
     return figure;
   }
 
-  /** Live: a first question was pressed. It is asked as if it had been said. */
-  protected pickStarter(option: string): void {
-    this.words()?.nativeElement.focus({ preventScroll: true });
-    this.conversed.set(true);
-    void this.ask(option);
-  }
-
   /** A chip was pressed: it answers the assistant's question as if it had been said. */
   protected pickChip(option: string): void {
     const chips = this.chips();
@@ -1289,7 +1218,6 @@ export class Voicebot implements OnInit {
       this.session.stopSession();
       // A host that keeps the element: a tap starts a new conversation.
       this.needsTap.set(true);
-      this.conversed.set(false);
     }
     this.reset();
     this.closed.emit();

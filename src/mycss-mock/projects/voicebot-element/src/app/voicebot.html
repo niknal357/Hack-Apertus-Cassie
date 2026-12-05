@@ -96,11 +96,9 @@
     </div>
     <!--
       Live: what is not Cassie's speech (no microphone, no connection, the press that starts
-      her) sits lower, below the orb in its resting place, and the orb stays there. The first
-      questions to press are the exception: they take the captions' place, below the orb in
-      its upper place.
+      her) sits lower, below the orb in its resting place, and the orb stays there.
     -->
-    <div class="notice" [class.notice--up]="invites()" [attr.lang]="current()">
+    <div class="notice" [attr.lang]="current()">
       <p class="notice__words" role="status">
         @if (notice(); as said) {
           <span class="notice__text">{{ said }}</span>
@@ -112,14 +110,6 @@
           <button type="button" class="chip chip--start" (click)="startLive()">
             {{ text().start }}
           </button>
-        </div>
-      }
-      <!-- The customer's turn for the first time: first questions to press instead of saying one. -->
-      @if (invites()) {
-        <div class="chips chips--stack" role="group" [attr.aria-label]="text().invite">
-          @for (option of text().starters; track option) {
-            <button type="button" class="chip" (click)="pickStarter(option)">{{ option }}</button>
-          }
         </div>
       }
     </div>
