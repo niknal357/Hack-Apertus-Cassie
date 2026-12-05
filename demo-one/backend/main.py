@@ -1466,8 +1466,9 @@ async def warm_stt():
     try:
         loop = asyncio.get_running_loop()
         detector = loop.run_in_executor(LANG_POOL, lang_id.load)  # beside the speech-to-text model
-        whisper = await loop.run_in_executor(STT_POOL, load_whisper)  # loads and warms up
+        model = await loop.run_in_executor(STT_POOL, load_whisper)  # loads and warms up
         LANG_DETECTOR = await detector  # None: the speech-to-text model's own language scores are used
+        whisper = model  # only now: /api/ready says ready once both models are there
     except Exception as exc:
         stt_load_failed = True
         print(f"STT startup failed: {exc}", flush=True)

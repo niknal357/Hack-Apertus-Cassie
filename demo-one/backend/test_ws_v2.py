@@ -559,8 +559,14 @@ def test_readiness_during_startup_and_dependency_failure():
         return model
 
     detector = types.SimpleNamespace(name="fake-detector")  # the language detector loads beside it, never the real one
+    detected = threading.Event()
+
+    def load_detector():
+        assert detected.wait(5)
+        return detector
+
     with patched(bridge, engine="harness"), patch.object(main, "load_whisper", load), \
-         patch.object(main.lang_id, "load", lambda: detector), \
+         patch.object(main.lang_id, "load", load_detector), \
          patch.object(main, "STT", "local"), patch.object(main, "voice_available", AsyncMock(return_value=True)), \
          patch.object(main, "close_shared", AsyncMock()) as close_shared:
         with TestClient(main.app) as client:
@@ -571,6 +577,9 @@ def test_readiness_during_startup_and_dependency_failure():
                 assert cold.json()["stt_loading"] and not cold.json()["stt_loaded"]
                 assert set(client.get("/api/health").json()) == {"status", "models", "claude", "apertus_base", "stt", "engine"}
                 loaded.set()
+                time.sleep(0.2)  # speech-to-text is loaded, the language detector is not yet
+                assert client.get("/api/ready").status_code == 503
+                detected.set()
                 wait_for(lambda: client.get("/api/ready").status_code == 200)
                 ready = client.get("/api/ready").json()
                 assert ready["status"] == "ready" and ready["stt_queue_depth"] == 0 and ready["stt_loaded"]
