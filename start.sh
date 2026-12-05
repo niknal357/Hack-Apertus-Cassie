@@ -196,8 +196,8 @@ case "${1:-}" in
       fi
     }
     skipped=""
-    say "Backend: bridge, WebSocket protocol, voice path, fixed replies, speech-to-text"
-    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental test_stt; do
+    say "Backend: bridge, user customization, WebSocket protocol, voice path, fixed replies, speech-to-text"
+    for t in test_bridge test_personal test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental test_stt; do
       suite "$BACKEND" "$PY" "$t.py"
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"

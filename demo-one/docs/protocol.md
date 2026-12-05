@@ -47,6 +47,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | Type | Fields | Meaning |
 | --- | --- | --- |
 | `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| | | A `config` without `dialect` leaves the dialect to the server (harness engine, `backend/personal.py`): the logged-in customer's own from the profile, else `DIALECT`. The page has no control for the dialect or the detail level |
 | `hello` | | Sent once after the start tap. The server answers with `intro` |
 | `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. A newer `audio` drops a transcription that is still running |
 | `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server waits for that snapshot's transcript, then the engine answers. The legacy engine answers the last snapshot's text |
