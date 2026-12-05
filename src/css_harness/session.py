@@ -1056,7 +1056,7 @@ class HarnessSession:
             self._fixed(turn, texts.fixed("no_source", lang), kind="handover", last=False)
             self._contact(turn)
             return self._handover(turn, "no_source")
-        cited = self._cited(src, out, lang)
+        cited = self._cited(src, out)
         if label.kind == prompt.NO_SOURCE and not cited and not out.snapped:
             self._contact(turn)
             return self._handover(turn, "no_source")  # with a source behind the answer the label was wrong: no handover
@@ -1960,7 +1960,7 @@ class HarnessSession:
 
     # ------------------------------------------------------------------ screen cards
 
-    def _cited(self, src: Sources, out: Outcome, lang: str = "de") -> list[Source]:
+    def _cited(self, src: Sources, out: Outcome) -> list[Source]:
         """The sources behind what was spoken: the marks Apertus set, else the cards that own the spoken amounts,
         else the one source that shares most of the answer's long words."""
         cited: list[Source] = [s for n in out.cites if (s := src.get(n)) is not None]
@@ -1969,8 +1969,6 @@ class HarnessSession:
                           if checker.numbers(said) & {f"{a['chf']:g}" for a in (s.card or {}).get("amounts") or []}]
         if cited or not src.items:
             return cited
-        if lang != "de":  # the cards are German: their words say nothing about an answer in another language
-            return [src.items[min(src.pinned, len(src.items) - 1)]]  # the best hit of the lookup
         words = set(_LONG.findall(said.lower()))
         shared, best = max(((len(words & set(_LONG.findall((s.card["text"] if s.card else s.text).lower()))), s)
                             for s in src.items), key=lambda x: x[0])

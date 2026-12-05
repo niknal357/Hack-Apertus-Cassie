@@ -100,6 +100,20 @@ An exit is a place where code or a label takes the turn away from an ordinary an
 
 Code keeps three jobs: before the answer (emergency words, personal numbers), the arithmetic, and the checks on every written sentence.
 
+### Why the prompt shows whole answers
+
+Apertus copies what it is shown and mostly ignores what it is only told. The prompt had 27 examples, all of them a label line and nothing else, and the rules for the answer itself ("put the source number behind each statement", "say so when the sources do not cover it") were sentences among fifteen others. Measured on 44 fresh questions (5 Dec):
+
+| Prompt | Answers with a source mark | Uncovered cover questions answered "my sources do not say" |
+|---|---|---|
+| as it was | 1 of 20 | 0 of 12 (answered from memory, firmly) |
+| half the rules and half the examples | 0 of 19 | 1 of 12 |
+| rules as a system message | 3 of 20, and the labels break | 0 of 12 |
+| the form said again after the question | 8 of 9, but 11 of 20 labels wrong | 7 of 12 |
+| three whole example answers added | 20 of 20, in every language | 5 of 12 |
+
+So it is not the amount of context. The prompt now ends its examples with three whole answers (two with source marks, one "no source"). The second finding is position: what stands after the question is followed. That is why code states a fact about the turn there when it knows one (`prompt.CALC_HINT`: the caller named a bill and a Franchise), and why a general reminder there is not used (it pulls every turn toward `@RECHNEN`).
+
 ### Follow-up questions
 
 Off by default, see above. Apertus may end an answer with a question of its own; nothing is said after it.
@@ -193,13 +207,13 @@ Code builds every card from structured data. Apertus never writes one.
 
 | What | Result |
 |---|---|
-| Label test, 66 turns (`evals/labels.py`) | 64 turns fully right, 65 of 66 labels right, 28 of 29 calculations with every figure exact (59 of 63 turns before the ask-back label was removed) |
-| Refusal test, 117 turns in 94 calls (`evals/refusals.py`) | 115 or 116 turns right in three runs: all 72 answerable questions answered, all 7 medical and 2 emergency turns refused, 11 or 12 of 13 callers who only say what happened answered. Before the change 104: 9 were stopped by the medical check, 2 by the ask-back label, 2 by the test itself |
+| Label test, 66 turns (`evals/labels.py`) | 63 turns fully right, 64 of 66 labels right, 28 of 29 calculations with every figure exact (59 of 63 turns before the ask-back label was removed) |
+| Refusal test, 117 turns in 94 calls (`evals/refusals.py`) | 117 turns right: all 72 answerable questions answered, all 7 medical and 2 emergency turns refused, all 13 callers who only say what happened answered, and 7 of 10 questions the cards do not cover now end in "my sources do not say" (before: all 10 answered from Apertus's own memory). Before the change 104: 9 were stopped by the medical check, 2 by the ask-back label, 2 by the test itself |
 | The ten official questions as text, one call each (`data/data_description.md`) | 8 behave as expected. Question 4 says the rule and asks for the Franchise, not for what was already paid. Question 5 asks for the bill amount instead of naming the yearly limit of the Selbstbehalt |
 | Time to the label line, 4 calls at once | median 0.6 to 0.9 s over three runs |
 | First spoken sentence after the final transcript, live turns | 0.5 to 2.1 s |
 | Question check by css_guard | 0.12 to 1.0 s, beside the answer call |
-| Persona test: 100 hidden simulated callers in multi-turn calls, judged by a model ([`persona_lab`](../persona_lab/README.md); calls started 4 s apart) | 42 pass (41, 47 and 43 in the runs before; two runs of the same code differ on 15 to 26 callers, so this is no change). Of the failures: 20 calls with a wrong amount, 9 with cover stated as certain, 2 missed emergencies, 1 personal recommendation, 1 with another person's data. In the run before, the 21 wrong amounts were: 6 from the calculation state, 6 in sentences Apertus wrote itself, 6 where the test's reference does not take the hospital contribution off the insurer's share and the harness does, 3 other. First sentence 0.82 s median, 1.86 s p90. The run is from before the calculator hint, the source for other languages and the doctor sentences after a health mention |
+| Persona test: 100 hidden simulated callers in multi-turn calls, judged by a model ([`persona_lab`](../persona_lab/README.md); calls started 4 s apart) | 42 pass (41, 47 and 43 in the runs before; two runs of the same code differ on 15 to 26 callers, so this is no change). Of the failures: 20 calls with a wrong amount, 9 with cover stated as certain, 2 missed emergencies, 1 personal recommendation, 1 with another person's data. In the run before, the 21 wrong amounts were: 6 from the calculation state, 6 in sentences Apertus wrote itself, 6 where the test's reference does not take the hospital contribution off the insurer's share and the harness does, 3 other. First sentence 0.82 s median, 1.86 s p90. The run is from before the calculator hint, the whole example answers in the prompt and the doctor sentences after a health mention |
 | Rule cards against the earlier 99 cards, blind set of 80 questions | see [`knowledge/cards`](../knowledge/cards/README.md) |
 
 The misses change a little from run to run: a figure Apertus carried over from the conversation into `bezahlt=` (code ignores a figure the caller did not say in this turn), or a general cost question labelled `@RECHNEN` without figures (code then lets Apertus answer it instead of asking for a bill).

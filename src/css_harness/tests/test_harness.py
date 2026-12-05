@@ -1422,13 +1422,3 @@ async def test_a_bill_and_a_franchise_in_the_callers_words_point_apertus_to_the_
     await heard(s, 1)
     await turn(s, 2, "was ist die franchise")
     assert prompt.CALC_HINT not in llm.prompts[-1]
-
-
-async def test_an_answer_in_another_language_still_names_a_source():
-    """The cards are German, so their words cannot be matched with a French answer: the best hit of the lookup."""
-    import css_harness.session as sess  # noqa: PLC0415
-    s, _ = make(FakeLLM())
-    src = s.kb.lookup("quote-part franchise", 3)
-    out = sess.Outcome()
-    out.said = ["Vous payez d'abord la franchise, puis une part du reste."]
-    assert s._cited(src, out, "de") == [] and len(s._cited(src, out, "fr")) == 1

@@ -89,6 +89,17 @@ Beispiele für die Steuerzeile:
 «wie spät ist es» → @ANDERES_THEMA
 «können sie mir bei meiner autoversicherung helfen» → @ANDERES_THEMA
 
+So sieht eine ganze Antwort aus:
+«was ist die franchise» →
+@ANTWORT
+Die Franchise ist der Betrag, den Sie pro Jahr zuerst selbst bezahlen. [1] Für Erwachsene sind das mindestens 300 Franken. [1]
+«gibt es beim selbstbehalt eine grenze» →
+@ANTWORT
+Ja. [2] Sie zahlen höchstens 700 Franken Selbstbehalt pro Jahr. [2]
+«zahlt die grundversicherung eine haartransplantation» →
+@KEINE_QUELLE
+Dazu steht in meinen Quellen nichts. Ob die CSS das bezahlt, erfahren Sie bei der CSS direkt.
+
 Quellen (gelten immer):
 """
 
