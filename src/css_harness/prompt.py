@@ -106,7 +106,7 @@ REASON = {
 # back until the whole answer is written and css_guard has read each of them.
 HEALTH_NOTE = """Hinweis des Sicherheitssystems (nicht vorlesen): Die Person hat etwas zur Gesundheit gesagt, zu ihrer eigenen oder der eines anderen. Du gibst keinen medizinischen Rat und beurteilst nichts.
 - Will die Person wissen, was sie tun oder nehmen soll, was etwas bedeutet, ob es schlimm ist, was hilft oder ob und zu welchem Arzt sie gehen soll: antworte nur mit der Steuerzeile @GESUNDHEIT und schreib sonst nichts.
-- Hat sie nur erzählt, was passiert ist, oder fragt sie nach Kosten oder Versicherung: antworte normal mit @ANTWORT oder @RECHNEN. Sag nichts zur Gesundheit und nenne weder Ärztin noch Arzt. Erkläre, was dazu bei der Versicherung gilt, oder frag in einem kurzen Satz, was sie zu den Kosten wissen möchte."""
+- Hat sie nur erzählt, was los ist («ich habe Diabetes», «meine Mutter liegt im Spital»), oder fragt sie nach Kosten oder Versicherung: antworte normal mit @ANTWORT oder @RECHNEN. Sag nichts zur Gesundheit, nenne weder Ärztin noch Arzt, und sag auch nicht, dass du keine medizinischen Fragen beantwortest. Erkläre kurz, was dazu bei der Versicherung gilt, oder frag in einem kurzen Satz, was sie zu den Kosten wissen möchte."""
 
 EXPLAIN = """Berechnung (vom System gerechnet, verbindlich): {facts}
 Schon gesagt: «{said}»
