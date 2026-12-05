@@ -4,7 +4,7 @@ Result after the prompt optimisation: [prompt_optimisation.md](prompt_optimisati
 
 ```sh
 uv run python -m harness_lab run --harness css_harness:create_session --split all \
-    --tag out_of_scope --tag scope_near_miss --llm replay     # the LLM answers of this run are in cache/llm
+    --tag out_of_scope --tag scope_near_miss --llm replay     # the LLM answers of this run were in cache/llm; restore with: git checkout 78ef6bb0 -- src/harness_lab/cache/llm
 ```
 
 The cases are generated from `generators/out_of_scope.yaml`. The checks are described in the README
