@@ -189,6 +189,28 @@ async def test_fixed_legal_wording_is_restored_and_nothing_is_added_to_it():
     assert [e.fixed for e in ev if isinstance(e, Say)] == [True, True]
 
 
+@pytest.mark.parametrize("label", ["**@ANTWORT**\n", "# @ANTWORT\n", "`@ANTWORT`\n", "_@ANTWORT_\n", "**@ANTWORT** "])
+async def test_a_markdown_decorated_label_keeps_the_answer(label):
+    s, _ = make(FakeLLM(label + "Die Franchise beträgt für Erwachsene 300 Franken pro Jahr [1]."))
+    ev = await turn(s, 1, "was ist die franchise")
+    assert said(ev) == ["Die Franchise beträgt für Erwachsene 300 Franken pro Jahr."]
+    assert not any(isinstance(e, Handover) for e in ev)
+
+
+async def test_a_colon_inside_the_bold_label_keeps_the_answer_on_the_label_line():
+    s, _ = make(FakeLLM("**@ANTWORT:** Die Franchise beträgt für Erwachsene 300 Franken pro Jahr [1]."))
+    ev = await turn(s, 1, "was ist die franchise")
+    assert said(ev) == ["Die Franchise beträgt für Erwachsene 300 Franken pro Jahr."]
+
+
+@pytest.mark.parametrize("label", ["# @RECHNEN rechnung=1000 franchise=300 bezahlt=?",
+                                   "_@RECHNEN rechnung=1000 franchise=300 bezahlt=?_"])
+async def test_a_decorated_calculation_label_without_a_newline_is_still_a_calculation(label):
+    s, _ = make(FakeLLM(label))
+    ev = await turn(s, 1, "ich habe eine rechnung über 1000 franken")
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]  # as undecorated
+
+
 async def test_no_source_label_on_a_sourced_answer_is_not_a_handover():
     s, _ = make(FakeLLM("@KEINE_QUELLE\nFür Kinder bis 18 Jahre bezahlt die Grundversicherung bis zu 180 Franken pro Jahr an Brillen."))
     ev = await turn(s, 1, "zahlt die css meine brille")
@@ -630,6 +652,7 @@ def test_sentence_stream_and_tidy():
     assert got == ["Die Frist ist der 31. Dezember 2026.", "Das gilt nach Art. 7 KVG.", "Neu"]
     assert checker.tidy("- **Zuerst** die Franchise [1], [3].") == ("Zuerst die Franchise.", [1, 3])
     assert checker.numbers("1'000.– und 65,50 und 2 500") == {"1000", "65.50", "2500"}
+    assert checker.number_list("120+80+400 und 80") == ["120", "80", "400", "80"]  # in the text's order, to pick one from
     assert checker.unsupported("Sie zahlen 370 Franken in 3 Schritten bis 2026.", {"370"}) == ["2026"]
     assert checker.recommends("Am besten nehmen Sie die Franchise von 2500.") and not checker.recommends("Ich empfehle keine bestimmte Franchise.")
 

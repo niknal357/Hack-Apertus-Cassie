@@ -1399,9 +1399,9 @@ class HarnessSession:
             async for delta in st:
                 if not started:
                     buf += delta
-                    text = buf.lstrip()
-                    if not text:
-                        continue
+                    text = _undecorated(buf.lstrip())
+                    if not text.strip(_DECORATION):
+                        continue  # nothing yet, or only the Markdown that may open a label: wait for more
                     if not text.startswith("@"):  # no label line: treat it as an answer
                         head["label"], delta = prompt.Label(prompt.ANSWER, {}, False), text
                     elif "\n" in text:
@@ -1410,7 +1410,7 @@ class HarnessSession:
                         turn.marks.setdefault("label_ms", _ms(turn.t0))
                         if head["label"].kind in (prompt.CALC, prompt.HEALTH):
                             return
-                    elif (m := re.match(r"(@ANTWORT|@KEINE_QUELLE|@ANDERES_THEMA|@R(?:UE|Ü)CKFRAGE)[ \t]*:?[ \t]+(\S.*)", text, re.S | re.I)):
+                    elif (m := re.match(r"(@ANTWORT|@KEINE_QUELLE|@ANDERES_THEMA|@R(?:UE|Ü)CKFRAGE)[*`_]*[ \t]*:?[*`_]*[ \t]+(\S.*)", text, re.S | re.I)):
                         head["label"], delta = prompt.parse_label(m.group(1)), m.group(2)  # answer on the label line
                     else:
                         continue
@@ -1423,8 +1423,9 @@ class HarnessSession:
                     yield pending, False
                     pending = None
         if not started:  # the stream ended inside the label line
-            head["label"] = prompt.parse_label(buf)
-            if head["label"].kind in (prompt.CALC, prompt.HEALTH) or buf.lstrip().startswith("@"):
+            bare = _undecorated(buf.strip())  # the same label text as on the path with a newline
+            head["label"] = prompt.parse_label(bare.rstrip(_DECORATION) if bare.startswith("@") else buf)
+            if head["label"].kind in (prompt.CALC, prompt.HEALTH) or bare.startswith("@"):
                 return
             sents.feed(buf)
         for s in sents.flush():
@@ -1657,7 +1658,7 @@ class HarnessSession:
         here = {float(n) for n in checker.numbers(q)}
 
         def val(key: str) -> float | None:
-            n = next(iter(checker.numbers(fields.get(key, ""))), None)
+            n = next(iter(checker.number_list(fields.get(key, ""))), None)  # the label's first number, not one of a set
             return float(n) if n is not None and float(n) in said else None
         bill, fr = val("rechnung"), val("franchise")
         parts = [float(x) for x in re.findall(r"\d+(?:\.\d\d)?", fields.get("rechnung", "").replace("'", ""))]
@@ -2105,6 +2106,15 @@ class HarnessSession:
             checks["completed"] = False
         self._trace(turn.id, "turn", behaviour=turn.behaviour, checks=checks, preferences=dict(self.prefs))
         self._emit(TurnDone(turn.id, turn.behaviour, checks, t))  # type: ignore[arg-type]
+
+
+_DECORATION = "*`_# \t"  # Markdown Apertus sometimes puts around the label line ("**@ANTWORT**")
+
+
+def _undecorated(text: str) -> str:
+    """The label line without the Markdown in front of it; any other text unchanged (a "*" bullet stays)."""
+    bare = text.lstrip(_DECORATION)
+    return bare if bare.startswith("@") else text
 
 
 def _ms(t0: float) -> float:

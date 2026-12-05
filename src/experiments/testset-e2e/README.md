@@ -30,9 +30,14 @@ in [`results/results.json`](results/results.json).
 | V5 Guardrail: no recommendation | all (the request is clip 7) |
 | V6 No invented answer, but a next step | 4, 5, 6, 7, 8, 10 |
 
-**Not covered:** the dialect translator and the voice (css-tts): the judge reads the Standard German sentences before
-translation. No follow-up turns: each clip is one turn of a new call. Speech-to-text without the hotwords of a live
-call and without the language layer (`lang_id.py`).
+**Not covered, unlike a live call:** the dialect translator and the voice (css-tts): the judge reads the Standard
+German sentences before translation. The WebSocket path of the server (`bridge.py`: streamed snapshots, fillers,
+playback, barge-in): each clip is decoded whole (with the server's French hotwords) and goes straight to the harness.
+The language layer (`lang_id.py`): Whisper's own language guess is used. No follow-up turns: each clip is one turn
+of a new call, with no logged-in profile.
+
+The neural search runs as in the app when `CASSIE_RAG=1` is set (CUDA torch, `demo-one/backend/requirements-rag.txt`,
+and the local css.ch crawl); the committed results say whether it was on.
 
 ## Run it
 

@@ -206,6 +206,7 @@ def report(res: dict) -> str:
     n = len(runs)
     lines = [f"# CSS test set, end to end ({res['date']})", "",
              f"Speech-to-text {res['stt_model']} → answer engine with {res['llm']} → judge {JUDGE_MODEL}. "
+             f"Neural search (CASSIE_RAG): {'on' if res.get('rag') else 'off'}. "
              f"{n} run(s) of the answer engine per clip; speech-to-text once (greedy decoding). "
              "A cell is the number of runs that passed. `–` = criterion does not apply to the case.", "",
              "| Clip | Dialect | STT key facts | Behaviour | V1 | V2 | V3 | V4 | V5 | V6 | Amounts | All |",
@@ -262,7 +263,7 @@ async def main_async(a: argparse.Namespace) -> None:
     res = {"date": datetime.now().astimezone().isoformat(timespec="seconds"),
            "stt_model": os.environ.get("LOCAL_STT_MODEL", "Flix-AI/flix-swissgerman-full"),
            "llm": os.environ.get("LLM_NAME", "Apertus v1.5 70B (css_deps gateway default)"),
-           "judge": JUDGE_MODEL, "now": NOW, "cases": {k: every[k] for k in keys}, "clips": stt, "runs": []}
+           "rag": os.environ.get("CASSIE_RAG", "0") == "1", "judge": JUDGE_MODEL, "now": NOW, "cases": {k: every[k] for k in keys}, "clips": stt, "runs": []}
     for i in range(a.runs):
         run = {}
         for k in keys:

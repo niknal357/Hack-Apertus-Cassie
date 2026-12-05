@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import random
 import re
@@ -52,6 +53,7 @@ from typing import Any, Protocol, runtime_checkable
 
 import httpx
 
+log = logging.getLogger(__name__)
 CFG_DIR = Path(os.path.expanduser("~/.config/swissai"))
 KEERA_BASE = "https://gateway.keera.ch/api/v1"
 CSCS_BASE = "https://api.swissai.svc.cscs.ch/v1"
@@ -531,12 +533,24 @@ class GatewayLLM:
                                 payload = line[5:].strip()
                                 if payload == "[DONE]":
                                     break
-                                d = json.loads(payload)
-                                for ch in d.get("choices") or []:
+                                try:
+                                    d = json.loads(payload)
+                                except ValueError:
+                                    continue  # a broken or keep-alive line is not the end of the answer
+                                if isinstance(d, dict) and d.get("error"):
+                                    # proxies report upstream failures inside a 200 stream: a transport error, so it
+                                    # is retried and failed over below instead of ending as an empty answer
+                                    if yielded:  # the caller already heard part of it: end quietly, it closes the turn
+                                        log.warning("gateway %s sent an error after the first delta", gw.name)
+                                        break
+                                    raise httpx.RemoteProtocolError("error object in stream")
+                                for ch in (d.get("choices") if isinstance(d, dict) else None) or []:
                                     c = (ch.get("delta") or {}).get("content")
                                     if c:
                                         yielded = True
                                         yield c
+                            if not yielded:  # nothing said is a failed call, never "no source" for the caller
+                                raise httpx.RemoteProtocolError("empty stream")
                             gw.stats["ok"] += 1
                             return
                 except (httpx.TimeoutException, httpx.TransportError) as e:

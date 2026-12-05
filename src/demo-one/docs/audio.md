@@ -82,6 +82,10 @@ One case keeps everything: the caller only paused, the turn was committed, and t
 
 The same rule covers the intro: speech that begins while the AI notice is being read is kept from the moment the intro has died away.
 
+### Server echo check (second line)
+
+Echo that gets past the browser is real speech, so the server's silence and speech gates let it through. The server therefore remembers every `say` and `intro` it sent with audio (the dialect text and its Standard German `text_de`) until 3 s after the browser reports the sentence `finished` or `interrupted` (or an `interrupt` of its turn), at most 60 s after sending; a `reset` forgets them. Audio is compared with what is remembered at the moment it arrives, not after its transcription. A transcript of at least `ECHO_MIN_WORDS` (6) words of which at least `ECHO_RATIO` (0.7) lie in runs of three or more consecutive words of those texts is treated as no speech: no caption, no answer, the turn ends with `done` as for noise. A turn is never compared with its own answer. The check errs on the caller's side, because a question that gets no answer is worse than an echo that gets one: short transcripts ("Ja", "Warum 300 Franken pro Jahr?") and questions that reuse words or amounts of the answer are kept, so a short tail of Cassie's sentence gets through too. A caller who repeats six or more of Cassie's words in a row within those 3 s is not answered. The log shows `turn N dropped as the assistant's own voice (echo 0.78)`, never the words. `ECHO_RATIO=1.01` switches the check off.
+
 ### Talk-over detector
 
 The echo guard only works in pauses. To let the customer cut in mid-sentence, `EchoDetector` compares what the microphone hears with what the app is playing:

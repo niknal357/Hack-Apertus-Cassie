@@ -868,6 +868,110 @@ def test_dialect_id_in_readiness():
         assert "dialect_id" not in [k for k, v in response.json().items() if v is False]  # optional: never a failed check
 
 
+def test_echo_ratio_tells_the_voice_from_the_caller():
+    de = ("Die Franchise ist der Betrag, den Sie selbst bezahlen. Bei Ihnen sind das 300 Franken pro Jahr. "
+          "Möchten Sie wissen, wie der Selbstbehalt funktioniert?")
+    ch = ("D Franchise isch dr Betrag, wo Sie sälber zahle. Bi Ihne sind das 300 Franke im Jahr. "
+          "Wänd Sie wüsse, wie dr Selbstbehalt funktioniert?")
+    said = [ch, de]
+    # Whisper's Standard German of the dialect voice: echo
+    assert main.echo_ratio("Die Franchise ist der Betrag, den Sie selber zahlen.", said) >= main.ECHO_RATIO
+    assert main.echo_ratio("Bei Ihnen sind das dreihundert Franken im Jahr.", said) >= main.ECHO_RATIO
+    # the caller: same words, own sentence; a repeated part with a question; short answers
+    for caller in ("Was ist die Franchise?", "Was heisst das, die Franchise ist 300 Franken?",
+                   "Ich habe gehört, die Franchise ist der Betrag. Wie hoch ist sie bei mir?",
+                   "Ja, wie funktioniert der Selbstbehalt?", "Ja", "Ja bitte, gerne"):
+        assert main.echo_ratio(caller, said) < main.ECHO_RATIO, caller
+    # what callers say next: the end of the answer turned into a question, the amounts said back, a yes with the
+    # words of the question. These must be answered, so short transcripts and runs of two words do not count.
+    for caller in ("Warum 300 Franken pro Jahr?", "Ja, wie der Selbstbehalt funktioniert.",
+                   "300 Franken und 700 Franken?", "Also 300 Franken pro Jahr, und was kommt dann noch dazu?"):
+        assert main.echo_ratio(caller, said) < main.ECHO_RATIO, caller
+    # as heard on the hosted prototype on 5 Dec, when the answer's own audio came back: the start garbled, "10%"
+    # for "10 Prozent", the rest word for word. It was answered again, and that answer too.
+    answer = ("Sie zahlen zuerst den offenen Teil Ihrer Franchise und danach 10 Prozent Selbstbehalt auf den Rest. "
+              "Wie hoch ist die Rechnung, und wie hoch ist Ihre Franchise?")
+    heard = ("Ski, Salon, Zerstauf, Nitteil, Wahl, Franchise und danach 10% Selbstbehalt auf den Rest. "
+             "Wie hoch ist die Rechnung und wie hoch ist Ihre Franchise?")
+    assert main.echo_ratio(heard, ["", answer]) >= main.ECHO_RATIO
+    # the greeting came back too, and got an out-of-scope reply: all of what is spoken is remembered, not the caption
+    c = main.Connection(types.SimpleNamespace(headers={}))
+    c.note_said(dict(type="intro", text=main.INTRO_TEXT, audio="UklGRg==",
+                     spoken="Hey, i bi Cassie, dr KI-Assistänt vor CSS. Wie cha-n-i dir häufe?"))
+    greeting = "Hey, ich bin Cassie, der KI-Assistent der CSS. Wie kann ich dir helfen?"
+    assert main.echo_ratio(greeting, c.recent_said(1)) >= main.ECHO_RATIO
+    assert main.echo_ratio("Hey Cassie, kannst du mir bei meiner Rechnung helfen?", c.recent_said(1)) < main.ECHO_RATIO
+    print("echo ratio: ok")
+
+
+class EchoEngine(StubEngine):
+    async def on_commit(self, turn):
+        calls.append(("commit", turn))
+        await self.send(type="say", turn=turn, layer="deep", seq=1, mime="audio/wav", audio="UklGRg==", last=True,
+                        text="D Franchise isch dr Betrag, wo Sie sälber zahle.",
+                        text_de="Die Franchise ist der Betrag, den Sie selbst bezahlen.")
+        await self.send(type="done", turn=turn)
+
+
+def test_own_voice_is_not_answered():
+    """The answer played through the loudspeaker comes back through the microphone: neither a final turn nor a
+    snapshot of it reaches the engine as words or shows a caption; the caller's own question still does."""
+    calls.clear()
+    with patched(types.SimpleNamespace(
+            create_engine=lambda send, cfg: EchoEngine(send, dialect=cfg["dialect"], mode="apertus")),
+            engine="harness"):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "fillers")
+            q1 = "Was ist die Franchise?"
+            ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64(q1), "final": False}))
+            recv_until(ws, "endpoint")
+            ws.send_text(json.dumps({"type": "commit", "turn": 1}))
+            recv_until(ws, "done")
+            ws.send_text(json.dumps({"type": "playback", "turn": 1, "seq": 1, "kind": "finished"}))
+            # a final turn that is the echo: no caption, the engine gets no words (and no language)
+            echo = "Die Franchise ist der Betrag, den Sie selber zahlen."
+            ws.send_text(json.dumps({"type": "audio", "turn": 2, "mime": "audio/wav", "data": b64(echo), "final": True}))
+            wait_for(lambda: any(c[:2] == ("transcript", 2) for c in calls))
+            assert ("transcript", 2, "", "", True) in calls, calls
+            # a snapshot that is the echo, then its commit: nothing for the engine to answer
+            ws.send_text(json.dumps({"type": "audio", "turn": 3, "mime": "audio/wav", "data": b64(echo), "final": False}))
+            got = recv_until(ws, "endpoint")
+            assert ("transcript", 3, "", "", False) in calls, calls
+            assert not any(m["type"] == "transcript" for m in got), got
+            # the caller, with some of the same words: answered as before
+            q = "Ich habe gehört, die Franchise ist der Betrag. Wie hoch ist sie bei mir?"
+            ws.send_text(json.dumps({"type": "audio", "turn": 4, "mime": "audio/wav", "data": b64(q), "final": True}))
+            got = recv_until(ws, "transcript")
+            assert got[-1]["turn"] == 4 and got[-1]["text"] == q, got
+            wait_for(lambda: ("transcript", 4, q, "de", True) in calls)
+            assert not any(m.get("type") == "transcript" and m.get("turn") in (2, 3) for m in got), got
+    print("own voice is not answered: ok")
+
+
+def test_echo_memory_expires_and_stays_small():
+    """A sentence reported finished more than ECHO_AFTER_S ago is no longer an echo; a turn is never compared with
+    its own answer; a call without playback reports keeps at most ECHO_KEEP sentences."""
+    c = main.Connection(types.SimpleNamespace(headers={}))
+    de = "Die Franchise ist der Betrag, den Sie selbst bezahlen."
+    c.note_said(dict(type="say", turn=1, seq=1, text="D Franchise isch dr Betrag.", text_de=de, audio="UklGRg=="))
+    c.note_said(dict(type="say", turn=1, seq=2, text="Text only.", text_de="Nur Text.", audio=None))  # no sound: no echo
+    assert len(c.said) == 1 and c.recent_said(1) == []  # turn 1's own answer comes after its transcript
+    assert main.echo_ratio(de, c.recent_said(2)) >= main.ECHO_RATIO
+    c.heard_out(1, 1)  # the browser: finished
+    now = time.monotonic()
+    with patch.object(main.time, "monotonic", lambda: now + main.ECHO_AFTER_S - 1):
+        assert c.recent_said(2)  # still echoing
+    with patch.object(main.time, "monotonic", lambda: now + main.ECHO_AFTER_S + 1):
+        assert c.recent_said(2) == [] and c.said == {}  # expired and forgotten
+    for seq in range(main.ECHO_KEEP + 10):
+        c.note_said(dict(type="say", turn=5, seq=seq, text="x", text_de="y", audio="UklGRg=="))
+    assert len(c.said) == main.ECHO_KEEP and (5, 0) not in c.said
+    c.heard_out("5")  # a turn of the wrong type changes nothing (the frame check rejects it before anyway)
+    assert all(v[0] > now + main.ECHO_AFTER_S + 1 for v in c.said.values())
+    print("echo memory expires: ok")
+
+
 if __name__ == "__main__":
     tests = [fn for name, fn in globals().items() if name.startswith("test_")]
     for test in tests:

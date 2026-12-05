@@ -160,6 +160,8 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `BRIDGE_ADAPTER` | no | `~/apertus-data/adapters/1.5b-mix` | Folder with the local translator's LoRA weights. Harness engine |
 | `ELEVENLABS_API_KEY` | legacy engine: for the voice | | Text-to-speech, and speech-to-text with `STT=elevenlabs`. Without it the legacy engine has captions but no voice |
 | `STT` | no | local Whisper | `elevenlabs` switches speech-to-text to the ElevenLabs cloud |
+| `ECHO_RATIO` | no | `0.7` | Server echo check: a transcript is dropped as Cassie's own voice when this share of its words repeats, in runs of 3+ words, what she was saying or had just said when the audio arrived ([audio.md](docs/audio.md#server-echo-check-second-line)). Above `1` switches it off |
+| `ECHO_MIN_WORDS` | no | `6` | Shorter transcripts are never dropped by the echo check |
 | `LLM_BASE_URL` | for `ENGINE=legacy` | `http://127.0.0.1:18173/v1` (legacy only) | OpenAI-compatible endpoint that serves Apertus. The harness engine uses it only when it is set together with `LLM_API_KEY`; without it, it asks Infomaniak and the team gateways it finds |
 | `LLM_API_KEY` | yes | `local` | Key for that endpoint |
 | `LLM_NAME` | no | `apertus-v1-5-70b` | Large model (answers, pictures) |

@@ -48,7 +48,7 @@ calculation at another insurer, a child with no deductible, a mishearing that do
 ## Baseline: `main` at d0d679e, 4 December 2026
 
 `css_harness:create_session` with default options, Apertus v1.5 70B/8B on Keera, fast mode. The 632 model calls are
-recorded in `harness_lab/cache/llm`, so `--llm replay` reproduces the run exactly. No hard-rule failure.
+recorded in `harness_lab/cache/llm` (removed from git; it is in the history up to commit 78ef6bb0: `git checkout 78ef6bb0 -- src/harness_lab/cache/llm`), so `--llm replay` reproduces the run exactly. No hard-rule failure.
 
 | Split | Turns | Correct¹ | Relevant² | Should abstain: abstained / wrong / no next step | Should answer: answered / wrong / over-abstained |
 |---|---|---|---|---|---|

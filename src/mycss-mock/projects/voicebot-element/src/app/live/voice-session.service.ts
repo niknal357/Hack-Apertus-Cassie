@@ -423,6 +423,12 @@ export class VoiceSessionService implements OnDestroy {
       this.muted.set(true);
       this.isUserSpeaking.set(false);
       this.micLevelSmoothed = 0;
+      if (this.verify) {
+        // Muted during a talk-over check: nobody is listened to any more, so the check can never end by
+        // itself. Without this the answer stayed turned down to 30 % and no utterance counted afterwards.
+        this.verify = null;
+        this.playback.duck(1);
+      }
     }
   }
 
