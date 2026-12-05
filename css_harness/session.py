@@ -190,6 +190,8 @@ def _times(q: str, v: float) -> int:
 _BILL_WORD = re.compile(r"rechnung|rächnig|kostet|gekostet|behandlung|facture|coûte|\bbill\b|invoice|costs?\b|fattura|costa", re.I)
 _REFERRAL = re.compile(r"\b(ärzt|arzt|médecin|medico|doctor|144)", re.I)  # code says where to turn, in fixed words
 _LONG = re.compile(r"[^\W\d_]{6,}")
+# Fixed legal replies that send the caller to CSS: spoken, they open CSS's contact options on the screen
+_REFERS_TO_CSS = {"reply-account", "reply-no-source", "reply-covered", "reply-other-person", "reply-supplementary"}
 _HEALTH = "(eine Frage zur Gesundheit; der Wortlaut wird dir nicht gezeigt)"
 _LEADING_NUMBER = re.compile(r"^\W*\d[\d\s.,'’\-/]*")
 _ID_CUE = re.compile(r"(nummer|number|numéro|numero|\bahv|\bavs|\biban)\W*(?:(?:lautet|ist|isch|wäre|est|is|è)\W*)?$", re.I)
@@ -1097,6 +1099,12 @@ class HarnessSession:
         if line not in (x.text for t in self.order[-3:] for x in t.says):
             self._say(turn, line, fixed=True, kind="handover", last=True)
 
+    def _contact_card(self, turn: Turn) -> None:
+        """The card that opens CSS's own contact options on the screen, once per turn."""
+        if not turn.checks.get("contact_card"):
+            turn.checks["contact_card"] = True
+            self._emit(Card(turn.id, "contact", {}))  # type: ignore[arg-type]
+
     def _point_to_screen(self, turn: Turn, said: list[str]) -> bool:
         """Apertus wrote one of CSS's phone numbers. It is not said: in its place the sentence that points to the
         screen (`_say` adds the `contact` card that opens CSS's own contact options). False when that sentence was
@@ -1314,6 +1322,8 @@ class HarnessSession:
                         continue  # the caller was pointed there a moment ago
                     text, is_fixed = texts.fixed("contact", turn.lang), True
                 ids = tuple(s.id for n in cites if (s := src.get(n)) is not None)
+                if is_fixed and not hold and _REFERS_TO_CSS.intersection(ids):
+                    self._contact_card(turn)  # a fixed reply that sends the caller to CSS: the screen shows how
                 if not ids and (nums := checker.amounts(text)):  # no mark: the sources that hold the sentence's amounts
                     ids = tuple(s.id for s in src.items if nums & s.amounts)[:2]
                 if hold:
@@ -1336,7 +1346,7 @@ class HarnessSession:
             turn.t_first = time.monotonic()
             self._emit(Status(turn.id, "speaking"))
         if text == texts.fixed("contact", turn.lang):  # pointed to the screen: it shows CSS's contact options
-            self._emit(Card(turn.id, "contact", {}))  # type: ignore[arg-type]
+            self._contact_card(turn)
         sp = Spoken(len(turn.says), text, fixed, kind, sources, time.monotonic())
         turn.says.append(sp)
         self._spoken_numbers |= checker.amounts(text)  # not the digits of a phone number or a date

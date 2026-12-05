@@ -180,9 +180,13 @@ def label_at(text: str) -> int:
     return m.start() if m else len(text)
 
 
+_CSS_DIGITS = re.compile(r"0844277277|582777777")  # the same two numbers, digits only (058…, +41 58…, 0041 58…)
+
+
 def css_phone(sentence: str) -> bool:
-    """The sentence names one of CSS's phone numbers: it is not said; the screen shows how to reach CSS."""
-    return _PHONES.search(sentence) is not None
+    """The sentence names one of CSS's phone numbers, in any grouping (0844-277-277, 058.277.77.77) or digit by
+    digit in words: it is not said; the screen shows how to reach CSS."""
+    return _PHONES.search(sentence) is not None or _CSS_DIGITS.search(re.sub(r"\D", "", sanitize.number_words(sentence))) is not None
 
 
 def problem(sentence: str, allowed: Iterable[str]) -> str | None:

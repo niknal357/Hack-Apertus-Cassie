@@ -815,6 +815,9 @@ def test_checker_second_round():
     assert checker.problem("Sie erreichen die CSS unter 0844 277 277 oder in myCSS.", set()) is None  # CSS's own number:
     assert checker.css_phone("Sie erreichen die CSS unter 0844 277 277 oder in myCSS.")  # not a problem, but not said
     assert checker.css_phone("Medizinische Beratung: +41 58 277 77 77.") and not checker.css_phone("Rufen Sie 144 an.")
+    assert all(checker.css_phone(x) for x in ("Call 0844-277-277.", "058.277.77.77", "0041 58 277 77 77",
+                                               "null acht vier vier zwei sieben sieben zwei sieben sieben"))
+    assert not checker.css_phone("Von 1000 Franken zahlen Sie 370 Franken, ab 2027 gilt 300.")
     assert checker.problem("Rufen Sie die Nummer 0844 111 222 an.", set()) is not None
 
 
@@ -1026,6 +1029,14 @@ async def test_the_service_number_is_never_said_the_screen_shows_it():
     ev = await turn(s, 3, "wie war die telefonnummer nochmal")  # asked for it: the screen once more, still no number
     assert said(ev) == [CONTACT] and any(isinstance(e, Handover) and e.reason == "user_request" for e in ev)
     assert not any(checker.css_phone(x) for x in said(ev))
+
+
+async def test_a_fixed_reply_that_sends_the_caller_to_css_opens_the_contact_options():
+    reply = "@ANTWORT\n" + texts.fixed("account", "de")
+    s, _ = make(FakeLLM(reply))
+    ev = await turn(s, 1, "können sie meine letzte abrechnung sehen")
+    assert said(ev)[-1].endswith("oder Sie fragen die CSS direkt.")
+    assert len([e for e in ev if isinstance(e, Card) and e.kind == "contact"]) == 1
 
 
 async def test_two_numbers_in_one_answer_point_to_the_screen_once():
