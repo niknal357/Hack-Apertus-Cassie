@@ -64,17 +64,19 @@ FIXED: dict[str, dict[str, str]] = {
         "it": "Se tutto diventa troppo pesante: Telefono Amico la ascolta 24 ore su 24 al 143.",
         "en": "If it all gets too much: the helpline Die Dargebotene Hand listens around the clock on 143.",
     },
-    "medical_line": {  # the number is the one on the rule card `css-kontakt`
-        "de": "Medizinischen Rat gibt es bei der CSS rund um die Uhr unter 058 277 77 77.",
-        "fr": "La CSS donne des conseils médicaux 24 heures sur 24 au 058 277 77 77.",
-        "it": "La CSS offre consulenza medica 24 ore su 24 allo 058 277 77 77.",
-        "en": "CSS gives medical advice around the clock on 058 277 77 77.",
+    # CSS's phone numbers are never said: these two point to the screen, where the handover (or a `contact` card)
+    # opens CSS's own contact options, the same as in the myCSS help panel.
+    "medical_line": {
+        "de": "Medizinischen Rat gibt es bei der CSS rund um die Uhr, die Nummer sehen Sie jetzt auf dem Bildschirm.",
+        "fr": "La CSS donne des conseils médicaux 24 heures sur 24, le numéro s'affiche maintenant à l'écran.",
+        "it": "La CSS offre consulenza medica 24 ore su 24, il numero lo vede ora sullo schermo.",
+        "en": "CSS gives medical advice around the clock, and the number is on your screen now.",
     },
-    "contact": {  # the number is the one on the rule card `css-kontakt`
-        "de": "Sie erreichen die CSS unter 0844 277 277 oder in myCSS.",
-        "fr": "Vous joignez la CSS au 0844 277 277 ou dans myCSS.",
-        "it": "Può contattare la CSS allo 0844 277 277 oppure in myCSS.",
-        "en": "You can reach CSS on 0844 277 277 or in myCSS.",
+    "contact": {
+        "de": "Wie Sie die CSS erreichen, sehen Sie jetzt auf dem Bildschirm.",
+        "fr": "Vous voyez maintenant à l'écran comment joindre la CSS.",
+        "it": "Ora vede sullo schermo come contattare la CSS.",
+        "en": "You can see how to reach CSS on your screen now.",
     },
     "off_topic": {
         "de": "Dabei kann ich leider nicht helfen. Ich erkläre Ihnen gern die Grundversicherung, zum Beispiel Franchise, Selbstbehalt oder Rechnungen.",
@@ -303,7 +305,7 @@ HANDOVER_TITLE = {
     "medical": {"de": "Ärztin oder Arzt fragen", "fr": "Demander à un médecin", "it": "Chiedere a un medico", "en": "Ask a doctor"},
     "emergency": {"de": "Notfall: 144 anrufen", "fr": "Urgence : appeler le 144", "it": "Emergenza: chiamare il 144", "en": "Emergency: call 144"},
     "account": {"de": "Ihre Abrechnungen: myCSS oder CSS", "fr": "Vos décomptes : myCSS ou CSS", "it": "I suoi conteggi: myCSS o CSS", "en": "Your statements: myCSS or CSS"},
-    "no_source": {"de": "Die CSS fragen: 0844 277 277", "fr": "Demander à la CSS : 0844 277 277", "it": "Chiedere alla CSS: 0844 277 277", "en": "Ask CSS: 0844 277 277"},
+    "no_source": {"de": "Die CSS fragen", "fr": "Demander à la CSS", "it": "Chiedere alla CSS", "en": "Ask CSS"},
     "user_request": {"de": "Mit einer Person sprechen", "fr": "Parler à une personne", "it": "Parlare con una persona", "en": "Talk to a person"},
 }
 OR = {"de": "oder", "fr": "ou", "it": "o", "en": "or"}

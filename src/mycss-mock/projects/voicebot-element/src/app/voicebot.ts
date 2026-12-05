@@ -55,6 +55,7 @@ import { wordAt } from './live/word-times';
 import {
   type FigureClock,
   type ShownSource,
+  contactCards,
   figureAfterwards,
   figureSequence,
   figuresForCards,
@@ -62,6 +63,7 @@ import {
   sourcesWord,
   tickFigures,
 } from './live/cards';
+import { CONTACT } from './live/contact';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
 import { WELCOME } from './speech/welcome';
@@ -114,6 +116,8 @@ const LIVE_FIGURE_MS = 5000;
 const LIVE_TICK_MS = 200;
 /** Live: this long after her last word the answer counts as said. */
 const LIVE_SETTLE_MS = 1200;
+/** Live: after a handover, how long she is silent before CSS's contact options come up. */
+const CONTACT_AFTER_MS = 400;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
@@ -471,6 +475,15 @@ export class Voicebot implements OnInit {
     () =>
       (this.isLive() && sourcesWord(this.session.visibleCards())) || SAID[this.current()].source,
   );
+  /**
+   * Live: CSS's contact options are up. Cassie never says a phone number: after a handover she
+   * says where to look, and once she has finished speaking this sheet offers the same entries
+   * as the myCSS help panel, each a link that calls.
+   */
+  protected readonly contactOpen = signal(false);
+  protected readonly contact = computed(() => CONTACT[this.current()]);
+  /** The cards the sheet came up for already: closed, it does not come back for them. */
+  private readonly contactSeen = new WeakSet<object>();
   /** The whole answer in words, announced to screen readers. */
   protected readonly answer = signal<{ text: string; lang: string; again?: boolean } | null>(null);
   /** Where the words are shown: the focus goes here when the button that had it is taken away. */
@@ -690,6 +703,32 @@ export class Voicebot implements OnInit {
       }, LIVE_TICK_MS);
       onCleanup(() => clearInterval(timer));
     });
+    // Live: a handover (not 144) or a pointer to the screen opens CSS's contact options, once
+    // she has said her last word of the turn and is silent. A caller who speaks first keeps it shut.
+    effect((onCleanup) => {
+      if (!this.isLive()) return;
+      const fresh = contactCards(this.session.visibleCards()).filter(
+        (card) => !this.contactSeen.has(card),
+      );
+      // Not over a lost connection: that turn is gone, and the notice says so.
+      if (!fresh.length || this.session.orbState() !== 'idle' || this.session.notice()) return;
+      const timer = setTimeout(() => {
+        for (const card of fresh) this.contactSeen.add(card);
+        this.contactOpen.set(true);
+      }, CONTACT_AFTER_MS);
+      onCleanup(() => clearTimeout(timer));
+    });
+    // Live: the caller speaks again, or the next answer is on its way: the sheet makes room for it,
+    // and a handover the caller talked over does not open it afterwards.
+    effect(() => {
+      const state = this.session.orbState();
+      if (state === 'listening' || state === 'thinking') {
+        untracked(() => {
+          this.contactOpen.set(false);
+          if (state === 'listening') this.forgetContact();
+        });
+      }
+    });
     // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
     // has no way to go; from the middle it moves up first. The service reads this the moment
     // it announces the greeting, so it is right however late the greeting comes.
@@ -881,6 +920,7 @@ export class Voicebot implements OnInit {
       void this.session.toggleMute();
       return;
     }
+    this.forgetContact();
     this.session.interruptByTap();
   }
 
@@ -985,6 +1025,7 @@ export class Voicebot implements OnInit {
 
   /** Forgets the conversation and returns to the orb. */
   reset(): void {
+    this.contactOpen.set(false);
     this.silence();
     this.greetingAhead.set(false);
     ++this.question;
@@ -1231,7 +1272,19 @@ export class Voicebot implements OnInit {
   }
 
   /** The close button: the voice falls silent at once, then the host decides what closing means. */
+  /** The handover on the screen now does not open CSS's contact options (the caller cut it off). */
+  private forgetContact(): void {
+    for (const card of contactCards(this.session.visibleCards())) this.contactSeen.add(card);
+  }
+
+  /** Closes CSS's contact options. The press is the sheet's own: it does not cut Cassie off. */
+  protected closeContact(event?: Event): void {
+    event?.stopPropagation();
+    this.contactOpen.set(false);
+  }
+
   protected close(): void {
+    this.contactOpen.set(false);
     if (this.isLive()) {
       this.session.stopSession();
       // A host that keeps the element: a tap starts a new conversation.

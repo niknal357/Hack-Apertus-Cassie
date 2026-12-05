@@ -32,7 +32,8 @@ _NOT_AMOUNT = re.compile(
     r"|\b(?:144|143|145|112|117|118|1414)\b|\b0\d{2,3}(?:\s\d{2,3}){2,3}\b"
     r"|\b\d+\s*(?:jahre?n?|jährig\w*|tage?n?|monate?n?|wochen?|stunden?|uhr|ans|jours?|mois|heures?|years?|days?|months?|hours?|"
     r"anni|giorni|mesi|ore)\b", re.I)
-_PHONES = re.compile(r"0844 277 277|058 277 77 77")  # CSS's own numbers (rule card `css-kontakt`): no amounts, always sayable
+# CSS's own numbers (rule card `css-kontakt`): no amounts, and never said. The screen shows them (see session `_point_to_screen`).
+_PHONES = re.compile(r"(?:\+41\s?\(?0?\)?\s?|\b0)(?:844\s?277\s?277|58\s?277\s?77\s?77)\b")
 _LABEL = re.compile(r"@[\s*`_]{0,4}(?:RECHNEN|ANTWORT|KEINE_QUELLE|ANDERES_THEMA)|\b(?:rechnung|franchise|bezahlt|selbstbehalt)\s*=\s*\S", re.I)
 
 _REC = re.compile(
@@ -184,6 +185,15 @@ def has_label(text: str) -> bool:
 def label_at(text: str) -> int:
     m = _LABEL.search(text)
     return m.start() if m else len(text)
+
+
+_CSS_DIGITS = re.compile(r"0844277277|582777777")  # the same two numbers, digits only (058…, +41 58…, 0041 58…)
+
+
+def css_phone(sentence: str) -> bool:
+    """The sentence names one of CSS's phone numbers, in any grouping (0844-277-277, 058.277.77.77) or digit by
+    digit in words: it is not said; the screen shows how to reach CSS."""
+    return _PHONES.search(sentence) is not None or _CSS_DIGITS.search(re.sub(r"\D", "", sanitize.number_words(sentence))) is not None
 
 
 def problem(sentence: str, allowed: Iterable[str]) -> str | None:

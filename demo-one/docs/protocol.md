@@ -164,6 +164,9 @@ The harness engine also sends pictures for an answer that explains a rule and ha
 in `bridge.py` picks them by the source cards the answer rests on (a `flow`, or `key_facts` with one fact and an `icon`).
 A picture goes out with the sentence that says its number or its words (a `ui` without `replace`, just before that
 `say`), so no amount is shown that was not said; for a caller who asks about a child the adults' amounts are left out.
+The source cards are those each sentence cites (`Say.source_ids`) and those of the `sources` card, which the harness
+sends once the answer is written; the harness's own list of facts for a rule (`key_facts` from `card_visual`) is sent
+only where the rule has no topic picture.
 When a turn carries a `handover` card, the screen shows the telephone only.
 
 ```json

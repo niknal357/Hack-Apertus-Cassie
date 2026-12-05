@@ -1150,6 +1150,22 @@ def test_one_calls_sentences_reach_css_tts_one_at_a_time_in_order():
     run(main())
 
 
+def test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it():
+    """`be` asks for css-tts's Bernese voice (dialect.VOICE), other dialects for none; a service without that
+    voice answers 404 and is asked again without one (its default voice)."""
+    service = FakeCssTts()
+    tts = bridge.CssTTS(url="http://tts.test", client=service)
+    tts.ask("Für Ching.", "be", seed=0)
+    tts.ask("Für Chind.", "zh")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "seed": 0, "voice": "css-be"},
+                              {"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+    post = service.post
+    service.post = lambda url, json=None: _Reply(404) if json.get("voice") else post(url, json)
+    service.bodies.clear()
+    assert tts.ask("Für Ching.", "be")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+
+
 def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
     en = "In total you pay 370 francs."
 
@@ -1202,6 +1218,20 @@ def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
         assert b.of("say")[0]["audio"] is None and not tts.away
         assert not b.of("fillers")[-1]["clips"]  # and no "Mhm, jo" either
         await eng.close()
+    run(main())
+
+
+def test_css_tts_speaks_italian_text_in_italian():
+    """An Italian sentence goes to css-tts as written with `lang: it` (its Italian voice and number words); a
+    service from before Italian would say German numbers, so its answer is dropped."""
+    async def main():
+        piper = FakeTTS()
+        for service, voiced in ((FakeCssTts(), True), (FakeCssTts(english=False), False)):
+            tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+            _, _, _, voice = make(tts=tts)
+            r = await voice.render("Paga 45 franchi.", "it", "zh")
+            assert service.bodies[-1] == {"text": "Paga 45 franchi.", "lang": "it", "stream": False}
+            assert bool(r.wav) == voiced and not piper.texts  # never a Swiss German voice
     run(main())
 
 
@@ -1332,6 +1362,62 @@ def test_the_pictures_of_an_explanation_come_with_its_sentences():
         kinds = [c["type"] for m in b.of("ui") for c in m["cards"]]
         assert kinds[0] == "cost_split" and "key_facts" not in kinds and kinds.count("flow") <= 1, kinds
     run(main())
+
+
+def test_the_rule_cards_of_the_harness_get_the_pictures_of_their_topic():
+    """css_harness names its rule cards `core-...`, `rule-...`, `css-...`; each sentence carries the cards it cites,
+    and the `sources` card comes when the whole answer is written, often after the first sentence was spoken. The
+    pictures still come with the sentences, the harness's own list of facts gives way to them, and a rule without a
+    topic keeps the harness's picture."""
+    says = [("Der Selbstbehalt ist Ihr Anteil nach der Franchise.", ("core-selbstbehalt",)),
+            ("Sie bezahlen 10 Prozent der Kosten, höchstens 700 Franken pro Jahr.", ("core-selbstbehalt",)),
+            ("Danach übernimmt die Versicherung die Kosten.", ())]
+    facts = {"title": "Selbstbehalt", "facts": [{"label": "Selbstbehalt", "value": "10 %"},
+                                                {"label": "Höchstens pro Jahr", "value": "700 Franken"},
+                                                {"label": "Kinder, höchstens pro Jahr", "value": "350 Franken"}]}
+
+    def script_for(ids, wait=0.0, emergency=False):
+        async def script(h: FakeHarness, ev) -> None:
+            if isinstance(ev, Transcript) and ev.kind == "final":
+                tid = ev.turn_id
+                h.emit(Status(tid, "thinking"), Trace(tid, "read", {"route": "answer"}))
+                for i, (text, cites) in enumerate(says):
+                    h.emit(Say(tid, i, text, lang="de", layer="deep", source_ids=cites if ids[0].startswith("core") else (),
+                               last=i == len(says) - 1))
+                if wait:
+                    await asyncio.sleep(wait)  # the answer is spoken while the harness finishes it
+                h.emit(Card(tid, "key_facts", {"title": "Notfall", "facts": [{"label": "Notruf", "value": "144"}]} if emergency else facts))
+                h.emit(Card(tid, "sources", {"sources": [{"id": i, "title": "KVG Art. 64 Abs. 2 Bst. b",
+                                                          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"}
+                                                         for i in ids]}))
+                h.emit(TurnDone(tid, "answer", {}))
+        return script
+
+    async def ask(*a, **kw):
+        eng, h, b, voice = make(script_for(*a, **kw), filler_after_s=5.0)
+        await eng.start()
+        await eng.on_transcript(1, "Was ist der Selbstbehalt?", "de", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        return [c for m in b.of("ui") for c in m["cards"]]
+
+    def values(cards):
+        return [(c.get("facts") or [{}])[0].get("value", c["type"]) for c in cards if c["type"] != "sources"]
+
+    async def main():
+        for wait in (0.0, 0.3):  # the sources before the sentences are spoken, and after
+            cards = await ask(["core-selbstbehalt"], wait)
+            assert sorted(values(cards)) == ["10 %", "CHF 700", "flow"], (wait, values(cards))
+            assert [c["items"] for c in cards if c["type"] == "sources"] == [
+                [{"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"}]]
+        # a rule without a topic of its own: the harness's picture is shown, nothing is added
+        assert values(await ask(["rule-transport"])) == ["10 %"]
+        # the emergency number is never held back
+        assert values(await ask(["rule-transport"], emergency=True)) == ["144"]
+    run(main())
+    assert source_name("KVG Art. 64 Abs. 2 Bst. b", None) == "KVG Art. 64" and source_name("KLV Art. 38a Abs. 1", None) == "KLV Art. 38a"
+    assert short_source("KVV Art. 95 Abs. 2bis") == "KVV Art. 95"
 
 
 def test_intro_in_dialect_or_text_only():
