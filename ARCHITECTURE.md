@@ -19,7 +19,7 @@ The Java backend passes the conversation on unchanged; the boxes below are all i
 1. **The caller speaks** Swiss German, in any of 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH).
 2. **Two things start on the same audio:**
    - **STT** turns the speech into **Standard German text**. The Swiss German Whisper model translates while it transcribes, so dialect words are gone after this step.
-   - **Dialect / language detection** estimates a probability per dialect. Because the STT text no longer shows the dialect, this comes from what we already know (the canton in the myCSS profile, a dialect chip in the UI), decided before the first answer and kept for the call. A classifier on the audio can refine it later, between turns ([speed plan](#speed), decision 1).
+   - **Dialect / language detection** estimates a probability per dialect. Because the STT text no longer shows the dialect, this comes from what we already know (the dialect in the myCSS profile, `preferences.dialect` in `css_deps/profiles.json`, standing in for the canton; `?dialect=` in the address or `DIALECT` otherwise), decided before the first answer and kept for the call. A classifier on the audio can refine it later, between turns ([speed plan](#speed), decision 1).
 3. **The Standard German text goes three ways at once:**
    - **RAG** finds the CSS source cards for the question.
    - The **request checker** looks for emergencies and medical questions, in parallel with the answer. It can stop the answer and hand over.

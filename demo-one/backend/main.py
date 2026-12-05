@@ -1510,6 +1510,11 @@ class Connection:
                 await self.send(**self.ready())
             else:
                 await self.use_engine(name, dialect)
+            if hasattr(self.engine, "personal_dialect"):
+                # User customization (personal.py): where the page names no dialect, the logged-in customer's own.
+                want = await self.engine.personal_dialect(msg["dialect"] if msg.get("dialect") in DIALECTS else None)
+                if want in DIALECTS:
+                    await self.use_engine(self.engine_name, want)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
             # `text` is the notice alone; `spoken` is the very words the sound says (in dialect, where the voice
             # speaks dialect), for captions that show what is heard.
