@@ -121,10 +121,20 @@ def test_stream_failover_before_first_delta_unchanged():
     assert out == ["x", "y"] and in_use == [0, 0]
 
 
-def test_queued_requests_keep_the_rpm_spacing():
+@pytest.mark.parametrize("protocol_only", [False, True])
+def test_queued_requests_keep_the_rpm_spacing(protocol_only):
     """Requests that queued for the one concurrency slot still start at least 60/rpm apart once it frees."""
     async def go():
         gw = _gw(conc=1, rpm=600)  # 100 ms apart
+        if protocol_only:
+            local = LocalRateLimiter(600)
+
+            class Shared:
+                wait_slot = staticmethod(local.wait_slot)
+                cooldown_left = staticmethod(local.cooldown_left)
+                push_back = staticmethod(local.push_back)
+
+            gw.limiter = Shared()
         starts = []
         await gw.acquire()  # the first call holds the slot longer than three spacings
         starts.append(time.monotonic())
@@ -412,3 +422,40 @@ def test_memory_session_store_ttl_and_lru():
         now["t"] = 100.0
         assert len(s) == 0
     asyncio.run(go())
+
+
+def test_trace_close_between_start_and_enqueue(tmp_path, monkeypatch):
+    path = tmp_path / "trace"
+    trace = JsonlTrace(path)
+    start = trace._start
+
+    def start_and_close():
+        start()
+        trace.close()
+
+    monkeypatch.setattr(trace, "_start", start_and_close)
+    trace.write({"stage": "saved"})
+    assert path.exists() and "saved" in path.read_text()
+
+
+def test_trace_timed_out_close_drains_later_write(tmp_path, monkeypatch):
+    path = tmp_path / "trace"
+    trace = JsonlTrace(path)
+    entered, release = threading.Event(), threading.Event()
+    write = trace._write_lines
+
+    def blocked(lines):
+        entered.set()
+        assert release.wait(3)
+        write(lines)
+
+    monkeypatch.setattr(trace, "_write_lines", blocked)
+    trace.write({"i": 1})
+    assert entered.wait(3)
+    writer = trace._thread
+    trace.close(timeout=0)
+    trace.write({"i": 2})
+    release.set()
+    writer.join(3)
+    trace.close()
+    assert [json.loads(line)["i"] for line in path.read_text().splitlines()] == [1, 2]

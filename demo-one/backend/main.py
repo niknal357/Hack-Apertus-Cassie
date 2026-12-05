@@ -1550,6 +1550,7 @@ class Connection:
             self.call_id = None
         self.intro_task: asyncio.Task | None = None
         self.engine: Engine | None = None
+        self.refused_audio: tuple[str, str] | None = None
         self.snapshot_errors: dict[int, str] = {}
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
         self.stt_priority_final = False  # commit may arrive before the transcription task enters the queue
@@ -1617,6 +1618,7 @@ class Connection:
         return t
 
     async def drop_stt(self) -> None:
+        self.refused_audio = None
         t, self.stt_task = self.stt_task, None
         if t and not t.done():
             t.cancel()
@@ -1657,6 +1659,8 @@ class Connection:
                 await self.audio_error(turn, code)
             else:
                 self.snapshot_errors[turn] = code
+                if code == "busy":
+                    self.refused_audio = (data, mime)
             return
         text = text.strip()
         if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
@@ -1681,6 +1685,13 @@ class Connection:
             except Exception:
                 pass
         code = self.snapshot_errors.pop(turn, None)
+        if code == "busy" and self.stt_turn == turn and self.refused_audio:
+            data, mime = self.refused_audio
+            self.refused_audio = None
+            if len(STT_QUEUE.active) < STT_QUEUE.workers or STT_QUEUE.depth < STT_QUEUE.max_queue:
+                self.stt_task = self.spawn(self.transcribe(turn, data, mime, final=True))
+                await self.stt_task
+                return
         if code:
             await self.audio_error(turn, code)
         else:

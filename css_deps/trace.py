@@ -66,58 +66,46 @@ class JsonlTrace:
         self._q: queue.Queue = queue.Queue(maxsize=queue_size)
         self._lock = threading.Lock()
         self._thread: threading.Thread | None = None  # set until the writer has stopped (close joins it)
-        self._stopping = False  # a _STOP is queued for the current writer
+        self._stopping = False  # stop after draining the queue
         atexit.register(_close_at_exit, weakref.ref(self))
 
     def write(self, record: dict[str, Any]) -> None:
         line = json.dumps({"ts": round(time.time(), 3), **mask(record)}, ensure_ascii=False, default=str)
-        self._start()
         try:
             self._q.put_nowait(line)
         except queue.Full:
             self.dropped += 1
+        self._start()
 
     def flush(self, timeout: float = 5.0) -> bool:
         """Wait until every line queued so far is written. False on timeout."""
-        if self._thread is None or not self._thread.is_alive():
-            return self._q.empty()
         done = threading.Event()
         try:
             self._q.put(done, timeout=timeout)
         except queue.Full:
             return False
+        self._start()
         return done.wait(timeout)
 
     def close(self, timeout: float = 5.0) -> None:
-        """Write what is queued, then stop the writer thread. A line written while close() runs is written
-        by a fresh writer once the old one has stopped; there is never more than one writer."""
+        """Drain queued lines and stop. A timed-out writer keeps draining in the background."""
         with self._lock:
-            t = self._thread
-            if t is None or not t.is_alive():
-                return
-            if not self._stopping:  # a second close() only waits for the same writer
-                try:
-                    self._q.put(_STOP, timeout=timeout)
-                except queue.Full:
+            if self._thread is None:
+                if self._q.empty():
                     return
+                self._spawn()
+            t = self._thread
+            if not self._stopping:
                 self._stopping = True
+                try:
+                    self._q.put_nowait(_STOP)  # wake an idle writer
+                except queue.Full:
+                    pass  # the writer already has work to drain
         t.join(timeout)
-        with self._lock:
-            # _thread stays set until the writer has stopped, so a write meanwhile starts no second one
-            if self._thread is t and not t.is_alive():
-                self._thread = None
-                self._stopping = False
-                if not self._q.empty():  # lines written while closing
-                    self._spawn()
 
-    # -- writer thread --------------------------------------------------------------------------
     def _start(self) -> None:
-        if self._thread is not None and self._thread.is_alive():
-            return
         with self._lock:
-            if self._thread is None or not self._thread.is_alive():
-                # a writer only ends on _STOP, so a dead one has taken its stop and none is left in the queue
-                self._stopping = False
+            if self._thread is None and not self._q.empty():
                 self._spawn()
 
     def _spawn(self) -> None:
@@ -150,8 +138,11 @@ class JsonlTrace:
                     self.errors += 1
             for ev in events:
                 ev.set()
-            if stop:
-                return
+            with self._lock:
+                if self._stopping and self._q.empty():
+                    self._thread = None
+                    self._stopping = False
+                    return
 
     def _write_lines(self, lines: list[str]) -> None:
         text = "\n".join(lines) + "\n"
