@@ -44,8 +44,8 @@ async def check() -> None:
         assert body() == {"text": de, "dialect": False, "stream": False}, reply
 
     # the legal notice needs no model
-    assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Grüessech")
-    assert await main.speak(main.INTRO_SPOKEN, "de", "be") and body()["text"].startswith("Grüessehх")  # х: for_voice's back ch
+    assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Hey, i bi Cassie, dr KI-Assistänt")
+    assert await main.speak(main.INTRO_SPOKEN, "de", "be") and body()["text"].startswith("Hey, i bi Cassie, der KI-Assistänt")  # for_voice: dr -> der
 
     # English as written: no translation, css-tts writes the numbers out; an old service would say them in German
     assert await main.tts("You pay 370 francs.", "en", "be")
