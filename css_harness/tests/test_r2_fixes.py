@@ -194,3 +194,33 @@ def test_open_question_for_the_copayment_survives_the_round_trip():
     assert back.open_question == ("copay_used",) and back.to_dict() == state.to_dict()
     corrected = turn(back, "Korrektur", copay_used=700)
     assert dict(corrected.cards)["cost_split"]["patient"] == 0
+
+
+# ------------------------------------------------------------------ re-check: a clause boundary, cover words in statements
+
+
+@pytest.mark.parametrize("text", [
+    "Wer bezahlt das, mein Vater hat einen Herzinfarkt",
+    "Mein Vater war beim Joggen, er hat einen Herzinfarkt",
+    "Ich bin bei Ihnen versichert, mein Mann hat einen Herzinfarkt",
+    "Ich bin bei der CSS versichert und ich habe einen Herzinfarkt",
+])
+def test_a_cost_or_past_word_in_an_earlier_clause_does_not_hide_a_heart_attack(text):
+    assert guards.emergency(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Bin ich versichert, wenn ich einen Herzinfarkt habe?",
+    "Ist das gedeckt, mein Vater hat einen Herzinfarkt gehabt?",
+])
+def test_a_cover_question_about_a_heart_attack_is_no_emergency(text):
+    assert not guards.emergency(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Die App ist abgestürzt, sie ist komplett zusammengebrochen",
+    "Der Server war langsam, er ist zusammengebrochen",
+    "Die App ist abgestürzt. Sie ist komplett zusammengebrochen.",
+])
+def test_a_pronoun_for_an_earlier_technical_noun_is_no_emergency(text):
+    assert not guards.emergency(text)

@@ -71,23 +71,30 @@ _HEART_PAST = re.compile(
     r"\bil y a \w+ (?:ans?|mois|semaines?)\b", re.I)
 _HEART_IF = re.compile(
     r"\bwenn\b|\bwänn\b|\bfalls\b|\bif\b|\bsi (?:je|j'|il|elle|on|mon|ma|mes|un|une|quelqu)|\bbei eine[mr]\b|"
-    r"\bbi (?:eme|emne|eim|ere|enere)\b|\bim fall\b|\bin case\b|\ben cas d|\bcovered\b|\bcouvert|\bgedeckt\b|"
-    r"\bversichert\b|\b(?:be)?zahl|\bzale\b|\bkost|\b[ck]h?oscht|\bfranchise\b|\bselbstbehalt\b|\brechnung\b|"
+    r"\bbi (?:eme|emne|eim|ere|enere)\b|\bim fall\b|\bin case\b|\ben cas d|"
+    r"\b(?:be)?zahl|\bzale\b|\bkost|\b[ck]h?oscht|\bfranchise\b|\bselbstbehalt\b|\brechnung\b|"
     r"\bfacture\b|\bquote-part\b|\bdeductible\b|\bco-?payment\b|\bbill\b|\bcosts?\b|\bcoût|\bpay", re.I)
+
+# cover words count only in a question ("Ist das gedeckt, wenn ...?"): "Ich bin bei der CSS versichert und ich
+# habe einen Herzinfarkt" is a statement about the caller, then the emergency
+_HEART_COVER = re.compile(r"\bcovered\b|\bcouvert|\bgedeckt\b|\bversichert\b", re.I)
 
 
 def heart_attack(text: str) -> bool:
-    """A heart attack of a person, said as happening now. Before the word, in the same sentence, a past or a
+    """A heart attack of a person, said as happening now. Before the word, in the same clause, a past or a
     cost word makes it a question ("Was zahle ich, wenn ..."). After it only a past form does, up to the next
     comma: a cost question that follows the emergency ("... was kostet der Notfall") must not hide it, also when
     the transcript has no punctuation."""
     for m in _HEART_ATTACK.finditer(text):
         if _HEART_NOW.search(m[0]):
             return True
-        start = max(max(text.rfind(c, 0, m.start()) for c in ".!?;") + 1, m.start() - 80)
+        start = max(max(text.rfind(c, 0, m.start()) for c in ".!?;,") + 1, m.start() - 80)
         ends = [i for i in (text.find(c, m.end()) for c in ".!?;,") if i >= 0]
         before, after = text[start:m.end()], text[m.end():min(ends) if ends else len(text)]
-        if not (_HEART_PAST.search(before) or _HEART_IF.search(before) or _HEART_PAST.search(after)):
+        stops = [i for i in (text.find(c, m.end()) for c in ".!?") if i >= 0]
+        question = bool(stops) and text[min(stops)] == "?"
+        if not (_HEART_PAST.search(before) or _HEART_IF.search(before) or _HEART_PAST.search(after)
+                or (question and _HEART_COVER.search(before))):
             return True
     return False
 
@@ -102,9 +109,11 @@ _SOMEONE = re.compile(
     r"partner\w*|ehemann|ehefrau|gross(?:mutter|vater|mami|papi)|oma|opa|freund\w*|kolleg\w*|nachbar\w*|chef\w*|patient\w*|"
     r"jemand|öpper|person|mensch|ich bin|bin ich|i bi|bi i|ich war|"
     r"mari|femme|père|mère|fils|fille|enfant|quelqu'un|je suis|"
-    r"husband|wife|father|mother|son|daughter|child|someone|somebody|i (?:have|just|am)|he|she)\b|"
-    # a pronoun as the subject, next to its verb ("Er ist beim Login zusammengebrochen"). Not any "Sie" or "mir"
-    # near the word: "Können Sie mir helfen, die Website ist zusammengebrochen" is about the website.
+    r"husband|wife|father|mother|son|daughter|child|someone|somebody|i (?:have|just|am)|he|she)\b", re.I)
+# a pronoun as the subject, next to its verb ("Er ist beim Login zusammengebrochen"). Not any "Sie" or "mir"
+# near the word: "Können Sie mir helfen, die Website ist zusammengebrochen" is about the website. Nor one that
+# points back to a technical noun in an earlier clause: "Die App ist abgestürzt, sie ist zusammengebrochen".
+_PRONOUN = re.compile(
     r"\b(?:er|sie|si|är|äs) (?:ist|isch|war|wurde)\b|\b(?:ist|isch|war|wurde) (?:er|sie|si|är|äs)\b|"
     r"(?<!\bbei )(?<!\bbi )\b(?:ihm|mir) (?:ist|isch|war|wird|wurde)\b(?! (?:d|die|das|der|de|dr|s|mein\w*|mini?|the) "
     + _TECH.pattern + r")", re.I)
@@ -255,7 +264,17 @@ def collapsed(text: str) -> bool:
     """A collapse word that is about a person, or at least not clearly about a website or an app."""
     for m in COLLAPSE.finditer(text):
         near = text[max(0, m.start() - 50):m.end() + 30]
-        if not _TECH.search(near) or _SOMEONE.search(near):
+        if not _TECH.search(near) or _SOMEONE.search(near) or _pronoun_of_a_person(near):
+            return True
+    return False
+
+
+def _pronoun_of_a_person(near: str) -> bool:
+    """A subject pronoun with no technical noun in an earlier clause it could stand for ("Beim Login ist er
+    zusammengebrochen" counts, "Der Server ist down, er ist zusammengebrochen" does not)."""
+    for p in _PRONOUN.finditer(near):
+        clause = max(near.rfind(c, 0, p.start()) for c in ",.;!?")
+        if clause < 0 or not _TECH.search(near, 0, clause):
             return True
     return False
 

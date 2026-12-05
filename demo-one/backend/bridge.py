@@ -152,6 +152,7 @@ TRANSLATE_CONC = int(_env_number("BRIDGE_TRANSLATE_CONC", 16, 1))        # live 
 TRANSLATE_BUDGET_S = _env_number("BRIDGE_TRANSLATE_BUDGET_S", 6.0, 0.1)  # one sentence, all tries and endpoints
 TTS_TIMEOUT_S = _env_number("TTS_TIMEOUT_S", 12.0, 0.5)                  # one css-tts request
 TTS_AWAY_AFTER = int(_env_number("TTS_AWAY_AFTER", 2, 1))                # failures in a row before css-tts counts as away
+TTS_SLOW_AWAY_AFTER = int(_env_number("TTS_SLOW_AWAY_AFTER", 3, 1))      # read timeouts in a row: a hung css-tts is away
 _TRANSLATE_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-translate")  # gateway translator; +2: keep-alive, warm-up
 _VOICE_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_VOICE_CONC", 16, 1)), "bridge-voice")  # css-tts requests
 _CPU_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_CPU_CONC", min(4, os.cpu_count() or 2), 1)), "bridge-cpu")  # Piper
@@ -605,9 +606,14 @@ class GatewayTranslator:
         self._pool: dict[str, list[tuple[str, str, set[str]]]] = {}
         self._pool_lock = threading.Lock()
         self._down_until = 0.0  # an endpoint that did not answer at all is left out for RETRY_AFTER_S
+        self._timeouts = 0  # read timeouts in a row, across callers, of requests that had time enough
 
     RETRY_AFTER_S = 20.0
     PING_TIMEOUT_S = 5.0
+    # A sentence's budget is short, so one timed-out request may be the budget's fault. A hung endpoint times out
+    # every time: after DOWN_AFTER timeouts in a row of requests that had at least TELLING_S, it is left out too.
+    DOWN_AFTER = 3
+    TELLING_S = 2.0
 
     @property
     def ready(self) -> bool:
@@ -699,12 +705,19 @@ class GatewayTranslator:
             r = self._http().post(base.rstrip("/") + "/chat/completions", json=body,
                                   headers={"Authorization": "Bearer " + key}, **limit)
         except httpx.ReadTimeout:
-            if left is None:  # only the client's full read timeout says anything about the endpoint
-                self._down_until = time.monotonic() + self.RETRY_AFTER_S
+            with self._pool_lock:
+                if left is None or left >= self.TELLING_S:
+                    self._timeouts += 1
+                # the client's full read timeout, or the same timeout again and again, says the endpoint hangs
+                if left is None or self._timeouts >= self.DOWN_AFTER:
+                    self._down_until = time.monotonic() + self.RETRY_AFTER_S
+                    self._timeouts = 0
             raise
         except (httpx.NetworkError, httpx.ConnectTimeout, httpx.RemoteProtocolError):
             self._down_until = time.monotonic() + self.RETRY_AFTER_S
             raise
+        with self._pool_lock:
+            self._timeouts = 0  # it answered
         if r.status_code != 200:
             raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
         content = (r.json()["choices"][0]["message"].get("content") or "").strip()
@@ -780,6 +793,7 @@ class CssTTS:
         self.timeout_s = TTS_TIMEOUT_S if timeout_s is None else timeout_s
         self.away_after = TTS_AWAY_AFTER if away_after is None else away_after
         self._fails = 0  # failed requests in a row
+        self._slow = 0  # read timeouts in a row: busy once is normal, every time is a service that hangs
         self._down_until = 0.0
         self._lock = threading.Lock()
 
@@ -833,11 +847,16 @@ class CssTTS:
             r = self._http().post(self.url + "/speak", json=body)
         except httpx.ReadTimeout as exc:
             with self._lock:
-                self._fails = 0
+                self._slow += 1
+                if self._slow >= TTS_SLOW_AWAY_AFTER:
+                    self._slow = 0
+                    self.mark_away()
             raise TtsBusy("css-tts is still generating") from exc
         except Exception:
             self._failed()
             raise
+        with self._lock:
+            self._slow = 0  # it answered
         if r.status_code != 503 and (r.status_code != 200 or not r.content):
             self._failed()
             raise RuntimeError(f"css-tts HTTP {r.status_code}")

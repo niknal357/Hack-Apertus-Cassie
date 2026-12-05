@@ -1496,6 +1496,33 @@ def test_the_gateway_request_gives_up_when_the_sentence_has_no_time_left():
     assert voice._translate_one(late, DE0, "bs", time.monotonic() + 4.0) is None and late.ready  # still our sentence budget
 
 
+def test_a_gateway_that_times_out_again_and_again_is_left_out():
+    """A request cut short by the sentence's budget says little; the same timeout again and again, with time
+    enough each time, is an endpoint that hangs: it is left out like one that does not answer at all."""
+    class Client:
+        fail = True
+
+        def post(self, url, json=None, headers=None, **kw):
+            if self.fail:
+                raise httpx.ReadTimeout("no answer")
+            return _Reply(200, data={"choices": [{"message": {"content": "Iri Franchise isch 300 Franke."}}]})
+
+    client = Client()
+    tr = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=client)
+    tr._pool = {"bs": []}
+    voice = bridge.DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    for _ in range(5):
+        assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 0.5) is None and tr.ready  # too short to tell
+    for _ in range(tr.DOWN_AFTER - 1):
+        assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) is None and tr.ready
+    client.fail = False
+    assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) is not None  # an answer starts the count again
+    client.fail = True
+    for _ in range(tr.DOWN_AFTER):
+        assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) is None
+    assert not tr.ready
+
+
 def test_local_translation_skips_an_expired_job():
     tr = FakeTranslator()
     voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=FakePrepared)
@@ -1519,6 +1546,31 @@ def test_css_tts_read_timeout_leaves_the_service_available():
             assert not tts.away
         service.status = 200
         assert (await tts.speak(DE1, "be"))[1] == "css-tts"
+
+    run(main())
+
+
+def test_a_css_tts_that_times_out_again_and_again_is_away():
+    """Busy once is normal; a service that hangs times out every time and then counts as away, so the callers get
+    Piper at once instead of waiting for the read timeout each sentence."""
+    class Slow(BusyCssTts):
+        def post(self, url, json=None):
+            if self.status == 408:
+                raise httpx.ReadTimeout("still generating")
+            return super().post(url, json=json)
+
+    async def main():
+        service = Slow()
+        tts = bridge.CssTTS(url="http://tts.test", client=service, fallback=FakeTTS(), retry_after_s=60)
+        service.status = 408
+        for _ in range(bridge.TTS_SLOW_AWAY_AFTER - 1):
+            assert (await tts.speak(DE0, "bs"))[1] == "piper" and not tts.away
+        service.status = 200
+        assert (await tts.speak(DE1, "be"))[1] == "css-tts"  # an answer starts the count again
+        service.status = 408
+        for _ in range(bridge.TTS_SLOW_AWAY_AFTER):
+            assert (await tts.speak(DE0, "bs"))[1] == "piper"
+        assert tts.away
 
     run(main())
 
