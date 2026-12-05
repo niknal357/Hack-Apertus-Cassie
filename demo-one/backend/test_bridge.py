@@ -1059,6 +1059,20 @@ def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
     run(main())
 
 
+def test_css_tts_speaks_italian_text_in_italian():
+    """An Italian sentence goes to css-tts as written with `lang: it` (its Italian voice and number words); a
+    service from before Italian would say German numbers, so its answer is dropped."""
+    async def main():
+        piper = FakeTTS()
+        for service, voiced in ((FakeCssTts(), True), (FakeCssTts(english=False), False)):
+            tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+            _, _, _, voice = make(tts=tts)
+            r = await voice.render("Paga 45 franchi.", "it", "zh")
+            assert service.bodies[-1] == {"text": "Paga 45 franchi.", "lang": "it", "stream": False}
+            assert bool(r.wav) == voiced and not piper.texts  # never a Swiss German voice
+    run(main())
+
+
 def test_profile_change_starts_the_conversation_anew():
     from css_contract import SessionStart
 
