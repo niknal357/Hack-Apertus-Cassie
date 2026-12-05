@@ -81,7 +81,7 @@ The first sound is a prepared dialect "mhm" the browser plays at the commit. All
 | 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Benaja | done: the default engine, started with `./start.sh` |
 | 5 | Adaptive end of speech (400–900 ms) + early `stable` transcript | Sy101 | done, but the hint arrives after STT, so the commit is usually the 550 ms default |
 | 6 | Stream the 70B writer sentence by sentence | Samuel | done (`stream_writer`), not yet measured end to end |
-| 7 | Prepared sentences translated and voiced per dialect in advance | Benaja, Samuel | done: 143 sentences × 8 dialects + fillers, **native review pending** |
+| 7 | Prepared sentences translated and voiced per dialect in advance | Benaja, Samuel | done: 163 sentences × 8 dialects + fillers, **native review pending** |
 | 8 | Regex + 8B check in parallel, late 70B flag cancels | Samuel, niknal | done (`guard="both"`). Infomaniak has no 8B, so the 70B check runs alone there |
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |

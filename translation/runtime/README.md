@@ -67,7 +67,7 @@ result = job.wait()             # SpeakResult: .sentences[i] timings, guard flag
 ```bash
 cd translation/runtime
 PY=~/apertus-data/.venv/bin/python
-$PY -m pytest -q tests                                    # 217 tests: numparse, chunker, guard, pipeline, translator
+$PY -m pytest -q tests                                    # 223 tests: numparse, chunker, guard, pipeline, translator
 $PY -m dialect_voice.bench mock    --dialect be --runs 3 [--adapter DIR | --base]   # default: 1.5b-mix adapter if present
 $PY -m dialect_voice.bench apertus --dialect be --runs 2  # Apertus v1.5 70B via Infomaniak (env vars or repo-root .env)
 $PY -m dialect_voice.bench whisper [--clip q2_bern.wav]   # gcoli Swiss German Whisper on MPS
