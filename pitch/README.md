@@ -1,0 +1,7 @@
+# Pitch deck
+
+`Cassie_PitchDeck.pdf` is the pitch deck for the submission ZIP (max. 10 slides; this one has 6). Edit `deck.html`, then run `./build.sh` (headless Chrome) to rebuild the PDF and `contact-sheet.png`.
+
+- Colours and type follow the CSS style guide (navy `#00327D`, logo cyan `#00A4E0`, Mulish as the free Museo Sans substitute, OFL). Hack Apertus red `#E30613` marks Apertus only.
+- `assets/orb.svg` is Cassie's real orb, drawn by the voicebot's own `OrbField`: `npx esbuild render-orb.ts --bundle --platform=node --format=esm --outfile=/tmp/r.mjs && node /tmp/r.mjs 12 0 assets/orb.svg`.
+- The architecture slide follows [ARCHITECTURE.md](../ARCHITECTURE.md).

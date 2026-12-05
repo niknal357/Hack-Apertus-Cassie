@@ -1,0 +1,300 @@
+css-tts French listening evaluation by machine (2026-12-05). Voice css-lu (a Swiss German speaker, not a native French voice),
+model Qwen3-TTS-12Hz-1.7B-Base, RTX 5070 Ti. Judges: 'large' = faster-whisper-large-v3, 'turbo' = faster-whisper-large-v3-turbo
+(int8_float16, language fr, beam 5). Both are Whisper models and tend to make the same mistakes, so their agreement is weaker
+evidence than two unrelated recognisers. Right = BOTH judges got it. Whisper is an indicator, not proof; no French speaker has listened.
+Server ran with CSS_TTS_CACHE=0, css-tts at commit 52d6dbc1 plus the French mode of eval/evaluate.py. Command (this run also saved --json and --clips elsewhere):
+  python eval\evaluate.py --lang fr --voice css-lu > eval\results_fr.txt
+
+Reading the 4 clips with a missed amount (the summary is at the end of this file):
+  seventies s1-s3   "CHF 371.75" is spoken "trois cent septante et un francs et septante-cinq centimes"; the judges wrote
+                    "370 et 1 franc" (one take: "370,01 francs"). Not counted as 371.
+  seventy_one s3    "81 francs" heard as "80 francs" by both judges; turbo also wrote "70 et 1 an" for "71 ans".
+"quote-part" was mostly written "cote part", "cote par" or similar, which sound nearly the same in French: counted as a key word miss all the same.
+
+Unedited output of the run:
+
+voice css-lu, model Qwen/Qwen3-TTS-12Hz-1.7B-Base, seeds [1, 2, 3], lang fr
+franchise_list                     s1   8.8s ttfa 0.45 total  2.84 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: En Suisse, les adultes choisissent une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.
+    turbo: En Suisse, les adultes choisissent une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.
+franchise_list                     s2   8.4s ttfa 0.33 total  2.54 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: En Suisse, les adultes choisissent une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.
+    turbo: En Suisse, les adultes choisissent une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.
+franchise_list                     s3   8.2s ttfa 0.34 total  2.48 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: En Suisse, les adultes choisissent une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.
+    turbo: En Suisse, les adultes choisissent une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.
+calc_370                           s1   8.2s ttfa 0.33 total  2.44 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour une facture de 1000 francs et une franchise de 300 francs, vous payez 370 francs et l'assurance prend en charge 630 francs.
+    turbo: Pour une facture de 1000 francs et une franchise de 300 francs, vous payez 370 francs et l'assurance prend en charge 630 francs.
+calc_370                           s2   8.9s ttfa 0.33 total  2.68 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour une facture de 1000 francs et une franchise de 300 francs, vous payez 370 francs et l'assurance prend en charge 630 francs.
+    turbo: Pour une facture de 1000 francs et une franchise de 300 francs, vous payez 370 francs et l'assurance prend en charge 630 francs.
+calc_370                           s3   8.2s ttfa 0.34 total  2.50 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour une facture de 1000 francs et une franchise de 300 francs, vous payez 370 francs et l'assurance prend en charge 630 francs.
+    turbo: Pour une facture de 1000 francs et une franchise de 300 francs, vous payez 370 francs et l'assurance prend en charge 630 francs.
+calc_3150                          s1   9.0s ttfa 0.33 total  2.70 | large: amt ok kw MISS neg ok differ 10% | turbo: amt ok kw MISS neg ok differ 10%
+    large: Sur une facture de 9000 francs, vous payez 2500 francs de franchise et 650 francs de cote par, soit 3150 francs.
+    turbo: Sur une facture de 9 000 francs, vous payez 2 500 francs de franchise et 650 francs de cote par, soit 3 150 francs.
+calc_3150                          s2   8.5s ttfa 0.33 total  2.55 | large: amt ok kw MISS neg ok differ 5% | turbo: amt ok kw MISS neg ok differ 5%
+    large: Sur une facture de 9000 francs, vous payez 2500 francs de franchise et 650 francs de cote-part, soit 3150 francs.
+    turbo: Sur une facture de 9000 francs, vous payez 2500 francs de franchise et 650 francs de côte part, soit 3150 francs.
+calc_3150                          s3   8.3s ttfa 0.33 total  2.52 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Sur une facture de 9 000 francs, vous payez 2 500 francs de franchise et 650 francs de quote-part, soit 3 150 francs.
+    turbo: Sur une facture de 9000 francs, vous payez 2500 francs de franchise et 650 francs de quote-part, soit 3150 francs.
+copay_max                          s1   4.7s ttfa 0.35 total  1.57 | large: amt ok kw MISS neg ok differ 6% | turbo: amt ok kw MISS neg ok differ 6%
+    large: La cote part est de 10% des frais, mais au plus 700 francs par an.
+    turbo: La cote-part est de 10% des frais, mais au plus 700 francs par an.
+copay_max                          s2   4.4s ttfa 0.35 total  1.38 | large: amt ok kw MISS neg ok differ 12% | turbo: amt ok kw MISS neg ok differ 6%
+    large: La cote par est de 10% des frais, mais au plus 700 francs par an.
+    turbo: La cote part est de 10% des frais, mais au plus 700 francs par an.
+copay_max                          s3   4.4s ttfa 0.33 total  1.36 | large: amt ok kw MISS neg ok differ 6% | turbo: amt ok kw ok neg ok differ 0%
+    large: La cote part est de 10% des frais mais au plus 700 francs par an.
+    turbo: La quote-part est de 10% des frais, mais au plus 700 francs par an.
+copay_children                     s1   6.0s ttfa 0.34 total  1.84 | large: amt ok kw MISS neg ok differ 12% | turbo: amt ok kw MISS neg ok differ 12%
+    large: Pour les enfants, la cote par est de 10%, au maximum 350 francs par an.
+    turbo: Pour les enfants, la cote par est de 10%, au maximum 350 francs par an.
+copay_children                     s2   6.2s ttfa 0.33 total  1.97 | large: amt ok kw MISS neg ok differ 12% | turbo: amt ok kw MISS neg ok differ 6%
+    large: Pour les enfants, la cote par est de 10% au maximum 350 francs par an.
+    turbo: Pour les enfants, la cote-part est de 10% au maximum 350 francs par an.
+copay_children                     s3   5.9s ttfa 0.33 total  1.81 | large: amt ok kw MISS neg ok differ 12% | turbo: amt ok kw MISS neg ok differ 6%
+    large: Pour les enfants, la cote par est de 10% au maximum 350 francs par an.
+    turbo: Pour les enfants, la cote-part est de 10%, au maximum 350 francs par an.
+children_franchise                 s1   4.5s ttfa 0.34 total  1.37 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour les enfants, la franchise est de 0 franc et peut aller jusqu'à 600 francs.
+    turbo: Pour les enfants, la franchise est de 0 francs et peut aller jusqu'à 600 francs.
+children_franchise                 s2   5.4s ttfa 0.35 total  1.65 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour les enfants, la franchise est de 0 franc et peut aller jusqu'à 600 francs.
+    turbo: Pour les enfants, la franchise est de 0 franc et peut aller jusqu'à 600 francs.
+children_franchise                 s3   5.0s ttfa 0.33 total  1.51 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour les enfants, la franchise est de 0 franc et peut aller jusqu'à 600 francs.
+    turbo: Pour les enfants, la franchise est de 0 franc et peut aller jusqu'à 600 francs.
+seventies                          s1   5.3s ttfa 0.33 total  1.62 | large: amt MISS 371 kw ok neg ok differ 62% | turbo: amt MISS 371 kw ok neg ok differ 62%
+    large: Votre prime mensuelle est de 370 et 1 franc est 75 centimes.
+    turbo: Votre prime mensuelle est de 370 et 1 franc est 75 centimes.
+seventies                          s2   5.0s ttfa 0.33 total  1.54 | large: amt MISS 371 kw ok neg ok differ 62% | turbo: amt MISS 371 kw ok neg ok differ 62%
+    large: Votre prime mensuelle est de 370 et 1 franc et 75 centimes.
+    turbo: Votre prime mensuelle est de 370 et 1 franc et 75 centimes.
+seventies                          s3   6.0s ttfa 0.35 total  1.84 | large: amt MISS 371 kw ok neg ok differ 50% | turbo: amt MISS 371 kw ok neg ok differ 62%
+    large: Votre prime mensuelle est de 370,01 francs et 75 centimes.
+    turbo: Votre prime mensuelle est de 370 et 1 franc et 75 centimes.
+eighties                           s1   5.8s ttfa 0.35 total  1.76 | large: amt ok kw ok neg ok differ 33% | turbo: amt ok kw ok neg ok differ 33%
+    large: Le décompte indique un montant de 1280 francs et 80 centimes.
+    turbo: Le décompte indique un montant de 1280 francs et 80 centimes.
+eighties                           s2   5.0s ttfa 0.33 total  1.53 | large: amt ok kw ok neg ok differ 33% | turbo: amt ok kw ok neg ok differ 33%
+    large: Le décompte indique un montant de 1280 francs et 80 centimes.
+    turbo: Le décompte indique un montant de 1280 francs et 80 centimes.
+eighties                           s3   4.8s ttfa 0.35 total  1.48 | large: amt ok kw ok neg ok differ 33% | turbo: amt ok kw ok neg ok differ 33%
+    large: Le décompte indique un montant de 1280 francs et 80 centimes.
+    turbo: Le décompte indique un montant de 1280 francs et 80 centimes.
+nineties                           s1   5.0s ttfa 0.33 total  1.51 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Il reste 95 francs à payer sur la facture de 1190 francs.
+    turbo: Il reste 95 francs à payer sur la facture de 1190 francs.
+nineties                           s2   4.7s ttfa 0.33 total  1.43 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Il reste 95 francs à payer sur la facture de 1190 francs.
+    turbo: Il reste 95 francs à payer sur la facture de 1190 francs.
+nineties                           s3   4.6s ttfa 0.33 total  1.39 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Il reste 95 francs à payer sur la facture de 1190 francs.
+    turbo: Il reste 95 francs à payer sur la facture de 1190 francs.
+seventy_one                        s1   4.2s ttfa 0.36 total  1.33 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Vous avez 71 ans et votre prime augmente de 81 francs.
+    turbo: Vous avez 71 ans et votre prime augmente de 81 francs.
+seventy_one                        s2   4.3s ttfa 0.33 total  1.32 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Vous avez 71 ans et votre prime augmente de 81 francs.
+    turbo: Vous avez 71 ans et votre prime augmente de 81 francs.
+seventy_one                        s3   5.1s ttfa 0.34 total  1.58 | large: amt MISS 81 kw ok neg ok differ 9% | turbo: amt MISS 71,81 kw ok neg ok differ 45%
+    large: Vous avez 71 ans et votre prime augmente de 80 francs.
+    turbo: Vous avez 70 et 1 an et votre prime augmente de 80 francs.
+premium_year                       s1   7.4s ttfa 0.59 total  4.69 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour 2027, votre prime de l'assurance de base passe de 389 à 412 francs par mois.
+    turbo: Pour 2027, votre prime de l'assurance de base passe de 389 à 412 francs par mois.
+premium_year                       s2   6.6s ttfa 0.72 total  4.37 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour 2027, votre prime de l'assurance de base passe de 389 à 412 francs par mois.
+    turbo: Pour 2027, votre prime de l'assurance de base passe de 389 à 412 francs par mois.
+premium_year                       s3   7.4s ttfa 0.33 total  2.23 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour 2027, votre prime de l'assurance de base passe de 389 à 412 francs par mois.
+    turbo: Pour 2027, votre prime de l'assurance de base passe de 389 à 412 francs par mois.
+reduction                          s1   6.6s ttfa 0.35 total  2.02 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Avec la réduction de prime, vous recevez 97 francs par mois, soit 1164 francs par an.
+    turbo: Avec la réduction de prime, vous recevez 97 francs par mois, soit 1164 francs par an.
+reduction                          s2   6.8s ttfa 0.33 total  2.07 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Avec la réduction de prime, vous recevez 97 francs par mois, soit 1164 francs par an.
+    turbo: Avec la réduction de prime, vous recevez 97 francs par mois, soit 1164 francs par an.
+reduction                          s3   7.2s ttfa 0.33 total  2.17 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Avec la réduction de prime, vous recevez 97 francs par mois, soit 1164 francs par an.
+    turbo: Avec la réduction de prime, vous recevez 97 francs par mois, soit 1164 francs par an.
+hospital                           s1   4.3s ttfa 0.34 total  1.34 | large: amt ok kw ok neg ok differ 20% | turbo: amt ok kw ok neg ok differ 20%
+    large: Les frais de l'hôpital s'élèvent à 12 450 francs.
+    turbo: Les frais de l'hôpital s'élèvent à 12 450 francs.
+hospital                           s2   4.5s ttfa 0.33 total  1.36 | large: amt ok kw ok neg ok differ 20% | turbo: amt ok kw ok neg ok differ 20%
+    large: Les frais de l'hôpital s'élèvent à 12 450 francs.
+    turbo: Les frais de l'hôpital s'élèvent à 12 450 francs.
+hospital                           s3   4.1s ttfa 0.33 total  1.25 | large: amt ok kw ok neg ok differ 20% | turbo: amt ok kw ok neg ok differ 20%
+    large: Les frais de l'hôpital s'élèvent à 12 450 francs.
+    turbo: Les frais de l'hôpital s'élèvent à 12 450 francs.
+cents                              s1   3.1s ttfa 0.33 total  0.97 | large: amt ok kw ok neg ok differ 38% | turbo: amt ok kw ok neg ok differ 38%
+    large: Il manque 18 francs et 5 centimes sur votre paiement.
+    turbo: Il manque 18 francs et 5 centimes sur votre paiement.
+cents                              s2   3.6s ttfa 0.33 total  1.11 | large: amt ok kw ok neg ok differ 38% | turbo: amt ok kw ok neg ok differ 38%
+    large: Il manque 18 francs et 5 centimes sur votre paiement.
+    turbo: Il manque 18 francs et 5 centimes sur votre paiement.
+cents                              s3   3.4s ttfa 0.33 total  1.06 | large: amt ok kw ok neg ok differ 25% | turbo: amt ok kw ok neg ok differ 38%
+    large: Il manque 18,05 francs sur votre paiement.
+    turbo: Il manque 18 francs et 5 centimes sur votre paiement.
+refund                             s1   6.2s ttfa 0.32 total  1.88 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 25%
+    large: Nous vous remboursons 1 234,50 francs d'ici le 15 janvier 2027.
+    turbo: Nous vous remboursons 1234 francs et 50 centimes d'ici le 15 janvier 2027.
+refund                             s2   6.4s ttfa 0.35 total  1.94 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 25%
+    large: Nous vous remboursons 1234,50 francs d'ici le 15 janvier 2027.
+    turbo: Nous vous remboursons 1234 francs et 50 centimes d'ici le 15 janvier 2027.
+refund                             s3   6.6s ttfa 0.35 total  2.00 | large: amt ok kw ok neg ok differ 25% | turbo: amt ok kw ok neg ok differ 25%
+    large: Nous vous remboursons 1234 francs et 50 centimes d'ici le 15 janvier 2027.
+    turbo: Nous vous remboursons 1234 francs et 50 centimes d'ici le 15 janvier 2027.
+used_up                            s1   5.0s ttfa 0.33 total  1.51 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Vous avez déjà atteint votre franchise de 1500 francs. Il ne reste que la quote-part.
+    turbo: Vous avez déjà atteint votre franchise de 1500 francs. Il ne reste que la quote-part.
+used_up                            s2   5.2s ttfa 0.33 total  1.57 | large: amt ok kw MISS neg ok differ 12% | turbo: amt ok kw MISS neg ok differ 6%
+    large: Vous avez déjà atteint votre franchise de 1500 francs, il ne reste que la cote par.
+    turbo: Vous avez déjà atteint votre franchise de 1500 francs, il ne reste que la cote part.
+used_up                            s3   5.7s ttfa 0.33 total  1.71 | large: amt ok kw MISS neg ok differ 12% | turbo: amt ok kw MISS neg ok differ 12%
+    large: Vous avez déjà atteint votre franchise de 1500 francs, il ne reste que la cote par.
+    turbo: Vous avez déjà atteint votre franchise de 1500 francs, il ne reste que la cote par.
+rebate                             s1   5.0s ttfa 0.35 total  1.56 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Le rabais est de 12,5% pour le modèle médecin de famille.
+    turbo: Le rabais est de 12,5% pour le modèle médecin de famille.
+rebate                             s2   4.4s ttfa 0.32 total  1.35 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Le rabais est de 12,5% pour le modèle médecin de famille.
+    turbo: Le rabais est de 12,5% pour le modèle médecin de famille.
+rebate                             s3   4.6s ttfa 0.33 total  1.38 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Le rabais est de 12,5% pour le modèle médecin de famille.
+    turbo: Le rabais est de 12,5% pour le modèle médecin de famille.
+date_numeric                       s1   4.3s ttfa 0.33 total  1.31 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Vous pouvez changer de franchise jusqu'au 31 décembre 2026.
+    turbo: Vous pouvez changer de franchise jusqu'au 31 décembre 2026.
+date_numeric                       s2   4.5s ttfa 0.34 total  1.37 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Vous pouvez changer de franchise jusqu'au 31 décembre 2026.
+    turbo: Vous pouvez changer de franchise jusqu'au 31 décembre 2026.
+date_numeric                       s3   4.6s ttfa 0.33 total  1.40 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Vous pouvez changer de franchise jusqu'au 31 décembre 2026.
+    turbo: Vous pouvez changer de franchise jusqu'au 31 décembre 2026.
+date_words                         s1   3.9s ttfa 0.34 total  1.22 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: La nouvelle prime est valable dès le 1er janvier 2027.
+    turbo: La nouvelle prime est valable dès le 1er janvier 2027.
+date_words                         s2   3.8s ttfa 0.33 total  1.17 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: La nouvelle prime est valable dès le 1er janvier 2027.
+    turbo: La nouvelle prime est valable dès le 1er janvier 2027.
+date_words                         s3   4.1s ttfa 0.33 total  1.25 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: La nouvelle prime est valable dès le 1er janvier 2027.
+    turbo: La nouvelle prime est valable dès le 1er janvier 2027.
+deadline                           s1   4.1s ttfa 0.33 total  1.25 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: La résiliation doit nous parvenir au plus tard le 30 novembre.
+    turbo: La résiliation doit nous parvenir au plus tard le 30 novembre.
+deadline                           s2   4.2s ttfa 0.34 total  1.31 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: La résiliation doit nous parvenir au plus tard le 30 novembre.
+    turbo: La résiliation doit nous parvenir au plus tard le 30 novembre.
+deadline                           s3   3.8s ttfa 0.33 total  1.15 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: La résiliation doit nous parvenir au plus tard le 30 novembre.
+    turbo: La résiliation doit nous parvenir au plus tard le 30 novembre.
+maternity                          s1   6.2s ttfa 0.34 total  1.90 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Les prestations de maternité sont remboursées dès la 13e semaine de grossesse.
+    turbo: Les prestations de maternité sont remboursées dès la 13e semaine de grossesse.
+maternity                          s2   4.6s ttfa 0.33 total  1.41 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Les prestations de maternité sont remboursées dès la 13e semaine de grossesse.
+    turbo: Les prestations de maternité sont remboursées dès la 13e semaine de grossesse.
+maternity                          s3   4.3s ttfa 0.33 total  1.31 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Les prestations de maternité sont remboursées dès la 13e semaine de grossesse.
+    turbo: Les prestations de maternité sont remboursées dès la 13e semaine de grossesse.
+opening_hours                      s1   4.6s ttfa 0.33 total  1.39 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Notre service client est joignable de 8h à 17h30.
+    turbo: Notre service client est joignable de 8h à 17h30.
+opening_hours                      s2   4.3s ttfa 0.32 total  1.31 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Notre service client est joignable de 8h à 17h30.
+    turbo: Notre service client est joignable de 8h à 17h30.
+opening_hours                      s3   4.6s ttfa 0.34 total  1.39 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Notre service client est joignable de 8h à 17h30.
+    turbo: Notre service client est joignable de 8h à 17h30.
+phone_service                      s1   5.6s ttfa 0.33 total  1.69 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour toute question, appelez-nous au 0844 277 277.
+    turbo: Pour toute question, appelez-nous au 0844 277 277.
+phone_service                      s2   6.2s ttfa 0.35 total  1.88 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour toute question, appelez-nous au 0844 277 277.
+    turbo: Pour toute question, appelez-nous au 0844 277 277.
+phone_service                      s3   5.2s ttfa 0.33 total  1.57 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: Pour toute question, appelez-nous au 0844 277 277.
+    turbo: Pour toute question, appelez-nous au 0844 277 277.
+phone_doctor                       s1   7.6s ttfa 0.33 total  2.27 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 13%
+    large: En dehors des heures d'ouverture, le conseil médical répond au 058 277 11 11.
+    turbo: En dehors des heures d'ouverture, le Conseil médical répond au 058 277 1111.
+phone_doctor                       s2   8.1s ttfa 0.33 total  2.42 | large: amt ok kw ok neg ok differ 13% | turbo: amt ok kw ok neg ok differ 13%
+    large: En dehors des heures d'ouverture, le conseil médical répond au 058 277 1111.
+    turbo: En dehors des heures d'ouverture, le Conseil médical répond au 058 277 1111.
+phone_doctor                       s3   7.8s ttfa 0.35 total  2.38 | large: amt ok kw ok neg ok differ 13% | turbo: amt ok kw ok neg ok differ 13%
+    large: En dehors des heures d'ouverture, le conseil médical répond au 058 277 1111.
+    turbo: En dehors des heures d'ouverture, le Conseil médical répond au 058 277 1111.
+emergency                          s1   3.9s ttfa 0.33 total  1.21 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: En cas d'urgence, appelez tout de suite le 144.
+    turbo: En cas d'urgence, appelez tout de suite le 144.
+emergency                          s2   3.9s ttfa 0.34 total  1.22 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: En cas d'urgence, appelez tout de suite le 144.
+    turbo: En cas d'urgence, appelez tout de suite le 144.
+emergency                          s3   3.8s ttfa 0.34 total  1.17 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: En cas d'urgence, appelez tout de suite le 144.
+    turbo: En cas d'urgence, appelez tout de suite le 144.
+not_covered                        s1   6.6s ttfa 1.01 total  4.45 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: L'assurance de base ne rembourse pas les lunettes des adultes et aucun médicament hors liste n'est pris en charge.
+    turbo: L'assurance de base ne rembourse pas les lunettes des adultes et aucun médicament hors liste n'est pris en charge.
+not_covered                        s2   6.4s ttfa 0.90 total  4.21 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: L'assurance de base ne rembourse pas les lunettes des adultes et aucun médicament hors liste n'est pris en charge.
+    turbo: L'assurance de base ne rembourse pas les lunettes des adultes et aucun médicament hors liste n'est pris en charge.
+not_covered                        s3   7.4s ttfa 0.93 total  4.73 | large: amt ok kw ok neg ok differ 0% | turbo: amt ok kw ok neg ok differ 0%
+    large: L'assurance de base ne rembourse pas les lunettes des adultes et aucun médicament hors liste n'est pris en charge.
+    turbo: L'assurance de base ne rembourse pas les lunettes des adultes et aucun médicament hors liste n'est pris en charge.
+
+sentence                       clips  amounts keywords negation differ large/turbo  flags  ttfa total audio
+franchise_list                     3      3/3      3/3        -       0% /  0%          0  0.34  2.54   8.4
+calc_370                           3      3/3      3/3        -       0% /  0%          0  0.33  2.50   8.2
+calc_3150                          3      3/3      1/3        -       5% /  5%          0  0.33  2.55   8.5
+copay_max                          3      3/3      0/3        -       8% /  4%          0  0.35  1.38   4.4
+copay_children                     3      3/3      0/3        -      12% /  8%          0  0.33  1.84   6.0
+children_franchise                 3      3/3      3/3        -       0% /  0%          0  0.34  1.51   5.0
+seventies                          3      0/3      3/3        -      58% / 62%          0  0.33  1.62   5.3
+eighties                           3      3/3      3/3        -      33% / 33%          0  0.35  1.53   5.0
+nineties                           3      3/3      3/3        -       0% /  0%          0  0.33  1.43   4.7
+seventy_one                        3      2/3      3/3        -       3% / 15%          0  0.34  1.33   4.3
+premium_year                       3      3/3      3/3        -       0% /  0%          0  0.59  4.37   7.4
+reduction                          3      3/3      3/3        -       0% /  0%          0  0.33  2.07   6.8
+hospital                           3      3/3        -        -      20% / 20%          0  0.33  1.34   4.3
+cents                              3      3/3        -        -      33% / 38%          0  0.33  1.06   3.4
+refund                             3      3/3      3/3        -       8% / 25%          0  0.35  1.94   6.4
+used_up                            3      3/3      1/3        -       8% /  6%          0  0.33  1.57   5.2
+rebate                             3      3/3        -        -       0% /  0%          0  0.33  1.38   4.6
+date_numeric                       3      3/3      3/3        -       0% /  0%          0  0.33  1.37   4.5
+date_words                         3      3/3      3/3        -       0% /  0%          0  0.33  1.22   3.9
+deadline                           3      3/3      3/3        -       0% /  0%          0  0.33  1.25   4.1
+maternity                          3      3/3        -        -       0% /  0%          0  0.33  1.41   4.6
+opening_hours                      3      3/3        -        -       0% /  0%          0  0.33  1.39   4.6
+phone_service                      3      3/3        -        -       0% /  0%          0  0.33  1.69   5.6
+phone_doctor                       3      3/3        -        -       9% / 13%          1  0.33  2.38   7.8
+emergency                          3      3/3      3/3        -       0% /  0%          0  0.34  1.21   3.9
+not_covered                        3        -      3/3      3/3       0% /  0%          0  0.93  4.45   6.6
+
+TOTAL 78 clips. Right for both judges: amounts 71/75 clips, (single amounts 160/165), key words 47/57, negation 3/3. Words that differ: large 7.7%, turbo 8.9%. Flagged long/short/repeat: 1.
+Speed: first audio median 0.33 s, 90th pct 0.35 s, max 1.01 s; generation 0.31 s per s of audio (median). Cached answers: 0.
+
+Key words, occurrences heard by: both / large only / turbo only / neither
+  franchise              18 /   0 /   0 /   0   of 18
+  facture                 9 /   0 /   0 /   0   of 9
+  quote-part              2 /   0 /   1 /   9   of 12
+  prime                  15 /   0 /   0 /   0   of 15
+  décompte                3 /   0 /   0 /   0   of 3
+  assurance de base       6 /   0 /   0 /   0   of 6
+  janvier                 6 /   0 /   0 /   0   of 6
+  décembre                3 /   0 /   0 /   0   of 3
+  novembre                3 /   0 /   0 /   0   of 3
+  urgence                 3 /   0 /   0 /   0   of 3
+  médicament              3 /   0 /   0 /   0   of 3
+
+Judges disagree (one right, the other wrong):
+  copay_max s3: key words only turbo right
+
+Flagged clips:
+  phone_doctor s2: long (8.1 s for 108 characters)

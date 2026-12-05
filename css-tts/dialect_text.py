@@ -19,7 +19,7 @@ _MONTHS_ZH = 'Januar Februar März April Mai Juni Juli Auguscht Septämber Oktob
 _MONTH_RE = '|'.join(sorted(set(_MONTHS_DE + _MONTHS_ZH + ['Jänner']), key=len, reverse=True))
 
 # word -> spelling the voice pronounces best; whole words, case-insensitive. Filled by the listening evaluation.
-# Evidence (Whisper judges, dev voice): eval/results.txt.
+# Evidence (Whisper judges, research voice dev-eth-zh, which does not ship): eval/results.txt. Shipped voice: eval/results_css-lu.txt.
 RESPELL: dict[str, str] = {
     'Chrankekasse': 'Krankekasse',          # heard as Krankenkasse 29/29 takes vs 18/29 (else "Tränkekasse", "Gedankenkasse")
     'tuusigfüfhundert': 'füfzähhundert',    # 1500 heard 28/28 vs 17/28 by the Swiss judge (else "einhundertfünfhundert")

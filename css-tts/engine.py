@@ -205,7 +205,7 @@ class Engine:
             a = np.concatenate([a.mean(axis=1), np.zeros(sr // 2, np.float32)])  # 0.5 s silence so the last phoneme doesn't bleed in (library default)
             self.prompts[(name, fp)] = self.tts.model.create_voice_clone_prompt(ref_audio=(a, sr), ref_text=txt)
         prompt = self.prompts[(name, fp)]
-        if lang == 'fr':  # the voice alone, without the Swiss German sentence: amounts understood in 84 of 84 takes instead of 79
+        if lang == 'fr':  # the voice alone, without the Swiss German sentence of the recording: French amounts were understood more often (one-off test, not kept)
             prompt = [replace(p, ref_code=None, ref_text=None, x_vector_only_mode=True, icl_mode=False) for p in prompt]
         return prompt, txt
 
