@@ -592,14 +592,16 @@ test('two utterances merged: frames both hold (the pre-roll of the later one) ar
 });
 
 test('config sends the model only when chosen here', () => {
-  assert.deepEqual(configMessage({}), { type: 'config' });
+  assert.deepEqual(configMessage({}), { type: 'config', playback: true }); // it reports playback itself
   assert.deepEqual(configMessage({ engine: 'harness', dialect: 'zh' }), {
     type: 'config',
+    playback: true,
     engine: 'harness',
     dialect: 'zh',
   });
   assert.deepEqual(configMessage({ mode: 'apertus', profile: 'lea' }), {
     type: 'config',
+    playback: true,
     mode: 'apertus',
     profile_token: 'lea',
   });

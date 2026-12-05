@@ -508,6 +508,17 @@ export class VoiceSessionService implements OnDestroy {
     if (this.isIntroActive()) {
       this.finishIntro();
     }
+    // Nothing the caller said before may be sent after it, and nothing of the old turn may still play.
+    this.clearAckTimer();
+    this.dropHeldAnswer();
+    this.utterance = null;
+    this.preRoll = [];
+    this.committedUtterance = null;
+    this.segmentSuspect = false;
+    this.cleanSpeechFrames = 0;
+    this.framesSinceClean = null;
+    this.utteranceStartedDuringIntro = false;
+    this.isUserSpeaking.set(false);
     this.activeTurn = null;
     this.serverDoneForTurn = true;
     this.cardsTurn = null;
@@ -594,6 +605,8 @@ export class VoiceSessionService implements OnDestroy {
 
   ngOnDestroy(): void {
     this.shouldReconnect = false;
+    this.clearAckTimer(); // neither a "mhm" nor a waiting answer may start after this
+    this.dropHeldAnswer();
     this.clearIntroFallbackTimer();
     this.clearIntroTimer();
     this.clearWordTimers(false);
@@ -855,28 +868,48 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   /**
+   * A committed turn is still without an answer sentence (and the server has not ended it): speech that goes on
+   * now belongs to it. It is taken back only once that speech counts as an utterance (~280 ms, `realStarted`),
+   * because the server drops the turn at the empty `interrupt` and a shorter sound is never sent as a turn of its own.
+   */
+  private mergePending(): boolean {
+    const pending = this.committedUtterance;
+    return (
+      !!pending &&
+      pending.turn === this.activeTurn &&
+      !this.sayTurns.has(pending.turn) &&
+      !this.serverDoneForTurn
+    );
+  }
+
+  /** `u` is a new utterance after a commit, nothing of it sent yet: what a committed turn can be merged into. */
+  private openContinuation(u: Utterance | null): u is Utterance {
+    return !!u && u.phase === 'speaking' && u.turn === null && !u.ignored;
+  }
+
+  /** The caller's new speech after the commit counts as an utterance (~280 ms): the merge may happen. */
+  private continuationCounts(): boolean {
+    const u = this.utterance;
+    return this.openContinuation(u) && u.realStarted;
+  }
+
+  /**
    * The caller goes on after a commit, before any answer was spoken ("Mini Franchise isch 300 … und d Rächnig
    * 1000"): drop the early work and treat everything as one utterance (one new turn). True if that was the case.
    * Called wherever the caller's new speech is accepted: at once (realStart), or on a phone by the echo guard or a
    * talk-over check when the speech began while our own "mhm" was audible.
    */
-  /**
-   * A committed turn is still without an answer sentence: speech that goes on now belongs to it. It is taken back
-   * only once that speech counts as an utterance (~280 ms, `realStarted`), because the server drops the turn at
-   * the empty `interrupt` and a shorter sound is never sent as a turn of its own.
-   */
-  private mergePending(): boolean {
-    const pending = this.committedUtterance;
-    return !!pending && pending.turn === this.activeTurn && !this.sayTurns.has(pending.turn);
-  }
-
   private mergeCommitted(): boolean {
     const pending = this.committedUtterance;
-    this.committedUtterance = null;
-    const u = this.utterance;
-    if (!u || !pending || pending.turn !== this.activeTurn || this.sayTurns.has(pending.turn)) {
+    if (!pending || !this.mergePending()) {
+      this.committedUtterance = null; // answered, ended or of another turn: nothing to merge any more
       return false;
     }
+    const u = this.utterance;
+    if (!this.openContinuation(u)) {
+      return false; // no new utterance to take it (the committed one itself, or a backchannel): it stays committed
+    }
+    this.committedUtterance = null;
     // The whole question is sent, also its part under the "mhm": only an answer's echo is cut off (utteranceAudio).
     this.framesSinceClean = null;
     u.merged = true;
@@ -949,13 +982,13 @@ export class VoiceSessionService implements OnDestroy {
           `echo-guard: user speech accepted ${Math.round(this.playback.quietForMs())} ms after output` +
             (this.isTurnRunning() ? ' -> barge-in check' : ''),
         );
-        if (this.mergePending() && !this.utterance?.realStarted) {
-          // Only a filler was audible and no answer yet: the caller may be going on after a pause, but this is
-          // not yet ~280 ms of speech. realStart() merges if it gets there; if not, the committed turn stands.
-        } else {
-          this.mergeCommitted();
+        if (!this.mergePending()) {
           this.bargeInOrCheck();
+        } else if (this.continuationCounts()) {
+          this.mergeCommitted(); // only a filler was audible and no answer yet: the caller went on after a pause
         }
+        // else: the caller may be going on, but this is not yet ~280 ms of speech in a new utterance. realStart()
+        // merges if it gets there; if not, the committed turn stands.
       }
     } else if (speechProb < 0.35 || this.playback.quietForMs() === 0) {
       this.cleanSpeechFrames = 0;
@@ -1117,10 +1150,9 @@ export class VoiceSessionService implements OnDestroy {
       v.voiceMs += DETECTOR_TICK_MS;
       v.lastVoiceAt = now;
     }
-    if (v.voiceMs >= CUT_VOICE_MS && this.mergePending() && !this.utterance?.realStarted) {
-      return; // over a filler, before any answer: nothing to cut until the speech counts (see mergePending)
-    }
-    if (v.voiceMs >= CUT_VOICE_MS) {
+    // Over a filler, before any answer (see mergePending): there is nothing to cut until the caller's new utterance
+    // counts. Until then the check runs on and ends like any other when the voice stops.
+    if (v.voiceMs >= CUT_VOICE_MS && (!this.mergePending() || this.continuationCounts())) {
       // Real speech (about two words): cut the answer; the server learns what had been heard before the duck.
       if (this.segmentSuspect) {
         // keep the caller's part of the running speech segment, from the suspicion onwards
@@ -1129,11 +1161,11 @@ export class VoiceSessionService implements OnDestroy {
       }
       this.cleanSpeechFrames = 0;
       this.isUserSpeaking.set(true);
-      this.debugLog(
-        `talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`,
-      );
+      // merged: the caller went on over a filler before any answer, the turn is sent again as one utterance
       if (!this.mergeCommitted()) {
-        // (merged: the caller went on over a filler before any answer, the turn is sent again as one utterance)
+        this.debugLog(
+          `talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`,
+        );
         this.triggerBargeIn(v.heard);
       }
       return;
@@ -1148,6 +1180,9 @@ export class VoiceSessionService implements OnDestroy {
       this.detector?.falseAlarm();
     } else if (this.utterance) {
       this.utterance.ignored = true; // a backchannel is not a turn
+      // and nothing for the echo guard to accept later: speech after it starts a new utterance (trackTurnTaking)
+      this.segmentSuspect = false;
+      this.cleanSpeechFrames = 0;
     }
     this.isUserSpeaking.set(false);
     this.playback.duck(1);
@@ -1365,6 +1400,19 @@ export class VoiceSessionService implements OnDestroy {
       }
     } else if (silence) {
       u.silentFrames++;
+      if (
+        this.segmentSuspect &&
+        this.openContinuation(u) &&
+        this.mergePending() &&
+        u.silentFrames * (VAD_FRAME_SAMPLES / 16) >= SNAPSHOT_SILENCE_MS
+      ) {
+        // Possible echo of our "mhm", then a pause: what comes after it starts anew (speech count and audio). The
+        // echo must not be the ~280 ms that let a cough take the committed turn back. Speech that runs on through
+        // the "mhm" without such a pause keeps its beginning.
+        u.speechFrames = 0;
+        u.realStarted = false;
+        u.frames = [...this.preRoll];
+      }
     }
     if (!this.utteranceEligible(u)) {
       return;
@@ -1555,25 +1603,28 @@ export class VoiceSessionService implements OnDestroy {
   // ------------------------------------------------------------------ the answer waits for the caller
   /**
    * The caller is going on after the commit of `turn` and no answer sentence has arrived: a new utterance is
-   * open (inside the same speech segment or a new one) and its last speech is less than HELD_ANSWER_QUIET_MS ago.
+   * open (inside the same speech segment or a new one) and its last speech is less than HELD_ANSWER_QUIET_MS ago,
+   * or the first one or two frames of speech are there (not yet the ~100 ms of a new utterance).
    */
   private callerGoesOn(turn: number): boolean {
     const u = this.utterance;
-    return (
-      !!u &&
-      this.committedUtterance?.turn === turn &&
-      this.mergePending() &&
-      u.phase === 'speaking' &&
-      u.turn === null &&
-      !u.ignored &&
-      !this.muted() &&
-      !this.isIntroActive() &&
-      u.silentFrames * (VAD_FRAME_SAMPLES / 16) < HELD_ANSWER_QUIET_MS
-    );
+    if (
+      !u ||
+      this.committedUtterance?.turn !== turn ||
+      !this.mergePending() ||
+      this.muted() ||
+      this.isIntroActive()
+    ) {
+      return false;
+    }
+    if (u.phase === 'committed') {
+      return u.turn === turn && u.speechSinceSnap > 0; // silence brings the count back to 0
+    }
+    return this.openContinuation(u) && u.silentFrames * (VAD_FRAME_SAMPLES / 16) < HELD_ANSWER_QUIET_MS;
   }
 
   /**
-   * The first `say` of a committed turn arrived while the caller goes on. Playing it now would split the question:
+   * The first `say` (or picture, `ui`) of a committed turn arrived while the caller goes on. Playing it now would split the question:
    * the committed half would be answered and the rest would count as talking over the answer. So the turn's
    * messages wait, in order, until the caller's speech is decided: merged (the turn is taken back, they are
    * dropped), or not the caller's or over (they play), at the latest after HELD_ANSWER_MAX_MS.
@@ -1622,6 +1673,11 @@ export class VoiceSessionService implements OnDestroy {
     // never the same clip within FILLER_NO_REPEAT fillers; if all were used, the one used longest ago
     const clip = pickFiller(this.fillers[kind] ?? [], this.recentFillerIds);
     if (!clip || turn !== this.activeTurn || this.sayTurns.has(turn) || this.playback.isBusy() || this.isUserSpeaking()) {
+      return;
+    }
+    // The server has ended the turn (e.g. nothing was understood), or the caller is going on after the commit,
+    // also as possible echo in the moment after the "mhm": no filler into that.
+    if (this.serverDoneForTurn || this.callerGoesOn(turn)) {
       return;
     }
     // The caller is already speaking again after the commit (not yet ~280 ms, so isUserSpeaking is still off):
@@ -1904,6 +1960,13 @@ export class VoiceSessionService implements OnDestroy {
       if (turn !== null && turn !== this.activeTurn) {
         return;
       }
+      if (!released && this.heldAnswer) {
+        if (turn === this.heldAnswer.turn) {
+          this.heldAnswer.raws.push(raw); // after the sentences that wait: they must not wipe its notice
+          return;
+        }
+        this.dropHeldAnswer(); // trouble with the service itself: nothing of the turn plays after that
+      }
       const code = typeof msg.code === 'string' ? msg.code : '';
       if (NOTICE_CODES.has(code)) {
         // Known trouble: a short line for the caller (asked to repeat, or to try again later).
@@ -1937,7 +2000,7 @@ export class VoiceSessionService implements OnDestroy {
       this.heldAnswer.raws.push(raw);
       return;
     }
-    if (!released && msg.type === 'say' && this.callerGoesOn(msg.turn)) {
+    if (!released && (msg.type === 'say' || msg.type === 'ui') && this.callerGoesOn(msg.turn)) {
       this.holdAnswer(msg.turn, raw);
       return;
     }
@@ -1990,6 +2053,9 @@ export class VoiceSessionService implements OnDestroy {
         //                        handover sentences that follow still play.
         //   no reason:           drop everything of the turn, also what arrives later.
         this.clearAckTimer();
+        if (this.committedUtterance?.turn === msg.turn) {
+          this.committedUtterance = null; // withdrawn: the caller going on is a new turn
+        }
         this.playingSay = null;
         if (msg.reason === 'late_guard') {
           this.playback.cancelFrom(msg.turn, msg.from_seq ?? 0);
@@ -2073,6 +2139,12 @@ export class VoiceSessionService implements OnDestroy {
       case 'done': {
         this.statusText.set(null);
         this.serverDoneForTurn = true;
+        // A turn that ends without a sentence (nothing was understood): no "mhm" for it, and what the caller says
+        // next is a question of its own, not the rest of this one.
+        this.clearAckTimer();
+        if (this.committedUtterance?.turn === msg.turn) {
+          this.committedUtterance = null;
+        }
         if (!this.playback.hasActiveOrQueued()) {
           this.isThinking.set(false);
         }

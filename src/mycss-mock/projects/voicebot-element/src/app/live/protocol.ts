@@ -395,14 +395,16 @@ export function reconnectDelayMs(attempt: number, random: () => number = Math.ra
 /**
  * The `config` message. Mode, engine and dialect go only when chosen in this browser; otherwise the
  * server's own settings apply (a fresh browser must not switch the server's model or engine).
+ * `playback: true`: this element reports when each `say` really starts and ends (`playback` messages), so the
+ * server must not guess it from the time it sent the sentence: a sentence may wait here while the caller goes on.
  */
 export function configMessage(chosen: {
   mode?: AssistantMode;
   engine?: EngineName;
   dialect?: Dialect;
   profile?: string;
-}): Record<string, string> {
-  const msg: Record<string, string> = { type: 'config' };
+}): Record<string, string | boolean> {
+  const msg: Record<string, string | boolean> = { type: 'config', playback: true };
   if (chosen.mode) {
     msg['mode'] = chosen.mode;
   }
