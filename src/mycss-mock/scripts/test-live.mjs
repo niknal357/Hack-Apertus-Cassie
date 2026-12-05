@@ -29,6 +29,7 @@ await build({
         configMessage,
         MAX_UTTERANCE_FRAMES,
         mergeFrames,
+        midAnswer,
         pickFiller,
         reconnectDelayMs,
       } from './live/protocol';
@@ -47,6 +48,7 @@ const {
   CONTACT,
   LIVE_CAPTION_WORDS,
   contactCards,
+  owedContact,
   figureForCard,
   figureForCards,
   money,
@@ -60,6 +62,7 @@ const {
   configMessage,
   MAX_UTTERANCE_FRAMES,
   mergeFrames,
+  midAnswer,
   pickFiller,
   reconnectDelayMs,
 } = lib;
@@ -286,6 +289,22 @@ test('a handover or a pointer to the screen opens CSS contact options; 144 does 
       ['tel:0844277277', 'tel:+41582777777'],
     );
   }
+});
+
+test('a caller who cuts Cassie off still gets the contact options, 144 first after an emergency', () => {
+  const person = { type: 'handover', reason: 'user_request' };
+  const emergency = { type: 'handover', reason: 'emergency' };
+  // A handover owes the sheet; the caller speaking over it does not settle that.
+  const owed = owedContact(null, [person], [], false);
+  assert.deepEqual(owed, { emergency: false });
+  assert.equal(owedContact(owed, [], [person], true), owed);
+  // Nothing new and nothing cut off: nothing owed.
+  assert.equal(owedContact(null, [], [SOURCES, person], true), null);
+  assert.equal(owedContact(null, [], [emergency], false), null);
+  // An emergency cut off: its large 144 goes with the next answer, so the sheet shows it.
+  assert.deepEqual(owedContact(null, [], [emergency], true), { emergency: true });
+  assert.deepEqual(owedContact({ emergency: true }, [person], [], false), { emergency: true });
+  for (const texts of Object.values(CONTACT)) assert.equal(texts.emergency.href, 'tel:144');
 });
 
 test('text and sources are no figure; the first card with one wins', () => {
@@ -518,6 +537,13 @@ test('a handover wins over the picture of the answer it replaces; an emergency o
   assert.equal(figureForCards([COST_SPLIT, HANDOVER('medical')]).name, 'doctor');
   assert.equal(figureForCards([HANDOVER('medical'), HANDOVER('emergency')]).text, '144');
   assert.equal(figureForCards([PROGRESS, SOURCES]).kind, 'meter');
+});
+
+test('a sound between two sentences of an answer is checked, not an instant cut', () => {
+  assert.equal(midAnswer(true, true, true), true); // a sentence plays
+  assert.equal(midAnswer(false, true, true), true); // the gap: the next sentence is still coming
+  assert.equal(midAnswer(false, true, false), false); // the answer is over
+  assert.equal(midAnswer(false, false, true), false); // no sentence yet: the caller goes on, cut at once
 });
 
 // Reconnecting: 1 s, doubled each try, at most 15 s, spread by 30 % either way.

@@ -12,6 +12,7 @@ import {
   IntroPhase,
   MAX_UTTERANCE_FRAMES,
   mergeFrames,
+  midAnswer,
   pickFiller,
   ReadyMessage,
   reconnectDelayMs,
@@ -1226,7 +1227,7 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
     const now = performance.now();
-    if (!this.playback.isBusy()) {
+    if (!this.playback.isBusy() && !this.answerUnderway()) {
       // The answer ended during the check: nothing left to cut; the caller's speech is an ordinary utterance.
       this.verify = null;
       this.playback.duck(1);
@@ -1285,7 +1286,7 @@ export class VoiceSessionService implements OnDestroy {
     if (!this.isTurnRunning() || this.verify || this.held) {
       return;
     }
-    if (this.playback.isSpeaking() && !this.playback.isFillerPlaying()) {
+    if (this.answerUnderway()) {
       this.beginTalkOverCheck(0);
     } else {
       this.holdForCaller(this.heardSnapshot(), 'speech while she was silent or said a filler');
@@ -1419,6 +1420,16 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
+  /** See midAnswer: also true in the silence between two sentences, so a cough there does not end the answer. */
+  private answerUnderway(): boolean {
+    const turn = this.activeTurn;
+    return midAnswer(
+      this.playback.isSpeaking() && !this.playback.isFillerPlaying(),
+      turn !== null && this.sayTurns.has(turn),
+      this.playback.isBusy() || !this.serverDoneForTurn,
+    );
+  }
+
   /** The assistant's words the user has heard in the running turn (the word being spoken does not count). */
   private heardSnapshot(): HeardSnapshot {
     const state = this.captionState();
@@ -1495,6 +1506,7 @@ export class VoiceSessionService implements OnDestroy {
    */
   private triggerBargeIn(heard?: HeardSnapshot, reason: 'voice' | 'tap' | 'text' | 'merge' = 'voice'): void {
     const snap = heard ?? this.heardSnapshot(); // before stopAll, which clears the captions' timers
+    this.debugLog(`barge-in: turn ${snap.turn} cut after ${snap.spokenMs} ms of speech`);
     this.clearAckTimer();
     if (this.playingSay && this.playingSay.turn === snap.turn) {
       this.sendJson({
