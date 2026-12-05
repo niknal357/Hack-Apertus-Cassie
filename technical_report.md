@@ -1,12 +1,12 @@
-# Technical report — Cassie, `TODO: team name`
+# Technical report — Cassie, 2yellow3white
 
 A voice assistant that explains Swiss health insurance costs in the caller's dialect.
 
 - **Challenge partner:** CSS
 - **Challenge:** Voicebot for Swiss Health Insurance Customers
 - **Event:** On-site Basel
-- **Team:** `TODO: team name` — `TODO: members`
-- **Demo:** `TODO: link to video (max. 2 min)`
+- **Team:** 2yellow3white — Nikita Lurye, Qiang Luo, Felix Hernandez Kreher, Benaja Raphael Heger, Samuel Hitzinger
+- **Demo:** [youtube.com/watch?v=DHZ7svKuenk](https://www.youtube.com/watch?v=DHZ7svKuenk)
 
 ## 1. Summary
 
