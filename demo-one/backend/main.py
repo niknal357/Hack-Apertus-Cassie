@@ -662,6 +662,49 @@ STT_QUEUE = STTDispatcher(STT_WORKERS, max(0, int(os.getenv("STT_MAX_QUEUE", "8"
 # One thread, and a look starts only inside a transcription the STT queue admitted, so looks are bounded with it.
 LANG_DETECTOR = None
 LANG_POOL = ThreadPoolExecutor(1, thread_name_prefix="lang")
+# Dialect identification from the caller's voice (dialect_id/ at the repository root), off unless DIALECT_ID=1.
+# It hears each committed turn that speech-to-text recognised as German, after speech-to-text and beside the answer,
+# on one thread of its own; at most DIALECT_ID_BACKLOG turns wait for it, further turns are not scored. When its
+# policy names a dialect other than the one in use, the browser gets `dialect_heard` and asks the caller: the
+# profile or the page's choice stays until the caller confirms (a `config` with that dialect).
+DIALECT_ID = os.environ.get("DIALECT_ID", "").strip() == "1"
+DIALECT_MODEL = None  # dialect_id.Classifier once loaded (None: off, loading or failed)
+DIALECT_POOL = ThreadPoolExecutor(1, thread_name_prefix="dialect-id")
+DIALECT_BACKLOG = threading.BoundedSemaphore(max(1, int(os.getenv("DIALECT_ID_BACKLOG", "4"))))
+dialect_id_loading: asyncio.Task | None = None
+dialect_id_failed = False
+
+
+def load_dialect_id():
+    import dialect_id  # torch and transformers: only with DIALECT_ID=1
+    return dialect_id.load(device=os.environ.get("DIALECT_ID_DEVICE", "").strip() or None)
+
+
+def dialect_scores(data: str):
+    """One turn's audio (the browser's base64 WAV) -> dialect_id.TurnScore. Runs on DIALECT_POOL."""
+    return DIALECT_MODEL.score(decode_wav(base64.b64decode(data, validate=True)))
+
+
+async def warm_dialect_id() -> None:
+    global DIALECT_MODEL, dialect_id_failed
+    if stt_loading:
+        await asyncio.gather(stt_loading, return_exceptions=True)  # never in the way of speech-to-text's start
+    try:
+        DIALECT_MODEL = await asyncio.get_running_loop().run_in_executor(DIALECT_POOL, load_dialect_id)
+        print(f"dialect-id: {DIALECT_MODEL.name} loaded ({getattr(DIALECT_MODEL, 'device', '?')})", flush=True)
+    except Exception as exc:
+        dialect_id_failed = True
+        print(f"dialect-id could not be loaded, the dialect stays a setting: {exc!r:.400}", flush=True)
+
+
+def dialect_id_readiness() -> dict:
+    """For /api/ready, with DIALECT_ID=1 only. Optional: it never makes the pipeline not ready."""
+    model = DIALECT_MODEL
+    return {"enabled": True, "loaded": model is not None, "failed": dialect_id_failed,
+            "loading": bool(dialect_id_loading and not dialect_id_loading.done()),
+            "model": getattr(model, "name", None), "device": getattr(model, "device", None),
+            "policy": {"allow": list(model.policy.allow), "tau": model.policy.tau, "min_turns": model.policy.min_utts}
+            if model is not None else None}
 
 
 def load_whisper():
@@ -1476,7 +1519,7 @@ async def warm_stt():
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global http, claude, whisper, stt_loading, stt_load_failed, LANG_DETECTOR
+    global http, claude, whisper, stt_loading, stt_load_failed, LANG_DETECTOR, dialect_id_loading
     if http.is_closed:
         http = httpx.AsyncClient(timeout=HTTP_TIMEOUT)
     if claude and claude.is_closed():
@@ -1484,13 +1527,16 @@ async def lifespan(_app: FastAPI):
     stt_load_failed = False
     if STT != "elevenlabs":
         stt_loading = asyncio.create_task(warm_stt())
+    if DIALECT_ID and DIALECT_MODEL is None:
+        dialect_id_loading = asyncio.create_task(warm_dialect_id())
     try:
         yield
     finally:
-        if stt_loading:
-            stt_loading.cancel()
-            await asyncio.gather(stt_loading, return_exceptions=True)
-        stt_loading, whisper, LANG_DETECTOR = None, None, None
+        for task in (stt_loading, dialect_id_loading):
+            if task:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+        stt_loading, whisper, LANG_DETECTOR, dialect_id_loading = None, None, None, None
         await close_shared()
         await http.aclose()
         if claude:
@@ -1558,6 +1604,8 @@ async def readiness() -> JSONResponse:
     else:
         checks["gateway_configured"] = bool(claude) if default_mode() == "claude" else bool(LLM_BASE_URL and LLM_API_KEY)
         checks["voice_available"] = await voice_available(False)
+    if DIALECT_ID:
+        details["dialect_id"] = dialect_id_readiness()
     ready = all(checks.values())
     return JSONResponse({"status": "ready" if ready else "not_ready", **checks, **details, "stt_queue_depth": STT_QUEUE.depth,
                          "stt_loading": bool(stt_loading and not stt_loading.done()),
@@ -1635,6 +1683,12 @@ class Connection:
         self.language = lang_id.Layer(LANG_DETECTOR, LANG_POOL)
         self.inc = IncrementalSTT(transcribe, STT_POOL, self.language)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
+        # dialect from the voice (DIALECT_ID=1): this conversation's evidence, the dialects already offered to the
+        # caller, and the newest German snapshot, scored when its turn is committed
+        self.dialect_call = None
+        self.dialect_offered: set[str] = set()
+        self.dialect_audio: tuple[int, str] | None = None
+        self.dialect_gen = 0
 
     async def send(self, **msg) -> None:
         async with self.lock:
@@ -1662,6 +1716,7 @@ class Connection:
         self.inc.drop()
         self.snapshot_errors.clear()
         self.language.reset()  # the new engine starts a new conversation, in German
+        self.forget_dialect()
         for job in list(self.jobs):
             job.cancel()
         if old:
@@ -1755,6 +1810,11 @@ class Connection:
             await self.send(type="transcript", turn=turn, text=shown, lang=lang, final=final)
         if not final and not getattr(self.engine, "sends_endpoint", False):
             await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
+        if DIALECT_MODEL is not None:
+            german = bool(text) and lang == "de"
+            self.dialect_audio = (turn, data) if german and not final else None
+            if german and final:
+                self.listen_dialect(turn, data)
         # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
         await asyncio.shield(self.to_engine(turn, text, lang, final, heard))
 
@@ -1786,7 +1846,56 @@ class Connection:
         if code:
             await self.audio_error(turn, code)
         else:
+            if self.dialect_audio and self.dialect_audio[0] == turn:  # the committed snapshot is the whole turn
+                self.listen_dialect(*self.dialect_audio)
+                self.dialect_audio = None
             await self.engine.on_commit(turn)
+
+    def forget_dialect(self) -> None:
+        """A new conversation: the voice's dialect evidence starts anew; scores still running are dropped."""
+        self.dialect_call, self.dialect_audio = None, None
+        self.dialect_offered.clear()
+        self.dialect_gen += 1
+
+    def listen_dialect(self, turn: int, data: str) -> None:
+        """Score a final German turn off the event loop; the answer never waits for it."""
+        if DIALECT_MODEL is None:
+            return
+        if not DIALECT_BACKLOG.acquire(blocking=False):
+            print(f"call {self.call_id}: dialect-id busy, turn {turn} not scored")
+            return
+        try:
+            job = DIALECT_POOL.submit(dialect_scores, data)
+        except RuntimeError:  # the pool is shut down
+            DIALECT_BACKLOG.release()
+            return
+        job.add_done_callback(lambda _: DIALECT_BACKLOG.release())
+        self.spawn(self.dialect_heard(turn, job, self.dialect_gen))
+
+    async def dialect_heard(self, turn: int, job, generation: int) -> None:
+        """The turn's score joins the call's evidence. The decision goes to the turn trace (the engine's
+        `on_dialect_id`) and, when the policy names a dialect that is not the one in use, to the browser, which asks
+        the caller. Each dialect is offered once per conversation; nothing switches without the caller."""
+        try:
+            score = await asyncio.wrap_future(job)
+        except Exception as exc:
+            print(f"call {self.call_id}: dialect-id failed on turn {turn} ({type(exc).__name__})")
+            return
+        if generation != self.dialect_gen or DIALECT_MODEL is None:
+            return  # a new conversation started meanwhile
+        if self.dialect_call is None:
+            self.dialect_call = DIALECT_MODEL.call()
+        d = self.dialect_call.add(score.logprobs)
+        print(f"call {self.call_id}: dialect-id turn {turn}: top {d.top} {d.confidence:.2f} after {d.turns} turns"
+              f" -> {d.dialect or 'none'}{f' ({d.switch})' if d.switch else ''}, {score.ms:.0f} ms")
+        if hasattr(self.engine, "on_dialect_id"):
+            await self.engine.on_dialect_id(turn, {**d.as_dict(), "current": self.dialect,
+                                                   "evidence": score.logprobs is not None, "ms": round(score.ms)})
+        if d.dialect in DIALECTS and d.dialect != self.dialect and d.dialect not in self.dialect_offered:
+            self.dialect_offered.add(d.dialect)
+            # every named dialect is confirmed with the caller first ("auto" is not used by the shipped policy)
+            await self.send(type="dialect_heard", turn=turn, dialect=d.dialect, current=self.dialect,
+                            confidence=round(d.confidence, 3), switch="confirm")
 
     async def intro(self) -> None:
         """First start: say and show that this is an AI (legal notice). `text` is the notice alone; `spoken` is
@@ -1826,6 +1935,7 @@ class Connection:
                     self.inc.drop()
                     self.snapshot_errors.clear()
                     self.language.reset()  # another customer: their conversation starts in German
+                    self.forget_dialect()
                     for job in list(self.jobs):
                         job.cancel()
                     # the engine was created when the socket opened, before this message: tell it now
@@ -1858,6 +1968,7 @@ class Connection:
             if self.intro_task:
                 self.intro_task.cancel()
             self.language.reset()  # a new conversation starts in German again
+            self.forget_dialect()
             await self.engine.reset()
         elif kind == "audio":
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
@@ -1875,6 +1986,7 @@ class Connection:
             self.spawn(self.commit(msg["turn"]))
         elif kind == "resume":
             await self.drop_stt()
+            self.dialect_audio = None  # the caller goes on: the next snapshot or the final audio holds the turn
             self.snapshot_errors.pop(msg["turn"], None)
             await self.engine.on_resume(msg["turn"])
         elif kind == "text":

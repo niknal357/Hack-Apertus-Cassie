@@ -1,0 +1,92 @@
+"""The per-call policy, without any model weights: same decisions as the experiment's reference code."""
+import numpy as np
+import pytest
+
+from dialect_id import CODES, CallDialect, Policy
+
+LABELS = ("Basel", "Bern", "Wallis", "Luzern", "Aargau", "Graubünden", "St. Gallen", "Zürich", "Other")
+V5 = Policy(allow=("Bern", "Wallis", "St. Gallen"), tau=0.7, min_utts=3, window=10)
+
+
+def reference(lps, labels, pol):
+    """Independent reference calculation for the per-call policy."""
+    if not lps:
+        return {"dialect": None, "switch": None, "confidence": 0.0, "top": None}
+    ev = lps[-pol.get("window", 10):]
+    z = np.sum(ev, 0) / max(1.0, len(ev) ** 0.5)
+    p = np.exp(z - z.max())
+    p /= p.sum()
+    c = int(p.argmax())
+    ok = len(lps) >= pol["min_utts"] and labels[c] in pol["allow"] and p[c] >= pol["tau"]
+    sw = None if not ok else ("auto" if labels[c] in pol.get("auto_switch", []) else "confirm")
+    return {"dialect": labels[c] if ok else None, "switch": sw, "confidence": float(p[c]), "top": labels[c]}
+
+
+def lp_for(label, strength=3.0):
+    z = np.zeros(len(LABELS))
+    z[LABELS.index(label)] = strength
+    return z - np.log(np.exp(z).sum())
+
+
+def test_matches_the_reference_on_random_calls():
+    rng = np.random.default_rng(0)
+    pol = {"allow": list(V5.allow), "tau": V5.tau, "min_utts": V5.min_utts, "window": V5.window}
+    named = 0
+    for _ in range(300):
+        call, lps = CallDialect(LABELS, V5), []
+        bias = rng.normal(0, 1.5, len(LABELS))
+        for _ in range(rng.integers(1, 14)):
+            z = bias + rng.normal(0, 1, len(LABELS))
+            lp = z - np.log(np.exp(z).sum())
+            lps.append(lp)
+            got, want = call.add(lp), reference(lps, LABELS, pol)
+            assert got.confidence == pytest.approx(want["confidence"])
+            assert got.label == want["dialect"] and got.switch == want["switch"]
+            assert got.dialect == (CODES[want["dialect"]] if want["dialect"] else None)
+            assert got.top == CODES.get(want["top"], "other")
+            named += got.dialect is not None
+    assert named  # the random calls do reach a naming
+
+
+def test_names_only_after_three_turns_and_only_allowed_labels():
+    call = CallDialect(LABELS, V5)
+    assert call.decision().dialect is None and call.decision().turns == 0
+    assert call.add(lp_for("Bern")).dialect is None
+    assert call.add(lp_for("Bern")).dialect is None
+    d = call.add(lp_for("Bern"))
+    assert (d.dialect, d.label, d.switch, d.turns) == ("be", "Bern", "confirm", 3) and d.confidence >= 0.7
+    assert d.as_dict()["probs"]["be"] == pytest.approx(d.confidence, abs=1e-3)
+
+    for never in ("Zürich", "Basel", "Graubünden", "Other"):
+        c = CallDialect(LABELS, V5)
+        for _ in range(5):
+            d = c.add(lp_for(never, 8.0))
+        assert d.dialect is None and d.switch is None and d.confidence > 0.9
+        assert d.top == CODES.get(never, "other")
+
+
+def test_turns_without_evidence_do_not_count_and_bad_shapes_fail():
+    call = CallDialect(LABELS, V5)
+    for _ in range(5):
+        assert call.add(None).turns == 0
+    with pytest.raises(ValueError):
+        call.add(np.zeros(3))
+
+
+def test_unsure_calls_abstain_and_reset_forgets():
+    call = CallDialect(LABELS, V5)
+    for _ in range(4):
+        d = call.add(lp_for("Bern", 0.5))  # weak evidence: below tau
+    assert d.dialect is None and d.top == "be" and d.confidence < 0.7
+    call.reset()
+    assert call.decision().turns == 0
+
+
+def test_only_the_window_counts_and_auto_is_kept():
+    pol = Policy(allow=("Wallis",), tau=0.6, min_utts=1, window=2, auto_switch=("Wallis",))
+    call = CallDialect(LABELS, pol)
+    for _ in range(6):
+        call.add(lp_for("Bern", 6.0))
+    call.add(lp_for("Wallis", 6.0))
+    d = call.add(lp_for("Wallis", 6.0))  # the last two turns only
+    assert (d.dialect, d.switch) == ("vs", "auto")
