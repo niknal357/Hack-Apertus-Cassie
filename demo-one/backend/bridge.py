@@ -68,7 +68,8 @@ Dialect voice per `Say` (`DialectVoice.render`)
    per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
    never produced.
 English turns: css-tts speaks the sentence as written, with English fillers. While it is away, and in French turns (no
-voice of ours yet), the `say` carries the text and `audio: null`.
+voice of ours yet), the `say` carries the text and `audio: null`. An Italian caller gets the harness's German answer
+the same way, as a caption: a Swiss German voice would not help them. French and Italian callers get no fillers.
 
 Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
 `BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
@@ -1076,6 +1077,8 @@ class _Turn:
     turn: int
     text: str = ""
     lang: str = "de"
+    heard_lang: str = ""       # the language of the caller's audio (speech-to-text / lang_id); `lang` follows the harness
+    lang_prob: float = 0.8     # how sure the audio is of it (on_language); 0.8 when nobody said
     tseq: int = 0              # Transcript.seq
     final: bool = False
     t_final: float = 0.0
@@ -1153,7 +1156,8 @@ class HarnessEngine:
         self._playhead = 0.0      # estimated monotonic time when the browser's audio queue runs dry
         self._real_playback = False  # set when the browser reports playback itself (on_playback)
         self._closed = False
-        self._english = False     # the answers are in English now: so are the browser's fillers
+        # whose fillers the browser has now: "de" the dialect's, "en" English ones, "" none (French, Italian callers)
+        self._fillers_for = "de"
 
     # ------------------------------------------------------------------ helpers
     def _spawn(self, coro: Any) -> asyncio.Task:
@@ -1276,6 +1280,8 @@ class HarnessEngine:
 
     async def send_fillers(self) -> None:
         assert self.voice is not None
+        if not self._fillers_for:
+            return  # a French or Italian caller: nothing to render or send
         if getattr(self.voice, "own_voice", False):
             # another voice than Piper: its fillers take a moment the first time, so they follow on their own
             self._spawn(self._send_own_fillers(self.dialect))
@@ -1283,14 +1289,18 @@ class HarnessEngine:
         await self._send_pack(self.dialect, await asyncio.to_thread(self.voice.filler_pack, self.dialect))
 
     async def _follow_language(self, lang: str) -> None:
-        """A caller answered in English hears no Swiss German "Mhm, jo" before it, and the other way round."""
-        if (lang == "en") == self._english:
+        """A caller answered in English hears no Swiss German "Mhm, jo" before it, and the other way round. A
+        French or Italian caller, whose answer has no voice, hears none."""
+        want = lang if lang in ("de", "en") else ""
+        if want == self._fillers_for:
             return
-        self._english = lang == "en"
-        if self._english:  # not voiced yet: no fillers, `_send_english_fillers` brings them when they are
+        self._fillers_for = want
+        if want == "en":  # not voiced yet: no fillers, `_send_english_fillers` brings them when they are
             await self._send_pack("en", getattr(self.voice, "_own_fillers", {}).get("en") or {})
-        else:
+        elif want == "de":
             await self.send_fillers()
+        else:
+            await self._send(type="fillers", dialect=self.dialect, clips={})
 
     async def _send_english_fillers(self) -> None:
         """Voiced once per process, after the dialect's, so that they are there when a caller speaks English."""
@@ -1300,8 +1310,8 @@ class HarnessEngine:
             await self._send_pack("en", pack)
 
     async def _send_pack(self, dialect: str, pack: dict[str, list[tuple[str, str, bytes]]]) -> None:
-        if (dialect == "en") != self._english:
-            return  # not the language of the answers now; `_follow_language` sends it when it is
+        if ("en" if dialect == "en" else "de") != self._fillers_for:
+            return  # not the language of the answers now (also a late pack); `_follow_language` sends it when it is
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
                         for i, txt, wav in items] for kind, items in pack.items()}
         await self._send(type="fillers", dialect=dialect, clips=clips)
@@ -1400,12 +1410,23 @@ class HarnessEngine:
         except Exception as e:
             log("gateway warm-up failed:", type(e).__name__)
 
+    async def on_language(self, turn: int, lang: str, prob: float, settled: bool) -> None:
+        """The language layer's word on this turn (main.py calls it before `on_transcript`): how sure the audio is
+        of the turn's language. The harness gets that instead of a fixed 0.8, so a settled French conversation
+        stays French on "Oui" (it trusts a short turn's label from 0.9 on) and an unsure label leaves the decision
+        to the words."""
+        t = self._turn(turn)
+        if t.final:
+            return
+        t.lang_prob = max(0.0, min(1.0, float(prob)))
+
     async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None:
         t = self._turn(turn)
         if t.final:
             return
         t.text = (text or "").strip()
         t.lang = lang if lang in ("de", "fr", "en", "it") else "de"
+        t.heard_lang = t.lang
         if not t.text:
             if final:
                 await self._finish_empty(t)
@@ -1523,6 +1544,8 @@ class HarnessEngine:
         self._new_session()
         await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                       dialect=self.dialect, profile_token=self.profile_token))
+        if self.voice is not None:
+            await self._follow_language("de")  # the new conversation starts in German again
         await self.personal_start()
 
     async def close(self) -> None:
@@ -1570,7 +1593,7 @@ class HarnessEngine:
         t.filler_task = self._spawn(self._filler_after(t))
         if self.guard is not None:
             self._spawn(self._guard_question(t))  # beside the answer: it adds no wait
-        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
+        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=t.lang_prob))  # type: ignore[arg-type]
         t.tseq += 1
 
     async def _guard_question(self, t: _Turn) -> None:
@@ -1627,7 +1650,9 @@ class HarnessEngine:
                 lang = ev.data.get("lang")
                 if lang in ("de", "fr", "en"):
                     t.lang = lang
-                    await self._follow_language(lang)  # the harness decides; speech-to-text only guessed
+                    # the harness decides; speech-to-text only guessed. It has no Italian and answers such a caller
+                    # in German: they read it and hear neither dialect nor dialect fillers
+                    await self._follow_language("it" if t.heard_lang == "it" and lang == "de" else lang)
                 if t.filler_kind == "calc":
                     await self._status(t, "calc")
             return
@@ -1669,7 +1694,10 @@ class HarnessEngine:
                 return
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
-            o.task = self._spawn(self._render(t, o, ev.lang))
+            # An Italian caller: the harness answers in German (it has no Italian texts yet). That answer is shown,
+            # not spoken: the dialect voice is for callers who speak German.
+            voice_lang = "it" if t.heard_lang == "it" and ev.lang == "de" else ev.lang
+            o.task = self._spawn(self._render(t, o, voice_lang))
             t.outs.append(o)
             t.wake.set()
         elif isinstance(ev, Cancel):

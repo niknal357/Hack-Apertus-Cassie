@@ -1360,6 +1360,85 @@ def test_live_infomaniak():
     asyncio.run(main())
 
 
+
+# ---------------------------------------------------------------------- the caller's language (lang_id via main.py)
+
+def test_the_audio_confidence_reaches_the_harness_instead_of_a_fixed_value():
+    async def main():
+        eng, h, b, _ = make(answer_script(says=("Vous payez 370 francs.",)))
+        await eng.start()
+        await eng.on_language(1, "fr", 0.95, True)       # a settled French conversation, the caller says "Oui."
+        await eng.on_transcript(1, "Oui.", "fr", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.on_transcript(2, "Combien ?", "fr", final=True)  # nobody said how sure: the old 0.8
+        await b.wait_for("done", turn=2)
+        await eng.close()
+        finals = [ev for ev in h.fed if isinstance(ev, Transcript) and ev.kind == "final"]
+        assert [(ev.lang, ev.lang_prob) for ev in finals] == [("fr", 0.95), ("fr", 0.8)]
+    run(main())
+
+
+def test_no_dialect_fillers_while_the_caller_speaks_french_or_italian():
+    async def main():
+        eng, h, b, _ = make(answer_script(), filler_after_s=1.0)
+        await eng.start()
+        assert len(b.of("fillers")) == 1 and b.of("fillers")[0]["clips"]
+        await eng.on_transcript(1, "Combien dois-je payer ?", "fr", final=False)
+        assert b.of("fillers")[-1]["clips"] == {}        # the browser has nothing to play at the commit
+        await eng.on_transcript(1, "Combien dois-je payer avec une franchise de 300 francs ?", "fr", final=False)
+        assert len(b.of("fillers")) == 2                 # said once
+        await eng.set_dialect("be")
+        assert len(b.of("fillers")) == 2                 # a dialect chip does not bring them back for a French caller
+        await eng.on_transcript(2, "Was zahle ich?", "de", final=False)
+        assert len(b.of("fillers")) == 3 and b.of("fillers")[-1]["clips"] and b.of("fillers")[-1]["dialect"] == "be"
+        await eng.on_transcript(3, "Quanto devo pagare?", "it", final=False)
+        assert len(b.of("fillers")) == 4 and b.of("fillers")[-1]["clips"] == {}
+        await eng.reset()                                # a new conversation starts in German
+        assert len(b.of("fillers")) == 5 and b.of("fillers")[-1]["clips"]
+        await eng.close()
+    run(main())
+
+
+def test_an_italian_caller_reads_the_german_answer_and_hears_no_dialect():
+    async def main():
+        tts = FakeTTS()
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1)), tts=tts)
+        await eng.start()
+        await eng.on_language(1, "it", 0.9, False)
+        await eng.on_transcript(1, "Quanto devo pagare con una franchigia di 300 franchi?", "it", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        says = b.of("say")
+        assert [s.get("text_de") or s["text"] for s in says] == [DE0, DE1]
+        assert all(not s.get("audio") for s in says), "an Italian caller must not get the Swiss German voice"
+        assert b.of("fillers")[-1]["clips"] == {}, "nor Swiss German fillers, also after the harness answered in German"
+        final = next(ev for ev in h.fed if isinstance(ev, Transcript) and ev.kind == "final")
+        assert final.lang == "it" and final.lang_prob == 0.9
+    run(main())
+
+
+def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Trace(ev.turn_id, "read", {"route": "answer", "lang": "de"}),  # the harness has no Italian
+                   Say(ev.turn_id, 0, DE1, lang="de", numbers=(), last=True),
+                   TurnDone(ev.turn_id, "answer", {"completed": True}))
+
+    async def main():
+        eng, h, b, _ = make(script, tts=FakeTTS())
+        await eng.start()
+        await eng.on_transcript(1, "Quanto devo pagare?", "it", final=True)
+        await b.wait_for("done", turn=1)
+        assert b.of("fillers")[-1]["clips"] == {} and not b.of("say")[0].get("audio")
+        await eng.on_transcript(2, "Was zahle ich?", "de", final=True)   # German again: the dialect is back
+        await b.wait_for("done", turn=2)
+        assert b.of("fillers")[-1]["clips"] and b.of("say")[-1].get("audio")
+        await eng.close()
+    run(main())
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     for name, fn in tests:
