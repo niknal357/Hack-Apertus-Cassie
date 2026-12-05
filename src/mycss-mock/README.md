@@ -287,7 +287,7 @@ Live, the element uses the voice session of the demo (`projects/voicebot-element
 
 - The layouts were rebuilt from the public myCSS login page (`id.css.ch`) and a screenshot of the app's start screen. Sizes and colours were measured there; see [`css-brand-style-guide.md`](../../hackathon/partners/css/css-brand-style-guide.md).
 - The login fields are drawn, not real inputs. Nothing can be typed, stored or sent.
-- The third entry of the help panel, with its "New" mark, is our addition: the real panels have two entries.
+- The third entry of the help panel is our addition: the real panels have two entries.
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
 - On its own (`npm start`) the prototype has no speech recognition: the customer's words are typed and the microphone is not used. Served by the Java backend ([`src/voicebot-api`](../voicebot-api/README.md), started with the pipeline by `./start.sh`), the element talks for real (see [Live](#live-talking-for-real-with-the-voice-backend)).
