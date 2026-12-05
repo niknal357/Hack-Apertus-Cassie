@@ -2123,6 +2123,40 @@ def test_no_dotenv_reads_no_env_file_of_the_checkout(tmp_path=None):
         assert bridge._env_files() == [named] and bridge.infomaniak_settings()[1] == "from-file"
 
 
+def test_the_greeting_caption_is_the_words_of_the_voice_that_spoke_while_css_tts_is_busy():
+    """css-tts answers 503 (busy, not away): Piper speaks the notice in dialect. The caption words come with that
+    sound, not from a second lookup under the voice that would speak next (css-tts), which finds nothing and
+    made main.py show Standard German over dialect audio."""
+    import main as backend
+    notice = backend.INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+    rate = lambda audio: int.from_bytes(base64.b64decode(audio)[24:28], "little")  # noqa: E731
+
+    async def main():
+        bridge._INTRO.clear()
+        service, piper = BusyCssTts(), FakeTTS()
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60, away_after=99)
+        voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
+        service.status = 503
+        eng, _, _ = engine_on(voice)
+        audio = await eng.intro_audio(notice)
+        assert audio and rate(audio) == 16000 and not tts.away  # Piper spoke, css-tts is only busy
+        said = eng.intro_said(notice)
+        assert said and said != notice and "kei Mänsch" in said, said
+        # the next caller's hello, css-tts still busy: again sound and its words together
+        other, _, _ = engine_on(voice)
+        assert rate(await other.intro_audio(notice)) == 16000
+        assert other.intro_said(notice) == said
+        # css-tts is back: its own voice, and the words of that sound
+        service.status = 200
+        third, _, _ = engine_on(voice)
+        assert rate(await third.intro_audio(notice)) == 24000 and third.intro_said(notice)
+        # no sound, no spoken words: an engine that has not made the notice says nothing about it
+        fourth, _, _ = engine_on(voice)
+        assert fourth.intro_said("Etwas anderes.") is None
+        bridge._INTRO.clear()
+    run(main())
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     for name, fn in tests:

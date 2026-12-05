@@ -1535,6 +1535,7 @@ class HarnessEngine:
         self._closed = False
         self._order = asyncio.Lock()  # this call's sentences are translated in order; no other call waits on it
         self._keepalive_held = False
+        self._intro_words: dict[tuple[str, str], str | None] = {}  # (dialect, text) -> words of the notice this caller got
         self._english = False     # the answers are in English now: so are the browser's fillers
 
     # ------------------------------------------------------------------ helpers
@@ -1601,17 +1602,25 @@ class HarnessEngine:
     async def intro_audio(self, text_de: str = INTRO_DE) -> str | None:
         """The disclosure in the session's dialect as one base64 WAV, or None (the browser then shows the text
         only). Every sentence goes through the same path as an answer (prepared, translator + number check,
-        Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it."""
+        Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it.
+        The words of that sound are kept with it for `intro_said`."""
         dialect = self.dialect
+        audio, said = await self._intro(dialect, text_de)
+        self._intro_words[(dialect, text_de)] = said if audio else None
+        return audio
+
+    async def _intro(self, dialect: str, text_de: str) -> tuple[str | None, str | None]:
+        """The notice as (sound, the words it says), both from the same cache entry: the entry of the voice
+        that spoke, which is not always the voice that would speak next (css-tts busy: Piper spoke)."""
         if self.voice is None:
             self.voice = get_voice()
         key = (dialect, text_de, self.voice.voice_now())
         if key in _INTRO:
-            return _INTRO[key]
+            return _INTRO[key], _INTRO_SAID.get(key)
         async with _intro_lock((dialect, text_de)):
             key = (dialect, text_de, self.voice.voice_now())  # the voice may have gone away, or come back, meanwhile
             if key in _INTRO:
-                return _INTRO[key]
+                return _INTRO[key], _INTRO_SAID.get(key)
             sentences = re.split(r"(?<=[.?!])\s+", text_de.strip())
             fixed = fixed_intro(sentences, dialect)
             wavs, said, spoke = [], [], set()
@@ -1627,27 +1636,24 @@ class HarnessEngine:
                 if r is None or r.wav is None or not r.numbers_ok or not r.text:
                     if fixed is None and r is not None and (not r.text or not r.numbers_ok):
                         _INTRO[key] = None  # no dialect text for it: asking again would not help
-                    return None  # the voice failed: not kept, it may be back for the next caller
+                    return None, None  # the voice failed: not kept, it may be back for the next caller
                 wavs.append(r.wav)
                 said.append(r.text.strip())
                 spoke.add(r.voice)
             # two voices in one notice (css-tts went away half-way): text only, and try again later
             joined = join_wavs(wavs) if len(spoke) == 1 else None
             if joined is None:
-                return None
+                return None, None
             audio = base64.b64encode(joined).decode()
             key = (dialect, text_de, spoke.pop())  # under the voice that spoke it, which may be the stand-in
             _INTRO[key] = audio
             _INTRO_SAID[key] = " ".join(said)
-            return audio
+            return audio, _INTRO_SAID[key]
 
     def intro_said(self, text_de: str = INTRO_DE) -> str | None:
-        """The words `intro_audio` speaks for this text, in the session's dialect, for the captions; None before
-        it has been made or where there is no sound."""
-        if self.voice is None:
-            return None
-        key = (self.dialect, text_de, self.voice.voice_now())
-        return _INTRO_SAID.get(key) if _INTRO.get(key) else None
+        """The words of the sound `intro_audio` last returned to this caller for this text, in the session's
+        dialect, for the captions; None before it has been made or where there is no sound."""
+        return self._intro_words.get((self.dialect, text_de))
 
     async def set_dialect(self, dialect: str) -> None:
         """The caller picked another dialect chip: new voice and fillers from the next sentence on."""
