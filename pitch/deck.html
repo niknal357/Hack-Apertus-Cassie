@@ -32,14 +32,14 @@
   .story .big { font-size: 84px; line-height: 1.1; }
   .story .line { font-size: 44px; line-height: 1.35; color: var(--soft); }
   .story .line em { font-style: normal; color: var(--navy); font-weight: 500; }
-  .jargon { position: absolute; right: 112px; top: 50%; transform: translateY(-50%); text-align: right;
-            font-size: 30px; line-height: 1.9; color: var(--line); }
-  .jargon s { text-decoration-thickness: 2px; }
 
   /* 3 — solution */
   .orb { position: absolute; left: 72px; top: 50%; width: 400px; height: 400px; margin-top: -200px; }
-  .solution { position: absolute; left: 540px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
-  .solution h2 { white-space: nowrap; font-size: 52px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
+  .solution { position: absolute; left: 512px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .solution h2 { white-space: nowrap; font-size: 44px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
+  .cassie-inline { height: 0.96em; width: auto; vertical-align: -0.02em; margin-left: 0.12em; }
+  .solution sup { font-size: 0.6em; color: var(--cyan); margin-left: 2px; }
+  .note { position: absolute; right: 40px; bottom: 28px; font-size: 13px; color: var(--muted); }
   .solution ul { list-style: none; display: grid; gap: 22px; }
   .solution li { font-size: 32px; line-height: 1.2; display: flex; align-items: baseline; gap: 22px; white-space: nowrap; }
   .solution li b { font-weight: 500; min-width: 0; }
@@ -68,10 +68,11 @@
 
   /* 6 — end */
   .end { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
-  .end .orb-s { width: 230px; height: 230px; }
-  .end .name { font-size: 88px; font-weight: 300; margin-top: 18px; letter-spacing: 1px; }
-  .end .logo { position: absolute; left: 112px; bottom: 56px; width: 118px; }
-  .end .slogan { font-size: 34px; color: var(--soft); margin-top: 14px; }
+  .end .orb-s { width: 210px; height: 210px; }
+  .end .lockup { display: flex; align-items: flex-start; gap: 58px; margin-top: 44px; }   /* as in the demo video: gap = 15 logo units */
+  .end .lockup img { height: 101px; width: auto; display: block; }
+  .end .brand { display: flex; flex-direction: column; align-items: flex-start; }   /* slogan under the lock-up, left-aligned, as in the demo video */
+  .end .slogan { font-size: 34px; color: var(--navy); margin-top: 34px; }
   .end .built { position: absolute; bottom: 62px; right: 112px; font-size: 16px; color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 10px; }
 </style>
 </head>
@@ -90,18 +91,18 @@
       <div class="line">She speaks <em class="cyan">Swiss German</em>.</div>
     </div>
   </div>
-  <div class="jargon">Franchise<br>Selbstbehalt<br>Prämienverbilligung<br>Leistungsabrechnung</div>
 </section>
 
 <!-- 3 · solution -->
 <section class="slide">
   <img class="orb" src="assets/orb.svg" alt="">
+  <div class="note">* off by default</div>
   <div class="solution">
-    <h2>Now she just asks <span class="medium">Cassie</span>.</h2>
+    <h2>But what she can do is<br>have a conversation with <img class="cassie-inline" src="assets/cassie.svg" alt="Cassie"></h2>
     <ul>
       <li><i class="dot"></i><b>24/7</b></li>
-      <li><i class="dot"></i><b>In her dialect</b><span>8 Swiss German dialects</span></li>
-      <li><i class="dot"></i><b>Knows her</b><span>her plan, her bills — once logged in</span></li>
+      <li><i class="dot"></i><b>In her preferred language and dialect</b></li>
+      <li><i class="dot"></i><b>Remembers her<sup>*</sup></b><span>her plan and her bills when logged in</span></li>
       <li><i class="dot"></i><b>Shows the source</b><span>numbers computed, never guessed</span></li>
     </ul>
   </div>
@@ -119,14 +120,15 @@
     <g fill="none" stroke="#99ADCB" stroke-width="2" marker-end="url(#a)">
       <!-- main lane -->
       <path d="M150,380 H196"/>
-      <path d="M356,380 H452"/>
+      <path d="M356,380 H389" marker-end="none"/>
+      <path d="M421,380 H452"/>
+      <path d="M405,452 V400"/>
       <path d="M648,380 H738"/>
       <path d="M918,380 H982"/>
       <path d="M1130,380 H1162"/>
       <!-- context into 70B -->
-      <path d="M440,272 V300 Q440,310 470,330 L498,346"/>
-      <path d="M550,272 V352"/>
-      <path d="M660,272 V300 Q660,310 630,330 L602,346"/>
+      <path d="M492,272 V346"/>
+      <path d="M608,272 V346"/>
       <!-- response guard -->
       <path d="M828,450 V412"/>
       <!-- screen -->
@@ -160,15 +162,17 @@
     <text x="277" y="398" text-anchor="middle" font-size="13" fill="#CCD6E5">Swiss German Whisper</text>
 
     <!-- context row -->
-    <rect x="384" y="220" width="112" height="52" rx="8" fill="#fff" stroke="#CCD6E5" stroke-width="2"/>
-    <text x="440" y="243" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">RAG</text>
-    <text x="440" y="262" text-anchor="middle" font-size="13" fill="#4D70A4">CSS sources</text>
-    <rect x="494" y="220" width="112" height="52" rx="8" fill="#fff" stroke="#CCD6E5" stroke-width="2" transform="translate(0,0)"/>
-    <text x="550" y="243" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Profile</text>
-    <text x="550" y="262" text-anchor="middle" font-size="13" fill="#4D70A4">if logged in</text>
-    <rect x="604" y="220" width="112" height="52" rx="8" fill="#fff" stroke="#00A4E0" stroke-width="2"/><use href="#lam" x="700" y="227"/>
-    <text x="660" y="243" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Guard</text>
-    <text x="660" y="262" text-anchor="middle" font-size="13" fill="#4D70A4">every question</text>
+    <rect x="436" y="220" width="112" height="52" rx="8" fill="#fff" stroke="#CCD6E5" stroke-width="2"/>
+    <text x="492" y="243" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">RAG</text>
+    <text x="492" y="262" text-anchor="middle" font-size="13" fill="#4D70A4">CSS sources</text>
+    <rect x="552" y="220" width="112" height="52" rx="8" fill="#fff" stroke="#CCD6E5" stroke-width="2"/>
+    <text x="608" y="243" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Profile</text>
+    <text x="608" y="262" text-anchor="middle" font-size="13" fill="#4D70A4">if logged in</text>
+    <rect x="349" y="452" width="112" height="52" rx="8" fill="#fff" stroke="#00A4E0" stroke-width="2"/><use href="#lam" x="445" y="459"/>
+    <path d="M405,365 L418,370 V380 Q418,390 405,396 Q392,390 392,380 V370 Z" fill="#fff" stroke="#00A4E0" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M399.5,380.5 L403.5,384.5 L411,376.5" fill="none" stroke="#00A4E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="405" y="475" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Guard</text>
+    <text x="405" y="494" text-anchor="middle" font-size="13" fill="#4D70A4">every question</text>
 
     <!-- Apertus 70B -->
     <rect x="454" y="348" width="192" height="64" rx="8" fill="#00A4E0"/><use href="#lam" x="628" y="356"/>
@@ -224,9 +228,10 @@
 <section class="slide">
   <div class="end">
     <img class="orb-s" src="assets/orb.svg" alt="">
-    <div class="name">Cassie</div>
-    <div class="slogan">Your insurance. Your dialect.</div>
-    <img class="logo" src="assets/css-logo.svg" alt="CSS">
+    <div class="brand">
+      <div class="lockup"><img src="assets/css-logo.svg" alt="CSS"><img src="assets/cassie.svg" alt="Cassie"></div>
+      <div class="slogan">Heard. Understood. Supported.</div>
+    </div>
     <div class="built">
       <svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M43,0 H57 L100,100 H82 L50,26 L18,100 H0 Z" fill="#E30613"/></svg>
       Built on Apertus · Hack Apertus Basel 2026

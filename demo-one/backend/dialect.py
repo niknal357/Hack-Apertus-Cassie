@@ -174,7 +174,9 @@ _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the tok
 # shortcut: say "Ching" when a voice can; the screen already shows it.
 # "Öich" stays as written: respelled "Öihх" the voice breaks the word in two (heard by a teammate, 5 Dec).
 _VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"), (re.compile(r"\b([Öö]i)hх\b"), r"\1ch"),
-                         (re.compile(r"(?<![bklrBKLR])([äÄ])u(?=[bdt]|f[et])"), r"\1l"), (re.compile(r"([äÄ])u"), r"\1ou")]}
+                         (re.compile(r"(?<![bklrBKLR])([äÄ])u(?=[bdt]|f[et])"), r"\1l"), (re.compile(r"([äÄ])u"), r"\1ou")],
+                  # Basel "fufzähhundert" (1500): 1500 misheard in 17 of 29 takes and the ä dropped ("f f ts") in 4; "füfzäh" 3 of 18, 0 (5 Dec)
+                  "bs": [(re.compile(r"([Ff])ufzäh"), r"\1üfzäh")]}
 
 
 def for_voice(text: str, d: str = "") -> str:
@@ -213,6 +215,7 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
     assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
     assert for_voice("Für Ching, säuber mäude, schnäu, Chingerarzt.", "be") == "Für chind, sälber mälde, schnäou, chinderarzt."
     assert for_voice("Säuber.", "zh") == "Säuber."
+    assert for_voice("Fufzäh, fufzähhundertfufzig.", "bs") == "Füfzäh, füfzähhundertfufzig." and voice_numbers("bs")["ones"][15] == "füfzäh"
     assert for_voice("I verbinde Öich, öich und ich.", "be") == "I verbinde Öich, öich und ihх."
     assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäut, ihnen isch das alles gliich."
     print("dialect files: ok")
