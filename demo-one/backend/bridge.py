@@ -1775,7 +1775,8 @@ class HarnessEngine:
         # the dialect classifier (main.py, DIALECT_ID): a Standard German speaker gets no translation (`set_standard`);
         # the call's first German answer waits for its first decision (`hold_for_dialect`)
         self.standard = False
-        self._dialect_gate: tuple[asyncio.Future, float] | None = None
+        self._heard_german = False  # a turn of this conversation was heard as German (a later "Merci" stays German)
+        self._dialect_gate: tuple[asyncio.Future, float] | None = None  # (decided, loop time to give up at)
         self._intro_task: asyncio.Task | None = None  # the greeting being voiced at the start of the call
         self._fillers_task: asyncio.Task | None = None  # the one task that voices and sends the dialect's fillers
 
@@ -1911,26 +1912,38 @@ class HarnessEngine:
     async def set_standard(self, on: bool) -> None:
         """main.py: the dialect classifier heard a Standard German speaker (on) or a dialect (off). On: the German
         answers are spoken in Standard German as written, with Standard German fillers; nothing is translated."""
+        self.mark_standard(on)
+
+    def mark_standard(self, on: bool) -> None:
+        """`set_standard` without waiting: the flag at once (a reset or a dropped turn must not leave it behind for
+        a task someone may cancel), the fillers follow in a task of the engine's own."""
         if bool(on) == self.standard:
             return
         self.standard = bool(on)
         log("voice: Standard German, no translation" if on else f"voice: dialect {self.dialect}, translated")
-        if self._fillers_for in ("de", "hd"):
-            await self._follow_language("de")
+        if self._fillers_for in ("de", "hd") and self.voice is not None:
+            self._spawn(self._follow_language("de"))
+
+    def forget_dialect(self) -> None:
+        """main.py: a new conversation or caller: no Standard German decision, no answer waiting for one."""
+        self._dialect_gate = None
+        self._heard_german = False
+        self.mark_standard(False)
 
     def hold_for_dialect(self, gate: asyncio.Future, wait_s: float) -> None:
-        """main.py: this call's first German turn is being scored. Its answer is voiced once `gate` is done or after
-        `wait_s`, whichever comes first, so the first sentence already has the right voice (the 70B is still
-        writing meanwhile, so this rarely costs time)."""
-        self._dialect_gate = (gate, wait_s)
+        """main.py: this call's first German turn is being scored. Its answer is voiced once `gate` is done or
+        `wait_s` after now (the commit), whichever comes first, so the first sentence already has the right voice
+        (the 70B writes meanwhile, so this rarely costs time)."""
+        self._dialect_gate = (gate, asyncio.get_running_loop().time() + wait_s)
 
     async def _dialect_decided(self) -> None:
         held = self._dialect_gate
         if held is None:
             return
-        gate, wait_s = held
-        if not gate.done():
-            await asyncio.wait({gate}, timeout=wait_s)
+        gate, until = held
+        left = until - asyncio.get_running_loop().time()
+        if not gate.done() and left > 0:
+            await asyncio.wait({gate}, timeout=left)
         if self._dialect_gate is held:
             self._dialect_gate = None  # decided, or too slow: the next sentences do not wait again
 
@@ -2132,6 +2145,8 @@ class HarnessEngine:
         t.heard = True
         t.lang = lang if lang in ("de", "fr", "en", "it") else "de"
         t.heard_lang = t.lang
+        if t.lang == "de" and t.text.strip():
+            self._heard_german = True
         if not t.text:
             if final:
                 await self._finish_empty(t)
@@ -2511,9 +2526,12 @@ class HarnessEngine:
                    if self.guard is not None and not o.fixed else None)
         try:
             if spoken and lang == "de":
-                await self._dialect_decided()  # the call's first German answer: dialect or Standard German
-                if self.standard:
-                    lang = "hd"  # spoken as written: no translation
+                if t.heard_lang in ("fr", "en") and not self._heard_german:
+                    lang = "hd"  # a caller who never spoke German asked for German: Standard German, not dialect
+                else:
+                    await self._dialect_decided()  # the call's first German answer: dialect or Standard German
+                    if self.standard:
+                        lang = "hd"  # spoken as written: no translation
             r = (await self.voice.render(o.text_de, lang, self.dialect, order=self._order, queue=self._speaking) if spoken
                  else Rendered(o.text_de, None, 0.0, "no_voice"))
         except asyncio.CancelledError:

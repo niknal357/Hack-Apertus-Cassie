@@ -155,6 +155,13 @@ class RemoteDialectID:
         self.device = "remote"
         self._checked = False
         self.last_ok: float | None = None
+        self.retry_after_s = float(os.environ.get("DIALECT_ID_RETRY_S") or 30.0)
+        self._down_until = 0.0
+
+    @property
+    def available(self) -> bool:
+        """False for ``retry_after_s`` after a failed request: the pipeline neither asks nor waits meanwhile."""
+        return time.monotonic() >= self._down_until
 
     def health(self, timeout_s: float | None = None) -> dict:
         with urllib.request.urlopen(self.url + "/health", timeout=timeout_s or self.timeout_s) as r:
@@ -170,6 +177,13 @@ class RemoteDialectID:
         self._checked = True
 
     def score(self, wav16k: np.ndarray) -> TurnScore:
+        try:
+            return self._score(wav16k)
+        except Exception:
+            self._down_until = time.monotonic() + self.retry_after_s
+            raise
+
+    def _score(self, wav16k: np.ndarray) -> TurnScore:
         if not self._checked:
             self.health()
         req = urllib.request.Request(self.url + "/score", data=wav_bytes(wav16k), method="POST",

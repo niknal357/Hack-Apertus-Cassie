@@ -27,7 +27,8 @@ German.
 
 ## In the pipeline (`demo-one/backend/main.py`)
 
-- Loaded at start, after speech-to-text, on a thread of its own. A failed load is logged; the dialect stays a setting.
+- Loaded at start, after speech-to-text, on a thread of its own (with `DIALECT_ID_URL`: at once, nothing to load). A
+  failed load is logged; the dialect stays a setting.
 - Each committed turn that speech-to-text heard as German with words is scored on that thread (the final audio, or
   the last snapshot when its turn is committed). Turns in another language are never scored, and never translated.
   At most `DIALECT_ID_BACKLOG` (4) turns wait; further ones are not scored.
@@ -73,6 +74,7 @@ service scored. A turn the service does not score within `DIALECT_ID_TIMEOUT_S` 
 | `DIALECT_ID_OTHER_TAU` | 0.5 | pipeline | share of "Other" from which the caller speaks Standard German (above 1: never) |
 | `DIALECT_ID_WAIT_S` | 1.5 | pipeline | how long the call's first German answer waits for the first decision |
 | `DIALECT_ID_TIMEOUT_S` | 3 | pipeline | one turn's request to the service |
+| `DIALECT_ID_RETRY_S` | 30 | pipeline | after a failed request the service is not asked (and no answer waits for it) for this long |
 | `DIALECT_ID_HOST`, `DIALECT_ID_PORT` | 127.0.0.1, 8093 | service | where `serve` listens (also `--host`, `--port`) |
 | `DIALECT_ID_DEVICE` | cuda if present | service | `cpu` to keep the GPU free |
 

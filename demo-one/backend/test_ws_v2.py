@@ -855,6 +855,14 @@ class GatedStubEngine(DialectStubEngine):
         calls.append(("set_standard", on))
         self.standard = on
 
+    def mark_standard(self, on):
+        calls.append(("mark_standard", on))
+        self.standard = on
+
+    def forget_dialect(self):
+        calls.append(("forget_dialect",))
+        self.standard = False
+
     def hold_for_dialect(self, gate, wait_s):
         calls.append(("hold", wait_s))
         self.gate = gate
@@ -890,4 +898,11 @@ def test_dialect_id_gates_the_translator():
             wait_for(lambda: ("set_standard", False) in calls)
             assert ("set_dialect", "be") in calls and not engines[-1].standard
             assert sum(c[0] == "hold" for c in calls) == 1  # only the call's first scored turn waits
+            # a reset: a new caller, heard anew; the Standard German flag goes at once
+            engines[-1].standard = True
+            ws.send_text(json.dumps({"type": "reset"}))
+            wait_for(lambda: ("forget_dialect",) in calls)
+            assert not engines[-1].standard
+            _snapshot_turn(ws, 5, "Bärn")
+            wait_for(lambda: sum(c[0] == "hold" for c in calls) == 2)  # the new call's first turn waits again
     print("dialect-id: Standard German speakers get no translation: ok")

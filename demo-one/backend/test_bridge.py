@@ -2864,3 +2864,41 @@ def test_a_classifier_that_does_not_answer_in_time_leaves_the_dialect_setting():
         assert b.of("say")[-1]["text"] == "Dialäkt: " + DE0 and tr.calls == [DE0]
         await eng.close()
     run(main())
+
+
+def test_a_new_caller_starts_without_the_standard_german_decision():
+    """forget_dialect (reset, a new profile): the flag goes at once and nothing waits for an old decision."""
+    async def main():
+        tr = FakeTranslator()
+        eng, h, b, voice = make(answer_script(says=(DE0,), cards=False), translator=tr)
+        await eng.start()
+        eng.mark_standard(True)
+        eng.hold_for_dialect(asyncio.get_running_loop().create_future(), 30.0)  # never decided
+        eng.forget_dialect()
+        assert not eng.standard
+        t0 = time.monotonic()
+        await eng.on_transcript(1, "Wie hoch ist meine Franchise?", "de", final=True)
+        await b.wait_for("done", turn=1)
+        assert time.monotonic() - t0 < 5 and tr.calls == [DE0]
+        await eng.close()
+    run(main())
+
+
+def test_a_french_caller_who_asks_for_german_gets_standard_german():
+    """Only a caller who speaks German is translated into dialect: a French turn answered in German is spoken as
+    written."""
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Trace(ev.turn_id, "read", {"route": "answer", "lang": "de"}),
+                   Say(ev.turn_id, 0, DE0, lang="de", numbers=(), last=True),
+                   TurnDone(ev.turn_id, "answer", {"completed": True}))
+
+    async def main():
+        tr = FakeTranslator()
+        eng, h, b, voice = make(script, translator=tr)
+        await eng.start()
+        await eng.on_transcript(1, "Pouvez-vous répondre en allemand ?", "fr", final=True)
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[-1]["text"] == DE0 and tr.calls == []
+        await eng.close()
+    run(main())

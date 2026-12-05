@@ -28,7 +28,7 @@ The Java backend passes the conversation on unchanged; the boxes below are all i
    - **Animations / visuals:** orb, live captions, cost cards on screen. The Standard German text is the authoritative version.
    - The **response checker** clears each sentence before it is spoken.
    - The **translator** turns each sentence into the caller's dialect (only for a German caller the classifier did not hear speaking Standard German): the fine-tuned Apertus 8B + LoRA behind llama.cpp's `llama-server` on a team GPU (`TRANSLATOR_URL`; weights outside git, see [`translation/models/README.md`](translation/models/README.md)), else the 70B over the gateway.
-5. **TTS** speaks the dialect sentences one by one: css-tts, the team's Qwen3-TTS voice clone, reads the dialect text. The caller hears only dialect: the Standard German voice was dropped.
+5. **TTS** speaks the dialect sentences one by one: css-tts, the team's Qwen3-TTS voice clone, reads the dialect text. A dialect speaker hears only dialect. A caller the dialect classifier hears speaking Standard German, or a French or English caller who asks for German, hears the Standard German sentence as written, untranslated.
 
 The one dialect of the call feeds both the translator (which dialect to write) and the TTS (how to spell it for the voice), so the two always agree.
 

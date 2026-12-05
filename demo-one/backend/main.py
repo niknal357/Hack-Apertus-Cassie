@@ -1733,6 +1733,7 @@ class Connection:
         self.dialect_gen = 0
         self.dialect_turns: dict[int, Any] = {}  # turn -> its counted evidence (log-probabilities)
         self.dialect_dropped: set[int] = set()   # turns the browser merged into the next one: not counted
+        self.dialect_gated = False  # the call's first scored turn held its answer for the decision (only that one)
 
     async def send(self, **msg) -> None:
         async with self.lock:
@@ -1751,6 +1752,8 @@ class Connection:
             return
         if self.engine and name == self.engine_name and hasattr(self.engine, "set_dialect"):
             self.dialect = dialect
+            if hasattr(self.engine, "mark_standard"):
+                self.engine.mark_standard(False)  # the caller picked a dialect: it is spoken (translated)
             await self.engine.set_dialect(dialect)  # keeps the conversation; sends new fillers
             return
         old, self.engine = self.engine, None
@@ -1898,8 +1901,9 @@ class Connection:
 
     def forget_dialect(self) -> None:
         """A new conversation: the voice's dialect evidence starts anew; scores still running are dropped."""
-        if getattr(self.engine, "standard", False) and hasattr(self.engine, "set_standard"):
-            self.spawn(self.engine.set_standard(False))  # the new caller is heard anew; until then, the setting
+        if hasattr(self.engine, "forget_dialect"):
+            self.engine.forget_dialect()  # the new caller is heard anew; until then, the setting
+        self.dialect_gated = False
         self.dialect_call, self.dialect_audio = None, None
         self.dialect_turns.clear()
         self.dialect_dropped.clear()
@@ -1915,11 +1919,15 @@ class Connection:
             self.dialect_call = DIALECT_MODEL.call()
             for lp in self.dialect_turns.values():
                 self.dialect_call.add(lp)
+            if hasattr(self.engine, "mark_standard"):  # the Standard German decision follows the evidence that is left
+                self.engine.mark_standard(bool(getattr(self.dialect_call.decision(), "standard", False)))
 
     def listen_dialect(self, turn: int, data: str) -> None:
         """Score a final German turn off the event loop; the answer never waits for it."""
         if DIALECT_MODEL is None:
             return
+        if not getattr(DIALECT_MODEL, "available", True):
+            return  # the classifier service failed just now: not asked (and nothing waits) until it is retried
         if not DIALECT_BACKLOG.acquire(blocking=False):
             print(f"call {self.call_id}: dialect-id busy, turn {turn} not scored")
             return
@@ -1931,8 +1939,9 @@ class Connection:
             DIALECT_BACKLOG.release()
             return
         gate = None
-        if (self.dialect_call is None or not self.dialect_call.turns) and hasattr(self.engine, "hold_for_dialect"):
-            # no decision yet in this call: its first German answer is voiced once this turn is scored (bounded)
+        if not self.dialect_gated and hasattr(self.engine, "hold_for_dialect"):
+            # the call's first scored turn: its answer is voiced once this turn is scored (bounded); never again
+            self.dialect_gated = True
             gate = asyncio.get_running_loop().create_future()
             self.engine.hold_for_dialect(gate, DIALECT_ID_WAIT_S)
         self.spawn(self.dialect_heard(turn, job, gen, gate))
