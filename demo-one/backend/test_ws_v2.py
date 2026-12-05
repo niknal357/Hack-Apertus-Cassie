@@ -647,6 +647,201 @@ def test_legacy_deadlines_use_the_swiss_calendar_day():
     asyncio.run(run())
 
 
+class FakeDialectID:
+    """Stands in for dialect_id.load(): the 'audio' (fake decode_wav returns the text) names the turn's dialect."""
+    name, device = "fake-v5", "test"
+
+    def __init__(self):
+        from dialect_id import Policy
+        self.labels = ("Bern", "Zürich", "Other")
+        self.policy = Policy(allow=("Bern",), tau=0.7, min_utts=3)
+        self.scored: list[str] = []
+        self.threads: set[str] = set()
+
+    def score(self, text):
+        import numpy as np
+        from dialect_id import TurnScore
+        self.scored.append(text)
+        self.threads.add(threading.current_thread().name)
+        hit = next((i for i, w in enumerate(("Bärn", "Züri")) if w in text), 2)
+        z = np.full(3, -4.0)
+        z[hit] = 0.0
+        return TurnScore(z - np.log(np.exp(z).sum()), 10, 1.0, 1.0)
+
+    def call(self):
+        from dialect_id import CallDialect
+        return CallDialect(self.labels, self.policy)
+
+
+class DialectStubEngine(StubEngine):
+    async def on_dialect_id(self, turn, decision):
+        calls.append(("dialect_id", turn, decision["dialect"], decision["turns"], decision["current"]))
+
+
+async def fake_stt_lang(audio: bytes, mime: str):
+    """'fr:' marks a turn speech-to-text heard as French."""
+    text = audio.decode()
+    return (text[3:], "fr") if text.startswith("fr:") else (text, "de" if text else "")
+
+
+def _snapshot_turn(ws, turn, text):
+    ws.send_text(json.dumps({"type": "audio", "turn": turn, "mime": "audio/wav", "data": b64(text), "final": False}))
+    recv_until(ws, "endpoint")
+    ws.send_text(json.dumps({"type": "commit", "turn": turn}))
+    return recv_until(ws, "done")
+
+
+def test_dialect_id_offers_a_dialect_heard_in_german_turns():
+    calls.clear()
+    fake = FakeDialectID()
+    bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))
+    with patched(bridge), patch.object(main, "stt", fake_stt_lang), patch.object(main, "DIALECT_MODEL", fake), \
+         patch.object(main, "decode_wav", lambda raw: raw.decode()):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
+            recv_until(ws, "fillers")
+            # a snapshot is scored only once its turn is committed; a resumed one never
+            ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64("Grüessech Bärn"), "final": False}))
+            recv_until(ws, "endpoint")
+            ws.send_text(json.dumps({"type": "resume", "turn": 1}))
+            time.sleep(0.2)
+            assert fake.scored == []
+            ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64("Grüessech Bärn, wie geits"), "final": True}))
+            wait_for(lambda: ("dialect_id", 1, None, 1, "zh") in calls)
+            assert fake.scored == ["Grüessech Bärn, wie geits"] and fake.threads == {"dialect-id_0"}
+            # French turns and turns without words are not fed
+            _snapshot_turn(ws, 2, "fr:Bonjour Bärn")
+            _snapshot_turn(ws, 3, "Bärn")
+            wait_for(lambda: ("dialect_id", 3, None, 2, "zh") in calls)
+            ws.send_text(json.dumps({"type": "audio", "turn": 4, "mime": "audio/wav", "data": b64("I bi vo Bärn"), "final": False}))
+            recv_until(ws, "endpoint")
+            ws.send_text(json.dumps({"type": "commit", "turn": 4}))
+            got = recv_until(ws, "dialect_heard")
+            heard = got[-1]
+            assert heard == {"type": "dialect_heard", "turn": 4, "dialect": "be", "current": "zh", "confidence": heard["confidence"],
+                             "switch": "confirm"} and heard["confidence"] >= 0.7, heard
+            assert ("dialect_id", 4, "be", 3, "zh") in calls
+            assert fake.scored == ["Grüessech Bärn, wie geits", "Bärn", "I bi vo Bärn"]
+            ready = next((m for m in got if m["type"] == "ready"), None)
+            assert ready is None  # nothing switched: the setting stays until the caller confirms
+            # offered once per conversation; the caller's yes is the existing config message
+            _snapshot_turn(ws, 5, "Bärn")
+            wait_for(lambda: any(c[:2] == ("dialect_id", 5) for c in calls))
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "be"}))
+            got = recv_until(ws, "ready")
+            assert got[-1]["dialect"] == "be" and not any(m["type"] == "dialect_heard" for m in got), got
+            # reset: a new conversation, new evidence
+            ws.send_text(json.dumps({"type": "reset"}))
+            wait_for(lambda: ("reset",) in calls)
+            _snapshot_turn(ws, 6, "Züri")
+            wait_for(lambda: ("dialect_id", 6, None, 1, "be") in calls)
+    print("dialect-id: offered after three German turns, once, never switched by itself: ok")
+
+
+def test_dialect_id_does_not_count_a_merged_turn_twice():
+    """The caller went on after a commit: the browser interrupts the turn with nothing spoken and sends its audio
+    again inside the next one. The first turn's evidence is dropped, so two utterances never count as three."""
+    calls.clear()
+    fake = FakeDialectID()
+    bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))
+    with patched(bridge), patch.object(main, "stt", fake_stt_lang), patch.object(main, "DIALECT_MODEL", fake), \
+         patch.object(main, "decode_wav", lambda raw: raw.decode()):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
+            recv_until(ws, "fillers")
+            _snapshot_turn(ws, 1, "Bärn")
+            wait_for(lambda: ("dialect_id", 1, None, 1, "zh") in calls)
+            ws.send_text(json.dumps({"type": "interrupt", "turn": 1, "heard": "", "spoken_ms": 0}))
+            _snapshot_turn(ws, 2, "Bärn und no meh")  # turn 1's audio again, with more
+            wait_for(lambda: any(c[:2] == ("dialect_id", 2) for c in calls))
+            assert ("dialect_id", 2, None, 1, "zh") in calls, calls  # one turn of evidence, not two
+            # an interrupt of an answer that was heard is a barge-in: the evidence stays
+            _snapshot_turn(ws, 3, "Bärn")
+            wait_for(lambda: any(c[:2] == ("dialect_id", 3) for c in calls))
+            ws.send_text(json.dumps({"type": "interrupt", "turn": 3, "heard": "Ihre Franchise", "spoken_ms": 900}))
+            _snapshot_turn(ws, 4, "Bärn")
+            wait_for(lambda: ("dialect_id", 4, "be", 3, "zh") in calls)
+    print("dialect-id: a merged turn is not counted twice: ok")
+
+
+def test_dialect_id_backlog_slot_is_freed_by_the_worker_not_by_cancelling():
+    import concurrent.futures
+    gate = threading.Event()
+    slow = FakeDialectID()
+    real_score = slow.score
+    slow.score = lambda text: (gate.wait(5), real_score(text))[1]
+    sem = threading.BoundedSemaphore(1)
+    with patch.object(main, "DIALECT_MODEL", slow), patch.object(main, "DIALECT_BACKLOG", sem), \
+         patch.object(main, "decode_wav", lambda raw: raw.decode()):
+        sem.acquire()
+        job = main.DIALECT_POOL.submit(main.dialect_scores, b64("Bärn"), lambda: True)  # stale: skipped
+        assert job.result(5) is None and sem.acquire(blocking=False)  # ... and its slot is back
+        job = main.DIALECT_POOL.submit(main.dialect_scores, b64("Bärn"))
+
+        async def cancelled_waiter():
+            waiter = asyncio.ensure_future(asyncio.shield(asyncio.wrap_future(job)))
+            await asyncio.sleep(0.05)
+            waiter.cancel()
+        asyncio.run(cancelled_waiter())
+        assert not job.cancelled() and not sem.acquire(blocking=False)  # still held while the worker has the audio
+        gate.set()
+        assert job.result(5) is not None
+        assert sem.acquire(timeout=2)
+    print("dialect-id: backlog slots are freed by the worker: ok")
+
+
+def test_dialect_id_does_not_load_when_the_start_is_cancelled():
+    async def run():
+        async def slow_stt():
+            await asyncio.sleep(10)
+        stt = asyncio.ensure_future(slow_stt())
+        loaded = []
+        with patch.object(main, "stt_loading", stt), patch.object(main, "load_dialect_id", lambda: loaded.append(1)):
+            warm = asyncio.ensure_future(main.warm_dialect_id())
+            await asyncio.sleep(0.01)
+            stt.cancel()  # shutdown while speech-to-text loads
+            await asyncio.gather(warm, return_exceptions=True)
+        assert loaded == [], "the dialect model must not start loading on the way out"
+    asyncio.run(run())
+    print("dialect-id: no load during shutdown: ok")
+
+
+def test_dialect_id_off_changes_nothing():
+    calls.clear()
+    bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))
+    assert main.DIALECT_MODEL is None and not main.DIALECT_ID  # the default: DIALECT_ID unset
+    with patched(bridge):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
+            recv_until(ws, "fillers")
+            for turn in (1, 2, 3, 4):
+                got = _snapshot_turn(ws, turn, "Bärn")
+                assert not any(m["type"] == "dialect_heard" for m in got)
+        assert not any(c[0] == "dialect_id" for c in calls)
+        with patch.object(main, "voice_available", AsyncMock(return_value=True)):
+            assert "dialect_id" not in client.get("/api/ready").json()
+
+
+def test_dialect_id_in_readiness():
+    fake = FakeDialectID()
+    with patch.object(main, "DIALECT_ID", True), patch.object(main, "DIALECT_MODEL", None), \
+         patch.object(main, "dialect_id_failed", True), patch.object(main, "voice_available", AsyncMock(return_value=True)):
+        info = TestClient(main.app).get("/api/ready").json()["dialect_id"]
+        assert info["enabled"] and not info["loaded"] and info["failed"] and info["policy"] is None
+    with patch.object(main, "DIALECT_ID", True), patch.object(main, "DIALECT_MODEL", fake), \
+         patch.object(main, "voice_available", AsyncMock(return_value=True)):
+        response = TestClient(main.app).get("/api/ready")
+        info = response.json()["dialect_id"]
+        assert info["loaded"] and info["model"] == "fake-v5" and info["policy"] == {"allow": ["Bern"], "tau": 0.7, "min_turns": 3}
+        assert "dialect_id" not in [k for k, v in response.json().items() if v is False]  # optional: never a failed check
+
+
 if __name__ == "__main__":
     tests = [fn for name, fn in globals().items() if name.startswith("test_")]
     for test in tests:

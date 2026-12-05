@@ -2427,6 +2427,32 @@ def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german()
     run(main())
 
 
+def test_dialect_id_decision_goes_to_the_trace_and_changes_nothing():
+    class Trace_:
+        def __init__(self):
+            self.lines = []
+
+        def write(self, record):
+            self.lines.append(record)
+
+    async def main():
+        eng, h, b, _ = make(answer_script())
+        eng._deps = types.SimpleNamespace(trace=Trace_())
+        await eng.start()
+        decision = {"dialect": "be", "label": "Bern", "switch": "confirm", "confidence": 0.84, "top": "be", "turns": 3,
+                    "probs": {"be": 0.84}, "current": "bs", "evidence": True, "ms": 25}
+        await eng.on_dialect_id(3, decision)
+        line = eng._deps.trace.lines[-1]
+        assert line["stage"] == "dialect_id" and line["turn_id"] == 3 and line["dialect"] == "be" and "session_id" in line
+        assert eng.dialect == "bs" and not b.of("fillers")[1:]  # only main.py switches, after the caller said yes
+        await eng.close()
+        await eng.on_dialect_id(4, decision)  # a late score after the call ended: nothing written
+        assert len(eng._deps.trace.lines) == 1
+        no_trace, _, _, _ = make()
+        await no_trace.on_dialect_id(1, decision)  # deps without a trace (tests, the lab): no error
+    run(main())
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     for name, fn in tests:

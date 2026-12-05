@@ -79,6 +79,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | `cancel` | `turn`, `from_seq?`, `reason?` | Stop the turn's audio now. `reason: "late_guard"` (a late safety flag): drop queued sentences with `seq >= from_seq`, but **play** sentences of the turn that arrive after the cancel (the handover). No reason: drop everything of the turn, also what arrives later |
 | `ui` | `turn`, `replace`, `cards` | Pictures for the stage. `replace: true` replaces what is shown |
 | `done` | `turn` | The turn is finished |
+| `dialect_heard` | `turn`, `dialect`, `current`, `confidence`, `switch` (`confirm`) | Only with `DIALECT_ID=1`: the caller's voice sounds like `dialect` (`be`, `vs` or `sg` with the shipped model), not like `current`, the dialect in use. Nothing has changed: ask the caller ("Reden Sie Berndeutsch?") and on yes send `config` with that `dialect` (the voice agent's `setDialect`); on no, do nothing. Sent at most once per dialect per conversation, while or after the turn is answered. The myCSS voice agent does not show it yet and ignores it |
 | `error` | `turn`, `message`, `code?` | A turn failure is followed by `done`. Connection-level errors carry `turn: null`. Pipeline codes include `invalid_message`, `engine_unavailable`, `stt_failed` and `busy`. |
 
 ## Rules in the browser

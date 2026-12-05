@@ -145,6 +145,10 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `ALLOW_CLIENT_CONTROLS` | no | `1` | Set to `0` to ignore engine, mode and profile choices in browser config. The Java handshake's `X-Voicebot-Profile-Token` takes precedence in both settings. |
 | `MODE` | no | `apertus` | `ENGINE=legacy MODE=claude` selects the development mode when its key is present. |
 | `DIALECT` | no | `be` | The dialect Cassie speaks: `ag be bs gr lu sg vs zh` |
+| `DIALECT_ID` | no | off | `1`: the caller's dialect is also heard from the voice ([`dialect_id/`](../dialect_id/README.md)). After 3 German turns it may name Bern, Wallis or St. Gallen; a dialect other than the one in use is sent as `dialect_heard` for the page to ask the caller, never switched by itself. Needs `backend/requirements-dialect-id.txt` (torch, transformers); the phoneme recogniser (1.26 GB) is downloaded on first start. |
+| `DIALECT_ID_DEVICE` | no | `cuda` if there is one, else `cpu` | Where the dialect classifier runs |
+| `DIALECT_ID_BACKLOG` | no | `4` | Turns that may wait for the dialect classifier; further turns are not scored |
+| `DIALECT_ID_MODEL` | no | manifest default | Entry of the `dialect_id` section of `translation/models/manifest.json` |
 | `PROFILE` | no | | A synthetic myCSS customer every caller is logged in as (`lea`, `anna`, … in `css_deps/profiles.json`). Harness engine |
 | `BRIDGE_LEARNING` | no | on | `0`: nothing a customer asked for is kept between calls. Harness engine |
 | `BRIDGE_ADAPT` | no | on | `0`: the detail level no longer follows how the caller talks (asking again, cutting answers short). Harness engine |
@@ -183,6 +187,7 @@ Harness engine (the prototype):
 | Dialect translation | prepared sentences; Apertus v1.1 1.5B + LoRA locally when its weights are there, else Apertus v1.5 70B |
 | Text-to-speech | Qwen3-TTS 1.7B voice clone through css-tts (open weights, Apache-2.0); Piper SwissDial dialect voices (open weights, CC BY-NC 4.0) while it does not answer |
 | Speech detection in the browser | Silero VAD v5 (open weights) |
+| The caller's dialect from the voice, only with `DIALECT_ID=1` | facebook/wav2vec2-xlsr-53-espeak-cv-ft phoneme recogniser (open weights, Apache-2.0, local) + our dialect-ID v5 head (phoneme n-grams, 2.8 MB) |
 
 Legacy engine:
 
@@ -270,7 +275,7 @@ Run the backend checks from `demo-one/backend`:
 
 - Tested on one Android phone (Samsung S25 Ultra, Chrome) and in headless Chrome. Talking over the assistant in loudspeaker mode was tuned with a simulated echo and a few runs on that phone, not measured across devices.
 - The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); English answers are spoken by css-tts only (captions while it is away: Piper has no English voice), French ones have captions but no voice, Italian callers get the German answer as captions, and the dialect texts are not reviewed by native speakers.
-- The dialect is a setting (`DIALECT`, `?dialect=`), not heard from the caller's speech.
+- The dialect is a setting (`DIALECT`, `?dialect=`, the profile). With `DIALECT_ID=1` it is also heard from the caller's speech, but only suggested (`dialect_heard`), and the myCSS page does not yet show that suggestion to the caller; it names only Bern, Wallis and St. Gallen.
 - The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 105 source cards in `knowledge/` and checks every sentence.
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
 - Started on its own (`uvicorn main:app`, `restart.sh`, or `DIRECT=1 ./start.sh`), the Python service serves the page itself and the browser talks to it directly. That is the way of the first demo and of a computer without a JDK; the prototype (`./start.sh`) puts the Java backend of the CSS stack in between.
