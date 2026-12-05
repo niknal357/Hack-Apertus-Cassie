@@ -267,7 +267,7 @@ Run the backend checks from `demo-one/backend`:
 | Only Apertus mode is offered | `ANTHROPIC_API_KEY` is missing. |
 | The server takes long to start, or stops at once | It loads the speech-to-text model first (the first start downloads it). If loading fails, the log names the cause. |
 | Transcription takes several seconds | `STT WARNING: running on CPU` in the log: no usable NVIDIA GPU. Otherwise another program is using the GPU. |
-| Captions but no voice | Legacy engine: `TTS failed` in the log. css-tts is not running (`TTS_URL`), or with `TTS=elevenlabs` the key or quota. French and Italian have no css-tts voice. English needs a css-tts with the `lang` field: update the service if the log says it is too old (harness engine: `NoEnglish`). |
+| Captions but no voice | Legacy engine: `TTS failed` in the log. css-tts is not running (`TTS_URL`), or with `TTS=elevenlabs` the key or quota. French has no css-tts voice; Italian has one in the legacy engine only (the harness answers Italian callers in German). English and Italian need a css-tts that knows the language: update the service if the log says it is too old (harness engine: `NoEnglish`). |
 | Another voice than expected | `css-tts did not answer` in the log: Piper steps in. Start css-tts or check `TTS_URL`. |
 
 ## Known limits
