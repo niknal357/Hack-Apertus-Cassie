@@ -13,8 +13,8 @@ Swiss German audio in, Standard German text out, one encoder pass per utterance;
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL. In the legacy engine German
-answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English ones as they
-are, Italian ones in css-tts's Italian voice; French has captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
+answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English and French
+ones as they are, Italian ones in css-tts's Italian voice. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -984,8 +984,8 @@ async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
 
 async def tts_css(text: str, lang: str, d: str) -> str | None:
     lang = lang or guess_lang(text)
-    if lang not in ("de", "en", "it"):
-        return None  # shortcut: captions only, css-tts has no number words for fr; lift when it does
+    if lang not in ("de", "en", "fr", "it"):
+        return None  # captions only: css-tts speaks no other language
     try:
         if lang != "de":  # read as written; css-tts writes the numbers out and picks its voice for the language
             body = {"text": text, "lang": lang, "stream": False}

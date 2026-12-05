@@ -208,7 +208,7 @@ case "${1:-}" in
       suite "$BACKEND" "$PY" "$t.py"
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
-    suite "$ROOT/css-tts" "$PY" test_dialect_text.py
+    for t in test_dialect_text test_english_text test_french_text test_italian_text; do suite "$ROOT/css-tts" "$PY" "$t.py"; done
     if "$PY" -c 'import fastapi; from importlib.metadata import version; version("python-multipart")' >/dev/null 2>&1; then
       suite "$ROOT/css-tts" "$PY" test_server.py
     else

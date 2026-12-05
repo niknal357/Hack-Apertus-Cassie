@@ -89,7 +89,7 @@ These bench runs used the earlier harness (an 8B reader, a planner and a 70B wri
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |
 
-Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French and Italian answers are caption-only (no voice yet), English ones too while css-tts does not answer; dialect texts are not native-reviewed.
+Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); English, French and Italian answers are caption-only while css-tts does not answer, and the harness answers Italian callers in German, as captions; dialect texts are not native-reviewed.
 
 **Decisions for the team:**
 1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection (`DIALECT_ID=1`) runs beside the answer and switches the voice to the dialect heard most over the call.
