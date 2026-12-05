@@ -2421,10 +2421,11 @@ class HarnessEngine:
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
             self._rests_on(t, getattr(ev, "source_ids", ()))  # the cards this sentence cites
-            # An Italian caller the harness answered in German: that answer is shown, not spoken. The dialect
-            # voice is for callers who speak German.
-            voice_lang = "it" if t.heard_lang == "it" and ev.lang == "de" else ev.lang
-            o.task = self._spawn(self._render(t, o, voice_lang))
+            # An Italian caller the harness answered in German: that answer is shown, not spoken (the dialect voice
+            # is for callers who speak German, css-tts's Italian voice would read German). "it" still picks the
+            # Italian fixed texts if the sentence is withdrawn.
+            caption_only = t.heard_lang == "it" and ev.lang == "de"
+            o.task = self._spawn(self._render(t, o, "it" if caption_only else ev.lang, spoken=not caption_only))
             t.outs.append(o)
             t.wake.set()
         elif isinstance(ev, Cancel):
@@ -2473,13 +2474,14 @@ class HarnessEngine:
         await self._send(type="ui", turn=t.turn, replace=not t.ui_sent, cards=cards)
         t.ui_sent = True
 
-    async def _render(self, t: _Turn, o: _Out, lang: str) -> None:
+    async def _render(self, t: _Turn, o: _Out, lang: str, spoken: bool = True) -> None:
         assert self.voice is not None
         # css_guard reads a sentence the model wrote while it is translated and voiced: no extra wait
         verdict = (asyncio.ensure_future(self.guard.check_sentence(o.text_de))
                    if self.guard is not None and not o.fixed else None)
         try:
-            r = await self.voice.render(o.text_de, lang, self.dialect, order=self._order)
+            r = (await self.voice.render(o.text_de, lang, self.dialect, order=self._order) if spoken
+                 else Rendered(o.text_de, None, 0.0, "no_voice"))
         except asyncio.CancelledError:
             if verdict is not None:
                 verdict.cancel()
