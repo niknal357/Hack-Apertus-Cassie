@@ -199,7 +199,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
-        @for (option of contact().options; track option.href) {
+        @for (option of contactRows(); track option.href) {
           <a class="contact__row" [href]="option.href">
             <span class="contact__text">
               <span class="contact__name">{{ option.name }}</span>
