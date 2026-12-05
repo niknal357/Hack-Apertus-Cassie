@@ -884,4 +884,9 @@ test('the caller\'s words are taken for her echo only when they are mostly her r
   assert.equal(looksLikeEcho('Franchise?', said), false, 'too short to be taken for echo');
   assert.equal(looksLikeEcho('Wie hoch ist der Selbstbehalt im Spital', said), false);
   assert.equal(looksLikeEcho('anything at all', []), false);
+  // her words in another order: the caller asking back, not her echo
+  const short = ['Die Franchise beträgt 300 Franken.'];
+  assert.equal(looksLikeEcho('Franchise beträgt dreihundert Franken', short), false, 'a different word in the middle');
+  assert.equal(looksLikeEcho('Die Franchise beträgt 300 Franken', short), true);
+  assert.equal(looksLikeEcho('Beträgt die Franchise wirklich 300 Franken?', short), false);
 });

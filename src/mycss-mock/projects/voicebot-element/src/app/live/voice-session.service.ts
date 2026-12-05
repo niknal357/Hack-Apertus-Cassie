@@ -226,6 +226,7 @@ export class VoiceSessionService implements OnDestroy {
   // Talk-over state ('speaker' mode), see trackTalkOver.
   private detector: EchoDetector | null = null;
   private micNodes: AudioNode[] = [];
+  private rawMic: MediaStream | null = null; // the microphone itself, in front of the echo canceller
   private talkOverStreak = 0;
   /** A talk-over check in progress: the answer is ducked; `heard` = what was played at full volume. */
   private verify: {
@@ -522,6 +523,7 @@ export class VoiceSessionService implements OnDestroy {
 
   resetConversation(): void {
     this.playback.stopAll();
+    this.forgetHold();
     if (this.isIntroActive()) {
       this.finishIntro();
     }
@@ -586,6 +588,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.micNodes = [];
     this.detachEchoCanceller();
+    this.stopRawMic();
     this.clearHeld();
     this.heardTurns.clear();
     this.ackWaiting = null;
@@ -708,6 +711,7 @@ export class VoiceSessionService implements OnDestroy {
     const getMicStream = async (): Promise<MediaStream> => {
       const stream = pendingStream ?? (await requestMic());
       pendingStream = null;
+      this.rawMic = stream;
       return this.attachAudioFront(ctx, stream, !callMode);
     };
 
@@ -775,6 +779,8 @@ export class VoiceSessionService implements OnDestroy {
       },
       getStream: getMicStream,
       resumeStream: getMicStream,
+      // The stream it gets is the echo canceller's output, kept across mutes: stop the real microphone instead.
+      pauseStream: async (stream: MediaStream) => this.stopRawMic(stream),
       onFrameProcessed: (probs, frame) => {
         this.lastSpeechProb = probs.isSpeech;
         let sumSq = 0;
@@ -1111,6 +1117,15 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
+  /** Mute or teardown: the microphone itself stops; the canceller's own output stream stays usable. */
+  private stopRawMic(processed?: MediaStream): void {
+    this.rawMic?.getTracks().forEach((track) => track.stop());
+    this.rawMic = null;
+    if (processed && processed !== this.echoDest?.stream) {
+      processed.getTracks().forEach((track) => track.stop());
+    }
+  }
+
   private detachEchoCanceller(): void {
     if (this.echoStatsTimer !== null) {
       clearInterval(this.echoStatsTimer);
@@ -1313,8 +1328,12 @@ export class VoiceSessionService implements OnDestroy {
     this.isUserSpeaking.set(true);
     const timer = setTimeout(() => {
       if (this.held?.timer === timer) {
-        this.debugLog('talk-over: no verdict from speech recognition, the caller goes on: answer cut');
-        this.confirmHeld('voice');
+        if (this.held.newTurn === null) {
+          this.resumeHeld('no turn from the caller'); // nothing was sent: no words to wait for
+        } else {
+          this.debugLog('talk-over: no verdict from speech recognition, the caller goes on: answer cut');
+          this.confirmHeld('voice');
+        }
       }
     }, HOLD_MAX_MS);
     this.held = { heard, newTurn: null, since: performance.now(), timer };
@@ -1359,6 +1378,13 @@ export class VoiceSessionService implements OnDestroy {
     this.debugLog(`talk-over: ${why}, answer goes on (paused ${Math.round(performance.now() - h.since)} ms)`);
   }
 
+  /** The conversation is gone (reset, lost link): a paused answer and the caller's pending turn go with it. */
+  private forgetHold(): void {
+    this.clearHeld();
+    this.ackWaiting = null;
+    this.heardTurns.clear();
+  }
+
   private clearHeld(): void {
     if (this.held) {
       clearTimeout(this.held.timer);
@@ -1393,6 +1419,8 @@ export class VoiceSessionService implements OnDestroy {
       case 'endpoint':
         this.holdMs.set(msg.turn, Number(msg.hold_ms) || DEFAULT_HOLD_MS);
         return true;
+      case 'status':
+        return true; // "listening" comes before speech recognition: no verdict yet
       case 'done':
         // the caller's turn ended without an answer: speech recognition found no words
         this.resumeHeld('no words');
@@ -1980,6 +2008,7 @@ export class VoiceSessionService implements OnDestroy {
     if (!this.isIntroActive()) {
       this.playback.stopAll(); // the greeting, already here, may finish
     }
+    this.forgetHold();
     this.activeTurn = null;
     this.serverDoneForTurn = true;
     this.committedUtterance = null;

@@ -2125,7 +2125,9 @@ class HarnessEngine:
         if cut is None or t.turn <= cut.turn:
             return
         self._pending_cut = None
-        if t.text:
+        if t.turn != cut.turn + 1:
+            log(f"personal: cut of turn {cut.turn} not counted (turn {t.turn} is not the caller's next one)")
+        elif t.text:
             await self._personal_adapt("interrupts", cut)
         else:
             log(f"personal: cut of turn {cut.turn} not counted (the next turn had no words)")
@@ -2297,6 +2299,7 @@ class HarnessEngine:
                 pass
         self._turns.clear()
         self._last_spoken_turn = None
+        self._pending_cut = None
         self._new_session()
         await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                       dialect=self.dialect, profile_token=self.profile_token, consent=self.consent))
