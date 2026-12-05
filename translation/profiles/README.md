@@ -1,7 +1,7 @@
 # Dialect profile cards (DE -> 8 Swiss German dialects)
 
-Compact cards for synthetic data generation and few-shot prompts. Target spelling = ETH SwissDial style
-(the Piper `d41k4n/piper-swissdial` voices were trained on it): Dieth-like, phonetic, no ß, mostly lower-case
+Compact cards for synthetic data generation and few-shot prompts. Target spelling = ETH SwissDial style:
+Dieth-like, phonetic, no ß, mostly lower-case
 function words, numbers kept as **digits** (number guard), currency written `Franke`/`Franka`/`Franku` after the digits.
 
 Calibration sources (2026-12-04):

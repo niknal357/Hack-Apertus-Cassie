@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Speaks an answer of the voice agent with Piper, for the showcase on this computer.
+"""Speaks an answer of the voice agent with the project's voice, for the showcase on this computer.
 
 The element asks for the voice of what it is about to say and gets back the sound and
 the second every word starts and ends, so that the captions and the figures follow the
@@ -10,18 +10,20 @@ voice as they do for a recording.
                  "words": [[0.0, 0.31], ...], "audio": "<WAV, base64>"}
     204         no voice for this language: the element shows its captions without sound
 
-Voice: Piper SwissDial, Zurich German (HF d41k4n/piper-swissdial, CC BY-NC 4.0, see
-NOTICE.md). It reads the answer as it is written, which is Standard German: amounts and
-a few words are respelled for it (translation/runtime/dialect_voice/guard.py), nothing
-is translated. German only; there is no voice for the other languages.
+Voice: css-tts, the project's Qwen3-TTS voice clone (see css-tts/ and NOTICE.md), asked at
+`TTS_URL` (default http://127.0.0.1:8020). It reads the answer as it is written, which is
+Standard German: css-tts writes amounts out as words, nothing is translated. German only:
+the showcase answers in German.
+
+css-tts does not tell when a word is said: every sentence starts at a known second, and
+within it the times are worked out from the pauses and the words' length (css_voice.py).
 
 A stand-in for the speech service of the real system, like serve-site.mjs is for its web
 server. It listens on this computer only.
 
-Needs: piper-tts and huggingface_hub; with `pip install "piper-tts[alignment]"` the word
-timings come from the voice itself, without it they are spread over each sentence.
+Needs: css-tts running, nothing to install.
 
-    python src/mycss-mock/scripts/say-server.py [port]     # default 8791
+    TTS_URL=https://<address of css-tts> python src/mycss-mock/scripts/say-server.py [port]     # default 8791
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ import io
 import json
 import re
 import sys
-import threading
+import time
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,87 +41,19 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "translation" / "runtime"))
+sys.path.insert(0, str(HERE))
 
-DIALECT = "zh"
+import css_voice  # noqa: E402
+
 SPOKEN = {"de"}
 # The text is Standard German read by a Swiss voice.
 LANG = "de-CH"
 MOST_CHARS = 600
 MOST_BODY = 8_192
 SENTENCE_PAUSE = 0.35
-# Words the voice would read the German way, respelled for it only.
-SAID_AS = {"Cassie": "Kässi", "myCSS": "mai C S S"}
-
-_lock = threading.Lock()
-_voice = None
-_aligned = True
-
-
-def voice():
-    """The Piper voice, loaded once."""
-    global _voice, _aligned
-    if _voice is None:
-        from dialect_voice.tts import voice_path
-
-        try:
-            from piper_tts import PiperVoice
-        except ImportError:  # piper-tts before 1.9 only has the `piper` module
-            from piper import PiperVoice
-        path = voice_path(DIALECT)
-        try:
-            _voice = PiperVoice.load(path, include_alignments=True)
-            # Without the onnx package Piper only warns and tells no timings: try it out.
-            first = next(iter(_voice.synthesize("Grüezi.", include_alignments=True)))
-            _aligned = bool(getattr(first, "phoneme_alignments", None))
-        except Exception:
-            _aligned = False
-        if not _aligned:
-            _voice = PiperVoice.load(path)
-    return _voice
-
-
-def respell(sentence: str) -> str:
-    """The sentence as the voice is to read it."""
-    from dialect_voice.guard import tts_normalize
-
-    spoken = tts_normalize(sentence, DIALECT)
-    for written, said in SAID_AS.items():
-        spoken = spoken.replace(written, said)
-    return spoken
-
-
-def word_times(chunk, rate: int) -> list[tuple[float, float]] | None:
-    """(start, end) seconds of every spoken word within one chunk of sound, if the voice tells."""
-    alignments = getattr(chunk, "phoneme_alignments", None)
-    if not alignments:
-        return None
-    words: list[tuple[float, float]] = []
-    at = 0
-    start = None
-    for item in alignments:
-        # "^" and "$" mark the sentence's edges, a space the gap between two words.
-        if item.phoneme in ("^", "$", " "):
-            if start is not None:
-                words.append((start / rate, at / rate))
-                start = None
-        elif start is None:
-            start = at
-        at += int(item.num_samples)
-    if start is not None:
-        words.append((start / rate, at / rate))
-    return words
-
-
-def spread(written: list[str], seconds: float) -> list[tuple[float, float]]:
-    """The time of a sentence shared out among its words, by their length."""
-    total = sum(len(word) + 1 for word in written)
-    times = []
-    at = 0.0
-    for word in written:
-        share = seconds * (len(word) + 1) / total
-        times.append((at, at + share))
-        at += share
-    return times
+# The page waits 8 s for the voice of an answer (VOICE_MS in speech/live-voice.ts) and then shows it without
+# sound. An answer that is not voiced by then is given up here too, so css-tts is not kept busy for nobody.
+MOST_WAIT = 7.0
 
 
 def sentences(text: str) -> list[str]:
@@ -136,34 +70,32 @@ def sentences(text: str) -> list[str]:
 
 def speak(text: str) -> dict | None:
     """The sound of a text and the time of each of its words as they are written. None: nothing to say."""
-    piper = voice()
-    rate = piper.config.sample_rate
+    rate = 0
+    until = time.monotonic() + MOST_WAIT
     pcm = b""
     words: list[tuple[float, float]] = []
     kept: list[str] = []
     for sentence in sentences(text):
         written = sentence.split()
-        said = respell(sentence)
-        # A sentence of signs only, or one that is nothing once respelled, is not spoken.
-        if not re.search(r"\w", said):
+        # A sentence of signs only is not spoken.
+        if not re.search(r"\w", sentence):
             continue
-        with _lock:
-            chunks = list(
-                piper.synthesize(said, include_alignments=True) if _aligned else piper.synthesize(said)
-            )
+        # The same answer is the same sound again (css-tts keeps what it said with a seed).
+        left = until - time.monotonic()
+        if left <= 0.2:
+            raise css_voice.NoVoice("the voice takes longer than the page waits")
+        sound, this_rate = css_voice.speak(sentence, dialect=False, seed=0, timeout=left)
+        if rate and this_rate != rate:
+            raise css_voice.NoVoice("css-tts changed its sample rate between two sentences")
+        rate = this_rate
+        sound = css_voice.trimmed(sound, rate)
+        if not sound:
+            continue
         if pcm:
             pcm += b"\x00\x00" * round(SENTENCE_PAUSE * rate)
         begin = len(pcm) // 2 / rate
-        spoken: list[tuple[float, float]] | None = []
-        offset = 0.0
-        for chunk in chunks:
-            times = word_times(chunk, rate) if spoken is not None else None
-            spoken = None if times is None else spoken + [(a + offset, b + offset) for a, b in times]
-            offset += len(chunk.audio_int16_bytes) // 2 / rate
-            pcm += chunk.audio_int16_bytes
-        # An amount is written as one word and read as several: then the sentence's time is shared out.
-        times = spoken if spoken is not None and len(spoken) == len(written) else spread(written, offset)
-        words += [(round(begin + a, 3), round(begin + b, 3)) for a, b in times]
+        words += [(round(begin + a, 3), round(begin + b, 3)) for a, b in css_voice.word_times(sound, rate, written)]
+        pcm += sound
         kept += written
     # Every word of the text has its time, or the captions could not follow: all or nothing.
     if not pcm or kept != text.split():
@@ -209,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local():
             return self.reply(403, {"error": "local only"})
         if self.path == "/config":
-            self.reply(200, {"voice": f"Piper SwissDial {DIALECT}", "languages": sorted(SPOKEN)})
+            self.reply(200, {"voice": "css-tts (Qwen3-TTS voice clone)", "languages": sorted(SPOKEN)})
         else:
             self.reply(404, {"error": "not found"})
 
@@ -253,8 +185,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8791
-    voice()
-    print(f"Voice ready ({'word timings from the voice' if _aligned else 'no alignments'}): http://127.0.0.1:{port}/say")
+    print(f"Speech service on http://127.0.0.1:{port}/say, voice from css-tts at {css_voice.TTS_URL}")
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.daemon_threads = True
     server.serve_forever()

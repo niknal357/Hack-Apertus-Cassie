@@ -16,7 +16,7 @@ Implements the ranked changes in [`hackathon/ideation/realtime/synthesis.md`](..
 | A, harness | `css_harness/`, `css_deps/`, `css_contract/` (additive only, bump the version) | stream writer sentences; fast check path; gateway warm-up/keep-alive; Standard German ack off; Infomaniak gateway |
 | B, audio | `demo-one/backend/main.py`, `demo-one/frontend/**`, `demo-one/docs/{protocol,audio}.md` | one-pass STT + warm-up + Mac backend; speculative snapshot, commit, adaptive hold; filler playback in the browser; WAV `say`; barge-in tweaks; engine switch `ENGINE=harness` |
 | C, bridge | `demo-one/backend/bridge.py`, `demo-one/backend/test_bridge.py`, `demo-one/backend/requirements-harness.txt` | `HarnessEngine`: demo-one protocol ⇄ `css_harness` session ⇄ dialect voice |
-| D, dialect assets | `translation/runtime/dialect_voice/prepared.py`, `translation/runtime/dialect_voice/prepared_data/`, `translation/runtime/dialect_voice/fillers.py`, `translation/scripts/render_prepared.py`, tests under `translation/runtime/tests/` | every prepared harness sentence in 8 dialects + WAV cache; filler kinds |
+| D, dialect assets | `translation/runtime/dialect_voice/prepared.py`, `translation/runtime/dialect_voice/prepared_data/`, `translation/runtime/dialect_voice/fillers.py`, tests under `translation/runtime/tests/` | every prepared harness sentence in 8 dialects; filler kinds |
 
 Nobody edits files another worker owns. If you need a change there, write it in your final report.
 
@@ -67,18 +67,18 @@ The engine sends messages through `send(**msg)` (the demo-one `Session.send` sig
 
 ```python
 from dialect_voice.prepared import PreparedVoice
-pv = PreparedVoice("be")                 # loads prepared_data/be.json (+ WAV cache if rendered)
+pv = PreparedVoice("be")                 # loads prepared_data/be.json
 hit = pv.lookup("Ihre Franchise beträgt 300 Franken.")   # exact or template match, numbers re-filled
-# -> Prepared(text="Iri Franchise isch 300 Franke.", wav=Path | None, source="fixed:..." ) or None
-pv.filler_pack()                         # {kind: [(id, text, wav_bytes)]}
+# -> Prepared(text="Iri Franchise isch 300 Franke.", source="fixed:..." ) or None
+pv.filler_texts()                        # {kind: [(id, text)]}; the bridge has css-tts speak them
 ```
 
-Miss → live path: translator (LoRA adapter if present, else 70B few-shot over the gateway) → number guard → Piper.
+Miss → live path: translator (LoRA adapter if present, else 70B few-shot over the gateway) → number guard → the voice.
 
 ## Rules for every worker
 
 - Work only in your own worktree; commit to `t3/fast-voice-<letter>` and push that branch. No PRs, no merges into other branches, never push to `main`.
 - Keys: the Infomaniak 70B key and product id are in `/Users/benajaheger/Documents/museum of failures/Apertus/.env` (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID`). OpenAI-compatible base: `https://api.infomaniak.com/2/ai/<product_id>/openai/v1`, model `swiss-ai/Apertus-v1.5-70B` (list `/models` for others). Load them into the process environment; never print, log or commit them.
-- The laptop is a shared 16 GB M4: no training, one STT model loaded at a time, keep runs short. Small downloads (an STT model, Piper voices) are fine.
+- The laptop is a shared 16 GB M4: no training, one STT model loaded at a time, keep runs short. Small downloads (an STT model) are fine.
 - Existing tests must keep passing (`css_harness/tests`, `harness_lab` tests, `demo-one/backend/test_*.py`, `translation/runtime/tests`). Add tests for what you change.
 - Comment the code for teammates; plain English, no marketing words.

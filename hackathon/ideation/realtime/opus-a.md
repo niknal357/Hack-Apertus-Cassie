@@ -36,7 +36,6 @@ M = measured in the repo (source given), E = my estimate.
 | Harness from `final` to the first `Say`: 70B reader ∥ 70B guard, then code (median 0.77 s and p90 1.9 s to TurnDone; first Say is a little earlier). **Speculation never fires**, because Sy101's STT sends only one final and no partials | 0.7 / 1.9 s (median / p90) | M (`css_harness/README.md`) |
 | Writer path (when no prepared sentence fits): the writer streams, but `_write_plan` **collects every sentence before the first Say** | +2.2–3.1 s | M (70B full answer) + code |
 | Translator 1.5B, sentence 1 | 0.25 s idle; 0.6–2.5 s while training runs | M |
-| Piper, sentence 1 | 0.17–0.19 s | M |
 | Harness ack "Einen Moment bitte." at 700 ms: Standard German, so it would have to be translated live | +0.45 s for the ack itself | E |
 
 **First real dialect word ≈ 4.4 s median on the M4 and 3.3 s with a CUDA STT. The p90 is 5.5–6.5 s, and writer turns take 6.5–8 s.** Benaja's own sum (≈ 3.7 s) leaves out the VAD hold and the harness.
@@ -54,7 +53,7 @@ mic ─▶ browser VAD ──PCM frames (stream, 20 ms)──▶ STT worker (inc
           │ silence onset 250 ms ─▶ "stable" ─────────▶ harness: reader ∥ fs8b guard ∥ regex (speculative)
           │ silence 550 ms (commit) ─▶ "final" ───────▶ harness reuses the reading → Card/Say
           └▶ commit: play dialect filler clip (0 ms, from disk)
-harness Say (Standard German) ─▶ [pretranslated? clip/template] or translator 1.5B ─▶ number guard ─▶ Piper ─▶ WAV ─▶ browser
+harness Say (Standard German) ─▶ [pretranslated? clip/template] or translator 1.5B ─▶ number guard ─▶ TTS ─▶ WAV ─▶ browser
 harness Card ─▶ UI at once (before speech); orb figure matches the filler ("rechne" → calculator figure)
 dialect = profile canton / picker (0 ms); audio dialect-ID only as an offline/background refinement
 ```
@@ -66,13 +65,11 @@ dialect = profile canton / picker (0 ms); audio dialect-ID only as an offline/ba
 | Commit (end of turn) | 0.75 s | **0.55 s**; 0.8 s if the text ends mid-clause | Adaptive hold: shorter after a complete question, longer after "und", "äh" or a number | E |
 | First sound | ~3.0 s | **~0.55 s** | Pre-rendered dialect `mhm`/`luege` at commit (0.3 ms, M) | M/E |
 | Reader + guard | 0.7/1.9 s after final | **0–0.4 s after commit** | Speculative read from 0.25 s, warm keep-alive connection, fs8b guard instead of the 70B guard, hedged request on p90 | E |
-| Prepared/calc sentence → audio | translate 0.25 + TTS 0.2 | **0–0.2 s** | Fixed/legal sentences pre-translated and pre-rendered per dialect; calc sentences as reviewed dialect templates (`translate=False`) + Piper | M (Piper)/E |
+| Prepared/calc sentence → audio | translate 0.25 + TTS 0.2 | **0–0.2 s** | Fixed/legal sentences pre-translated and pre-rendered per dialect; calc sentences as reviewed dialect templates (`translate=False`) | M/E |
 | Writer turns | +2.2–3.1 s, buffered | **+0.9–1.2 s** | Stream each sentence as soon as `check_written` passes; the gate stays in parallel and vetoes before sentence 1 plays | E |
 | First real word | 4.4–6 s | **1.2–2.0 s** (prepared/calc), **2.5–3 s** (writer) | | E |
 
-**Physics floor:** commit hold (~0.5 s) + one warm 70B round trip (0.39 s M) + Piper (0.17 s M) ≈ **1.1 s** without speculation and ≈ 0.7 s when the speculative read hits.
-
-**Local:** VAD, STT, translator, Piper, fillers, code checks. **Remote:** the 70B reader and writer, and the 8B guard. On the M4, STT and translation hardly overlap in time, so one GPU is enough, **as long as no LoRA training runs on it** (M: 3–8× slower).
+**Local:** VAD, STT, translator, fillers, code checks. **Remote:** the 70B reader and writer, and the 8B guard. On the M4, STT and translation hardly overlap in time, so one GPU is enough, **as long as no LoRA training runs on it** (M: 3–8× slower).
 
 **What gets cut:** demo-one's 8B fast-phrase layer, ElevenLabs (TTS and STT), the 8B router, the second 70B call for picture proposals (`ui_cards`, 10 s timeout), the harness's Standard German ack, and any dialect detection on the hot path.
 
@@ -83,7 +80,7 @@ dialect = profile canton / picker (0 ms); audio dialect-ID only as an offline/ba
 - **Turn-taking.** Two thresholds: *think* at 250 ms of silence, *talk* at 550–800 ms (adaptive). If the caller resumes during the filler, stop the filler at once and drop the speculative results. Never start an answer sentence while the VAD shows speech.
 - **Instant acknowledgement in dialect.** Play `mhm` (0.9 s, M) at commit. Play a context filler only if nothing is ready by ~1.3 s: `rechne` for amounts, `verbinde` for a handover, `luege` otherwise (Benaja's `pick_filler`). Better still, pick it from the reader's intent once that has arrived (it usually has by then). **Skip the filler entirely** when the first sentence is ready within 0.6 s, because a filler in front of an instant answer sounds robotic.
 - **No repetition.** 3 variants per filler category per dialect (today there are 5 clips in total per dialect). Rotate them, never repeat consecutively, at most one filler per turn.
-- **Prosody.** A short first sentence (≤ 12 words, the result first: "Du zahlsch 370 Franke."), then the walk-through. Piper `length_scale` slightly below 1. Write numbers as words before TTS (`tts_normalize`).
+- **Prosody.** A short first sentence (≤ 12 words, the result first: "Du zahlsch 370 Franke."), then the walk-through. Write numbers as words before TTS (`tts_normalize`).
 - **Barge-in.** Keep Sy101's echo guard and talk-over detector, which are the best audio code on the branches. Map their `interrupt{heard}` to harness `Playback(interrupted, heard_text)`, so the harness cancels and keeps the unheard part ("weiter" resumes it). "mhm"/"ja" while the bot speaks must not cut it (contract rule 8; the player requires ≥2 words or ≥700 ms).
 - **The screen covers the wait.** At commit the orb goes from listening to thinking with no delay. Calculation cards are emitted **before** their sentences (harness rule), so the bar chart appears while `rechne` plays. The orb figure matches the filler. Captions show the Standard German source (authoritative, as in `on_audio`), timed per sentence. Per-word karaoke timing will not line up with dialect audio, so highlight per sentence.
 
@@ -99,11 +96,11 @@ dialect = profile canton / picker (0 ms); audio dialect-ID only as an offline/ba
 | Request checker | Harness: regex guards + parallel **70B** guard call. niknal: fs8b 0.14/0.26 s M, regex 8/8 emergencies | **Two check paths**; the harness uses the slow classifier |
 | Response checker | Harness `checker.py` (code, ~0 ms) + writer gate. niknal: ogfs_8b 0.12/0.21 s per sentence | Fine if the 8B output check runs ∥ to translation |
 | Fast layer (not drawn) | demo-one 8B phrase + ElevenLabs; harness `ack_ms` Standard German; Benaja pre-rendered fillers | **Three fast layers.** Keep Benaja's fillers, triggered by audio/harness events |
-| Translator → TTS | Benaja `SpeakJob` (chunker, 1.5B+LoRA, number guard, Piper) | Harness `Say` is already sentence-level, so the chunker is not needed after the harness; use `translate=False` for fixed text |
+| Translator → TTS | Benaja `SpeakJob` (chunker, 1.5B+LoRA, number guard) | Harness `Say` is already sentence-level, so the chunker is not needed after the harness; use `translate=False` for fixed text |
 | Animations/visuals | demo-one Ionic cards (`cost_split.parts`, `line_chart`); harness `Card` kinds with fixed keys; mycss-mock voicebot-element (orb, figures, **no backend connection**) | **Two UIs, two card schemas** |
 | Interrupt bookkeeping | demo-one `note_interrupt` vs harness `Playback` ledger | Duplicate: keep the harness one |
 
-**Minimal glue (one process, ~200–300 lines, owner Sy101 + Benaja):** keep demo-one's `ws_endpoint`, STT and browser audio services. Replace `Session.run_turn` with an adapter: STT → `Transcript` events → `css_harness` session. Consume `session.events()`: `Card` → `ui` (map to the Ionic card schema), `Say` → `dialect_voice` (pretranslated clip, template, or translator) → Piper WAV → `say`; `Status` → orb; `Cancel` → `SpeakJob.cancel()` + browser `stop`; `Handover` → card + fixed sentence. Browser `interrupt` → `Playback(interrupted)`. Use the harness's `deps.llm` for all gateway calls.
+**Minimal glue (one process, ~200–300 lines, owner Sy101 + Benaja):** keep demo-one's `ws_endpoint`, STT and browser audio services. Replace `Session.run_turn` with an adapter: STT → `Transcript` events → `css_harness` session. Consume `session.events()`: `Card` → `ui` (map to the Ionic card schema), `Say` → `dialect_voice` (pretranslated clip, template, or translator) → WAV → `say`; `Status` → orb; `Cancel` → `SpeakJob.cancel()` + browser `stop`; `Handover` → card + fixed sentence. Browser `interrupt` → `Playback(interrupted)`. Use the harness's `deps.llm` for all gateway calls.
 
 ---
 

@@ -90,7 +90,8 @@ of the hackathon template); the other one is the failover. `BRIDGE_ADAPTER`: fol
 LoRA weights (default `~/apertus-data/adapters/1.5b-mix`). The team's css-tts service on `TTS_URL` speaks,
 see `CssTTS`; any other `TTS` leaves the harness engine without a voice (it does not start; `TTS=elevenlabs` is for
 the legacy engine). `TTS_TIMEOUT_S` (12): how long one css-tts request may take; `TTS_AWAY_AFTER` (2): failed
-requests in a row before css-tts is not asked for a while (captions only meanwhile).
+requests in a row before css-tts is not asked for a while (captions only meanwhile); `TTS_BUSY_WAIT_S` (6): how long
+a sentence asks again while css-tts answers "busy" (it generates one at a time).
 
 Many callers at once: one slow caller never holds up another. The sentences of one call are translated in
 order (a lock per call); `BRIDGE_TRANSLATE_CONC` (16) live translations run at once in the whole process and
@@ -165,6 +166,7 @@ TRANSLATE_CONC = int(_env_number("BRIDGE_TRANSLATE_CONC", 16, 1))        # live 
 TRANSLATE_BUDGET_S = _env_number("BRIDGE_TRANSLATE_BUDGET_S", 6.0, 0.1)  # one sentence, all tries and endpoints
 TTS_TIMEOUT_S = _env_number("TTS_TIMEOUT_S", 12.0, 0.5)                  # one css-tts request
 TTS_AWAY_AFTER = int(_env_number("TTS_AWAY_AFTER", 2, 1))                # failures in a row before css-tts counts as away
+TTS_BUSY_WAIT_S = _env_number("TTS_BUSY_WAIT_S", 6.0, 0.0)               # how long a sentence asks a busy css-tts again
 TTS_SLOW_AWAY_AFTER = int(_env_number("TTS_SLOW_AWAY_AFTER", 3, 1))      # read timeouts in a row: a hung css-tts is away
 _TRANSLATE_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-translate")  # gateway translator; +2: keep-alive, warm-up
 _VOICE_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_VOICE_CONC", 16, 1)), "bridge-voice")  # css-tts requests
@@ -1030,12 +1032,15 @@ class CssTTS:
     name = "css-tts"
 
     def __init__(self, url: str | None = None, client: Any = None, retry_after_s: float = 30.0,
-                 timeout_s: float | None = None, away_after: int | None = None):
+                 timeout_s: float | None = None, away_after: int | None = None, busy_wait_s: float | None = None):
         self.url = (url or TTS_URL).rstrip("/")
         self._client = client
         self.retry_after_s = retry_after_s
         self.timeout_s = TTS_TIMEOUT_S if timeout_s is None else timeout_s
         self.away_after = TTS_AWAY_AFTER if away_after is None else away_after
+        self.busy_wait_s = TTS_BUSY_WAIT_S if busy_wait_s is None else busy_wait_s
+        self.busy_pause_s = 0.7  # between two tries while the service is busy
+        self._answers = 0  # answer sentences being voiced now: the fillers wait for them
         self._fails = 0  # failed requests in a row
         self._slow = 0  # read timeouts in a row: busy once is normal, every time is a service that hangs
         self._down_until = 0.0
@@ -1064,10 +1069,38 @@ class CssTTS:
         import dialect as voice_spelling  # demo-one/backend/dialect.py
         return voice_spelling.for_voice(voice_spelling.spell_numbers(text, dialect), dialect)
 
-    def ask(self, text: str, dialect: str, seed: int | None = None) -> bytes:
-        """One request to the service; raises when it does not answer with audio (`TtsBusy` for a 503, which
+    def ask(self, text: str, dialect: str, seed: int | None = None, background: bool = False) -> bytes:
+        """The WAV of one text; raises when the service does not answer with audio (`TtsBusy` for a 503, which
         does not count as a failure). A `seed` makes the take repeatable, and the service then keeps it in its
-        disk cache (used for the fillers)."""
+        disk cache (used for the fillers).
+
+        The service generates one text at a time. An answer sentence that finds it busy asks again for up to
+        `busy_wait_s`: there is no other voice, so a short wait is better than a sentence without sound.
+        `background` is for the fillers: they wait until no answer sentence is being voiced, and give up at the
+        first "busy" (they are asked for again later)."""
+        if background:
+            until = time.monotonic() + 20.0
+            while self._answers > 0 and time.monotonic() < until:
+                time.sleep(0.1)
+            return self._ask_once(text, dialect, seed)
+        with self._lock:
+            self._answers += 1
+        try:
+            until = time.monotonic() + self.busy_wait_s
+            while True:
+                try:
+                    return self._ask_once(text, dialect, seed)
+                except TtsBusy as e:
+                    # a read timeout already waited long enough; "still loading" will not be over in time
+                    if not getattr(e, "again", False) or time.monotonic() + self.busy_pause_s > until:
+                        raise
+                    time.sleep(self.busy_pause_s)
+        finally:
+            with self._lock:
+                self._answers -= 1
+
+    def _ask_once(self, text: str, dialect: str, seed: int | None = None) -> bytes:
+        """One request to the service."""
         import dialect as voice_spelling  # demo-one/backend/dialect.py
         english = dialect in ("en", "fr", "it")  # languages css-tts reads as written; the rest are Swiss German dialects
         body: dict[str, Any] = ({"text": text, "lang": dialect, "stream": False} if english else
@@ -1093,13 +1126,22 @@ class CssTTS:
             self._slow = 0  # it answered
         if english and r.status_code == 422:
             raise NoEnglish("update the css-tts service")  # not a failure: it still speaks German
-        if r.status_code != 503 and (r.status_code != 200 or not r.content):
+        # a 200 that is not a WAV (an error page of a proxy in between, say) is no speech either
+        sound = r.status_code == 200 and r.content[:4] == b"RIFF" and r.content[8:12] == b"WAVE"
+        if r.status_code != 503 and not sound:
             self._failed()
-            raise RuntimeError(f"css-tts HTTP {r.status_code}")
+            raise RuntimeError(f"css-tts HTTP {r.status_code}" + ("" if r.status_code != 200 else ", not a WAV"))
         with self._lock:
             self._fails = 0
+            if sound:
+                self._down_until = 0.0  # it speaks: a request that failed beside this one does not keep it away
         if r.status_code == 503:
-            raise TtsBusy("css-tts HTTP 503")
+            busy = TtsBusy("css-tts HTTP 503")
+            try:  # "busy" comes with Retry-After 2, "the model is still loading" with 10
+                busy.again = float(r.headers.get("retry-after", 2)) <= 3  # type: ignore[attr-defined]
+            except (TypeError, ValueError):
+                busy.again = True  # type: ignore[attr-defined]
+            raise busy
         if english and r.headers.get("content-language") != dialect:
             raise NoEnglish("update the css-tts service")
         return r.content
@@ -1270,7 +1312,7 @@ class DialectVoice:
             try:
                 texts = FILLERS_FOREIGN[dialect] if dialect in FILLERS_FOREIGN else self.prepared(dialect).filler_texts()
                 for kind, items in texts.items():
-                    pack[kind] = [(i, text, tts.ask(text, dialect, seed=0)) for i, text in items]
+                    pack[kind] = [(i, text, tts.ask(text, dialect, seed=0, background=True)) for i, text in items]
             except Exception as e:
                 # the voice keeps its own count of failures (`CssTTS.ask`): busy is not away
                 log("fillers in the css-tts voice failed:", type(e).__name__)
@@ -1398,6 +1440,10 @@ class DialectVoice:
                 wav = await _in(_VOICE_POOL, tts, text, dialect)
         except Exception as e:
             log("no audio for this sentence, caption only:", type(e).__name__)
+            if source == "fallback":
+                # "I'll show you that on the screen" is only worth hearing: without sound the caption is the
+                # answer itself (`text_de`), which an empty `text` leaves to the browser
+                return Rendered("", None, 0.0, "tts_error", numbers_ok=False)
             return Rendered(text, None, 0.0, "tts_error")
         return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback", voice=by)
 
@@ -1711,6 +1757,9 @@ class HarnessEngine:
         self._intro_words: dict[tuple[str, str], str | None] = {}  # (dialect, text) -> words of the notice this caller got
         # whose fillers the browser has now: "de" the dialect's, "en"/"fr" that language's, "" none (Italian callers)
         self._fillers_for = "de"
+        self._pack_of: str | None = None  # the dialect (or "en", "fr") whose fillers the browser holds now
+        self._intro_task: asyncio.Task | None = None  # the greeting being voiced at the start of the call
+        self._fillers_task: asyncio.Task | None = None  # the one task that voices and sends the dialect's fillers
 
     # ------------------------------------------------------------------ helpers
     def _spawn(self, coro: Any) -> asyncio.Task:
@@ -1768,13 +1817,14 @@ class HarnessEngine:
             await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                           dialect=self.dialect, profile_token=self.profile_token, consent=self.consent))
             await self.personal_start()
+        # ready (cached) by the time the browser sends `hello`; the fillers are voiced after it (`_send_own_fillers`)
+        self._intro_task = self._spawn(self.intro_audio(INTRO_DE))
         await self.send_fillers()
         self._spawn(_in(_WARM_POOL, self.voice.warm, self.dialect))
         self._spawn(self._warm_gateway())
         if not self._keepalive_held and hasattr(self.voice, "acquire_keepalive"):
             self._keepalive_held = True
             self.voice.acquire_keepalive()  # one keep-alive for the whole process, released in `close`
-        self._spawn(self.intro_audio(INTRO_DE))  # ready (cached) by the time the browser sends `hello`
 
     async def intro_audio(self, text_de: str = INTRO_DE) -> str | None:
         """The disclosure in the session's dialect as one base64 WAV, or None (the browser then shows the text
@@ -1815,7 +1865,11 @@ class HarnessEngine:
                     return None, None  # the voice failed: not kept, it may be back for the next caller
                 wavs.append(r.wav)
                 said.append(r.text.strip())
-            joined = join_wavs(wavs)
+            try:
+                joined = join_wavs(wavs)
+            except Exception as e:  # a sound that cannot be read: no notice sound, the caption still comes
+                log("intro join failed:", type(e).__name__)
+                joined = None
             if joined is None:
                 return None, None
             audio = base64.b64encode(joined).decode()
@@ -1838,10 +1892,16 @@ class HarnessEngine:
 
     async def send_fillers(self) -> None:
         assert self.voice is not None
-        if not self._fillers_for:
-            return  # a French or Italian caller: nothing to render or send
-        # css-tts voices them the first time, which takes a moment: they follow on their own
-        self._spawn(self._send_own_fillers(self.dialect))
+        if self._fillers_for != "de":
+            return  # an Italian caller has none, an English or French one keeps their own: nothing to send
+        # css-tts voices them the first time, which takes a moment: they follow on their own. Until then the
+        # browser must not keep another dialect's pack (after a dialect change): an empty one takes it away.
+        if self._pack_of not in (None, self.dialect) and self.dialect not in getattr(self.voice, "_own_fillers", {}):
+            self._pack_of = None
+            await self._send(type="fillers", dialect=self.dialect, clips={})
+        if self._fillers_task is not None and not self._fillers_task.done():
+            self._fillers_task.cancel()  # of the dialect before, or an earlier try for this one: one is enough
+        self._fillers_task = self._spawn(self._send_own_fillers(self.dialect))
 
     async def _follow_language(self, lang: str) -> None:
         """A caller answered in English or French hears no Swiss German "Mhm, jo" before it, and the other way
@@ -1851,10 +1911,14 @@ class HarnessEngine:
             return
         self._fillers_for = want
         if want in FILLERS_FOREIGN:  # not voiced yet: no fillers, `_send_foreign_fillers` brings them when they are
-            await self._send_pack(want, getattr(self.voice, "_own_fillers", {}).get(want) or {})
+            ready = getattr(self.voice, "_own_fillers", {}).get(want)
+            await self._send_pack(want, ready or {})
+            if ready is None:  # the try at the start of the call found css-tts busy or away: once more now
+                self._spawn(self._send_foreign_fillers())
         elif want == "de":
             await self.send_fillers()
         else:
+            self._pack_of = None
             await self._send(type="fillers", dialect=self.dialect, clips={})
 
     async def _send_foreign_fillers(self) -> None:
@@ -1870,23 +1934,27 @@ class HarnessEngine:
             return  # not the language of the answers now (also a late pack); `_follow_language` sends it when it is
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
                         for i, txt, wav in items] for kind, items in pack.items()}
+        self._pack_of = dialect if any(clips.values()) else None
         await self._send(type="fillers", dialect=dialect, clips=clips)
 
     async def _send_own_fillers(self, dialect: str) -> None:
         """The fillers voiced by css-tts. Until they are, none are sent (no other voice stands in); the service is
         asked again until it is back."""
         assert self.voice is not None
+        if dialect != self.dialect or self._closed:
+            return  # the caller picked another dialect before this task ran
         ready = getattr(self.voice, "_own_fillers", {}).get(dialect)
         if ready is not None:
             await self._send_pack(dialect, ready)
             await self._send_foreign_fillers()
             return
-        # not voiced yet: the notice first, so the service (one sentence at a time) is free for it
-        try:
-            await self.intro_audio(INTRO_DE)
-        except Exception as e:
-            log("intro before the fillers failed:", type(e).__name__)
+        # Not voiced yet: the greeting first, so the service (one sentence at a time) is free for it. It is the
+        # call's own task (`start`), only waited for here: one request, and one count if it fails.
+        if self._intro_task is not None and not self._intro_task.done():
+            await asyncio.wait({self._intro_task})
         for _ in range(20):  # about ten minutes of asking, then the call goes on without fillers
+            if dialect != self.dialect or self._closed:
+                return
             pack = await self.voice.own_fillers(dialect)
             if dialect != self.dialect or self._closed:  # the caller picked another dialect, or hung up, meanwhile
                 return

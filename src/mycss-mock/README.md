@@ -1,6 +1,6 @@
 # myCSS voice assistant: integration mockups
 
-A static prototype that shows **where** a voice-first AI assistant would live in myCSS and **what** it looks like: a third entry in the existing help panel, next to the Customer Service Centre and the 24/7 medical advice line. Choosing it opens the voice agent full screen: the CSS logo top left, the four languages (web only) and a close button top right, an orb made of flowing dots, captions below it while it speaks, and the microphone's mute button bottom right. The orb can turn into a simple figure that shows what is being said: a pictogram, an amount such as CHF 300, a few bars, a line or a ring (see [Figures](#figures-what-the-orb-can-turn-into)). The assistant is called **Cassie**. When it opens it says a recorded welcome of about 35 seconds: a greeting, then one worked example during which the orb turns into figures. On its own it does not listen: typed text stands in for speech. Started with [`./start.sh`](../../start.sh) at the repo root, the same screens talk for real (see [Live](#live-talking-for-real-with-the-voice-backend)). Given a backend that asks the language model, Cassie answers a typed question and the orb shows the customer's own case, with every amount worked out in the element (see [Generative UI](#generative-ui-the-model-picks-the-graphic-the-element-does-the-sums) and the [showcase](#showcase-a-conversation-with-cassie)).
+A static prototype that shows **where** a voice-first AI assistant would live in myCSS and **what** it looks like: a third entry in the existing help panel, next to the Customer Service Centre and the 24/7 medical advice line. Choosing it opens the voice agent full screen: the CSS logo top left, the four languages (web only) and a close button top right, an orb made of flowing dots, captions below it while it speaks, and the microphone's mute button bottom right. The orb can turn into a simple figure that shows what is being said: a pictogram, an amount such as CHF 300, a few bars, a line or a ring (see [Figures](#figures-what-the-orb-can-turn-into)). The assistant is called **Cassie**. When it opens it says a recorded welcome of about 40 seconds: a greeting, then one worked example during which the orb turns into figures. On its own it does not listen: typed text stands in for speech. Started with [`./start.sh`](../../start.sh) at the repo root, the same screens talk for real (see [Live](#live-talking-for-real-with-the-voice-backend)). Given a backend that asks the language model, Cassie answers a typed question and the orb shows the customer's own case, with every amount worked out in the element (see [Generative UI](#generative-ui-the-model-picks-the-graphic-the-element-does-the-sums) and the [showcase](#showcase-a-conversation-with-cassie)).
 
 On the web the voice agent is **a page of its own** at `voice-agent/`, below the login page, so it can be added to the site separately. The help panel links to that page, and a plain click on the link opens the same element right on the login page instead, full screen: the assistant greets aloud, and Safari and Firefox only let a page make sound if the visitor pressed something on that very page. In the app it opens as a full-screen modal. All of them show the same `<css-voicebot>` element.
 
@@ -34,7 +34,7 @@ npm start          # builds everything, then serves http://127.0.0.1:4300/
 | `http://127.0.0.1:4300/web/voice-agent/` | The voice agent page on its own (the help panel links to it and opens the same thing in place) |
 | `http://127.0.0.1:4300/element/`         | The same voice agent page outside the web mockup (its close button leads to the start page)    |
 | `http://127.0.0.1:4300/figures/`         | Gallery of everything the orb can turn into, with the cue for each figure                      |
-| `http://127.0.0.1:4300/showcase/`        | A conversation of about 80 seconds with Cassie, then your own typed questions                  |
+| `http://127.0.0.1:4300/showcase/`        | A conversation of about 90 seconds with Cassie, then your own typed questions                  |
 
 Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only builds (`dist/site`); `npm run serve` only serves; `npm test` runs the tests of the orb's figure library and of the welcome (`scripts/test-orb.mjs`) and of the generative UI logic (`scripts/test-genui.mjs`): the sums, spoken numbers, the UIDL reader, the conversation logic, the recorded answers, and that the showcase voice names the same amounts as the logic.
 
@@ -42,10 +42,12 @@ Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only 
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `scripts/build-site.mjs`     | `npm run build`: builds the three projects and puts the site together in `dist/site`                                     |
 | `scripts/serve-site.mjs`     | `npm run serve`: serves `dist/site`, forwards `/api/*` to the generative UI backend and `/api/say` to the speech service |
-| `scripts/say-server.py`      | The speech service of the showcase: reads an answer with Piper and tells when each word is said                          |
+| `scripts/say-server.py`      | The speech service of the showcase: asks css-tts for an answer's sound and works out when each word is said              |
 | `scripts/make-orb-icons.mjs` | `npm run icons`: regenerates the pictogram data from the installed Ionicons package                                      |
-| `scripts/make-welcome.py`    | Records Cassie's welcome with Piper (see [the welcome](#cassies-welcome-voice-captions-and-figures))                     |
-| `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with Piper                                                                       |
+| `scripts/make-welcome.py`    | Records Cassie's welcome with css-tts (see [the welcome](#cassies-welcome-voice-captions-and-figures))                   |
+| `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with css-tts                                                                     |
+| `scripts/css_voice.py`       | What the three scripts above share: asks css-tts for a sentence and works out the time of each word                      |
+| `scripts/test_css_voice.py`  | Checks those word times on sounds made on the spot (no css-tts needed)                                                   |
 | `scripts/record-genui.mjs`   | Records Apertus's answers to the showcase's questions from a running backend                                             |
 
 ## Use the element in another page
@@ -112,14 +114,14 @@ Then the orb returns to the middle of the screen. The welcome is there to show h
 - **Layout.** While the assistant only listens the orb is all there is, and rests in the exact middle of the screen, in the app and on the web. Just before it answers, the orb moves a third of the way down the screen and the captions appear below it. It flows there like a drop of something thick, in a little under a second: its leading end sets off first, the rest is drawn out long and thin behind it, and it gathers itself round again as its trailing end comes in. Nothing swings or bounces. When the answer is over it flows back to the middle the same way.
 - **Sound needs one press.** Browsers allow sound only after the visitor has pressed or typed something on the page. Opening the assistant from the help panel is such a press, in the app and on the web. Only the voice agent page opened directly by its address is a fresh page: there Safari and Firefox start the welcome with the first press or key. With an iPhone's ring switch on silent, the element asks iOS to play the voice anyway (Safari 16.4 and later; not yet tried on a device). If no sound comes, the orb and the captions still run.
 
-The recording is made with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the SwissDial voice for Zurich German (there is no Zug voice), see [`NOTICE.md`](NOTICE.md). The script writes the sound, the caption timings and the moment each figure is due; the timings come from the voice itself:
+The recording is made with the project's voice, [css-tts](../../css-tts/README.md) (a Qwen3-TTS voice clone on a machine with an NVIDIA GPU), see [`NOTICE.md`](NOTICE.md). The script writes the sound, the caption timings and the moment each figure is due. Every sentence starts at a known second; within a sentence css-tts does not tell when a word is said, so the times are worked out from the voice's pauses and the words' length (within about 0.3 s on a check against speech recognition):
 
 ```bash
-pip install "piper-tts[alignment]" huggingface_hub   # and ffmpeg
-python scripts/make-welcome.py   # writes projects/voicebot-element/src/app/speech/welcome.{mp3,ts}
+# needs ffmpeg, and css-tts running at TTS_URL (default http://127.0.0.1:8020)
+TTS_URL=https://<address of css-tts> python scripts/make-welcome.py   # writes projects/voicebot-element/src/app/speech/welcome.{mp3,ts}
 ```
 
-Change `SCRIPT` or `DIALECT` at the top of the script to try another text or one of the other seven dialect voices. A mark such as `[bill]` in the script names the figure the orb turns into right before the next word; what each name shows is in [`welcome-figures.ts`](projects/voicebot-element/src/app/speech/welcome-figures.ts). Only the two numbers of the example are set there: the amounts come from the same sums and the same figures as every answer of the assistant (`genui/maths.ts`, `genui/scenes.ts`). The sound is built into `css-voicebot.js`, so the element stays one file; the recording is about 170 kB of it.
+The script names the voice (`VOICE`, `css-lu`) and sends the text with the same spellings for the voice as the live prototype (`demo-one/backend/dialect.py`). Change `SCRIPT` at the top of the script to try another text, or `SEED` for another reading of the same text. A mark such as `[bill]` in the script names the figure the orb turns into right before the next word; what each name shows is in [`welcome-figures.ts`](projects/voicebot-element/src/app/speech/welcome-figures.ts). Only the two numbers of the example are set there: the amounts come from the same sums and the same figures as every answer of the assistant (`genui/maths.ts`, `genui/scenes.ts`). The sound is built into `css-voicebot.js`, so the element stays one file; the recording is about 200 kB of it.
 
 The round button in the bottom right corner mutes the microphone. In this prototype it only changes its own look, because no microphone is used. Legal and cookie links are not repeated here: they are on the page that leads to the assistant.
 
@@ -229,7 +231,7 @@ The logic is a TypeScript port of the team's generative UI demo by niknal, on th
 
 ## Showcase: a conversation with Cassie
 
-`/showcase/` plays a conversation of about 80 seconds. The customer's words are typed on the screen, as speech recognition would deliver them, and Cassie answers aloud in Zurich German while the orb shows the customer's own case: the numbers she still needs as pictograms with "?", a bill of CHF 850 with a deductible of CHF 300 (you pay CHF 355, CSS CHF 495), the same bill once CHF 200 of the deductible were already paid this year, the year so far after CHF 4'200 of costs, a treatment in December with its bill in January, and the question which deductible to choose, answered with the neutral comparison and a handover. Afterwards the visitor can type questions.
+`/showcase/` plays a conversation of about 90 seconds. The customer's words are typed on the screen, as speech recognition would deliver them, and Cassie answers aloud in Zurich German while the orb shows the customer's own case: the numbers she still needs as pictograms with "?", a bill of CHF 850 with a deductible of CHF 300 (you pay CHF 355, CSS CHF 495), the same bill once CHF 200 of the deductible were already paid this year, the year so far after CHF 4'200 of costs, a treatment in December with its bill in January, and the question which deductible to choose, answered with the neutral comparison and a handover. Afterwards the visitor can type questions.
 
 What is worked out while the page plays: which figures appear and with which amounts, by the element's own logic. What is recorded: Cassie's voice in the showcase ([`reel/`](site/showcase/reel/), [`reel.json`](site/showcase/reel.json)), and the answers of Apertus 70B to the showcase's questions and to the sample questions in [`samples.json`](site/showcase/samples.json) ([`recorded.json`](site/showcase/recorded.json), recorded on 4 December 2026). The sample questions include Swiss German, French, Italian and English ones, a question with personal data and one without numbers.
 
@@ -242,15 +244,15 @@ cd src/mycss-mock && npm start
 
 **Recorded.** Without the server the showcase plays the recorded answers and still reads short replies itself. Only the recorded questions get an answer from the model that way.
 
-**A voice for typed questions.** Start the speech service next to it. `scripts/serve-site.mjs` forwards `/api/say` to `SAY_URL` (default `http://127.0.0.1:8791`), and the showcase then reads every German answer aloud with the Piper voice, also the recorded ones:
+**A voice for typed questions.** Start the speech service next to it. `scripts/serve-site.mjs` forwards `/api/say` to `SAY_URL` (default `http://127.0.0.1:8791`), and the showcase then reads every German answer aloud with the project's voice, also the recorded ones:
 
 ```bash
-python scripts/say-server.py   # needs piper-tts and huggingface_hub; listens on 127.0.0.1:8791
+TTS_URL=https://<address of css-tts> python scripts/say-server.py   # listens on 127.0.0.1:8791, asks css-tts for the sound
 ```
 
-The voice is the Zurich German one and reads the answer as it is written, in Standard German: amounts and a few words are respelled for it (`translation/runtime/dialect_voice/guard.py`), nothing is translated into dialect yet. That is the job of the team's dialect translator once its trained adapter is there. French, Italian and English answers have no voice.
+The voice reads the answer as it is written, in Standard German: css-tts writes the amounts out as words, nothing is translated into dialect yet. That is the job of the team's dialect translator once its trained adapter is there. French, Italian and English answers have no voice.
 
-**Regenerate the voice.** Same needs as the welcome (Piper with alignments, `huggingface_hub`, ffmpeg). Change `REEL` at the top of the script to change what is said. The amounts Cassie names are written out as words; `npm test` checks them against what the element works out.
+**Regenerate the voice.** Same needs as the welcome (css-tts at `TTS_URL`, ffmpeg). Change `REEL` at the top of the script to change what is said. The amounts Cassie names are written out as words; `npm test` checks them against what the element works out.
 
 ```bash
 python scripts/make-showcase.py   # writes site/showcase/reel/*.mp3 and reel.json
@@ -288,7 +290,7 @@ Live, the element uses the voice session of the demo (`projects/voicebot-element
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
 - On its own (`npm start`) the prototype has no speech recognition: the customer's words are typed and the microphone is not used. Served by the Java backend ([`src/voicebot-api`](../voicebot-api/README.md), started with the pipeline by `./start.sh`), the element talks for real (see [Live](#live-talking-for-real-with-the-voice-backend)).
-- Answers to typed questions are read by Piper only where the speech service runs (`scripts/say-server.py`), and only in German: the Zurich German voice reads Standard German text. Without it their captions run by the clock. The welcome and the showcase are recordings, made with Piper.
+- Answers to typed questions are read aloud only where the speech service runs (`scripts/say-server.py`) and reaches css-tts, and only in German: the voice reads Standard German text. Without it their captions run by the clock. The voice needs about a third of the time it speaks, and the page waits 8 s for it: an answer of more than about three sentences is shown without sound. The times of the words are an estimate (see [the welcome](#cassies-welcome-voice-captions-and-figures)), least exact right after an amount. The welcome and the showcase are recordings of the same voice.
 - The model does not always pass on a number the customer said in a long sentence. Cassie then asks for it again.
 - The yearly limit on the co-payment is the adult one, CHF 700. The children's limit of CHF 350 is not handled.
 - Amounts are rounded to the Rappen, not to 5 Rappen.

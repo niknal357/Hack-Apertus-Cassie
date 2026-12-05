@@ -26,7 +26,7 @@ contact channels, processes, myCSS, or French and Italian wording.
 | Brand style guide | team repo `main`: `hackathon/partners/css/css-brand-style-guide.md` | Colours, type, tone | visual only |
 | Discord | `context/discord-digest_2026-12-04.md`, `context/discord/14-basel-css.md` | CSS clarifications: text answer is enough, answer in the customer's dialect, ElevenLabs only for test data | no |
 | Opening and pitches | `context/opening-and-challenge-pitches_transcript.md`, `research/opening-and-pitches-notes.md` | What CSS said on stage | no |
-| Speech benchmarks | team repo `hackathon/partners/css/speech-benchmark/`, `research/local-probes.md`, `research/piper-eval/` | STT and TTS results on the 10 clips | no |
+| Speech benchmarks | team repo `hackathon/partners/css/speech-benchmark/`, `research/local-probes.md` | STT and TTS results on the 10 clips | no |
 | Apertus profile | `research/apertus-8b-profile.md` | What Apertus 8B can and cannot do | no |
 
 ## What this crawl changes in the facts we already used

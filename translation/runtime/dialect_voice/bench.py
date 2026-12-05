@@ -2,7 +2,7 @@
 
     python -m dialect_voice.bench whisper --clip WAV [--runs 3] [--json out.json]
 
-The translate + voice part of the old end-to-end bench is gone with the Piper voice it measured; the live voice is
+The translate + voice part of the old end-to-end bench is gone with the earlier local voice it measured; the live voice is
 css-tts (`css-tts/eval/`). All times in seconds.
 """
 

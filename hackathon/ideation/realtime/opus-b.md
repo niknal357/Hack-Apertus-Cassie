@@ -28,13 +28,12 @@ Emphasis: items 3 and 4. **M** = measured in the repo, **C** = config value in c
 
 `answer-fixes` measured a median of 0.5 s from text in to the first answer sentence (text only, `eval/results/scoreboard.md`). That figure comes mostly from sentences that code writes for calculations. On the voice path that speed is hidden: those sentences still wait behind the filler.
 
-### B. Whiteboard path as the branches stand (harness + translator + Piper, no glue yet)
+### B. Whiteboard path as the branches stand (harness + translator, no glue yet)
 
 | Step | Time | Src |
 |---|---|---|
 | VAD 0.8 → STT 2.3 (gcoli on MPS; Flix large-v3 is 2–3 s per clip) | 3.1 | C/M |
 | Harness reader (70B JSON) ∥ guard (70B); speculation is **inactive**, because Sy101 sends only one `final` | 0.77 median, 1.9 p90 | M |
-| Prepared sentence → translate 0.25 (idle) → Piper 0.2 | 0.45 | M |
 | Writer path adds a **second serial 70B call**: TTFT 0.4 + first sentence 0.5 | +0.9 | M |
 | **First real word** | **≈ 4.3 s prepared, ≈ 5.3 s writer**. The runtime README's "3.7 s" starts after VAD and leaves out the reader. | |
 | First sound | `mhm` clip at ≈ 0.8 s (only if the audio layer plays it) | M |
@@ -47,8 +46,8 @@ mic ─ Silero VAD (browser) ─┬─ pause ≥250 ms: ship segment ─▶ STT(
                             │                                 └▶ STT(tail only) ─▶ Transcript(final) ─▶ harness decides
                             └─ orb "heard you" at 250 ms (visual only)
 harness ─ Card ───────────────────────────────────▶ screen first (figure/cost bar)
-        ─ Say(fixed/template) ─▶ pre-rendered dialect audio or template + Piper (no translator)
-        ─ Say(writer) ─▶ [code checker ∥ fs8b out-check ∥ translator 1.5B] ─▶ gate ─▶ Piper ─▶ player
+        ─ Say(fixed/template) ─▶ pre-rendered dialect audio or template (no translator)
+        ─ Say(writer) ─▶ [code checker ∥ fs8b out-check ∥ translator 1.5B] ─▶ gate ─▶ TTS ─▶ player
 dialect belief (profile/picker → encoder head, hysteresis) feeds the clip bank, translator and voice; it is never on the path
 ```
 
@@ -60,13 +59,12 @@ dialect belief (profile/picker → encoder head, hysteresis) feeds the clip bank
 | STT | 0.2–0.4 s for the tail only (E) | earlier segments decoded while the caller speaks; no `detect_language`, greedy, `vad_filter` off |
 | Reader | ≈ 0 when the early read matches, otherwise 0.77 s | harness `speculate` (already built) |
 | Card on screen | final + 20 ms | harness emits cards before sentences |
-| **First real word, prepared/calc** | **≈ 0.9–1.3 s** | fixed sentences pre-rendered; templates fill number slots and go through Piper (0.2 s) |
-| **First real word, writer** | **≈ 1.9–2.4 s** (early hit) / 2.7–3.2 s (miss) | 70B 0.4 + short first sentence 0.25 + translate 0.25 + Piper 0.2; writer started speculatively at the early read |
+| **First real word, prepared/calc** | **≈ 0.9–1.3 s** | fixed sentences pre-rendered; templates fill number slots |
+| **First real word, writer** | **≈ 1.9–2.4 s** (early hit) / 2.7–3.2 s (miss) | 70B 0.4 + short first sentence 0.25 + translate 0.25; writer started speculatively at the early read |
 
-**Local**: STT, translator, Piper, the clip bank, regex checks, calculations, the per-sentence code checker.
+**Local**: STT, translator, the clip bank, regex checks, calculations, the per-sentence code checker.
 **Remote**: 70B reader and writer, 8B fs-guards.
 **Cut**: the 8B filler, the 8B router, the 70B `ui_cards` call, the serial `alarm`, ElevenLabs, the extra language pass.
-On the 16 GB Mac keep exactly three resident models: Whisper, translator 1.5B, Piper. The runtime bench measured Piper at 1.7–5.7 s during a swap storm.
 
 ## 3. Human feel
 
@@ -75,7 +73,7 @@ On the 16 GB Mac keep exactly three resident models: Whisper, translator 1.5B, P
 - **Undo a commit.** If the caller resumes within 400 ms of a commit, stop the ack clip at once and merge the speech into the same turn. Swallowing an ack is human; talking on is not.
 - **While the caller speaks**, only the orb backchannels (a small "nod" pulse at pauses). Sending audio during their speech conflicts with contract rule 1 and with the echo guard.
 
-**Instant acknowledgement in dialect (0 ms).** The browser holds a clip bank per dialect: Benaja's `fillers.py`, extended to 3–4 variants per category and rendered with the *same* Piper voice and loudness-normalised (LUFS), so the seam to the answer is not audible.
+**Instant acknowledgement in dialect (0 ms).** The browser holds a clip bank per dialect: Benaja's `fillers.py`, extended to 3–4 variants per category and rendered with the *same* voice and loudness-normalised (LUFS), so the seam to the answer is not audible.
 
 | When | Clip | Rule |
 |---|---|---|
@@ -90,7 +88,7 @@ On the 16 GB Mac keep exactly three resident models: Whisper, translator 1.5B, P
 **Prosody.**
 - Ask the writer for a short first sentence of 8 words or fewer. A short opening sounds conversational and arrives sooner.
 - Leave 120 ms between sentences (Sy101's calibrated gap) and start the answer ≤ 150 ms after a filler ends.
-- Write numbers as dialect words before Piper (`tts_normalize`).
+- Write numbers as dialect words before TTS (`tts_normalize`).
 - Don't switch voices mid-call.
 
 **Barge-in.** Keep Sy101's echo guard and talk-over detector (the strongest piece in the repo) and make one change: on suspicion, **duck to 30 % instead of muting**.
@@ -140,7 +138,7 @@ Flow: STT → `session.feed(Transcript)` → harness events.
 | # | Change | Saves | Effort | Owner / files | Risk |
 |---|---|---|---|---|---|
 | 1 | Browser clip bank played at commit; delete the 8B `fast_layer` + its TTS and the `wait_for(fast_task)` | first sound −2.5 s, answer −0.9 s | 1.5 h | Sy101 `main.py`, `voice-session.service.ts`; Benaja `fillers.py` (variants) | low; needs native review of the clips |
-| 2 | Warm-up: a 1-token 70B call at session start and at VAD speech-start, plus warm translator/Piper; stable prompt prefix | cold −1.1 s | 0.3 h | `css_deps/llm.py`, bridge | burns quota; skip on CSCS (15 rpm) |
+| 2 | Warm-up: a 1-token 70B call at session start and at VAD speech-start, plus warm translator; stable prompt prefix | cold −1.1 s | 0.3 h | `css_deps/llm.py`, bridge | burns quota; skip on CSCS (15 rpm) |
 | 3 | Lower STT cost: drop `detect_language` (language from the session), `beam_size=1`, `vad_filter=False` | −0.3–1.0 s (E) | 0.5 h | Sy101 `transcribe()` | WER; re-run the 10 CSS clips |
 | 4 | Adaptive commit 450–900 ms instead of 750 ms | −0.2–0.3 s | 1 h | `voice-session.service.ts` | cuts slow talkers; undo rule needed |
 | 5 | `alarm` in parallel instead of serial (regex instant, fs8b ∥ reader, gate at speak) | −0.2 s median, −4.5 s worst | 0.5 h | answer-fixes `run_turn` or harness | none if gated |
@@ -159,5 +157,4 @@ Flow: STT → `session.feed(Transcript)` → harness events.
 - Audio while the caller speaks.
 - Fillers longer than the expected wait.
 - Switching the voice mid-call.
-- A fourth model, or LoRA training, on the demo Mac (translation measured 3–8× slower under load).
-- Word-level streaming TTS: Piper at 0.2 s per sentence is already off the critical path.
+- Another model, or LoRA training, on the demo Mac (translation measured 3–8× slower under load).

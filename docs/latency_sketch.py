@@ -44,7 +44,7 @@ def mark(t, y, label, color, anchor="start"):
 
 SOUND, WORD = "#047857", "#B91C1C"
 text(40, 32, "Caller's last word → Cassie's first sound and first real word", 18, 700, anchor="start")
-text(40, 52, "Medians, 8 official questions in Basel and Bern German (Piper), warm M4, Infomaniak 70B. "
+text(40, 52, "Medians, 8 official questions in Basel and Bern German, warm M4, Infomaniak 70B. "
      "experiments/fast-voice-bench", 12, 400, SUB, anchor="start")
 
 AY = 375

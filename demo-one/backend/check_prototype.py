@@ -122,9 +122,17 @@ async def conversation(url: str, dialect: str, wav: bytes | None) -> None:
         if not check(ready.get("engine") == "harness", "the harness engine answers",
                      f"engine: {ready.get('engine')}, voice: {ready.get('tts')}"):
             return  # the legacy engine has no dialect fillers and other answers: the rest would only time out
-        try:  # the fillers of the dialect asked for follow the engine's start, or the change of dialect
-            fillers = await call.until("fillers", timeout=120, dialect=dialect)
-        except TimeoutError:
+        try:  # the fillers of the dialect asked for follow once css-tts has voiced them; an empty pack may come
+            # first (after a change of dialect it takes the other dialect's clips away)
+            end = time.monotonic() + 120
+            fillers = {}
+            while not fillers:
+                voiced = [m for m in call.msgs if m["type"] == "fillers" and m.get("dialect") == dialect and m.get("clips")]
+                if voiced:
+                    fillers = voiced[0]
+                else:
+                    call.msgs.append(json.loads(await asyncio.wait_for(call.ws.recv(), max(0.1, end - time.monotonic()))))
+        except (TimeoutError, asyncio.TimeoutError):
             fillers = {}
         check(bool(fillers.get("clips", {}).get("ack")), f"dialect fillers arrived for {dialect} (the instant \"mhm\")")
 

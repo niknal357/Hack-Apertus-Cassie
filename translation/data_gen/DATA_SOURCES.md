@@ -83,5 +83,5 @@ Dedupe: against `data/real`, `data/mix`, `data/ntrex_test.jsonl` and all of `raw
 New *training pairs* (default run) come only from Tatoeba (CC BY 2.0 FR) and Wikipedia ContentTranslation (CC BY-SA),
 so they add no new restrictions beyond the share-alike we already inherit from the wiki pairs.
 The mono files mix CC BY-SA, CC BY-NC (Leipzig wiki, GDI/ArchiMob) and CC BY-NC-ND (ArchiMob R1):
-anything back-translated from them is **non-commercial**, like the Piper SwissDial voices. Keep the per-source
+anything back-translated from them is **non-commercial**. Keep the per-source
 split (`mono by source` printout) if a commercial-clean subset is ever needed.

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Renders Cassie's welcome with Piper and writes its captions and figure marks.
+"""Renders Cassie's welcome with the project's voice and writes its captions and figure marks.
 
 The welcome is what the voice agent says when it opens: a greeting, then one worked
 example (test question 2 of the challenge: a deductible of CHF 300 and a bill of
 CHF 1'000) during which the orb turns into figures. It is a stand-in for the real
 voice and the real answers: it lets us see how the orb, the captions and the figures
-behave while something is spoken. Voice: Piper SwissDial, Zurich German
-(HF d41k4n/piper-swissdial, CC BY-NC 4.0, see NOTICE.md). There is no Zug voice.
+behave while something is spoken. Voice: css-tts, the project's Qwen3-TTS voice clone
+(see css-tts/ and NOTICE.md), reading Zurich German.
 
 Writes, next to the element's sources:
-  welcome.mp3   the spoken welcome (mono, 22.05 kHz)
+  welcome.mp3   the spoken welcome (mono, 24 kHz)
   welcome.ts    the same words in groups of two or three, with the second each group
                 starts, and the second each figure is due
 
@@ -17,13 +17,14 @@ A mark in square brackets, such as [bill], names the figure the orb turns into j
 before the word that follows it; [orb] turns it back. What each name shows is in
 speech/welcome-figures.ts, and that file's test checks the two against each other.
 
-Piper reports how long each sound lasts, so the timings come from the voice itself and
-not from a guess.
+The voice is spoken sentence by sentence, so every sentence starts at a known second.
+Within a sentence css-tts does not tell when a word is said: the pauses of the voice are
+matched to the commas and the rest is shared out by the words' length (css_voice.py).
 
-Needs: piper-tts with alignments (`pip install "piper-tts[alignment]"`), huggingface_hub,
-and ffmpeg on the PATH. Run from anywhere:
+Needs: css-tts running (its address in TTS_URL, default http://127.0.0.1:8020) and ffmpeg
+on the PATH. Run from anywhere:
 
-    python src/mycss-mock/scripts/make-welcome.py
+    TTS_URL=https://<address of css-tts> python src/mycss-mock/scripts/make-welcome.py
 """
 
 from __future__ import annotations
@@ -37,7 +38,6 @@ import wave
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
 OUT = HERE.parent / "projects" / "voicebot-element" / "src" / "app" / "speech"
 
 DIALECT = "zh"
@@ -60,72 +60,61 @@ MARK = re.compile(r"\[([a-z]+)\]")
 TEXT = " ".join(MARK.sub(" ", SCRIPT).split())
 # The orb needs a moment to change: a figure sets off this long before its word.
 MARK_LEAD = 0.35
-# Words the voice would read the German way, respelled for it only. One word stays one word.
-SAID_AS = {"Cassie": "Kässi"}
+# The voice of css-tts that reads it (css-tts/voices/): named, so that every machine gives the same voice.
+VOICE = "css-lu"
+# The same seed gives the same recording again; another one gives another reading.
+SEED = 1
+# A sentence read faster or slower than this (letters per second) was misread: try the next seed.
+PACE = (6.0, 24.0)
 # Seconds of silence between sentences, and the most words shown at once.
 SENTENCE_PAUSE = 0.55
 MAX_WORDS = 3
 CLAUSE_END = ",.;:?!"
 BITRATE = "40k"
 
-sys.path.insert(0, str(REPO / "translation" / "runtime"))
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[2] / "demo-one" / "backend"))
 
 
-def load_voice():
-    """The Piper voice of the dialect, with the timing of every sound switched on."""
-    from dialect_voice.tts import voice_path
+def for_voice(sentence: str) -> str:
+    """The sentence as the voice gets it: the spellings the live prototype sends it too (bridge.CssTTS.spoken),
+    such as the "ch" it would otherwise read the Standard German way. Nobody sees this spelling."""
+    import dialect as voice_spelling  # demo-one/backend/dialect.py
 
-    try:
-        from piper_tts import PiperVoice
-    except ImportError:  # piper-tts before 1.9 only has the `piper` module
-        from piper import PiperVoice
-
-    return PiperVoice.load(voice_path(DIALECT), include_alignments=True)
+    return voice_spelling.for_voice(voice_spelling.spell_numbers(sentence, DIALECT), DIALECT)
 
 
-def synthesize(text: str = TEXT, voice=None) -> tuple[bytes, int, list[tuple[float, float]]]:
+def sentence_sound(sentence: str, seed: int) -> tuple[bytes, int]:
+    """One sentence as the voice reads it, without the silence around it."""
+    import css_voice
+
+    letters = sum(1 for c in sentence if c.isalnum())
+    for attempt in range(4):
+        pcm, rate = css_voice.speak(for_voice(sentence), seed=seed + 100 * attempt, voice=VOICE)
+        pcm = css_voice.trimmed(pcm, rate)
+        seconds = len(pcm) / 2 / rate
+        if seconds and PACE[0] <= letters / seconds <= PACE[1]:
+            return pcm, rate
+    raise SystemExit(f"The voice does not read this sentence at a believable pace: {sentence!r}")
+
+
+def synthesize(text: str = TEXT, seed: int = SEED) -> tuple[bytes, int, list[tuple[float, float]]]:
     """Returns the audio (16-bit mono PCM), its sample rate, and (start, end) seconds of every word."""
-    voice = voice or load_voice()
-    rate = voice.config.sample_rate
-    pause = b"\x00\x00" * round(SENTENCE_PAUSE * rate)
+    import css_voice
+
     pcm = b""
+    rate = 0
     words: list[tuple[float, float]] = []
-    # Piper speaks sentence by sentence. Checking the word count of each one catches a word
-    # that is spoken as two (an abbreviation, say) even where another mistake evens out the total.
-    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
-    spoken_text = text
-    for written, said in SAID_AS.items():
-        spoken_text = spoken_text.replace(written, said)
-    chunks = list(voice.synthesize(spoken_text, include_alignments=True))
-    if len(chunks) != len(sentences):
-        raise SystemExit(f"{len(sentences)} sentences written but {len(chunks)} spoken: timings would be off.")
-    for sentence, chunk in zip(sentences, chunks):
-        before = len(words)
-        if chunk.phoneme_alignments is None:
-            raise SystemExit('No alignments: install "piper-tts[alignment]" (needs the onnx package).')
+    for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
+        sound, this_rate = sentence_sound(sentence, seed)
+        if rate and this_rate != rate:
+            raise SystemExit(f"css-tts changed its sample rate from {rate} to {this_rate} Hz between two sentences.")
+        rate = this_rate
         if pcm:
-            pcm += pause
-        at = len(pcm) // 2  # samples before this sentence
-        start = None
-        for item in chunk.phoneme_alignments:
-            samples = int(item.num_samples)
-            # "^" and "$" mark the sentence's edges, a space the gap between two words.
-            if item.phoneme in ("^", "$", " "):
-                if start is not None:
-                    words.append((start / rate, at / rate))
-                    start = None
-            elif start is None:
-                start = at
-            at += samples
-        if start is not None:
-            words.append((start / rate, at / rate))
-        spoken = len(words) - before
-        if spoken != len(sentence.split()):
-            raise SystemExit(
-                f"{len(sentence.split())} words written but {spoken} spoken in {sentence!r}: "
-                "write numbers and abbreviations out as words."
-            )
-        pcm += chunk.audio_int16_bytes
+            pcm += b"\x00\x00" * round(SENTENCE_PAUSE * rate)
+        begin = len(pcm) / 2 / rate
+        words += [(begin + start, begin + end) for start, end in css_voice.word_times(sound, rate, sentence.split())]
+        pcm += sound
     return pcm, rate, words
 
 
@@ -218,7 +207,7 @@ def write_typescript(path: Path, seconds: float, captions: list[dict], figures: 
         "import type { SpokenLine } from './spoken-line';",
         "",
         "/**",
-        " * Cassie's welcome: a greeting and one worked example. Piper SwissDial, Zurich German.",
+        " * Cassie's welcome: a greeting and one worked example. The project's voice (css-tts), Zurich German.",
         " * A stand-in for the real voice and the real answers.",
         " */",
         "export const WELCOME: SpokenLine = {",

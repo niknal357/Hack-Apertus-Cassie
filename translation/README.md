@@ -116,4 +116,4 @@ See [`runtime/README.md`](runtime/README.md#using-it-from-the-voicebot). In shor
 1. **Native review.** Profiles, filler phrases and the per-dialect pronunciation map (`runtime/dialect_voice/guard.py: DIALECT_TTS`) are written by non-natives. A 10-minute check per dialect by someone from BE, BS, VS, LU (the official CSS clip dialects) is the highest-value help.
 2. **Synthetic data is uniform.** ~25 % of sentences come from number templates, so wording repeats.
 3. **Dialect-ID is weak for LU and GR** (few real examples), so its score on those dialects is only indicative.
-4. **SwissDial** (the Piper voices' own spelling) would be the best training data; access is requested via ETH's form.
+4. **SwissDial** (ETH's parallel corpus in eight dialects) would be the best training data; access is requested via ETH's form.

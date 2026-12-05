@@ -36,7 +36,7 @@ CACHE = Path(os.environ.get("STT_CACHE", Path.home() / ".cache" / "demo-one-stt"
 # Encoder window for short audio (mlx backend). Whisper encodes a 30 s window however short the audio is: about
 # 0.85 s on the M4 for the large Flix model, the biggest part of decoding one sentence. Audio shorter than
 # STT_WINDOW_S - 1 s is encoded in a STT_WINDOW_S window instead. Measured on the 16 bench sentence tails
-# (experiments/fast-voice-bench, Piper bs/be): 10 s window 0.84 s vs 1.82 s per sentence, word error rate vs. the
+# (experiments/fast-voice-bench, bs/be): 10 s window 0.84 s vs 1.82 s per sentence, word error rate vs. the
 # Standard German reference 34.5 % vs 31.9 %. STT_WINDOW_S=30 turns it off (Whisper's normal behaviour).
 WINDOW_S = float(os.environ.get("STT_WINDOW_S", "10"))
 

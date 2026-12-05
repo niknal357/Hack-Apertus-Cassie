@@ -52,12 +52,12 @@ $PY -m pytest -q tests                                    # numparse, chunker, g
 $PY -m dialect_voice.bench whisper --clip q2_bern.wav     # gcoli Swiss German Whisper on MPS
 ```
 
-The `mock`, `apertus` and `all` modes measured translation plus the former Piper voice and are gone with it;
+The `mock`, `apertus` and `all` modes measured translation plus an earlier local voice and are gone with it;
 the voice is measured in `css-tts/eval/`. The table below is kept as the record of that run.
 
 ## Measured latency budget (2026-12-04, M4 16 GB, Bern voice, base 1.5B without adapter)
 
-Measured with the former Piper voice, which the voicebot no longer uses: the TTS figures below are not css-tts figures, and the end-to-end latency with css-tts is not measured yet.
+Measured with an earlier local CPU voice, which the voicebot no longer uses: the TTS figures below are not css-tts figures, and the end-to-end latency with css-tts is not measured yet.
 
 **Conditions:** a LoRA training run was using the GPU, and memory was under pressure (11–20 % free,
 8 GB swap in use). Translation numbers are therefore 3–8× the idle figure. Idle reference from
@@ -66,11 +66,11 @@ Measured with the former Piper voice, which the voicebot no longer uses: the TTS
 | Stage | Measured (this run, loaded machine) | Idle / reference | Notes |
 |---|---|---|---|
 | End of speech → filler audio | **0.3 ms** file read | same | pre-rendered WAV; `mhm` 0.9 s, `rechne` 1.5 s, `verbinde` 1.7 s, `luege` 2.3 s long |
-| STT (gcoli Whisper turbo, MPS fp16) | not re-run | not measured in this run | no CSS clip on disk + memory pressure; `bench whisper` uses a Piper stand-in clip if none given |
+| STT (gcoli Whisper turbo, MPS fp16) | not re-run | not measured in this run | no CSS clip on disk + memory pressure; `bench whisper` then used a synthetic stand-in clip if none was given |
 | 70B time to first token (Infomaniak) | **0.39 s** warm, 1.53 s cold | | full answer 2.2–3.1 s |
 | First token → first sentence complete | 0.5 s (70B), 0.73 s (mock 30 tok/s) | | 1st sentence was 20–25 words |
 | Translate, per sentence | **0.6–2.5 s** (median 0.64–1.64) | **~0.25 s** | GPU shared with training; prefix cache on |
-| Piper TTS, per sentence | **0.16–0.5 s** (median 0.17–0.19) | ~0.2 s | 1.7–5.7 s during a swap storm (run 2 of `apertus`) |
+| The earlier local voice, per sentence | **0.16–0.5 s** (median 0.17–0.19) | ~0.2 s | 1.7–5.7 s during a swap storm (run 2 of `apertus`) |
 | First sentence ready → first dialect audio | 1.3–2.7 s (mock) | ~0.5 s | = translate + TTS of sentence 1 |
 | Inter-sentence gaps | **0.0 s** in all 8 runs | 0.0 s | each sentence plays 4–8 s, longer than translate + TTS of the next |
 

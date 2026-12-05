@@ -11,8 +11,10 @@ Each clip is replayed in real time, the way the browser's turn-taking sends it (
   last word + hold           `commit`; hold = the server's `endpoint.hold_ms` if it arrived by then, else 550 ms
   first sound                = min(first `say`, commit + ACK_DELAY_S): the browser plays an `ack` clip itself then
   first word                 = first `say` of the answer (+ ~40 ms browser decode, not added)
-Speech and pauses are found by frame energy (32 ms frames), which is exact for Piper clips with silence between
-sentences (make_audio.py). Writes one JSON line per clip to --out and prints medians and p90.
+Speech and pauses are found by frame energy (32 ms frames). Writes one JSON line per clip to --out and prints medians and p90.
+
+The clips are not made here: --audio must hold <dialect>_<id>.wav (16 kHz mono 16-bit) for the questions in
+questions.json, recorded or rendered elsewhere.
 
 These are WebSocket times, not times measured in a browser: "first sound" assumes the browser has the filler pack
 and plays the ack at the commit (protocol v2), and "first word" is when the first `say` with audio arrives (plus
@@ -161,7 +163,7 @@ async def main():
     if a.only:
         wavs = [p for p in wavs if p.stem.split("_", 1)[1] in a.only.split(",")]
     if not wavs:
-        raise SystemExit(f"no {a.dialect}_q*.wav in {a.audio}; run make_audio.py first")
+        raise SystemExit(f"no {a.dialect}_q*.wav in {a.audio}; record the questions in questions.json first")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     async with websockets.connect(a.url, max_size=None) as ws:

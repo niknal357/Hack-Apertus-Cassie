@@ -21,8 +21,7 @@ Tracing `t = 0.00 s` (last syllable) across today's branches reveals **five seri
 | 5b | **`css-harness` 70B writer** (`session.py:588-624`) | Serial (buffered) | **~3.25 s** (+2.50 s) [M/E] | 70B TTFT **0.39 s** warm (1.53 s cold) + 1st sent. **0.50 s** [M], **but `_write_plan()` buffers all sentences before `Say(seq=0)`** (full gen **2.2–3.1 s** [M]). |
 | 5c | *(Alt)* **`demo-one` deep** (`demo-one/backend/main.py:776-895`) | Serial barrier | **~1.7 s** to 1st text [M/E] | `plan` (8B, **0.4 s** [M]) overlaps `fast_layer` (8B + ElevenLabs, ~0.8 s [E]), **then blocks on `await fast_task` (line 832)** before 70B. |
 | 6 | **Translator + guard** (`dialect_voice/translator.py`) | Serial sent. 1 | **0.28 s** idle / **0.64–1.64 s** loaded [M] | 1.5B INT4 MLX + LoRA + KV prefix cache (+0.25 s [E] retry). Swap slows 3–8×. |
-| 7 | **Piper TTS** (`dialect_voice/tts.py`) | Serial sent. 1 | **0.18 s** idle (5.7 s swap) [M] | Piper SwissDial CPU ONNX (0.02× RT, CC-BY-NC). Sent. 2+ overlaps playback (**0.0 s gap** [M]). |
-| 8 | **WS + decode + output** (`audio-playback.service.ts`, `audio.md`) | Serial | **~0.10 s** [M/E] | Base64 + `decodeAudioData` (~0.05 s [E]) + `outputLatency` (**0.049 s** [M]). |
+| 7 | **WS + decode + output** (`audio-playback.service.ts`, `audio.md`) | Serial | **~0.10 s** [M/E] | Base64 + `decodeAudioData` (~0.05 s [E]) + `outputLatency` (**0.049 s** [M]). |
 
 ### Total Critical Path Today (Idle M4)
 
@@ -51,7 +50,7 @@ Mic ─▶ Silero VAD (stream 100 ms binary PCM 16 kHz over WS)
                                                 ├─ 99% calc/tpl: Card WS (t≈1.2s) + dialect tpl (translate=False)
                                                 └─ writer: stream ≤12-word sent. 1 ─▶ [1.5B MLX (0.25s)] ‖ [ogfs_8b (0.12s)]
                                                                          ▼
-                                            Piper SwissDial (0.17 s) [or Pocket TTS] ─▶ binary PCM ─▶ speaker (0.07 s)
+                                            Pocket TTS ─▶ binary PCM ─▶ speaker (0.07 s)
 ```
 
 ### Core Moves
@@ -59,7 +58,7 @@ Mic ─▶ Silero VAD (stream 100 ms binary PCM 16 kHz over WS)
 2. **Warm `mlx-whisper` (M4 GPU, 1-pass, greedy):** Replaces CPU `faster-whisper`; drops `detect_language()`, server `vad_filter`, `beam_size=5`→`1`. Rolling `gcoli` turbo partials (~0.25–0.45 s [E] every 0.7 s) wake speculation; hard EOS decodes only the unconfirmed tail (**~0.55 s** turbo / **~1.00 s** Flix [E]).
 3. **Speculative reader + `fs8b` guard:** Partials wake `speculate_pause_ms: 250` (reader remainder **0.75 → ~0.25 s** [E]). Swap 70B `_guard` for **`fs8b`** (**0.14 / 0.26 s** [M], F1 0.91, 0 FP on q01–q10) — hidden in reader, halving 70B gateway load.
 4. **Un-buffer `_write_plan()` + overlap `ogfs_8b`:** Stream each checked sentence immediately as `Say` with a **≤12-word lead sentence** (~0.30 s [E] after **0.39 s** TTFT [M]). Run `ogfs_8b` (**0.12 / 0.21 s** [M]) **in parallel** with 1.5B MLX translation (**0.25 s** [M]) — **+0.00 s** critical path; skip LLM output guard on deterministic templates (0 advice in ~1,500 rows [M]).
-5. **Pre-translated templates, zero-ms DID, ≤8 GB RAM:** Pre-translate `texts.py` (~25 lines) for `bs, be, vs, lu` (`translate=False`, `pipeline.py:100`) and pre-render static WAVs (fillers, 144, handovers). Init dialect from myCSS profile/picker (**0 ms**) + async Whisper-encoder head (`<5 ms`). Keep M4 RAM **≤8 GB** (`mlx-whisper` 4-bit 0.5–1.6 GB + 1.5B INT4 1.2 GB + Piper 0.2 GB + browser/OS ~4.5 GB) so swap never triggers. Commercial TTS swap: **Kyutai Pocket TTS `german_24l`** (CC-BY-4.0, **0.36× RT CPU** [M], ~0.20 s first chunk [E]) + number-to-words.
+5. **Pre-translated templates, zero-ms DID, ≤8 GB RAM:** Pre-translate `texts.py` (~25 lines) for `bs, be, vs, lu` (`translate=False`, `pipeline.py:100`) and pre-render static WAVs (fillers, 144, handovers). Init dialect from myCSS profile/picker (**0 ms**) + async Whisper-encoder head (`<5 ms`). Keep M4 RAM **≤8 GB** (`mlx-whisper` 4-bit 0.5–1.6 GB + 1.5B INT4 1.2 GB + browser/OS ~4.5 GB) so swap never triggers. Commercial TTS swap: **Kyutai Pocket TTS `german_24l`** (CC-BY-4.0, **0.36× RT CPU** [M], ~0.20 s first chunk [E]) + number-to-words.
 
 ### Target Latency Budget (Last Word → First Audible Audio)
 
@@ -70,7 +69,7 @@ Mic ─▶ Silero VAD (stream 100 ms binary PCM 16 kHz over WS)
 | Rules + `fs8b` (0.14 s ‖) + 70B reader | 0.01 s [M] | 0.25 s [E] / 0.75 s [M] | 0.25 s [E] / 0.75 s [M] |
 | 70B writer TTFT + ≤12-word sent. 1 | — | — | 0.39 s [M] + 0.30 s [E] |
 | 1.5B MLX translate (‖ `ogfs_8b`) | 0.00 s (WAV) | 0.00 s (tpl) / 0.25 s [M] | 0.25 s [M] (`ogfs_8b` hidden) |
-| Piper TTS + binary PCM playback | 0.07 s [M/E] | 0.17 + 0.07 s [M/E] | 0.17 + 0.07 s [M/E] |
+| Binary PCM playback | 0.07 s [M/E] | 0.07 s [M/E] | 0.07 s [M/E] |
 | **First Real Answer Word** | **1.03 s** *(1.48 s)* | **1.44 s** *(1.89 s)* / **2.20 s** cold | **2.38 s** *(2.83 s)* / **2.88 s** cold |
 | **First Audible Sound** | **0.40 s** (no filler) | **0.40 s** (`mhm` WAV) | **0.40 s** (`mhm`) → **1.1 s** (`luege`) |
 
@@ -79,7 +78,7 @@ Mic ─▶ Silero VAD (stream 100 ms binary PCM 16 kHz over WS)
 ## 3. Human Feel & Turn-Taking
 
 - **Zero-silence fillers without repetition:** Play 0.8 s dialect `"Mhm"` at `0.40 s` only on utterances ≥ 2 s. Skip any second filler if real audio arrives by `1.1 s`; else play one context clip (`rechne`/`verbinde`/`luege` — **never** on emergencies/medical). Expand `fillers.py` to 3–4 native-reviewed variants/dialect with LRU rotation (`Session.acks`, `demo-one/main.py:711`).
-- **Prosody & barge-in:** Piper `length_scale=0.90`, `120 ms` calibrated gaps (`audio.md`), `tts_normalize()` (`Franchise → Franschiise`) across `bs, be, vs, lu`. Keep Sy101's `EchoDetector` (`speaker` mode) + AEC (`call` mode) + `Playback(interrupted, heard_text)`. Keep `guards.backchannel()` so *"mhm/ja/genau"* never cancels playback; real barge-in fires `SpeakJob.cancel()` + Web Audio `stop()`.
+- **Prosody & barge-in:** `120 ms` calibrated gaps (`audio.md`), `tts_normalize()` (`Franchise → Franschiise`) across `bs, be, vs, lu`. Keep Sy101's `EchoDetector` (`speaker` mode) + AEC (`call` mode) + `Playback(interrupted, heard_text)`. Keep `guards.backchannel()` so *"mhm/ja/genau"* never cancels playback; real barge-in fires `SpeakJob.cancel()` + Web Audio `stop()`.
 - **Visual cover:** `0.30 s` `<css-voicebot>` orb pulses; `~0.95 s` amount chips (`Franchise 300 · Rechnung 1'000`) confirm ASR visually (catching Q2/Q5 flips); `~1.20 s` `cost_split`/`line_chart` renders *before sentence 1 finishes TTS*. Standard German captions + sources accompany dialect audio.
 
 ---
@@ -119,4 +118,4 @@ Mic ─▶ Silero VAD (stream 100 ms binary PCM 16 kHz over WS)
 - **No Apertus 70B/8B audio dialect ID** (0/30, 6/30 [M]) and **no `dialect → Standard German` voice hop** (Whisper already outputs Standard German; wastes 0.3–0.8 s).
 - **No LLM output guard on template/calc turns** and **no serial 70B `og_70b`** (0.21–1.40 s/sentence for zero gain).
 - **No local Apertus 4B translator on 16 GB M4** unless 1.5B fails gates (3× slower: 0.75–0.90 s vs 0.25 s [M], risks swap).
-- **No extra 70B `ui_cards` call** (`css-harness` emits `Card` in 0 ms) and **no local Qwen3-TTS (1.4× RT) or Chatterbox (4–14× RT)** — keep Piper (0.02× RT, CC-BY-NC disclosed) + Pocket TTS (0.36× RT, CC-BY-4.0) swap.
+- **No extra 70B `ui_cards` call** (`css-harness` emits `Card` in 0 ms) and **no local Qwen3-TTS (1.4× RT) or Chatterbox (4–14× RT)** — keep Pocket TTS (0.36× RT, CC-BY-4.0).
