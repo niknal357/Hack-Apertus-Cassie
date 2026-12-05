@@ -207,11 +207,16 @@ _PERSONAL = re.compile(
     r"salute|sintom|dolor|malattia|terapia|farmac|incinta|\bnome\b|cognome|data di nascita|quanti anni|numero d'assicurato|"
     r"health|symptom|\bpain\b|illness|disease|treatment|medication|pregnan|your name|date of birth|how old|insurance number|"
     r"phone number|address", re.I)
+# asked for without a question mark: "Bitte nennen Sie mir Ihren Namen."
+_TELL_ME = re.compile(r"\b(?:nennen|verraten|buchstabieren) sie\b|\b(?:sagen|geben|teilen|schildern|beschreiben) sie mir\b|"
+                      r"\bich (?:brauche|benötige) (?:noch |zuerst |dafür )*ihr|\b(?:dites|donnez|indiquez)-moi\b|"
+                      r"\b(?:tell|give) me your\b|\bi need your\b|\bmi (?:dica|dia|indichi)\b", re.I)
 
 
 def asks_personal(sentence: str) -> bool:
     """A question to the caller about their health or about who they are: never asked."""
-    return sentence.rstrip(" »\"”").endswith("?") and bool(_PERSONAL.search(sentence))
+    s = sentence.replace("ß", "ss")
+    return (s.rstrip(" »\"”").endswith("?") or bool(_TELL_ME.search(s))) and bool(_PERSONAL.search(s))
 
 
 def problem(sentence: str, allowed: Iterable[str]) -> str | None:

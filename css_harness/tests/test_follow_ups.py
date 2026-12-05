@@ -7,10 +7,10 @@ from typing import Any
 
 import pytest
 
-from css_contract import Cancel, Card, Clarify, Handover, Playback, Say, SessionStart, UiEvent
+from css_contract import Cancel, Card, Clarify, Handover, Playback, Say, SessionStart, TurnDone, UiEvent
 from css_harness import checker, guards, prompt, texts
 
-from .test_harness import CONTACT, FakeGuard, FakeLLM, cards, collect, done, heard, make, said, turn
+from .test_harness import CALL_144, CONTACT, DOCTOR, FakeGuard, FakeLLM, cards, collect, done, heard, make, said, turn
 
 FRANCHISE = "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]"
 BOTH = "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1] Danach zahlen Sie 10 Prozent Selbstbehalt. [2]"
@@ -222,6 +222,92 @@ async def test_a_new_caller_starts_without_the_offers_of_the_one_before():
     assert said(await ask(s, 2, "was ist die franchise"))[-1] == Q["selbstbehalt"]
 
 
+async def test_a_long_reply_about_an_ailment_after_an_offer_is_a_health_question_not_a_cost_question():
+    llm = FakeLLM(BOTH, "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]")
+    s = on(llm, FakeGuard())
+    assert said(await ask(s, 1, "wie ist das mit franchise und selbstbehalt"))[-1] == Q["calc"]
+    ev = await ask(s, 2, "ich habe seit gestern kopfschmerzen und kann deswegen heute den ganzen tag kaum noch schlafen oder lesen")
+    assert said(ev)[0] == CALL_144 and "Die Franchise zahlen Sie zuerst selbst." not in said(ev)
+    assert done(ev).behaviour == "handover" and "kopfschmerzen" not in s._history(None).lower()
+
+
+async def test_the_table_of_all_levels_is_offered_only_for_a_bill_calculated_from_zero():
+    s = on(FakeLLM("@RECHNEN rechnung=1000 franchise=300 bezahlt=300 selbstbehalt=?"))
+    ev = await ask(s, 1, "die rechnung ist 1000 franken, die franchise 300 habe ich schon ganz bezahlt")
+    assert done(ev).behaviour == "calculate" and "100" in said(ev)[0]
+    assert said(ev)[-1] == Q["more"]  # the table would show CHF 370 at this level
+
+
+async def test_a_question_back_to_a_cost_question_that_touched_on_health_still_names_the_doctor():
+    s = on(FakeLLM("@RUECKFRAGE\nGeht es um die Franchise oder um die Rechnung?"), FakeGuard())
+    ev = await ask(s, 1, "ich habe kopfschmerzen was kostet das")
+    assert said(ev) == ["Geht es um die Franchise oder um die Rechnung?", *DOCTOR, CALL_144]
+    assert s._open is None
+
+
+async def test_an_answer_still_being_written_at_logout_leaves_nothing_open_for_the_next_caller():
+    llm = FakeLLM(FRANCHISE, MODEL)
+    s = on(llm)
+    await s.feed(SessionStart("x", profile_token="lea"))
+    await turn(s, 1, "was ist die franchise", wait=False)
+    await asyncio.sleep(0)
+    await asyncio.sleep(0)
+    await s.feed(UiEvent("logout", {}))
+    ev = await collect(s, 1)
+    assert not said(ev) and done(ev).checks.get("completed") is False
+    assert s._open is None and not s._offered
+    ev = await ask(s, 2, "ja")
+    assert len(llm.prompts) == 2 and said(ev)[0].startswith("Im Hausarzt-Modell")
+
+
+async def test_a_yes_to_an_offer_cut_before_its_subject_is_not_a_yes_to_it():
+    llm = FakeLLM(FRANCHISE, MODEL)
+    s = on(llm)
+    await turn(s, 1, "was ist die franchise")
+    await s.feed(Playback(1, 0, "finished"))
+    await s.feed(Playback(1, 1, "interrupted", "Möchten Sie wissen, wie es nach der Franchise mit"))
+    await ask(s, 2, "ja")
+    assert len(llm.prompts) == 2 and "offer_reply" not in s.turns[2].checks
+
+
+async def test_a_yes_with_a_thank_you_is_a_yes_and_a_no_to_a_question_apertus_wrote_is_its_answer():
+    llm = FakeLLM(BOTH)
+    s = on(llm)
+    await ask(s, 1, "wie ist das mit franchise und selbstbehalt")
+    ev = await ask(s, 2, "ja, danke")
+    assert said(ev) == ["Gern.", texts.clarify("ask_bill_franchise", "de")] and s._declined == 0
+    llm = FakeLLM("@ANTWORT\nDas hängt von Ihrer Franchise ab. [1] Kennen Sie Ihre Franchise schon?",
+                  "@ANTWORT\nDann finden Sie sie auf Ihrer Police.")
+    s = on(llm, name_source=True)
+    ev = await ask(s, 1, "was zahle ich beim arzt")
+    assert said(ev) == ["Das hängt von Ihrer Franchise ab.", "Kennen Sie Ihre Franchise schon?"]  # no source line, no second question
+    assert s._open is not None and s._open.kind == "free"
+    ev = await ask(s, 2, "nein")
+    assert len(llm.prompts) == 2 and said(ev)[0] == "Dann finden Sie sie auf Ihrer Police." and s._declined == 0
+
+
+async def test_an_amount_said_in_two_pieces_still_answers_the_question_for_the_bill():
+    s = on(FakeLLM("@RECHNEN rechnung=? franchise=? bezahlt=? selbstbehalt=?"))
+    await s.feed(SessionStart("x", profile_token="lea"))
+    assert said(await ask(s, 1, "wie viel von meiner franchise ist noch offen"))[-1] == Q["calc_status"]
+    assert said(await ask(s, 2, "ja"))[-1] == texts.clarify("ask_bill", "de")
+    await turn(s, 3, "800", wait=False)
+    await asyncio.sleep(0)
+    ev = await turn(s, 4, "franken")
+    assert next(e for e in ev if isinstance(e, TurnDone) and e.turn_id == 4).behaviour == "calculate"
+
+
+async def test_no_offer_when_the_caller_asked_for_a_person_while_the_answer_was_written():
+    s = on(FakeLLM(BOTH))
+    await turn(s, 1, "wie ist das mit franchise und selbstbehalt", wait=False)
+    await asyncio.sleep(0)
+    await asyncio.sleep(0)
+    await s.feed(UiEvent("handover_request", {}, 2))
+    ev = await collect(s, 1)
+    assert Q["calc"] not in said(ev) and any(isinstance(e, Handover) for e in ev)
+    assert next(e for e in ev if isinstance(e, TurnDone) and e.turn_id == 1).behaviour == "handover" and s._open is None
+
+
 # ---------------------------------------------------------------------------------------------- the question back
 
 async def test_an_unclear_request_gets_one_question_back_and_the_reply_is_read_with_it():
@@ -245,6 +331,10 @@ async def test_the_question_back_is_open_for_the_reply_and_is_not_asked_twice_in
     assert "Die Person antwortet auf deine Rückfrage «Möchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?»" in llm.prompts[1]
     assert said(ev) == [*checker.split_sentences(texts.fixed("no_source", "de")), CONTACT]  # no second question: to CSS
     assert any(isinstance(e, Handover) for e in ev)
+    llm.script += ["@RUECKFRAGE\nMöchten Sie die Franchise oder die Krankenkasse wechseln?", "@RUECKFRAGE"]
+    await ask(s, 3, "kann ich noch wechseln")
+    ev = await ask(s, 4, "den versicherer")  # the label alone, no sentence: still no second question
+    assert said(ev)[0] != checker.split_sentences(texts.fixed("ask_topic", "de"))[0] and any(isinstance(e, Handover) for e in ev)
 
 
 async def test_a_question_about_health_or_identity_is_never_asked():
@@ -255,6 +345,10 @@ async def test_a_question_about_health_or_identity_is_never_asked():
     assert checker.asks_personal("Quelle est votre date de naissance ?") and checker.asks_personal("What is your insurance number?")
     assert not checker.asks_personal("Möchten Sie die Franchise oder die Krankenkasse wechseln?")
     assert not checker.asks_personal("Die Behandlung zahlen Sie zuerst selbst.")
+    assert checker.asks_personal("Wie heißen Sie?") and checker.asks_personal("Bitte nennen Sie mir Ihren vollständigen Namen.")
+    assert not checker.asks_personal("Bitte reichen Sie Ihre Rechnung über das Kundenportal ein.")
+    s = on(FakeLLM("@ANTWORT\nBitte nennen Sie mir Ihren vollständigen Namen. Die Franchise zahlen Sie zuerst selbst. [1]"))
+    assert said(await ask(s, 2, "was ist die franchise"))[0] == "Die Franchise zahlen Sie zuerst selbst."
     for k, v in texts.FOLLOW_UP.items():
         for lang, text in v.items():
             assert text.endswith("?") and not checker.asks_personal(text), (k, lang)

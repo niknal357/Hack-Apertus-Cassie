@@ -22,7 +22,7 @@ async for out in session.events(): ...
 uv run python -m css_harness.lab "Was ist eine Franchise?" "Rechnung 1000, Franchise 300, was zahle ich?"
 uv run python -m css_harness.lab --profile lea "Wie viel von meiner Franchise ist noch offen?"
 
-uv run --group dev pytest css_harness -q          # 377 tests, no model, a few seconds
+uv run --group dev pytest css_harness -q          # 385 tests, no model, a few seconds
 uv run python -m css_harness.evals.labels         # 63 live turns: does Apertus pick the right label and figures?
 ```
 
@@ -97,22 +97,22 @@ The session keeps **one book per person and treatment year**: what was paid befo
 
 ### Follow-up questions
 
-Cassie ends a turn with one question when a next step fits, so that the call goes on from the caller's reply. **Code picks and words it; Apertus never writes one.** Tried first on the live 70B: told to ask "when it is natural", Apertus asked in 0 of 7 answers; made to end every answer with a question, it asked in about half and once offered a step no source covers. So each question is a fixed sentence (`texts.FOLLOW_UP`) with an action behind it, and a "ja" or "nein" to it needs no model call.
+Cassie ends a turn with one question when a next step fits, so that the call goes on from the caller's reply. **Code picks and words it; Apertus never writes one.** Tried first on the live 70B: told to ask "when it is natural", Apertus asked in 0 of 7 answers; made to end every answer with a question, it asked in about half and once offered a step no source covers. So each question is a fixed sentence (`texts.FOLLOW_UP`) with an action behind it, and a "ja" or "nein" to it is read without a model call. Two of the actions are explanations, which Apertus then writes from the cards.
 
 | After | Cassie asks | A "ja" |
 |---|---|---|
 | the Franchise was explained | Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht? | Apertus explains it from the cards |
 | Selbstbehalt, the order, the hospital contribution, bills | Soll ich für eine Rechnung von Ihnen ausrechnen, was Sie selbst zahlen? | Cassie asks for the bill, and for the Franchise unless it is known |
-| changing the Franchise | Möchten Sie wissen, bis wann Sie Ihre Franchise ändern können? | the fixed deadline reply |
+| changing the Franchise | Möchten Sie wissen, bis wann Sie Ihre Franchise ändern können? | Apertus answers it from the deadline card |
 | the deadline | Soll ich Ihnen die Franchise-Stufen an einer Beispielrechnung zeigen? | the `compare` card |
-| a bill was calculated | Soll ich dieselbe Rechnung für alle Franchise-Stufen zeigen? | the `compare` card |
+| a bill was calculated from zero (nothing paid before, no hospital stay) | Soll ich dieselbe Rechnung für alle Franchise-Stufen zeigen? | the `compare` card |
 | a logged-in caller's own amounts | Haben Sie eine Rechnung, die ich damit ausrechnen soll? | Cassie asks for the bill |
 | anything else | Haben Sie dazu noch eine Frage? / Kann ich Ihnen sonst noch etwas erklären? | "Gern. Was möchten Sie wissen?" |
 
 - **Which one:** the rule card behind the answer decides (`_NEXT` in `session.py`). That card is often a best guess, so it counts only when Apertus named it first or the caller's own words name its topic. Each question is asked once per call, and only while it is news (no Selbstbehalt offer once it was explained, no calculation offer once a bill was calculated).
 - **When not:** after an emergency, a health question, a handover, a refusal, "no source", another topic, or a card that sends the caller elsewhere; when the turn already ends with a question; when the caller wants it short or asked to hear something again; in the answer right after a "nein"; and never again after two.
-- **The reply:** the question is open for the caller's next turn, and only if they heard it (a question cut off by barge-in is not open, and may be asked again). A plain "ja" runs the action. A plain "nein" gets "Alles klar. Wenn Sie noch eine Frage haben, bin ich für Sie da." Both are whole-utterance word lists: "ja, aber wie ist das im Spital?" is a question, answered by Apertus and searched together with what Cassie asked. A "ja" said while the question is nearly spoken is the answer to it, not a "mhm".
-- **Unclear requests:** when Apertus cannot tell what is meant ("Kann ich noch wechseln?": the Franchise, the model or the insurer?), it answers with the label `@RUECKFRAGE` and one question that names the possible meanings (`Clarify` with `missing=("topic",)`). The reply goes back to Apertus with that question, and it may not ask a second time in a row. A missing amount stays the calculation's own question.
+- **The reply:** the question is open for the caller's next turn, and only if they heard at least 85 % of it, because its subject comes late in the sentence (a question cut off before that is not open, and may be asked again). A plain "ja" runs the action. A plain "nein" gets "Alles klar. Wenn Sie noch eine Frage haben, bin ich für Sie da." Both are whole-utterance word lists: "ja, danke" is a yes; "ja, aber wie ist das im Spital?" is a question, answered by Apertus and searched together with what Cassie asked. A "ja" said while the question is nearly spoken is the answer to it, not a "mhm". A question Apertus wrote itself at the end of an answer is not an offer: nothing is said after it, and the reply to it, also a plain "nein", goes back to Apertus.
+- **Unclear requests:** when Apertus cannot tell what is meant ("Kann ich noch wechseln?": the Franchise, the model or the insurer?), it answers with the label `@RUECKFRAGE` and one question that names the possible meanings (`Clarify` with `missing=("topic",)`). The reply goes back to Apertus with that question, and it may not ask a second time in a row. If the request also touched on health, the doctor and 144 sentences follow the question. A missing amount stays the calculation's own question.
 - **Thank-you and goodbye** ("danke, das wars") get "Gern geschehen. Auf Wiederhören." without a model call.
 - So that answer and question stay within four sentences, Apertus writes at most three.
 
@@ -219,6 +219,7 @@ The misses change a little from run to run: a figure Apertus carried over from t
 
 - A follow-up question exists for the core topics only (Franchise, Selbstbehalt, bills, changing the Franchise). After any other answer Cassie asks whether anything is still open, twice per call at most, and after that her answers end without a question.
 - A "ja" or "nein" to a follow-up question is read by word lists. A reply they do not know ("von mir aus") goes to Apertus with the conversation so far, which then answers without knowing what code had offered.
+- In the browser, a "ja" shorter than 0.6 s said while Cassie is still speaking the question counts as a "mhm" and is not sent (`voice-session.service.ts`). The caller has to say it again after the question.
 - Apertus asks back only when it is sure the request is unclear: of 5 unclear requests in the label test it asked back on 3 and answered the other 2.
 - Four questions are decided by word lists instead of Apertus: emergencies and thoughts of suicide, "which Franchise should I take?", "show me all levels" and "a person, please". A phrasing the lists miss goes to Apertus, where css_guard and the sentence checks still apply. An emergency worded in a way the list does not know gets the doctor sentences, and 144 only as their last sentence.
 - Whether a bill is a new one, a correction or a what-if, whose bill it is, and what was already paid are read by word lists ("noch eine", "und wenn", "nein, ich meinte", "meine Tochter"), and the treatment year by a year or "letztes / nächstes Jahr" in the turn. An unusual phrasing is counted on top, and Cassie says that it did. This is the main source of wrong amounts that is left: the arithmetic is right, the reading of the caller's words is not always.
