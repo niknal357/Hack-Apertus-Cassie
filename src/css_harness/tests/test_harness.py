@@ -208,7 +208,7 @@ async def test_a_colon_inside_the_bold_label_keeps_the_answer_on_the_label_line(
 async def test_a_decorated_calculation_label_without_a_newline_is_still_a_calculation(label):
     s, _ = make(FakeLLM(label))
     ev = await turn(s, 1, "ich habe eine rechnung über 1000 franken")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"]
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]  # as undecorated
 
 
 async def test_no_source_label_on_a_sourced_answer_is_not_a_handover():
