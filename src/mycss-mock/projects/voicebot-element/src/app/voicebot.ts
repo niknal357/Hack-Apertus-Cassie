@@ -54,11 +54,13 @@ import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
 import { wordAt } from './live/word-times';
 import {
   type FigureClock,
+  type OwedContact,
   type ShownSource,
   contactCards,
   figureAfterwards,
   figureSequence,
   figuresForCards,
+  owedContact,
   sourcesOf,
   sourcesWord,
   tickFigures,
@@ -447,9 +449,19 @@ export class Voicebot implements OnInit {
    * as the myCSS help panel, each a link that calls.
    */
   protected readonly contactOpen = signal(false);
+  /** The sheet shows the emergency number 144 first (an emergency the caller cut off). */
+  protected readonly contactEmergency = signal(false);
   protected readonly contact = computed(() => CONTACT[this.current()]);
-  /** The cards the sheet came up for already: closed, it does not come back for them. */
+  protected readonly contactRows = computed(() => {
+    const { emergency, options } = this.contact();
+    return this.contactEmergency() ? [emergency, ...options] : options;
+  });
+  /** The cards the sheet is owed for already: once it came up, it does not come back for them. */
   private readonly contactSeen = new WeakSet<object>();
+  /** Live: the sheet is still owed (see `owedContact`). Cutting Cassie off does not settle it. */
+  private readonly contactOwed = signal<OwedContact | null>(null);
+  /** Live: the orb's state before the one it is in, to tell a caller who cuts Cassie off. */
+  private orbBefore = 'idle';
   /** The whole answer in words, announced to screen readers. */
   protected readonly answer = signal<{ text: string; lang: string; again?: boolean } | null>(null);
   /** Where the words are shown: the focus goes here when the button that had it is taken away. */
@@ -647,29 +659,41 @@ export class Voicebot implements OnInit {
       }, LIVE_TICK_MS);
       onCleanup(() => clearInterval(timer));
     });
-    // Live: a handover (not 144) or a pointer to the screen opens CSS's contact options, once
-    // she has said her last word of the turn and is silent. A caller who speaks first keeps it shut.
-    effect((onCleanup) => {
+    // Live: a handover (not 144) or a pointer to the screen owes CSS's contact options.
+    effect(() => {
       if (!this.isLive()) return;
       const fresh = contactCards(this.session.visibleCards()).filter(
         (card) => !this.contactSeen.has(card),
       );
-      // Not over a lost connection: that turn is gone, and the notice says so.
-      if (!fresh.length || this.session.orbState() !== 'idle' || this.session.notice()) return;
+      if (!fresh.length) return;
+      for (const card of fresh) this.contactSeen.add(card);
+      untracked(() => this.contactOwed.update((owed) => owedContact(owed, fresh, [], false)));
+    });
+    // Live: the sheet opens once she is silent: after her last word of the turn, or after the
+    // caller cut her off and the answer to that is said. It never covers her or the caller.
+    effect((onCleanup) => {
+      const owed = this.contactOwed();
+      // Not over a lost connection: the notice says so first.
+      if (!this.isLive() || !owed || this.session.orbState() !== 'idle' || this.session.notice()) {
+        return;
+      }
       const timer = setTimeout(() => {
-        for (const card of fresh) this.contactSeen.add(card);
+        this.contactOwed.set(null);
+        this.contactEmergency.set(owed.emergency);
         this.contactOpen.set(true);
       }, CONTACT_AFTER_MS);
       onCleanup(() => clearTimeout(timer));
     });
-    // Live: the caller speaks again, or the next answer is on its way: the sheet makes room for it,
-    // and a handover the caller talked over does not open it afterwards.
+    // Live: the caller speaks again, or the next answer is on its way: the sheet makes room for it.
+    // A caller who speaks over her answer still gets the sheet it owed, afterwards.
     effect(() => {
       const state = this.session.orbState();
+      const before = this.orbBefore;
+      this.orbBefore = state;
       if (state === 'listening' || state === 'thinking') {
         untracked(() => {
           this.contactOpen.set(false);
-          if (state === 'listening') this.forgetContact();
+          if (state === 'listening' && before !== 'idle') this.cutOff();
         });
       }
     });
@@ -856,7 +880,7 @@ export class Voicebot implements OnInit {
       void this.session.toggleMute();
       return;
     }
-    this.forgetContact();
+    if (this.session.orbState() !== 'idle') this.cutOff();
     this.session.interruptByTap();
   }
 
@@ -962,6 +986,7 @@ export class Voicebot implements OnInit {
   /** Forgets the conversation and returns to the orb. */
   reset(): void {
     this.contactOpen.set(false);
+    this.contactOwed.set(null);
     this.silence();
     this.greetingAhead.set(false);
     ++this.question;
@@ -1201,9 +1226,10 @@ export class Voicebot implements OnInit {
   }
 
   /** The close button: the voice falls silent at once, then the host decides what closing means. */
-  /** The handover on the screen now does not open CSS's contact options (the caller cut it off). */
-  private forgetContact(): void {
-    for (const card of contactCards(this.session.visibleCards())) this.contactSeen.add(card);
+  /** Live: the caller cut Cassie off. An emergency on the screen keeps its 144 on the sheet. */
+  private cutOff(): void {
+    const cards = this.session.visibleCards();
+    this.contactOwed.update((owed) => owedContact(owed, [], cards, true));
   }
 
   /** Closes CSS's contact options. The press is the sheet's own: it does not cut Cassie off. */
