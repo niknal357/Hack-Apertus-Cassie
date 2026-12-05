@@ -221,6 +221,28 @@ def _near(text: str, word: str, window: int = 40) -> float | None:
     return float(m.group(1)) if m else None
 
 
+# A remaining deductible the caller states: "750 Franken übrig", "es bleiben noch 400 Franken", "noch 400 Franken
+# offen", "il me reste 400 francs", "400 francs left". "offen" alone can also be an unpaid bill, so that word
+# counts only next to "noch", with the deductible named in the text, and not for the amount of the bill.
+_STILL = r"(?:noch|no|nur|encore|still|only)"
+_LEFT_AFTER = re.compile(rf"\b{_AMT}(?: ?{_CUR})?(?: (?:sind|ist|isch|si|sont|est|are|is))?(?: {_STILL})? "
+                         rf"(?:übrig|restants?|left|remaining)\b", re.I)
+_LEFT_BEFORE = re.compile(
+    rf"\b(?:bleiben|bleibt|blibe[dt]?|blibt|restent|reste)(?: (?:mir|me|ihnen))?(?: {_STILL})? {_AMT} ?{_CUR}|"
+    rf"\b(?:restant|remaining|übrig)(?: (?:de la|de|of the|on the|von der))?(?: (?:franchise|deductible|betrag|montant|amount))?"
+    rf"(?: (?:ist|sind|est|is|are|isch))?(?: (?:de|of|von))?(?: {_STILL})? {_AMT}\b", re.I)
+_LEFT_OPEN = re.compile(rf"\b{_STILL} {_AMT}(?: ?{_CUR})? off?en?\b|\b{_AMT}(?: ?{_CUR})? {_STILL} off?en?\b", re.I)
+
+
+def _left(t: str, bill: float | None) -> float | None:
+    m = _LEFT_AFTER.search(t) or _LEFT_BEFORE.search(t)
+    if m is None and re.search(_FR_W, t, re.I):
+        m = _LEFT_OPEN.search(t)
+        if m and float(next(g for g in m.groups() if g)) == bill:
+            return None  # "eine Rechnung von 400 Franken noch offen": the bill itself
+    return float(next(g for g in m.groups() if g)) if m else None
+
+
 def rules_reading(text: str, lang_hint: str = "de") -> Reading:
     """Reading without a model: keyword intents and amounts next to their keyword. Used when the model
     call fails, and its guard flags are merged into every model reading."""
@@ -230,7 +252,13 @@ def rules_reading(text: str, lang_hint: str = "de") -> Reading:
     franchise = _near(t, _FR_W, 25)
     if bill is not None and franchise == bill and len(numbers_in(t)) > 1:
         franchise = None
-    nums = sorted(numbers_in(t))
+    left = _left(t, bill)
+    if left is not None:
+        # The amount next to "übrig" is the remaining deductible, not the bill or the level, unless it is there twice.
+        once = len(re.findall(rf"(?<![\d.]){re.escape(f'{left:g}')}(?![\d]|\.\d)", t)) == 1
+        bill = None if bill == left and once else bill
+        franchise = None if franchise == left and once else franchise
+    nums = sorted(numbers_in(t) - ({left} if left is not None else set()))
     if bill is None and franchise is not None and len(nums) == 2:
         bill = next(n for n in nums if n != franchise) if nums[0] != nums[1] else None
     all_used = bool(re.search(r"franchise[^.?!]{0,40}(erreicht|aufgebraucht|ufbrucht|ausgeschöpft|atteinte|épuisée|reached|used up)", t))
@@ -270,7 +298,7 @@ def rules_reading(text: str, lang_hint: str = "de") -> Reading:
     return Reading(
         lang=guards.guess_lang(text) or lang_hint, intent=intent, emergency="emergency" in g,
         health_advice="medical" in g, topics=tuple(topics), bill=bill, franchise=franchise,
-        franchise_all_used=all_used, example=bool(re.search(r"nehmen wir an|angenommen|beispiel|supposons|par exemple|"
+        franchise_left=left, franchise_all_used=all_used, example=bool(re.search(r"nehmen wir an|angenommen|beispiel|supposons|par exemple|"
                                                             r"let'?s (say|assume)|for example|suppose|wenn ich", t)),
         unsure_used=bool(re.search(r"weiss (ich )?(es )?nicht|weiss nid|keine ahnung|je ne sais pas|don'?t know|not sure", t)),
         detail="simpler" if "simpler" in g else ("shorter" if "shorter" in g else None),
