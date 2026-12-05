@@ -1,0 +1,10 @@
+# Extra packages for CASSIE_RAG=1 (bge-m3 + bge-reranker-v2-m3 over the rule cards and a local css.ch crawl,
+# src/css_harness/knowledge.py), on top of requirements.txt and requirements-harness.txt. Not needed otherwise.
+#   pip install -r requirements.txt -r requirements-harness.txt -r requirements-rag.txt
+# Needs an NVIDIA GPU (about 2.3 GB) and the CUDA build of torch: the CPU build from PyPI loads, then the search
+# stays off. Install it first from https://pytorch.org, e.g. on Windows with driver 580+:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu132
+# Also needs the local crawl in src/knowledge/css-website/pages (its README, "Rebuilding the crawl").
+torch>=2.6
+sentence-transformers>=3.0
+PyStemmer>=2.2

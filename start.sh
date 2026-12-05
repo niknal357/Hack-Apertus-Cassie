@@ -305,6 +305,19 @@ if [ "$(setting DIALECT_ID)" = 1 ] && [ -z "$(setting DIALECT_ID_URL)" ]; then  
   fi
 fi
 
+# The neural website search (optional): what it lacks is said here; the pipeline then answers with BM25.
+if [ "$(setting CASSIE_RAG)" = 1 ]; then
+  if ! "$PY" -c "import torch, sentence_transformers, Stemmer; assert torch.cuda.is_available()" 2>/dev/null; then
+    echo "CASSIE_RAG=1, but this Python lacks sentence-transformers, PyStemmer or a CUDA build of torch. Add them with:" >&2
+    echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-rag.txt\"   (CUDA torch first: see that file)" >&2
+    echo "Until then the search is BM25." >&2
+  fi
+  if [ -z "$(find "$SRC/knowledge/css-website/pages" -name '*.md' -print -quit 2>/dev/null)" ]; then
+    echo "CASSIE_RAG=1, but there is no local css.ch crawl in src/knowledge/css-website/pages. Build it first" >&2
+    echo "  (src/knowledge/css-website/README.md, \"Rebuilding the crawl\"). Until then the search is BM25." >&2
+  fi
+fi
+
 # ---------------------------------------------------------------- the fine-tuned translator (optional)
 # llama-server loads for a while; the pipeline does not wait for it: the gateway translates until it answers.
 TRANSLATOR_PID=""
