@@ -264,16 +264,26 @@ async def test_a_figure_the_caller_never_said_is_ignored():
     assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]
 
 
-async def test_a_bill_without_figures_gets_the_rule_and_a_question_and_a_general_question_an_answer():
+async def test_a_bill_without_figures_gets_its_question_answered_and_then_the_question_for_the_figures():
     label = "@RECHNEN rechnung=? franchise=? bezahlt=?"
-    llm = FakeLLM(label, label, "@ANTWORT\nIm Spital zahlen Sie einen Beitrag pro Tag. [1]")
+    llm = FakeLLM(label, "@ANTWORT\nJa, nach der Franchise zahlen Sie noch einen Selbstbehalt. [2]", label,
+                  "@ANTWORT\nIm Spital zahlen Sie einen Beitrag pro Tag. [1]")
     s, _ = make(llm)
-    ev = await turn(s, 1, "ich habe eine rechnung bekommen was zahle ich davon")
-    assert said(ev) == [texts.clarify("rule", "de"), texts.clarify("ask_bill_franchise", "de")]
+    ev = await turn(s, 1, "ich habe eine rechnung bekommen kommt da noch ein selbstbehalt dazu")
+    assert said(ev)[0] == "Ja, nach der Franchise zahlen Sie noch einen Selbstbehalt."  # what was asked, first
+    assert said(ev)[-1] == texts.clarify("ask_bill_franchise", "de") and "keinen Rechnungsbetrag" in llm.prompts[1]
+    assert any(isinstance(e, Clarify) and e.missing == ("bill", "franchise") for e in ev)
     await heard(s, 1)
     ev = await turn(s, 2, "was kostet mich eigentlich ein tag im spital")  # no bill to ask about, and not twice in a row
-    assert said(ev) == ["Im Spital zahlen Sie einen Beitrag pro Tag."] and "keinen Rechnungsbetrag" in llm.prompts[2]
+    assert said(ev) == ["Im Spital zahlen Sie einen Beitrag pro Tag."] and "keinen Rechnungsbetrag" in llm.prompts[3]
     assert not any(isinstance(e, Clarify) for e in ev) and done(ev).checks["no_figures"]
+
+
+async def test_a_bill_without_figures_gets_the_rule_when_apertus_writes_no_answer():
+    label = "@RECHNEN rechnung=? franchise=? bezahlt=?"
+    s, _ = make(FakeLLM(label, label))
+    ev = await turn(s, 1, "ich habe eine rechnung bekommen was zahle ich davon")
+    assert said(ev) == [texts.clarify("rule", "de"), texts.clarify("ask_bill_franchise", "de")]
 
 
 async def test_the_franchise_is_asked_for_once_and_then_the_ordinary_one_is_taken_and_said():
