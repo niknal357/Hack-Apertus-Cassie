@@ -431,16 +431,21 @@ a:focus-visible {
   }
 }
 
-/* The customer's turn for the first time: first questions to press, one below the other. */
+/*
+ * The customer's turn for the first time: first questions to press, one below the other and
+ * all of one size, that of the longest (a grid's one column is as wide as its widest pill,
+ * and its rows are as tall as the tallest).
+ */
 .chips--stack {
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: fit-content(100%);
+  grid-auto-rows: 1fr;
+  justify-content: center;
   animation-duration: 0.5s;
   animation-delay: 0.3s;
 }
 
 .chips--stack .chip {
-  max-width: 100%;
   min-height: 44px;
   padding: 8px 18px;
   font-size: 15px;
@@ -647,9 +652,11 @@ a:focus-visible {
     height: 44px;
   }
 
-  /* No room for a column below the orb: the first questions sit side by side. */
+  /* No room for a column below the orb: the first questions sit side by side, in equal parts. */
   .chips--stack {
-    flex-direction: row;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
   }
 }
 

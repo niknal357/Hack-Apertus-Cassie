@@ -75,7 +75,7 @@ interface Texts {
   noMic: string;
   /** Live: something went wrong with an answer. */
   failed: string;
-  /** Live: said below the orb once it is the customer's turn for the first time. */
+  /** Live: the name of the group of first questions, for screen readers. Not shown. */
   invite: string;
   /** Live: first questions to press instead of saying one. Each can be answered as it stands. */
   starters: readonly string[];
@@ -448,8 +448,8 @@ export class Voicebot implements OnInit {
   );
   /**
    * Live: it is the customer's turn for the first time. The greeting is over, nothing has been
-   * asked and nothing is on the screen: a line says that one can just talk (see `notice`), and
-   * a few first questions can be pressed. Gone for good with the first question.
+   * asked and nothing is on the screen: a few first questions can be pressed, and the pressed
+   * one is asked. No line of text with them. Gone for good with the first question.
    */
   protected readonly invites = computed(
     () =>
@@ -496,8 +496,9 @@ export class Voicebot implements OnInit {
   });
   /**
    * Live: a word from the screen that is not Cassie's speech: no connection, no microphone,
-   * something went wrong, or the invitation to ask a first question. It is shown lower than the captions, below the orb in its resting
-   * place, and the orb stays where it is. Not while Cassie is speaking: her words come first.
+   * or something went wrong. It is shown lower than the captions, below the orb in its
+   * resting place, and the orb stays where it is. Not while Cassie is speaking: her words
+   * come first.
    */
   protected readonly notice = computed<string>(() => {
     if (!this.isLive() || this.liveCaptions().length) return '';
@@ -509,8 +510,7 @@ export class Voicebot implements OnInit {
       const noMic = this.session.started() && !this.session.micAvailable();
       return noMic ? this.text().noMic : this.text().failed;
     }
-    // Her turn is over and the customer's first one begins: one can just talk.
-    return this.invites() ? this.text().invite : '';
+    return '';
   });
 
   private readonly genui = new GenUi(toLocale(this.locale()));
