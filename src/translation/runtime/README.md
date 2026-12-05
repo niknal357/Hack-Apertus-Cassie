@@ -46,7 +46,7 @@ The Standard German text stays the authoritative on-screen answer.
 ## Benchmark
 
 ```bash
-cd translation/runtime
+cd src/translation/runtime
 PY=~/apertus-data/.venv/bin/python
 $PY -m pytest -q tests                                    # numparse, chunker, guard, pipeline, prepared, translator
 $PY -m dialect_voice.bench whisper --clip q2_bern.wav     # gcoli Swiss German Whisper on MPS

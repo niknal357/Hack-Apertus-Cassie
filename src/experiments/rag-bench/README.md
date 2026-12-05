@@ -119,7 +119,7 @@ the reference answer; it is slightly lenient (spot checks).
 ## Run
 
 ```
-cd experiments/rag-bench
+cd src/experiments/rag-bench
 uv venv -p 3.13 .venv && uv pip install -p .venv/bin/python torch sentence-transformers numpy transformers pystemmer
 .venv/bin/python rag.py "Wie vill mues i sälber zale wenn i is Spital mues?"
 ```

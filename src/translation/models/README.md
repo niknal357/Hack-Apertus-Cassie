@@ -29,7 +29,7 @@ The manifest's `dialect_id` section names the optional dialect classifier's head
    Or run the server yourself and point the voicebot at it, on this computer or a teammate's:
 
    ```bash
-   cd translation/runtime
+   cd src/translation/runtime
    python -m dialect_voice.models serve                    # fetches, then runs llama-server -m base --lora adapter -ngl 99 ...
    TRANSLATOR_URL=http://127.0.0.1:8091 ./start.sh         # in another terminal
    ```

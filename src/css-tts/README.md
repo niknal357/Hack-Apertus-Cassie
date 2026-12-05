@@ -25,7 +25,7 @@ Put them in `voices/css-bs/` and `voices/css-zh/` (`ref.wav`, `ref.txt`, `NOTE.t
 ## Setup (Windows, NVIDIA GPU with about 6 GB free, Python 3.12, [uv](https://docs.astral.sh/uv/))
 
 ```
-cd css-tts
+cd src/css-tts
 uv venv --python 3.12 .venv
 uv pip install --python .venv -r requirements.txt --index-strategy unsafe-best-match
 ```

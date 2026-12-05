@@ -33,7 +33,7 @@ code; no embedding model, nothing closed at runtime.
 ## Run it
 
 ```
-cd experiments/context-selection
+cd src/experiments/context-selection
 python -m venv .venv && .venv/Scripts/pip install numpy
 # env file with LLM_BASE_URL and LLM_API_KEY (the same one demo-one uses)
 PYTHONUTF8=1 .venv/Scripts/python pipeline.py --env <env file> "Was isch dr Unterschied zwüsche Franchise und Selbschtbhalt?"

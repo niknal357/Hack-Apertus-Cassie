@@ -24,7 +24,7 @@ Not prepared yet: none.
 
 ## How it was made (2026-12-04)
 
-1. `python translation/runtime/dialect_voice/prepared_data/extract.py` from the repo root.
+1. `python translation/runtime/dialect_voice/prepared_data/extract.py` from `src/`.
 2. Eight DeepSeek subagents, one per dialect, translated the list. Each got the dialect card `translation/profiles/<d>.md`, `translation/data_gen/TRANSLATOR_BRIEF.md` and these extra rules:
    - keep the legal meaning exactly: never soften, add or drop anything;
    - keep slots and digits unchanged;
@@ -60,7 +60,7 @@ The translators flagged these doubts, which are worth a native look first:
 ## Regenerate
 
 ```sh
-# from the repo root, with ~/apertus-data/.venv/bin/python
+# from src/, with ~/apertus-data/.venv/bin/python
 python translation/runtime/dialect_voice/prepared_data/extract.py      # after texts.py changed
 # translate the new/changed ids (same brief), write <dir>/<d>.jsonl, then:
 python translation/runtime/dialect_voice/prepared_data/assemble.py <dir> [dialects]

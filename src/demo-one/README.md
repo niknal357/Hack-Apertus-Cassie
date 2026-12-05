@@ -47,7 +47,7 @@ The same by hand:
 
 ```bash
 # 1. backend: API, WebSocket and the built frontend on http://127.0.0.1:8787
-cd demo-one/backend
+cd src/demo-one/backend
 python -m venv .venv
 ./.venv/Scripts/python -m pip install -r requirements.txt -r requirements-harness.txt    # Linux/macOS: ./.venv/bin/python
 ./.venv/Scripts/python -m uvicorn main:app --host 127.0.0.1 --port 8787

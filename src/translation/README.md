@@ -40,7 +40,7 @@ Dialect codes everywhere: `ag` Aargau · `be` Bern · `bs` Basel · `gr` Graubü
 
 ## Setup (Apple Silicon, ~15 min)
 
-All commands in this README run **from the repo root**, in this order.
+All commands in this README run **from `src/`**, in this order.
 
 ```bash
 uv venv ~/apertus-data/.venv

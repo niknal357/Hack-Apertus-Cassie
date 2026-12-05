@@ -6,7 +6,7 @@ answers with fixed keyword and regex rules (`checks.py`). Standard library only.
 
 ## Commands
 
-Run from the repo root with your Python that has the backend requirements (`demo-one/backend/requirements.txt`).
+Run from `src/` with your Python that has the backend requirements (`demo-one/backend/requirements.txt`).
 Always use `env -u LLM_API_KEY` (Git Bash): an `LLM_API_KEY` in your user environment would otherwise override the key
 in `demo-one/.env`, because `main.py` only fills variables that are not set yet.
 

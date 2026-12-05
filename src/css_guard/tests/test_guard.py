@@ -1,4 +1,4 @@
-"""Offline tests with a scripted LLM. Run from the repo root: python3 -m unittest discover -s css_guard/tests -t ."""
+"""Offline tests with a scripted LLM. Run from src/: python3 -m unittest discover -s css_guard/tests -t ."""
 
 import asyncio
 import math

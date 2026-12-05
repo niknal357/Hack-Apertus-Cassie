@@ -37,7 +37,7 @@ nvidia-smi                                         # note "CUDA Version" (driver
 sudo apt-get install -y unzip git                  # bare CUDA images often lack unzip (download_data.sh needs it)
 git clone <repo> apertus && cd apertus            # branch with translation/ (ask Benaja which one)
 uv venv ~/apertus-data/.venv-gpu --python 3.12     # or: python3.12 -m venv ...
-uv pip install --python ~/apertus-data/.venv-gpu/bin/python -r translation/train_gpu/requirements-gpu.txt
+uv pip install --python ~/apertus-data/.venv-gpu/bin/python -r src/translation/train_gpu/requirements-gpu.txt
 ln -sfn ~/apertus-data/.venv-gpu ~/apertus-data/.venv   # download_data.sh calls ~/apertus-data/.venv/bin/python
 source ~/apertus-data/.venv-gpu/bin/activate
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
@@ -61,9 +61,9 @@ cards (T4, V100, RTX 20xx) also work: `train_lora.py` detects them and uses fp32
 ## 2. Data (~3 min)
 
 ```bash
-bash translation/scripts/download_data.sh          # raw -> ~/apertus-data/raw, builds data/real + data/mix
-python translation/eval/dialect_id.py train        # dialect-ID model for eval -> ~/apertus-data/models/dialect_id.joblib
-(cd translation/train_gpu && python -m pytest -q test_prompt_format.py)   # 16 passed = prompt format OK
+bash src/translation/scripts/download_data.sh          # raw -> ~/apertus-data/raw, builds data/real + data/mix
+python src/translation/eval/dialect_id.py train        # dialect-ID model for eval -> ~/apertus-data/models/dialect_id.joblib
+(cd src/translation/train_gpu && python -m pytest -q test_prompt_format.py)   # 16 passed = prompt format OK
 ```
 
 Expect (current data, 2026-12-04) `data/mix/train.jsonl` ≈ 45.4k rows (35k synthetic + Wikipedia + city),
@@ -75,7 +75,7 @@ Rows look like `{"messages": [system, user, assistant], "meta": {"dir": "de2gsw"
 ## 3. Train (1.5B first, then 4B)
 
 ```bash
-cd translation/train_gpu
+cd src/translation/train_gpu
 python train_lora.py --config configs/smoke-0.5b-cpu.yaml --no-cpu --out /tmp/smoke   # 1 min sanity check on GPU
 python train_lora.py --config configs/1.5b-mix.yaml           # -> ~/apertus-data/gpu-runs/1.5b-mix/
 python train_lora.py --config configs/4b-mix.yaml             # -> ~/apertus-data/gpu-runs/4b-mix/
@@ -132,13 +132,13 @@ means a prompt or decoding mismatch. Report: `macro_chrf++` and worst dialect fo
 
 ```bash
 # on the Mac
-python translation/train_gpu/export_mlx.py adapter --adapter ~/Downloads/1.5b-mix-adapter \
+python src/translation/train_gpu/export_mlx.py adapter --adapter ~/Downloads/1.5b-mix-adapter \
     --out ~/apertus-data/adapters/1.5b-gpu
 # -> also test-loads it into the official MLX-INT4 base and fails if any tensor did not land
 #    (downloads that base once; --verify-base none skips the check)
 # use it
 Translator("swiss-ai/Apertus-v1.1-1.5B-Instruct-MLX-INT4", adapter_path="~/apertus-data/adapters/1.5b-gpu")
-python translation/eval/run_eval.py --model swiss-ai/Apertus-v1.1-1.5B-Instruct-MLX-INT4 \
+python src/translation/eval/run_eval.py --model swiss-ai/Apertus-v1.1-1.5B-Instruct-MLX-INT4 \
     --adapter ~/apertus-data/adapters/1.5b-gpu --limit 120 --name 1.5b-gpu-mlx-real120
 ```
 
@@ -149,7 +149,7 @@ shows the (normally small) cost. If it is large, use route B.
 `python export_mlx.py merge --adapter <adapter> --out <dir>`). Then, on a machine with mlx-lm (the Mac):
 
 ```bash
-python translation/train_gpu/export_mlx.py mlx --merged ~/Downloads/1.5b-mix-merged \
+python src/translation/train_gpu/export_mlx.py mlx --merged ~/Downloads/1.5b-mix-merged \
     --out ~/apertus-data/models/1.5b-gpu-mlx4        # 4 bit/g64, embeddings + head 6 bit = official INT4 scheme
 Translator("~/apertus-data/models/1.5b-gpu-mlx4", adapter_path="")   # "" = no adapter; None would add the default one
 ```

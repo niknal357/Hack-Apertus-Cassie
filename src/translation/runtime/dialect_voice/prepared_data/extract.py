@@ -11,7 +11,7 @@ Writes ``sources_de.json`` next to this file: ``[{id, de, slots, kind, source}]`
 text; new ids are appended.
 ``slots`` lists the ``{name}`` placeholders of a template sentence (amounts, years, a card title).
 
-    python translation/runtime/dialect_voice/prepared_data/extract.py      # from the repo root
+    python translation/runtime/dialect_voice/prepared_data/extract.py      # from src/
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]  # repo root (holds css_harness/)
+ROOT = HERE.parents[3]  # src/ (holds css_harness/)
 
 # slot name -> slot type. The type decides the regex in prepared.py.
 SLOT_TYPES = {

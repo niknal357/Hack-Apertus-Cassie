@@ -61,7 +61,7 @@ Each is a Spring property and so also an environment variable or a command-line 
 java -jar target/voicebot-api.jar # expects the pipeline on 127.0.0.1:18787
 ```
 
-The pipeline alone: `cd demo-one/backend && FRONTEND=none python -m uvicorn main:app --host 127.0.0.1 --port 18787`.
+The pipeline alone: `cd src/demo-one/backend && FRONTEND=none python -m uvicorn main:app --host 127.0.0.1 --port 18787`.
 
 ## Where it sits at CSS
 

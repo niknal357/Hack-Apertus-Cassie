@@ -29,7 +29,7 @@ from number_guard import extract_numbers, number_diff, numbers_match  # noqa: E4
 from dialect_voice.guard import guarded_translate  # noqa: E402
 
 DATA = Path.home() / "apertus-data"
-ENV_FILE = Path(os.environ.get("APERTUS_ENV_FILE", Path(__file__).resolve().parents[2] / ".env"))
+ENV_FILE = Path(os.environ.get("APERTUS_ENV_FILE", Path(__file__).resolve().parents[3] / ".env"))
 API_BASE = "https://api.infomaniak.com/2/ai/{pid}/openai/v1"
 
 
