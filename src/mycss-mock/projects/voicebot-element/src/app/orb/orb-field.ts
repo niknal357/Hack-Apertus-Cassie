@@ -128,7 +128,7 @@ const BUILD_GROW = 0.36;
  * How far blobs can reach beyond the body radius passed to `draw`, as a factor
  * of that radius. Size the canvas at least this much larger than the body.
  */
-export const ORB_REACH = 1.56;
+export const ORB_REACH = 1.48;
 /** Smallest clear space between any two blobs, in body radii. */
 export const ORB_GAP = 0.018;
 
@@ -145,14 +145,20 @@ const SPREAD = 0.55;
 /** Speaking: outbursts come from this many overlapping voices, each with its own rhythm (seconds). */
 const VOICE_PERIODS = [0.87, 1.13, 1.49, 1.93, 2.57];
 /**
- * How far an outburst pushes the rim out, in body radii, and the furthest any blob may go.
- * With `BURST_WIDTH` narrow this makes spikes: thin and well out of the ball, not soft bulges.
+ * How far an outburst pushes the rim out, in body radii, and the furthest any blob may go:
+ * `EASES_FROM` is where a blob begins to slow toward that limit. The limit is kept well above
+ * what an ordinary outburst reaches, so its tip is not pressed flat against it.
  */
-const BURST_PUSH = 0.72,
-  FURTHEST = 1.52;
-/** How wide an outburst is round the rim, in radians: the narrowest, and how much wider one may be. */
-const BURST_WIDTH = 0.14,
-  BURST_WIDER = 0.12;
+const BURST_PUSH = 0.44,
+  EASES_FROM = 1.34,
+  FURTHEST = 1.44;
+/**
+ * How wide an outburst is round the rim, in radians: the narrowest, and how much wider one may
+ * be. The push falls away from the middle of an outburst in a straight-sided peak (not a round
+ * hill), so it is a spike: one drop furthest out, the flanks hollow.
+ */
+const BURST_WIDTH = 0.1,
+  BURST_WIDER = 0.07;
 /** How much the whole ball swells at full speaking energy, in body radii. */
 const VOICE_SWELL = 0.03;
 /** Corners of a blob outline. */
@@ -1003,7 +1009,7 @@ export class OrbField {
       for (let n = 0; n < bursts; n++) {
         let away = angle - burstAngle[n];
         away -= TAU * Math.round(away / TAU);
-        burst += burstPower[n] * Math.exp(-((away / burstWidth[n]) ** 2));
+        burst += burstPower[n] * Math.exp(-Math.abs(away) / burstWidth[n]);
       }
       if (burst > 1.1) burst = 1.1;
       const outer = 1 - pz * pz; // 0 in the middle of the picture, 1 at the rim
@@ -1015,8 +1021,10 @@ export class OrbField {
           // Mostly together, so the lobe keeps its point; a little apart, so it stays a spray.
           BURST_PUSH * burst * outer * (0.55 + 0.45 * spray[i]));
       // Nothing flies further than FURTHEST: ease into that limit instead of hitting it.
-      if (lift > 1.16)
-        lift = 1.16 + (FURTHEST - 1.16) * Math.tanh((lift - 1.16) / (FURTHEST - 1.16));
+      if (lift > EASES_FROM)
+        lift =
+          EASES_FROM +
+          (FURTHEST - EASES_FROM) * Math.tanh((lift - EASES_FROM) / (FURTHEST - EASES_FROM));
       x[i] = px * spread * lift;
       y[i] = -py * spread * lift;
       if (bent) {
@@ -1036,7 +1044,7 @@ export class OrbField {
         // smaller it is: the lobe ends in a point, a spike and not a bulge.
         const thrown = Math.min(1, burst * outer);
         const seen = Math.max(emerge, Math.min(1, 2.5 * thrown));
-        const drop = spacing * (0.34 - 0.17 * thrown) * size[i] * seen;
+        const drop = spacing * (0.36 - 0.2 * thrown) * size[i] * seen;
         wish += (drop - wish) * Math.min(1, 1.6 * thrown);
       }
       if (built < 1) {

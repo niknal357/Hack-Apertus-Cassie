@@ -191,6 +191,63 @@ test('the pictures of an explanation: the pictogram a card names, a row without 
   assert.equal(staysAfterwards(all[1]), false);
   assert.equal(staysAfterwards({ kind: 'icon', name: 'phone' }), false);
   assert.equal(staysAfterwards(figureForCard(COST_SPLIT)), true);
+  // Handed to a person: only the telephone, whatever the answer had shown before.
+  assert.deepEqual(
+    figuresForCards([fact, models, SOURCES, { type: 'handover', reason: 'medical' }]),
+    [{ kind: 'icon', name: 'phone' }],
+  );
+});
+
+test('the pictures of an answer: each is on for five seconds of speaking, and the main one stays afterwards', () => {
+  const { figuresForCards, figureSequence, figureAfterwards, tickFigures } = lib;
+  const flow = {
+    type: 'flow',
+    nodes: [
+      { label: 'Franchise', value: '', kind: 'franchise' },
+      { label: 'CSS', value: '', kind: 'insurer' },
+    ],
+  };
+  const shown = figureSequence(figuresForCards([COST_SPLIT, PROGRESS, flow]));
+  assert.deepEqual(
+    shown.map((figure) => figure.kind),
+    ['split', 'meter', 'row', 'split'],
+  );
+  // Speaking time moves it on; the last one stays however long she speaks.
+  let clock = { step: 0, shown: 0, of: '' };
+  const steps = [];
+  for (let at = 0; at < 24000; at += 200) {
+    clock = tickFigures(clock, shown, 200, 5000);
+    if (steps.at(-1) !== clock.step) steps.push(clock.step);
+  }
+  assert.deepEqual(steps, [0, 1, 2, 3]);
+  assert.equal(clock.step, 3);
+  // Just short of five seconds it has not moved; no time passing (she is silent) moves nothing.
+  clock = tickFigures({ step: 0, shown: 0, of: '' }, shown, 4900, 5000);
+  assert.equal(clock.step, 0);
+  assert.equal(tickFigures(clock, shown, 0, 5000).step, 0);
+  assert.equal(tickFigures(clock, shown, 200, 5000).step, 1);
+  // Wherever the showing had got to, afterwards the main picture is on: the bill's split stays.
+  assert.equal(figureAfterwards(shown).kind, 'split');
+  // A row or a pictogram as the main picture: the orb comes back.
+  assert.equal(figureAfterwards(figuresForCards([flow, PROGRESS])), null);
+  assert.equal(figureAfterwards([]), null);
+
+  // Pictures that come later (with their sentences) are shown in their turn, none is left out.
+  const [amount, row, cap] = [
+    { kind: 'amount', text: '10 %' },
+    figuresForCards([flow])[0],
+    { kind: 'amount', text: 'CHF 700' },
+  ];
+  clock = tickFigures({ step: 0, shown: 0, of: '' }, [amount], 12000, 5000);
+  assert.equal(clock.step, 0);
+  clock = tickFigures(clock, figureSequence([amount, row]), 200, 5000);
+  assert.equal(clock.step, 1); // the first one has had its time: the new one now
+  clock = tickFigures(clock, figureSequence([amount, row]), 6000, 5000);
+  assert.equal(clock.step, 2); // the main picture again
+  clock = tickFigures(clock, figureSequence([amount, row, cap]), 200, 5000);
+  assert.deepEqual([clock.step, clock.shown], [2, 200]); // the new third one, from the beginning
+  assert.equal(tickFigures(clock, figureSequence([amount, row, cap]), 4800, 5000).step, 3);
+  assert.deepEqual(tickFigures(clock, [], 200, 5000), { step: 0, shown: 0, of: '' });
 });
 
 test('text and sources are no figure; the first card with one wins', () => {

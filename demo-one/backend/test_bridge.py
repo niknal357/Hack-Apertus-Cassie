@@ -1072,26 +1072,96 @@ def test_profile_change_starts_the_conversation_anew():
 
 
 def test_an_explanation_gets_the_picture_of_its_topic():
-    """An answer that explains a rule carries sources only; the bridge adds the pictures of the first source that
-    has some. Numbers in them are the ones of the source cards."""
-    cards = bridge.topic_cards(["fact-F1"], "en")
+    """An answer that explains a rule carries sources only; the bridge adds the pictures of the source cards it rests
+    on, each one only once Cassie has said its number or its words."""
+    t = bridge.topic_cards
+    assert t(["fact-F1"], "en") == []  # nothing said yet: no picture
+    cards = t(["fact-F1"], "en", "The ordinary deductible is CHF 300. After it comes the co-payment.")
     assert [c["type"] for c in cards] == ["key_facts", "flow"]
-    assert cards[0]["facts"] == [dict(label="Ordinary deductible per year", value="CHF 300")] and cards[0]["icon"] == "wallet"
+    assert cards[0]["facts"] == [dict(label="Ordinary deductible, adults", value="CHF 300")] and cards[0]["icon"] == "wallet"
     assert [n["kind"] for n in cards[1]["nodes"]] == ["franchise", "copay", "insurer"]
-    # the language ending of a card id does not matter; the first source with a picture decides
-    assert bridge.topic_cards(["contact-C4-de", "fact-F2-de", "fact-F1-de"], "de")[0]["facts"][0]["value"] == "10 %"
-    assert [f["facts"][0]["value"] for f in bridge.topic_cards(["kb-selbstbehalt-01"], "de")[:2]] == ["10 %", "CHF 700"]
-    assert bridge.topic_cards(["fact-F5"], "fr")[0]["nodes"][1] == dict(label="détermine l'année", value="", kind="other", icon="calendar")
-    assert bridge.topic_cards(["fact-F15"], "de")[0]["arrows"] is False
-    assert bridge.topic_cards(["contact-C1-de"], "it")[0]["facts"][0] == dict(label="CSS Kundenservice", value="0844 277 277")
-    assert bridge.topic_cards(["fact-F14", "reply-no-source", None], "de") == []  # no picture for it: none
-    # every number shown stands in its source card
+    # a number she did not say is not shown, also as a part of another number
+    assert t(["fact-F1"], "de", "Die Franchise ist der feste Betrag pro Jahr.") == []
+    assert t(["fact-F1"], "de", "Mit der Franchise 2'300 oder 1300 oder 300.50 Franken.") == []
+    # the language ending of a card id does not matter; the cards are in the order of the sources
+    said = "Vom Rest zahlen Sie 10 Prozent Selbstbehalt, höchstens 700 Franken. Die Franchise ist 300 Franken."
+    assert [(c.get("facts") or [{}])[0].get("value", c["type"]) for c in t(["contact-C4-de", "fact-F2-de", "fact-F1-de"], "de", said)] \
+        == ["10 %", "CHF 700", "flow"]
+    assert [c["facts"][0]["value"] for c in t(["fact-F1-de", "fact-F3"], "de", said) if "facts" in c] == ["CHF 300", "CHF 700"]
+    assert len(t(["fact-F2", "fact-F1", "fact-F6"], "de", said + " Im Spital 15 Franken pro Tag.")) == 3  # three at most
+    # a child: never the amounts that hold for adults, and the child's cap only when it is said
+    child = "Kinder bis 18 Jahre haben keine ordentliche Franchise. Erwachsene zahlen 300 Franken, höchstens 700 Franken Selbstbehalt."
+    assert [c["type"] for c in t(["kb-franchise-01", "kb-selbstbehalt-01"], "de", child, child=True)] == ["flow"]
+    assert t(["kb-selbstbehalt-01"], "de", "Der Selbstbehalt für Kinder beträgt höchstens 350 Franken.", child=True)[0]["facts"] \
+        == [dict(label="Selbstbehalt höchstens, Kinder", value="CHF 350")]
+    assert t(["kb-selbstbehalt-01"], "de", "Für Kinder höchstens 350 Franken.") == []  # 350 is not the adults' amount
+    assert t(["fact-F6"], "en", "The hospital contribution is CHF 15 per day, but not for children.", child=True) == []
+    # the French card on both parts: the picture of what is said
+    fr = t(["kb-fr-franchise-01"], "fr", "La quote-part est de 10 pour cent, au maximum 700 francs par an.")
+    assert [c["facts"][0]["value"] for c in fr] == ["10 %", "CHF 700"]
+    assert t(["fact-F5"], "fr", "La date du traitement compte.")[0]["nodes"][1] == dict(label="détermine l'année", value="", kind="other", icon="calendar")
+    assert t(["fact-F15"], "de", "Zum Beispiel das Hausarzt-Modell.")[0]["arrows"] is False
+    assert t(["contact-C1-de"], "it", "Rufen Sie 0844 277 277 an.")[0]["facts"][0] == dict(label="CSS Kundenservice", value="0844 277 277")
+    assert t(["fact-F14", "reply-no-source", None, "kb-kontakt-01"], "de", "0844 277 277, 300 Franken Franchise") == []  # no picture for these
+    # every number shown stands in a source card of its topic
     import json, pathlib
     facts = {c["id"]: c["text"] for c in json.loads((pathlib.Path(bridge.__file__).resolve().parents[2] / "knowledge" / "facts.json").read_text())["cards"]}
-    for card_id, shown in (("fact-F1", "300"), ("fact-F2", "10 %"), ("fact-F3", "700"), ("fact-F6", "15"), ("fact-F7", "40 %"),
-                           ("contact-C1", "0844 277 277")):
+    for card_id, shown, say in (("fact-F1", "300", "deductible of CHF 300"), ("fact-F2", "10 %", "10 %"), ("fact-F3", "700", "CHF 700"),
+                                ("fact-F6", "15", "CHF 15"), ("fact-F7", "40 %", "40 %"), ("contact-C1", "0844 277 277", "0844 277 277")):
         assert shown in facts[card_id], card_id
-        assert any(shown in f["value"] for c in bridge.topic_cards([card_id], "en") for f in c.get("facts", [])), card_id
+        assert any(shown in f["value"] for c in t([card_id], "en", say) for f in c.get("facts", [])), card_id
+    assert "350" in facts["fact-F3"]
+
+
+def test_the_pictures_of_an_explanation_come_with_its_sentences():
+    """The source card comes before the sentences; each picture goes out with the sentence that says it, never one for
+    a number that is not said, none next to a calculation, and none for a caller who asked about a child."""
+    sources = {"title": "Quellen", "sources": [{"id": "kb-selbstbehalt-01", "title": "Was ist der Selbstbehalt?"}]}
+
+    def script_for(says, calc=False):
+        async def script(h: FakeHarness, ev) -> None:
+            if isinstance(ev, Transcript) and ev.kind == "final":
+                tid = ev.turn_id
+                h.emit(Status(tid, "thinking"), Trace(tid, "read", {"route": "explain"}))
+                if calc:
+                    h.emit(Card(tid, "cost_split", {"bill": 1000, "franchise_open": 300, "franchise_part": 300, "copay": 70,
+                                                    "hospital": 0, "patient": 370, "insurer": 630, "year": 2026, "assumptions": [],
+                                                    "inputs": {"franchise": 300, "franchise_used": 0, "copay_used": 0, "copay_cap": 700}}))
+                h.emit(Card(tid, "sources", sources))
+                for i, text in enumerate(says):
+                    h.emit(Say(tid, i, text, lang="de", layer="deep", last=i == len(says) - 1))
+                h.emit(TurnDone(tid, "explain", {}))
+        return script
+
+    async def ask(says, question, calc=False):
+        eng, h, b, voice = make(script_for(says, calc), filler_after_s=5.0)
+        await eng.start()
+        await eng.on_transcript(1, question, "de", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        return b
+
+    adult = ["Die Franchise zahlen Sie zuerst selbst.", "Vom Rest zahlen Sie 10 Prozent Selbstbehalt.",
+             "Der Selbstbehalt beträgt für Erwachsene höchstens 700 Franken pro Jahr."]
+
+    async def main():
+        b = await ask(adult, "Was ist der Selbstbehalt?")
+        log = [(m["type"], [c["type"] + ":" + (c.get("facts") or [{}])[0].get("value", "") for c in m["cards"]] if m["type"] == "ui" else m["seq"])
+               for m in b.msgs if m["type"] in ("ui", "say")]
+        assert log == [("ui", ["sources:"]), ("say", 0), ("ui", ["key_facts:10 %", "flow:"]), ("say", 1),
+                       ("ui", ["key_facts:CHF 700"]), ("say", 2)], log
+        assert [m["replace"] for m in b.of("ui")] == [True, False, False]
+        # a child's answer: its own amount, never 700
+        b = await ask(["Vom Rest zahlen Sie 10 Prozent.", "Für Kinder höchstens 350 Franken, für Erwachsene 700 Franken."],
+                      "Wie hoch ist der Selbstbehalt für mein Kind?")
+        shown = [f["value"] for m in b.of("ui") for c in m["cards"] for f in c.get("facts", [])]
+        assert shown == ["10 %", "CHF 350"], shown
+        # a calculation has its own pictures: none added
+        b = await ask(adult, "Rechnung 1000, was zahle ich?", calc=True)
+        kinds = [c["type"] for m in b.of("ui") for c in m["cards"]]
+        assert kinds[0] == "cost_split" and "key_facts" not in kinds and kinds.count("flow") <= 1, kinds
+    run(main())
 
 
 def test_intro_in_dialect_or_text_only():

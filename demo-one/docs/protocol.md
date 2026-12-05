@@ -154,7 +154,9 @@ on the card means the nodes stand side by side and are not steps.
 
 The harness engine also sends pictures for an answer that explains a rule and has no calculation to show: `topic_cards`
 in `bridge.py` picks them by the source cards the answer rests on (a `flow`, or `key_facts` with one fact and an `icon`).
-Their numbers are those of the source cards.
+A picture goes out with the sentence that says its number or its words (a `ui` without `replace`, just before that
+`say`), so no amount is shown that was not said; for a caller who asks about a child the adults' amounts are left out.
+When a turn carries a `handover` card, the screen shows the telephone only.
 
 ```json
 {

@@ -140,7 +140,9 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
 /** The figures for a set of cards: one for every card the orb can show, in their order. */
 export function figuresForCards(cards: readonly StageCard[]): OrbFigureSpec[] {
   const figures: OrbFigureSpec[] = [];
-  for (const card of cards) {
+  // Handed to a person: the answer's own pictures no longer hold, only the telephone is shown.
+  const person = cards.find((card) => card.type === 'handover');
+  for (const card of person ? [person] : cards) {
     const figure = figureForCard(card);
     if (figure && readFigureSpec(figure)) figures.push(figure);
   }
@@ -162,6 +164,42 @@ export function figureSequence(figures: readonly OrbFigureSpec[]): OrbFigureSpec
  */
 export function staysAfterwards(figure: OrbFigureSpec): boolean {
   return figure.kind !== 'icon' && figure.kind !== 'row';
+}
+
+/**
+ * The figure that is on once the answer has been said: its main (first) picture if that is one
+ * that stays, else none (the orb comes back), wherever the showing had got to.
+ */
+export function figureAfterwards(figures: readonly OrbFigureSpec[]): OrbFigureSpec | null {
+  const [first] = figures;
+  return first && staysAfterwards(first) ? first : null;
+}
+
+/** Which of an answer's figures is on, and for how much of her speaking it has been on (ms). */
+export interface FigureClock {
+  step: number;
+  shown: number;
+  /** The figure that time was counted for: a different one at this step starts from nothing. */
+  of: string;
+}
+
+/**
+ * Time passes while Cassie speaks: each figure is on for `each` ms of her speaking, then the
+ * next, and the last one stays. Only speaking time is counted, so a breath between sentences
+ * or an answer cut off moves nothing on. Pictures that are added later are shown in their turn.
+ */
+export function tickFigures(
+  clock: FigureClock,
+  figures: readonly OrbFigureSpec[],
+  passed: number,
+  each: number,
+): FigureClock {
+  if (!figures.length) return { step: 0, shown: 0, of: '' };
+  const step = Math.min(clock.step, figures.length - 1);
+  const of = JSON.stringify(figures[step]);
+  const shown = (of === clock.of ? clock.shown : 0) + Math.max(0, passed);
+  if (shown < each || step === figures.length - 1) return { step, shown, of };
+  return { step: step + 1, shown: 0, of: JSON.stringify(figures[step + 1]) };
 }
 
 /** The figure for a set of cards: that of the first card the orb can show. */

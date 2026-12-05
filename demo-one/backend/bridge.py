@@ -272,75 +272,98 @@ _T = {
                ho="Passing you to a person"),
 }
 
-# Pictures for answers that explain a rule (they carry sources but no calculation): which picture goes with which
-# source card, and its words per language. Every number here is the one in the source card it belongs to
-# (knowledge/facts.json: F1 300, F2 10 %, F3 700, F6 15, F7 40 %, C1 the telephone number).
+# Pictures for answers that explain a rule (they carry sources but no calculation). Two things decide: the source
+# cards the answer rests on give the topics, and of a topic's pictures only those are shown whose number or words
+# Cassie has said in this answer. So a picture never shows an amount she did not say (the harness lets her say only
+# numbers that stand in the cards she cites), and it comes with the sentence it belongs to.
 _TOPIC_OF = {
-    "fact-F1": "deductible", "kb-franchise-01": "deductible", "kb-franchise-02": "deductible",
-    "kb-franchise-03": "deductible", "kb-fr-franchise-01": "deductible",
-    "fact-F2": "copay", "kb-selbstbehalt-01": "copay", "kb-reihenfolge-02": "copay",
-    "fact-F3": "cap",
-    "fact-F4": "order", "kb-reihenfolge-01": "order", "kb-fr-ordre-01": "order", "lr-calc-rule": "order",
-    "fact-F5": "year", "kb-jahr-01": "year", "kb-jahr-02": "year",
-    "fact-F6": "hospital", "lr-hospital-15": "hospital", "kb-spitalbeitrag-01": "hospital", "kb-fr-hopital-01": "hospital",
-    "fact-F7": "medicines", "lr-medicines-40": "medicines", "kb-medikamente-01": "medicines",
-    "fact-F8": "maternity", "lr-maternity-2027": "maternity", "kb-mutterschaft-01": "maternity",
-    "fact-F15": "models", "lr-managed-care": "models", "kb-sondermodelle-01": "models",
-    "contact-C1": "contact", "kb-kontakt-01": "contact",
+    "fact-F1": ("deductible",), "kb-franchise-01": ("deductible",), "kb-franchise-02": ("deductible",),
+    "kb-franchise-03": ("deductible",), "kb-fr-franchise-01": ("deductible", "copay"),
+    "fact-F2": ("copay",), "kb-selbstbehalt-01": ("copay",), "kb-reihenfolge-02": ("copay",),
+    "fact-F3": ("cap",),
+    "fact-F4": ("order",), "kb-reihenfolge-01": ("order",), "kb-fr-ordre-01": ("order",), "lr-calc-rule": ("order",),
+    "fact-F5": ("year",), "kb-jahr-01": ("year",),
+    "fact-F6": ("hospital",), "lr-hospital-15": ("hospital",), "kb-spitalbeitrag-01": ("hospital",),
+    "kb-fr-hopital-01": ("hospital",),
+    "fact-F7": ("medicines",), "lr-medicines-40": ("medicines",), "kb-medikamente-01": ("medicines",),
+    "fact-F8": ("maternity",), "lr-maternity-2027": ("maternity",), "kb-mutterschaft-01": ("maternity",),
+    "fact-F15": ("models",),
+    "contact-C1": ("contact",),
 }
 _PICT = {
-    "de": dict(order="Erst Franchise, dann Selbstbehalt", ded="Ordentliche Franchise pro Jahr", co="Selbstbehalt nach der Franchise",
-               cap="Selbstbehalt: höchstens pro Jahr", treat="Tag der Behandlung", counts="bestimmt das Jahr",
-               year="Das Behandlungsdatum zählt", hosp="Spitalbeitrag pro Tag", med="Selbstbehalt bei gewissen Medikamenten",
-               mat="Mutterschaft: keine Kostenbeteiligung", gp="Hausarzt", hmo="HMO", tel="Telmed",
-               models="Erste Anlaufstelle je nach Modell", contact="CSS Kundenservice"),
-    "fr": dict(order="D'abord la franchise, puis la quote-part", ded="Franchise ordinaire par an", co="Quote-part après la franchise",
-               cap="Quote-part : au maximum par an", treat="Jour du traitement", counts="détermine l'année",
-               year="La date du traitement compte", hosp="Contribution hospitalière par jour",
+    "de": dict(order="Erst Franchise, dann Selbstbehalt", ded="Ordentliche Franchise, Erwachsene", co="Selbstbehalt nach der Franchise",
+               cap="Selbstbehalt höchstens, Erwachsene", capc="Selbstbehalt höchstens, Kinder", treat="Tag der Behandlung",
+               counts="bestimmt das Jahr", year="Das Behandlungsdatum zählt", hosp="Spitalbeitrag pro Tag",
+               med="Selbstbehalt bei gewissen Medikamenten", mat="Mutterschaft: keine Kostenbeteiligung", gp="Hausarzt",
+               hmo="HMO", tel="Telmed", models="Erste Anlaufstelle je nach Modell", contact="CSS Kundenservice"),
+    "fr": dict(order="D'abord la franchise, puis la quote-part", ded="Franchise ordinaire, adultes", co="Quote-part après la franchise",
+               cap="Quote-part maximale, adultes", capc="Quote-part maximale, enfants", treat="Jour du traitement",
+               counts="détermine l'année", year="La date du traitement compte", hosp="Contribution hospitalière par jour",
                med="Quote-part pour certains médicaments", mat="Maternité : aucune participation", gp="Médecin de famille",
                hmo="HMO", tel="Telmed", models="Premier contact selon le modèle", contact="Service clientèle CSS"),
-    "en": dict(order="First the deductible, then the co-payment", ded="Ordinary deductible per year", co="Co-payment after the deductible",
-               cap="Co-payment: at most per year", treat="Day of treatment", counts="decides the year",
-               year="The treatment date counts", hosp="Hospital contribution per day", med="Co-payment on certain medicines",
-               mat="Maternity: no cost sharing", gp="Family doctor", hmo="HMO", tel="Telmed",
-               models="First point of contact by model", contact="CSS Customer Service"),
+    "en": dict(order="First the deductible, then the co-payment", ded="Ordinary deductible, adults", co="Co-payment after the deductible",
+               cap="Highest co-payment a year, adults", capc="Highest co-payment a year, children", treat="Day of treatment",
+               counts="decides the year", year="The treatment date counts", hosp="Hospital contribution per day",
+               med="Co-payment on certain medicines", mat="Maternity: no cost sharing", gp="Family doctor", hmo="HMO",
+               tel="Telmed", models="First point of contact by model", contact="CSS Customer Service"),
 }
+# the words an answer uses for the two parts of the cost sharing, and for a child (in the caller's question)
+_W_DED = r"franchise|deductible"
+_W_CO = r"selbstbehalt|quote-part|co-?payment"
+_W_PCT = r"\s*(?:%|prozent|pour[ -]cent|percent|per cent)"
+_CHILD = re.compile(r"\b(?:kind|kinds|kindes|kinder|kindern|tochter|sohn|baby|jugendlich\w*|minderjährig\w*|enfants?|fils|fille|"
+                    r"bébé|mineure?s?|child|children|kids?|daughter|minors?)\b", re.I)
 
 
-def topic_cards(source_ids: list, lang: str = "de") -> list[dict]:
-    """Pictures for an answer that explains a rule, chosen by the source cards the answer rests on: zero to three
-    stage cards (protocol.md 'Pictures'). The first source with a picture decides; an answer without one gets none."""
+def _n(number: str) -> str:
+    """The pattern for this number said by itself: not as part of a longer one (1'300, 300.50, 13000)."""
+    return rf"(?<![\d'’.,]){number}(?![\d'’]|[.,]\d)"
+
+
+def topic_cards(source_ids: list, lang: str = "de", said: str = "", child: bool = False) -> list[dict]:
+    """Pictures for an answer that explains a rule: zero to three stage cards (protocol.md 'Pictures'), in the order
+    of the source cards the answer rests on. `said` is what Cassie has said of the answer so far (harness text): a
+    picture is in the list only once its number or its words were said. `child`: the caller asked about a child, so
+    the amounts that hold for adults only (300, 700, 15 a day) are not shown."""
     t, p = _T.get(lang, _T["de"]), _PICT.get(lang, _PICT["de"])
-    topic = next((_TOPIC_OF[i] for i in (re.sub(r"-(de|fr|it|en)$", "", str(s)) for s in source_ids) if i in _TOPIC_OF), None)
+    topics: list[str] = []
+    for s in source_ids:
+        for topic in _TOPIC_OF.get(re.sub(r"-(de|fr|it|en)$", "", str(s)), ()):
+            if topic not in topics:
+                topics.append(topic)
+    has = lambda *patterns: all(re.search(x, said, re.I) for x in patterns)  # noqa: E731
     fact = lambda icon, value, label: dict(type="key_facts", title=label, icon=icon, facts=[dict(label=label, value=value)])  # noqa: E731
     order = dict(type="flow", title=p["order"], nodes=[dict(label=t["fr"], value="", kind="franchise"),
                                                        dict(label=t["co"], value="", kind="copay"),
                                                        dict(label=t["ins"], value="", kind="insurer")])
-    if topic == "deductible":
-        return [fact("wallet", "CHF 300", p["ded"]), order]
-    if topic == "copay":
-        return [fact("calculator", "10 %", p["co"]), fact("shield", "CHF 700", p["cap"]), order]
-    if topic == "cap":
-        return [fact("shield", "CHF 700", p["cap"])]
-    if topic == "order":
-        return [order]
-    if topic == "year":
-        return [dict(type="flow", title=p["year"], nodes=[dict(label=p["treat"], value="", kind="other", icon="doctor"),
-                                                          dict(label=p["counts"], value="", kind="other", icon="calendar")])]
-    if topic == "hospital":
-        return [fact("hospital", "CHF 15", p["hosp"])]
-    if topic == "medicines":
-        return [fact("pharmacy", "40 %", p["med"])]
-    if topic == "maternity":
-        return [fact("family", "CHF 0", p["mat"])]
-    if topic == "models":
-        return [dict(type="flow", title=p["models"], arrows=False,
-                     nodes=[dict(label=p["gp"], value="", kind="other", icon="doctor"),
-                            dict(label=p["hmo"], value="", kind="other", icon="clinic"),
-                            dict(label=p["tel"], value="", kind="other", icon="phone")])]
-    if topic == "contact":
-        return [fact("phone", "0844 277 277", p["contact"])]
-    return []
+    cap = [(fact("shield", "CHF 350", p["capc"]), child and has(_n("350"))),
+           (fact("shield", "CHF 700", p["cap"]), not child and has(_n("700")))]
+    both = (order, has(_W_DED, _W_CO))
+    pictures = dict(
+        deductible=[(fact("wallet", "CHF 300", p["ded"]), not child and has(_n("300"), _W_DED)), both],
+        copay=[(fact("calculator", "10 %", p["co"]), has(_n("10") + _W_PCT)), *cap, both],
+        cap=cap,
+        order=[both],
+        year=[(dict(type="flow", title=p["year"], nodes=[dict(label=p["treat"], value="", kind="other", icon="doctor"),
+                                                        dict(label=p["counts"], value="", kind="other", icon="calendar")]),
+               has(r"behandlung|traitement|treatment"))],
+        hospital=[(fact("hospital", "CHF 15", p["hosp"]), not child and has(_n("15")))],
+        medicines=[(fact("pharmacy", "40 %", p["med"]), has(_n("40") + _W_PCT))],
+        maternity=[(fact("family", "CHF 0", p["mat"]),
+                    has(r"mutterschaft|maternité|maternity", r"\bkein|\bweder\b|aucun|\bpas de\b|\bni\b|\bno\b|\bneither\b"))],
+        models=[(dict(type="flow", title=p["models"], arrows=False,
+                      nodes=[dict(label=p["gp"], value="", kind="other", icon="doctor"),
+                             dict(label=p["hmo"], value="", kind="other", icon="clinic"),
+                             dict(label=p["tel"], value="", kind="other", icon="phone")]),
+                 has(r"hausarzt|hausärzt|hmo|telmed|médecin de famille|family doctor"))],
+        contact=[(fact("phone", "0844 277 277", p["contact"]), has(r"0844\s*277\s*277"))],
+    )
+    cards: list[dict] = []
+    for topic in topics:
+        for card, shown in pictures[topic]:
+            if shown and card not in cards:
+                cards.append(card)
+    return cards[:3]
 
 
 def _num(v: Any) -> float:
@@ -1163,7 +1186,10 @@ class _Turn:
     done_sent: bool = False
     cancelled: bool = False
     ui_sent: bool = False
-    pictured: bool = False     # a picture card went out for this turn (a calculation, a deadline, a topic picture)
+    pictured: bool = False     # the harness sent a picture card for this turn (a calculation, a deadline)
+    topic_ids: list = field(default_factory=list)   # the source cards the answer rests on so far (see topic_cards)
+    said: str = ""             # the answer's sentences sent so far, harness text
+    pictures: list = field(default_factory=list)    # the topic pictures sent for this turn
     fallback_used: bool = False
     guard_cut: bool = False    # css_guard found medical advice: the rest of the written answer is withdrawn
     any_say: bool = False      # a say with audio or text went out
@@ -1748,10 +1774,9 @@ class HarnessEngine:
                 await self._status(t, step)
         elif isinstance(ev, Card):
             cards = map_card(ev.kind, ev.data, t.lang)
-            if ev.kind == "sources" and not t.pictured:
-                # an answer that explains a rule has no calculation to show: the picture of its topic
-                ids = [s.get("id") for s in (ev.data or {}).get("sources") or [] if isinstance(s, dict)]
-                cards = topic_cards(ids, t.lang) + cards
+            if ev.kind == "sources":
+                # what the answer rests on: its pictures follow with the sentences (see _topic_pictures)
+                t.topic_ids = [s.get("id") for s in (ev.data or {}).get("sources") or [] if isinstance(s, dict)]
             if any(c.get("type") not in ("sources", "handover") for c in cards):
                 t.pictured = True
             await self._ui(t, cards)
@@ -1798,6 +1823,18 @@ class HarnessEngine:
     async def _status(self, t: _Turn, step: str) -> None:
         texts = _STEP_TEXT.get(t.lang, _STEP_TEXT["de"])
         await self._send(type="status", turn=t.turn, step=step, text=texts.get(step, ""))
+
+    async def _topic_pictures(self, t: _Turn) -> None:
+        """An answer that explains a rule has no calculation to show: the pictures of its topic, each one once Cassie
+        has said its number or words. None when the harness sent pictures of its own, and none for an answer that
+        was cut off or withdrawn."""
+        if t.pictured or t.cancelled or t.guard_cut or not t.topic_ids:
+            return
+        wanted = topic_cards(t.topic_ids, t.lang, t.said, bool(_CHILD.search(t.text or "")))
+        new = [c for c in wanted if c not in t.pictures][:max(0, 3 - len(t.pictures))]
+        if new:
+            t.pictures.extend(new)
+            await self._ui(t, new)
 
     async def _ui(self, t: _Turn, cards: list[dict]) -> None:
         if not cards:
@@ -1919,6 +1956,9 @@ class HarnessEngine:
         t.any_say = True
         if t.filler_task is not None:
             t.filler_task.cancel()
+        if o.text_de and not o.dropped:
+            t.said += " " + o.text_de
+            await self._topic_pictures(t)  # the picture with the sentence that says its number
         await self._send(type="say", turn=t.turn, layer=o.layer, seq=o.seq, text=r.text, text_de=o.text_de,
                          mime="audio/wav", audio=base64.b64encode(r.wav).decode() if r.wav else None, last=o.last)
         if o.cut or t.cancelled:
