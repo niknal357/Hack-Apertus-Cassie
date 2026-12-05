@@ -432,7 +432,8 @@ _ECHO_FOLD = str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss", "é": "
 
 
 def echo_words(text: str) -> list[str]:
-    return re.findall(r"\w+", digits_de(text).lower().translate(_ECHO_FOLD))
+    # "%" as a word: speech-to-text writes "10%" where the answer said "10 Prozent"
+    return re.findall(r"\w+", digits_de(text.replace("%", " Prozent ")).lower().translate(_ECHO_FOLD))
 
 
 def echo_ratio(heard: str, said: list[str]) -> float:
@@ -1786,7 +1787,8 @@ class Connection:
             self.said[(msg.get("turn"), msg.get("seq"))] = [now + ECHO_MAX_S, msg.get("text") or "",
                                                              msg.get("text_de") or ""]
         elif msg.get("type") == "intro" and msg.get("audio"):
-            self.said[("intro",)] = [now + ECHO_MAX_S, msg.get("spoken") or "", msg.get("text") or ""]
+            # the greeting's caption (`text`) is shorter than what is spoken: compare with all of it
+            self.said[("intro",)] = [now + ECHO_MAX_S, msg.get("spoken") or "", INTRO_SPOKEN]
         else:
             return
         self.forget_said(now)

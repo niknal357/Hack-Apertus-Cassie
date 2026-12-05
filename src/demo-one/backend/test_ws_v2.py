@@ -887,6 +887,20 @@ def test_echo_ratio_tells_the_voice_from_the_caller():
     for caller in ("Warum 300 Franken pro Jahr?", "Ja, wie der Selbstbehalt funktioniert.",
                    "300 Franken und 700 Franken?", "Also 300 Franken pro Jahr, und was kommt dann noch dazu?"):
         assert main.echo_ratio(caller, said) < main.ECHO_RATIO, caller
+    # as heard on the hosted prototype on 5 Dec, when the answer's own audio came back: the start garbled, "10%"
+    # for "10 Prozent", the rest word for word. It was answered again, and that answer too.
+    answer = ("Sie zahlen zuerst den offenen Teil Ihrer Franchise und danach 10 Prozent Selbstbehalt auf den Rest. "
+              "Wie hoch ist die Rechnung, und wie hoch ist Ihre Franchise?")
+    heard = ("Ski, Salon, Zerstauf, Nitteil, Wahl, Franchise und danach 10% Selbstbehalt auf den Rest. "
+             "Wie hoch ist die Rechnung und wie hoch ist Ihre Franchise?")
+    assert main.echo_ratio(heard, ["", answer]) >= main.ECHO_RATIO
+    # the greeting came back too, and got an out-of-scope reply: all of what is spoken is remembered, not the caption
+    c = main.Connection(types.SimpleNamespace(headers={}))
+    c.note_said(dict(type="intro", text=main.INTRO_TEXT, audio="UklGRg==",
+                     spoken="Hey, i bi Cassie, dr KI-Assistänt vor CSS. Wie cha-n-i dir häufe?"))
+    greeting = "Hey, ich bin Cassie, der KI-Assistent der CSS. Wie kann ich dir helfen?"
+    assert main.echo_ratio(greeting, c.recent_said(1)) >= main.ECHO_RATIO
+    assert main.echo_ratio("Hey Cassie, kannst du mir bei meiner Rechnung helfen?", c.recent_said(1)) < main.ECHO_RATIO
     print("echo ratio: ok")
 
 
