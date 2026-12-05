@@ -32,14 +32,12 @@
   .story .big { font-size: 84px; line-height: 1.1; }
   .story .line { font-size: 44px; line-height: 1.35; color: var(--soft); }
   .story .line em { font-style: normal; color: var(--navy); font-weight: 500; }
-  .jargon { position: absolute; right: 112px; top: 50%; transform: translateY(-50%); text-align: right;
-            font-size: 30px; line-height: 1.9; color: var(--line); }
-  .jargon s { text-decoration-thickness: 2px; }
 
   /* 3 — solution */
   .orb { position: absolute; left: 72px; top: 50%; width: 400px; height: 400px; margin-top: -200px; }
-  .solution { position: absolute; left: 540px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
-  .solution h2 { white-space: nowrap; font-size: 52px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
+  .solution { position: absolute; left: 512px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .solution h2 { white-space: nowrap; font-size: 44px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
+  .cassie-inline { height: 0.96em; width: auto; vertical-align: -0.2em; margin-left: 0.12em; }
   .solution ul { list-style: none; display: grid; gap: 22px; }
   .solution li { font-size: 32px; line-height: 1.2; display: flex; align-items: baseline; gap: 22px; white-space: nowrap; }
   .solution li b { font-weight: 500; min-width: 0; }
@@ -71,7 +69,8 @@
   .end .orb-s { width: 210px; height: 210px; }
   .end .lockup { display: flex; align-items: flex-start; gap: 58px; margin-top: 44px; }   /* as in the demo video: gap = 15 logo units */
   .end .lockup img { height: 101px; width: auto; display: block; }
-  .end .slogan { font-size: 34px; color: var(--soft); margin-top: 36px; }
+  .end .brand { display: flex; flex-direction: column; align-items: flex-start; }   /* slogan under the lock-up, left-aligned, as in the demo video */
+  .end .slogan { font-size: 34px; color: var(--navy); margin-top: 34px; }
   .end .built { position: absolute; bottom: 62px; right: 112px; font-size: 16px; color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 10px; }
 </style>
 </head>
@@ -90,17 +89,16 @@
       <div class="line">She speaks <em class="cyan">Swiss German</em>.</div>
     </div>
   </div>
-  <div class="jargon">Franchise<br>Selbstbehalt<br>Prämienverbilligung<br>Leistungsabrechnung</div>
 </section>
 
 <!-- 3 · solution -->
 <section class="slide">
   <img class="orb" src="assets/orb.svg" alt="">
   <div class="solution">
-    <h2>Now she just asks <span class="medium">Cassie</span>.</h2>
+    <h2>But what she can do is<br>have a conversation with <img class="cassie-inline" src="assets/cassie.svg" alt="Cassie"></h2>
     <ul>
       <li><i class="dot"></i><b>24/7</b></li>
-      <li><i class="dot"></i><b>In her dialect</b><span>8 Swiss German dialects</span></li>
+      <li><i class="dot"></i><b>In her preferred language and dialect</b></li>
       <li><i class="dot"></i><b>Knows her</b><span>her plan, her bills — once logged in</span></li>
       <li><i class="dot"></i><b>Shows the source</b><span>numbers computed, never guessed</span></li>
     </ul>
@@ -224,8 +222,10 @@
 <section class="slide">
   <div class="end">
     <img class="orb-s" src="assets/orb.svg" alt="">
-    <div class="lockup"><img src="assets/css-logo.svg" alt="CSS"><img src="assets/cassie.svg" alt="Cassie"></div>
-    <div class="slogan">Your insurance. Your dialect.</div>
+    <div class="brand">
+      <div class="lockup"><img src="assets/css-logo.svg" alt="CSS"><img src="assets/cassie.svg" alt="Cassie"></div>
+      <div class="slogan">Heard. Understood. Supported.</div>
+    </div>
     <div class="built">
       <svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M43,0 H57 L100,100 H82 L50,26 L18,100 H0 Z" fill="#E30613"/></svg>
       Built on Apertus · Hack Apertus Basel 2026
