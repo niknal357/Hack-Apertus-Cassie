@@ -174,7 +174,9 @@ export class AudioPlaybackService {
     const src = this.currentSource;
     if (src && this.audioContext && this.currentBuffer && this.currentFinishResolve) {
       const played = Math.max(0, this.audioContext.currentTime - this.sourceStartedAt);
-      this.spokenSec += played;
+      if (!this.fillerPlaying) {
+        this.spokenSec += played; // fillers are not the answer (as in onended and stopAll)
+      }
       this.pausedPlayback = {
         buffer: this.currentBuffer,
         offset: Math.min(this.currentBuffer.duration, this.sourceOffset + played),
