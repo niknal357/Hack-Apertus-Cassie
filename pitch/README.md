@@ -5,4 +5,5 @@
 - Colours and type follow the CSS style guide (navy `#00327D`, logo cyan `#00A4E0`, Mulish as the free Museo Sans substitute, OFL). Hack Apertus red `#E30613` marks Apertus only.
 - `assets/orb.svg` is Cassie's real orb, drawn by the voicebot's own `OrbField`: `npx esbuild render-orb.ts --bundle --platform=node --format=esm --outfile=/tmp/r.mjs && node /tmp/r.mjs 12 0 assets/orb.svg`.
 - `assets/cassie.svg` is the Cassie wordmark from the demo video (`demo-video/src/cassie.js`); the end slide sets it beside the CSS wordmark as the video's lock-up does.
+- `assets/lia.svg` is the person figure from the orb's own figure library: the same command with `12 0 assets/lia.svg '{"kind":"icon","name":"person"}'` (then cropped to the figure).
 - The architecture slide follows [ARCHITECTURE.md](../ARCHITECTURE.md).

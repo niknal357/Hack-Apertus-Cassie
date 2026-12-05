@@ -1,5 +1,6 @@
 import { OrbField } from '../src/mycss-mock/projects/voicebot-element/src/app/orb/orb-field';
 import { writeFileSync } from 'node:fs';
+import { figureFromCue } from '../src/mycss-mock/projects/voicebot-element/src/app/orb/figures';
 const f = (n: number) => +n.toFixed(2);
 class SvgCtx {
   fillStyle: any = '#000'; globalAlpha = 1; d = ''; out: string[] = [];
@@ -22,6 +23,8 @@ const [time, energy, file] = [Number(process.argv[2] ?? 12), Number(process.argv
 const orb = new OrbField();
 const ctx = new SvgCtx();
 // settle the field over a few frames so the motion state is natural
+const cue = process.argv[5] ? JSON.parse(process.argv[5]) : null;
+if (cue) { orb.update(time - 4); orb.show(figureFromCue(cue), time - 4, 0); }
 for (let t = time - 2; t < time; t += 1 / 30) orb.update(t, Number.POSITIVE_INFINITY, energy);
 orb.draw(ctx as any, 500, 500, 400, time, Number.POSITIVE_INFINITY, energy);
 writeFileSync(file, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">${ctx.out.join('')}</svg>`);
