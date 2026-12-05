@@ -53,12 +53,13 @@ def pcm16(x):
 LEVEL = 0.12  # target loudness (RMS of the loudest 0.1 s); the model sometimes fades to a whisper inside a long sentence
 
 
-def level(x, gain):
-    """-> (chunk at the target loudness, new gain). The gain glides from the previous chunk's, so there is no jump."""
+def level(x, gain, up=True):
+    """-> (chunk at the target loudness, new gain). The gain glides from the previous chunk's, so there is no jump.
+    up=False: the gain may only go down (a sentence's last chunk is often only breath and codec hiss after the words)."""
     x = np.asarray(x, dtype=np.float32).reshape(-1)
     n = SR // 10
     loud = max((float(np.sqrt((x[i:i + n] ** 2).mean())) for i in range(0, max(len(x) - n // 2, 1), n)), default=0.0)
-    new = gain if loud < 0.003 else min(max(LEVEL / loud, 0.5), 12.0)  # silence keeps the old gain; never boost more than 12x (noise)
+    new = gain if loud < 0.003 else min(max(LEVEL / loud, 0.5), 12.0 if up else gain)  # silence keeps the old gain; never boost more than 12x (noise)
     ramp = np.linspace(gain, new, min(len(x), SR // 4 if new >= gain else SR // 50), dtype=np.float32)  # turn down fast, or the returning voice clips
     return np.concatenate([x[:len(ramp)] * ramp, x[len(ramp):] * new]), new
 
@@ -214,15 +215,15 @@ class Engine:
             x = 0.2 * np.sin(2 * np.pi * 440 * t)
             for i in range(0, n, SR):
                 if cancel.is_set(): return
-                time.sleep(0.3); yield x[i:i + SR]
+                time.sleep(0.3); yield x[i:i + SR], i + SR >= n
             return
         prompt, txt = self._prompt(voice, lang)
         if seed is not None: self.torch.manual_seed(seed)
-        for chunk, _, _ in self.tts.generate_voice_clone_streaming(
+        for chunk, _, timing in self.tts.generate_voice_clone_streaming(
                 text=sentence, ref_text=txt, voice_clone_prompt=prompt, max_new_tokens=token_cap(sentence), chunk_size=CHUNK,
                 language=LANGUAGE[lang], **SETTINGS):
             if cancel.is_set(): return
-            yield chunk
+            yield chunk, timing['is_final']  # is_final: the short remainder after the last full chunk
 
     # ---- public ----
     def speak(self, text, voice, seed=None, lang='de'):
@@ -233,7 +234,7 @@ class Engine:
 
         def cached():
             _, _, fp = self._voice(voice)
-            key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, {'language': LANGUAGE[lang], **SETTINGS}, LEVEL], ensure_ascii=False).encode()).hexdigest()
+            key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, {'language': LANGUAGE[lang], **SETTINGS}, LEVEL, 'tail-no-boost'], ensure_ascii=False).encode()).hexdigest()
             hit = self.cache_dir / voice / f'{key}.pcm'
             if not (use_cache and hit.is_file()): return hit, None
             try: os.utime(hit)  # recently used: the cache cap removes it last
@@ -260,8 +261,9 @@ class Engine:
                 gain = None
                 for i, s in enumerate(sentences):
                     if i: out.put(pcm16(np.zeros(int(PAUSE * self.sr))))
-                    for chunk in self._generate(s, voice, None if seed is None else seed + i, cancel, lang):
-                        chunk, gain = level(chunk, gain) if gain else level(chunk, level(chunk, 1.0)[1])  # first chunk: no glide in
+                    for j, (chunk, final) in enumerate(self._generate(s, voice, None if seed is None else seed + i, cancel, lang)):
+                        up = j == 0 or not final  # a last chunk after speech must not lift the tail's hiss up to 12x
+                        chunk, gain = level(chunk, gain, up) if gain else level(chunk, level(chunk, 1.0)[1])  # first chunk: no glide in
                         out.put(pcm16(chunk))
                     if cancel.is_set(): break
                 out.put(None)
@@ -298,4 +300,5 @@ if __name__ == '__main__':  # self-check of the levelling: a chunk 20 dB too qui
     rms = lambda x: float(np.sqrt((x ** 2).mean()))
     assert abs(rms(a[SR // 2:]) - rms(b[SR // 2:])) < 0.01, (rms(a), rms(b))
     assert level(np.zeros(SR, np.float32), 3.0)[1] == 3.0 and level(1e-4 * t, 1.0)[1] == 1.0  # silence is not blown up
+    assert level(0.005 * t, 0.8, up=False)[1] == 0.8 and level(0.5 * t, 0.8, up=False)[1] < 0.8  # a tail is not lifted, but may be turned down
     print('OK')
