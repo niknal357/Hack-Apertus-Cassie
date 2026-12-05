@@ -162,3 +162,52 @@ def test_hedged_chat_takes_the_faster_copy():
         return r, dt, llm.hedges
     r, dt, hedges = asyncio.run(go())
     assert r["choices"][0]["message"]["content"] == "copy2" and r["_hedged"] and hedges == 1 and dt < 0.5
+
+
+def _stream_with(*lines):
+    return httpx.Response(200, text="".join(f"data: {x}\n\n" for x in lines))
+
+
+def _delta(c):
+    return json.dumps({"choices": [{"delta": {"content": c}}]})
+
+
+def _two_gateways(first):
+    """keera answers with `first` (an HTTP 200 stream), cscs with a good answer."""
+    def handler(req: httpx.Request):
+        return first if req.url.host == "keera.test" else _stream_with(_delta("ok"), "[DONE]")
+
+    async def go():
+        llm = GatewayLLM([_gw("keera", "https://keera.test/v1"), _gw("cscs", "https://cscs.test/v1")], retries=1,
+                         backoff_base=0.001, transport=httpx.MockTransport(handler))
+        out = [c async for c in llm.stream("deep", [{"role": "user", "content": "hi"}])]
+        st = {g.name: dict(g.stats) for g in llm.gateways}
+        await llm.aclose()
+        return out, st
+    return asyncio.run(go())
+
+
+def test_stream_error_object_in_a_200_is_failed_over_not_an_empty_answer():
+    out, st = _two_gateways(_stream_with(json.dumps({"error": {"message": "upstream down"}}), "[DONE]"))
+    assert out == ["ok"] and st["keera"]["ok"] == 0 and st["keera"]["fail"] == 1
+
+
+def test_stream_without_content_is_failed_over_not_an_empty_answer():
+    out, st = _two_gateways(_stream_with("[DONE]"))
+    assert out == ["ok"] and st["keera"]["ok"] == 0
+
+
+def test_stream_malformed_line_is_skipped():
+    out, st = _two_gateways(_stream_with(_delta("a"), "{not json", _delta("b"), "[DONE]"))
+    assert out == ["a", "b"] and st["keera"]["ok"] == 1
+
+
+def test_stream_error_object_after_the_first_delta_ends_quietly():
+    """Part of the answer is already spoken: the stream ends there, so the turn still closes normally."""
+    async def go():
+        llm = GatewayLLM([_gw("keera", "https://keera.test/v1")], transport=httpx.MockTransport(
+            lambda r: _stream_with(_delta("a"), json.dumps({"error": {"message": "x"}}), _delta("b"))))
+        out = [c async for c in llm.stream("deep", [])]
+        await llm.aclose()
+        return out
+    assert asyncio.run(go()) == ["a"]
