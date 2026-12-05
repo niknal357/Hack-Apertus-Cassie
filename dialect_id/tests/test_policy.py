@@ -112,7 +112,35 @@ def test_most_heard_counts_the_whole_conversation():
     assert (d.dialect, d.switch) == ("be", "auto")
 
 
-def test_most_heard_never_names_other():
-    call = CallDialect(LABELS, Policy.most_heard(LABELS))
+def test_most_heard_never_names_other_as_a_dialect():
+    call = CallDialect(LABELS, Policy.most_heard(LABELS, other_tau=0.5))
     d = call.add(lp_for("Other", 5.0))
     assert d.dialect is None and d.switch is None and d.top == "other"
+
+
+def test_strong_other_means_a_standard_german_speaker():
+    call = CallDialect(LABELS, Policy.most_heard(LABELS, other_tau=0.5))
+    d = call.add(lp_for("Other", 5.0))
+    assert d.standard and d.label == "Other" and d.confidence >= 0.5 and d.as_dict()["standard"] is True
+
+
+def test_other_on_top_but_below_the_gate_names_the_best_region():
+    # Swiss German split over neighbouring regions: Other is the strongest single label, but not half of the evidence
+    z = np.log(np.array([0.05, 0.05, 0.02, 0.2, 0.18, 0.02, 0.03, 0.15, 0.30]))
+    call = CallDialect(LABELS, Policy.most_heard(LABELS, other_tau=0.5))
+    d = call.add(z)
+    assert not d.standard and (d.dialect, d.switch, d.top) == ("lu", "auto", "other")
+
+
+def test_the_gate_follows_the_whole_call():
+    call = CallDialect(LABELS, Policy.most_heard(LABELS, other_tau=0.5))
+    assert call.add(lp_for("Other", 5.0)).standard
+    for _ in range(3):
+        d = call.add(lp_for("Bern", 5.0))
+    assert not d.standard and d.dialect == "be"
+
+
+def test_research_policy_ignores_the_gate():
+    call = CallDialect(LABELS, V5)
+    d = call.add(lp_for("Other", 5.0))
+    assert not d.standard and d.dialect is None

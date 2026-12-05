@@ -28,8 +28,11 @@
 #   TRANSLATOR_URL=http://host:8091   use a translator server that already runs (here or on a teammate's computer);
 #                               without either, the 70B over the gateway translates
 #   DIALECT_ID=1                also hear the caller's dialect from their voice (dialect_id/): the voice switches to
-#                               the dialect heard most, without asking. Its 2.8 MB head is in dialect_id/models/; the phoneme recogniser
+#                               the dialect heard most, without asking, and a Standard German speaker gets no translation.
+#                               Its 2.8 MB head is in dialect_id/models/; the phoneme recogniser
 #                               (1.26 GB) downloads on first start. Needs backend/requirements-dialect-id.txt
+#   DIALECT_ID_URL=http://host:8093   the same, scored by `python -m dialect_id serve` on another computer's GPU
+#                               (dialect_id/README.md, "On another computer"); no torch here
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
 
@@ -293,7 +296,7 @@ fi
 
 # The dialect from the voice (optional): a missing package is said here. Its weights are fetched by the pipeline in
 # the background after speech-to-text has loaded (with the settings of demo-one/.env), never before the start.
-if [ "$(setting DIALECT_ID)" = 1 ]; then
+if [ "$(setting DIALECT_ID)" = 1 ] && [ -z "$(setting DIALECT_ID_URL)" ]; then  # a service elsewhere needs no torch here
   if ! "$PY" -c "import torch, transformers" 2>/dev/null; then
     echo "DIALECT_ID=1, but this Python lacks torch and transformers. Add them with:" >&2
     echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-dialect-id.txt\"" >&2

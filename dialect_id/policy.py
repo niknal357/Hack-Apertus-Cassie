@@ -10,7 +10,11 @@ Two rules, applied exactly as in ``experiments/dialect-id/src/dialect_id.py`` (`
 - ``switch`` is ``"auto"`` for labels in ``auto_switch``, else ``"confirm"``: ask the caller first.
 
 The pipeline uses ``most_heard``: the dialect heard most over the whole conversation, any of the 8, from the first
-turn, switched without asking (the team's choice). The classifier's own research policy (``policy`` in the model's
+turn, switched without asking (the team's choice). With ``other_tau`` set (``most_heard`` sets it), "Other" decides
+whether the caller speaks dialect at all: when its share of the call's evidence is at least ``other_tau`` the caller
+is taken for a Standard German speaker (``Decision.standard``: no translation, the voice speaks Standard German);
+below it the best of the 8 regions is named, even where "Other" alone is the strongest label (8 neighbouring regions
+split the Swiss German share between them). The classifier's own research policy (``policy`` in the model's
 ``.json``, v5: only Bern, Wallis, St. Gallen at >= 0.70 after 3 turns, always confirm) is the one its precision was
 measured for; ``Policy.from_meta`` reads it.
 
@@ -29,6 +33,19 @@ CODES: dict[str, str] = {"Aargau": "ag", "Basel": "bs", "Bern": "be", "Graubünd
 OTHER = "Other"
 WINDOW = 10
 
+
+def _other_tau() -> float:
+    """``DIALECT_ID_OTHER_TAU`` (default 0.5): the share of "Other" from which a caller counts as a Standard German
+    speaker. A bad setting falls back to the default; above 1 the gate never closes."""
+    import os
+    try:
+        return float(os.environ.get("DIALECT_ID_OTHER_TAU", "").strip() or 0.5)
+    except ValueError:
+        return 0.5
+
+
+OTHER_TAU = _other_tau()
+
 Switch = Literal["confirm", "auto"]
 
 
@@ -39,6 +56,8 @@ class Policy:
     min_utts: int = 3
     window: int = WINDOW
     auto_switch: tuple[str, ...] = ()
+    # Standard German gate (pipeline only): P(Other) >= other_tau -> Decision.standard; None: the research rule above
+    other_tau: float | None = None
 
     @classmethod
     def from_meta(cls, policy: dict[str, Any]) -> "Policy":
@@ -46,11 +65,12 @@ class Policy:
                    window=int(policy.get("window", WINDOW)), auto_switch=tuple(policy.get("auto_switch", ())))
 
     @classmethod
-    def most_heard(cls, labels: Sequence[str]) -> "Policy":
+    def most_heard(cls, labels: Sequence[str], other_tau: float = OTHER_TAU) -> "Policy":
         """The voice speaks the dialect heard most over all of the conversation's turns: every dialect region, from
-        the first turn, no threshold, switched without asking. "Other" never switches (the dialect in use stays)."""
+        the first turn, no threshold, switched without asking. When "Other" holds at least ``other_tau`` of the
+        evidence the caller speaks Standard German (``Decision.standard``) and no dialect is named."""
         named = tuple(lab for lab in labels if lab in CODES)
-        return cls(allow=named, tau=0.0, min_utts=1, window=0, auto_switch=named)
+        return cls(allow=named, tau=0.0, min_utts=1, window=0, auto_switch=named, other_tau=other_tau)
 
 
 @dataclass(frozen=True)
@@ -59,6 +79,7 @@ class Decision:
 
     ``dialect``: a pipeline code ("be") when the policy names one, else None (keep the profile or the setting).
     ``top``: the strongest label with its code ("be"), ``"other"`` for not Swiss German, None before any evidence.
+    ``standard``: the caller speaks Standard German (P(Other) >= ``Policy.other_tau``): no dialect, no translation.
     """
     dialect: str | None
     label: str | None
@@ -67,11 +88,12 @@ class Decision:
     top: str | None
     turns: int
     probs: dict[str, float] = field(default_factory=dict)
+    standard: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         return {"dialect": self.dialect, "label": self.label, "switch": self.switch,
                 "confidence": round(self.confidence, 3), "top": self.top, "turns": self.turns,
-                "probs": dict(self.probs)}
+                "probs": dict(self.probs), "standard": self.standard}
 
 
 NO_DECISION = Decision(dialect=None, label=None, switch=None, confidence=0.0, top=None, turns=0)
@@ -115,6 +137,8 @@ class CallDialect:
         p = np.exp(z - z.max())
         p /= p.sum()
         c = int(p.argmax())
+        if pol.other_tau is not None:
+            return self._gated(p, c)
         label = self.labels[c]
         named = len(self._lps) >= pol.min_utts and label in pol.allow and label != OTHER and p[c] >= pol.tau \
             and label in CODES
@@ -122,3 +146,23 @@ class CallDialect:
         return Decision(dialect=CODES[label] if named else None, label=label if named else None, switch=switch,
                         confidence=float(p[c]), top=code_of(label), turns=len(self._lps),
                         probs={code_of(lab): round(float(v), 3) for lab, v in zip(self.labels, p)})
+
+    def _gated(self, p: np.ndarray, top: int) -> Decision:
+        """The pipeline's rule: Standard German when "Other" holds ``other_tau`` of the evidence, else the best region."""
+        pol = self.policy
+        probs = {code_of(lab): round(float(v), 3) for lab, v in zip(self.labels, p)}
+        p_other = float(sum(v for lab, v in zip(self.labels, p) if lab == OTHER))
+        enough = len(self._lps) >= pol.min_utts
+        if enough and p_other >= float(pol.other_tau or 0.0):
+            return Decision(dialect=None, label=OTHER, switch=None, confidence=p_other, top=code_of(self.labels[top]),
+                            turns=len(self._lps), probs=probs, standard=True)
+        regions = [i for i, lab in enumerate(self.labels) if lab in CODES and lab in pol.allow]
+        if not enough or not regions:
+            return Decision(dialect=None, label=None, switch=None, confidence=float(p[top]),
+                            top=code_of(self.labels[top]), turns=len(self._lps), probs=probs)
+        c = max(regions, key=lambda i: p[i])
+        label = self.labels[c]
+        ok = p[c] >= pol.tau
+        switch: Switch | None = None if not ok else ("auto" if label in pol.auto_switch else "confirm")
+        return Decision(dialect=CODES[label] if ok else None, label=label if ok else None, switch=switch,
+                        confidence=float(p[c]), top=code_of(self.labels[top]), turns=len(self._lps), probs=probs)
