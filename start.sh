@@ -29,7 +29,7 @@
 #   TRANSLATOR_URL=http://host:8091   use a translator server that already runs (here or on a teammate's computer);
 #                               without either, the 70B over the gateway translates
 #   DIALECT_ID=1                also hear the caller's dialect from their voice (dialect_id/): it is suggested to the
-#                               page, never switched by itself. Fetches its 2.8 MB head from git; the phoneme recogniser
+#                               page, never switched by itself. The pipeline fetches its 2.8 MB head from git; the phoneme recogniser
 #                               (1.26 GB) downloads on first start. Needs backend/requirements-dialect-id.txt
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
@@ -280,15 +280,14 @@ if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml, importl
   echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-harness.txt\"" >&2
 fi
 
-# The dialect from the voice (optional): its packages, and its head fetched now, so a missing one is said here.
+# The dialect from the voice (optional): a missing package is said here. Its weights are fetched by the pipeline in
+# the background after speech-to-text has loaded (with the settings of demo-one/.env), never before the start.
 if [ "$(setting DIALECT_ID)" = 1 ]; then
   if ! "$PY" -c "import torch, transformers" 2>/dev/null; then
     echo "DIALECT_ID=1, but this Python lacks torch and transformers. Add them with:" >&2
     echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-dialect-id.txt\"" >&2
     echo "Until then the dialect stays a setting." >&2
   fi
-  (cd "$ROOT" && "$PY" -m dialect_id fetch >/dev/null) || \
-    echo "The dialect classifier's head could not be fetched (see above): the dialect stays a setting." >&2
 fi
 
 # ---------------------------------------------------------------- the fine-tuned translator (optional)

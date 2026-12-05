@@ -740,6 +740,60 @@ def test_dialect_id_offers_a_dialect_heard_in_german_turns():
     print("dialect-id: offered after three German turns, once, never switched by itself: ok")
 
 
+def test_dialect_id_does_not_count_a_merged_turn_twice():
+    """The caller went on after a commit: the browser interrupts the turn with nothing spoken and sends its audio
+    again inside the next one. The first turn's evidence is dropped, so two utterances never count as three."""
+    calls.clear()
+    fake = FakeDialectID()
+    bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))
+    with patched(bridge), patch.object(main, "stt", fake_stt_lang), patch.object(main, "DIALECT_MODEL", fake), \
+         patch.object(main, "decode_wav", lambda raw: raw.decode()):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
+            recv_until(ws, "fillers")
+            _snapshot_turn(ws, 1, "Bärn")
+            wait_for(lambda: ("dialect_id", 1, None, 1, "zh") in calls)
+            ws.send_text(json.dumps({"type": "interrupt", "turn": 1, "heard": "", "spoken_ms": 0}))
+            _snapshot_turn(ws, 2, "Bärn und no meh")  # turn 1's audio again, with more
+            wait_for(lambda: any(c[:2] == ("dialect_id", 2) for c in calls))
+            assert ("dialect_id", 2, None, 1, "zh") in calls, calls  # one turn of evidence, not two
+            # an interrupt of an answer that was heard is a barge-in: the evidence stays
+            _snapshot_turn(ws, 3, "Bärn")
+            wait_for(lambda: any(c[:2] == ("dialect_id", 3) for c in calls))
+            ws.send_text(json.dumps({"type": "interrupt", "turn": 3, "heard": "Ihre Franchise", "spoken_ms": 900}))
+            _snapshot_turn(ws, 4, "Bärn")
+            wait_for(lambda: ("dialect_id", 4, "be", 3, "zh") in calls)
+    print("dialect-id: a merged turn is not counted twice: ok")
+
+
+def test_dialect_id_backlog_slot_is_freed_by_the_worker_not_by_cancelling():
+    import concurrent.futures
+    gate = threading.Event()
+    slow = FakeDialectID()
+    real_score = slow.score
+    slow.score = lambda text: (gate.wait(5), real_score(text))[1]
+    sem = threading.BoundedSemaphore(1)
+    with patch.object(main, "DIALECT_MODEL", slow), patch.object(main, "DIALECT_BACKLOG", sem), \
+         patch.object(main, "decode_wav", lambda raw: raw.decode()):
+        sem.acquire()
+        job = main.DIALECT_POOL.submit(main.dialect_scores, b64("Bärn"), lambda: True)  # stale: skipped
+        assert job.result(5) is None and sem.acquire(blocking=False)  # ... and its slot is back
+        job = main.DIALECT_POOL.submit(main.dialect_scores, b64("Bärn"))
+
+        async def cancelled_waiter():
+            waiter = asyncio.ensure_future(asyncio.shield(asyncio.wrap_future(job)))
+            await asyncio.sleep(0.05)
+            waiter.cancel()
+        asyncio.run(cancelled_waiter())
+        assert not job.cancelled() and not sem.acquire(blocking=False)  # still held while the worker has the audio
+        gate.set()
+        assert job.result(5) is not None
+        assert sem.acquire(timeout=2)
+    print("dialect-id: backlog slots are freed by the worker: ok")
+
+
 def test_dialect_id_off_changes_nothing():
     calls.clear()
     bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))

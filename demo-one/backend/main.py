@@ -36,7 +36,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from importlib.util import find_spec
 from pathlib import Path
-from typing import AsyncIterator, Awaitable, Callable, Protocol
+from typing import Any, AsyncIterator, Awaitable, Callable, Protocol
 from uuid import UUID
 
 import anthropic
@@ -670,7 +670,15 @@ LANG_POOL = ThreadPoolExecutor(1, thread_name_prefix="lang")
 DIALECT_ID = os.environ.get("DIALECT_ID", "").strip() == "1"
 DIALECT_MODEL = None  # dialect_id.Classifier once loaded (None: off, loading or failed)
 DIALECT_POOL = ThreadPoolExecutor(1, thread_name_prefix="dialect-id")
-DIALECT_BACKLOG = threading.BoundedSemaphore(max(1, int(os.getenv("DIALECT_ID_BACKLOG", "4"))))
+def _backlog_size() -> int:
+    try:
+        return max(1, int(os.getenv("DIALECT_ID_BACKLOG", "").strip() or 4))
+    except ValueError:
+        print("DIALECT_ID_BACKLOG is not a number: 4", flush=True)
+        return 4
+
+
+DIALECT_BACKLOG = threading.BoundedSemaphore(_backlog_size())  # a bad or empty setting never stops the start
 dialect_id_loading: asyncio.Task | None = None
 dialect_id_failed = False
 
@@ -680,9 +688,16 @@ def load_dialect_id():
     return dialect_id.load(device=os.environ.get("DIALECT_ID_DEVICE", "").strip() or None)
 
 
-def dialect_scores(data: str):
-    """One turn's audio (the browser's base64 WAV) -> dialect_id.TurnScore. Runs on DIALECT_POOL."""
-    return DIALECT_MODEL.score(decode_wav(base64.b64decode(data, validate=True)))
+def dialect_scores(data: str, stale=lambda: False):
+    """One turn's audio (the browser's base64 WAV) -> dialect_id.TurnScore, or None when its conversation ended
+    meanwhile. Runs on DIALECT_POOL and frees its backlog slot only here, when the worker is done with the audio:
+    the job is never cancelled (see `Connection.dialect_heard`), so queued audio stays within DIALECT_ID_BACKLOG."""
+    try:
+        if stale():
+            return None
+        return DIALECT_MODEL.score(decode_wav(base64.b64decode(data, validate=True)))
+    finally:
+        DIALECT_BACKLOG.release()
 
 
 async def warm_dialect_id() -> None:
@@ -1687,8 +1702,11 @@ class Connection:
         # caller, and the newest German snapshot, scored when its turn is committed
         self.dialect_call = None
         self.dialect_offered: set[str] = set()
+        self.closed_dialect = False  # the socket closed: queued dialect work is skipped
         self.dialect_audio: tuple[int, str] | None = None
         self.dialect_gen = 0
+        self.dialect_turns: dict[int, Any] = {}  # turn -> its counted evidence (log-probabilities)
+        self.dialect_dropped: set[int] = set()   # turns the browser merged into the next one: not counted
 
     async def send(self, **msg) -> None:
         async with self.lock:
@@ -1855,7 +1873,20 @@ class Connection:
         """A new conversation: the voice's dialect evidence starts anew; scores still running are dropped."""
         self.dialect_call, self.dialect_audio = None, None
         self.dialect_offered.clear()
+        self.dialect_turns.clear()
+        self.dialect_dropped.clear()
         self.dialect_gen += 1
+
+    def drop_dialect_turn(self, turn: int) -> None:
+        """The caller went on after a commit and the browser sends the turn again inside the next one (an
+        `interrupt` with nothing spoken): its evidence must not count twice."""
+        if DIALECT_MODEL is None:
+            return
+        self.dialect_dropped.add(turn)
+        if self.dialect_turns.pop(turn, None) is not None:
+            self.dialect_call = DIALECT_MODEL.call()
+            for lp in self.dialect_turns.values():
+                self.dialect_call.add(lp)
 
     def listen_dialect(self, turn: int, data: str) -> None:
         """Score a final German turn off the event loop; the answer never waits for it."""
@@ -1864,27 +1895,33 @@ class Connection:
         if not DIALECT_BACKLOG.acquire(blocking=False):
             print(f"call {self.call_id}: dialect-id busy, turn {turn} not scored")
             return
+        gen = self.dialect_gen
         try:
-            job = DIALECT_POOL.submit(dialect_scores, data)
+            job = DIALECT_POOL.submit(dialect_scores, data, lambda: gen != self.dialect_gen or self.closed_dialect)
         except RuntimeError:  # the pool is shut down
             DIALECT_BACKLOG.release()
             return
-        job.add_done_callback(lambda _: DIALECT_BACKLOG.release())
-        self.spawn(self.dialect_heard(turn, job, self.dialect_gen))
+        self.spawn(self.dialect_heard(turn, job, gen))
 
     async def dialect_heard(self, turn: int, job, generation: int) -> None:
         """The turn's score joins the call's evidence. The decision goes to the turn trace (the engine's
         `on_dialect_id`) and, when the policy names a dialect that is not the one in use, to the browser, which asks
         the caller. Each dialect is offered once per conversation; nothing switches without the caller."""
         try:
-            score = await asyncio.wrap_future(job)
+            # shielded: cancelling this task (reset, a new profile, the socket closing) must not cancel the job in
+            # the pool, whose worker frees the backlog slot (`dialect_scores`)
+            score = await asyncio.shield(asyncio.wrap_future(job))
+        except asyncio.CancelledError:
+            raise
         except Exception as exc:
             print(f"call {self.call_id}: dialect-id failed on turn {turn} ({type(exc).__name__})")
             return
-        if generation != self.dialect_gen or DIALECT_MODEL is None:
-            return  # a new conversation started meanwhile
+        if score is None or generation != self.dialect_gen or DIALECT_MODEL is None or turn in self.dialect_dropped:
+            return  # a new conversation started meanwhile, or the browser sent this turn again in the next one
         if self.dialect_call is None:
             self.dialect_call = DIALECT_MODEL.call()
+        if score.logprobs is not None:
+            self.dialect_turns[turn] = score.logprobs
         d = self.dialect_call.add(score.logprobs)
         print(f"call {self.call_id}: dialect-id turn {turn}: top {d.top} {d.confidence:.2f} after {d.turns} turns"
               f" -> {d.dialect or 'none'}{f' ({d.switch})' if d.switch else ''}, {score.ms:.0f} ms")
@@ -1893,9 +1930,13 @@ class Connection:
                                                    "evidence": score.logprobs is not None, "ms": round(score.ms)})
         if d.dialect in DIALECTS and d.dialect != self.dialect and d.dialect not in self.dialect_offered:
             self.dialect_offered.add(d.dialect)
-            # every named dialect is confirmed with the caller first ("auto" is not used by the shipped policy)
-            await self.send(type="dialect_heard", turn=turn, dialect=d.dialect, current=self.dialect,
-                            confidence=round(d.confidence, 3), switch="confirm")
+            # every named dialect is confirmed with the caller first ("auto" is not used by the shipped policy);
+            # checked again under the send lock: a reset while this waited for the socket drops it
+            msg = {"type": "dialect_heard", "turn": turn, "dialect": d.dialect, "current": self.dialect,
+                   "confidence": round(d.confidence, 3), "switch": "confirm"}
+            async with self.lock:
+                if generation == self.dialect_gen and not self.closed_dialect:
+                    await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
 
     async def intro(self) -> None:
         """First start: say and show that this is an AI (legal notice). `text` is the notice alone; `spoken` is
@@ -1957,6 +1998,8 @@ class Connection:
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
+            if not msg.get("heard") and not msg.get("spoken_ms") and isinstance(msg.get("turn"), int):
+                self.drop_dialect_turn(msg["turn"])  # nothing was said yet: the browser merges this turn into the next
             await self.engine.on_interrupt(msg)
         elif kind == "playback":  # the browser started/finished/cut a `say`; engines that track playback use it
             if hasattr(self.engine, "on_playback"):
@@ -1994,6 +2037,7 @@ class Connection:
             await self.engine.on_text(msg["turn"], msg["text"])
 
     async def close(self) -> None:
+        self.closed_dialect = True  # its queued turns are skipped by the worker
         await self.drop_stt()
         self.inc.drop()
         jobs = list(self.jobs)
