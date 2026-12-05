@@ -12,7 +12,7 @@ _TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
 _ORDINAL = {'one': 'first', 'two': 'second', 'three': 'third', 'five': 'fifth', 'eight': 'eighth', 'nine': 'ninth', 'twelve': 'twelfth'}
 _MONTHS = 'January February March April May June July August September October November December'.split()
 _MONTH = '|'.join(_MONTHS)
-_NUM = r"\d{1,3}(?:['’,\u202f\xa0]\d{3})+(?!\d)|\d+"  # 1200, 1'200, 1,200
+_NUM = r"\d{1,3}(?:['’,\u202f\xa0]\d{3})+(?!\d)|(?<!\d)\d{1,3}(?: \d{3})+(?!\d)|\d+"  # 1200, 1'200, 1,200, 1 200
 _ABBREV = [(r'\be\.\s?g\.', 'for example'), (r'\bi\.\s?e\.', 'that is'), (r'\betc\.', 'et cetera'), (r'\bapprox\.', 'approximately'),
            (r'\bincl\.', 'including'), (r'\bvs\.', 'versus'), (r'\bArt\.(?=\s*\d)', 'article'), (r'\bpara\.(?=\s*\d)', 'paragraph'),
            (r'\bNo\.(?=\s*\d)', 'number')]
@@ -45,7 +45,7 @@ def _digits(s: str) -> str:
 
 def _number(num: str) -> str:
     """'1,200', '12.5', '007' -> words"""
-    whole, _, dec = re.sub(r"['’,\u202f\xa0]", '', num).partition('.')
+    whole, _, dec = re.sub(r"['’,\u202f\xa0 ]", '', num).partition('.')
     if len(whole) > 12 or (len(whole) > 1 and whole[0] == '0'): out = _digits(whole)
     else: out = words(int(whole))
     return out + (f' point {_digits(dec)}' if dec else '')

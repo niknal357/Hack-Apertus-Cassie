@@ -604,21 +604,11 @@ def test_readiness_during_startup_and_dependency_failure():
         assert main.http.is_closed and main.whisper is None
 
 
-def test_voice_probe_allows_a_first_download_only_when_online():
-    import bridge  # puts the dialect runtime on the pipeline path
-
+def test_the_harness_has_a_voice_only_through_css_tts():
     async def run():
-        with patch.object(main, "find_spec", return_value=True), patch.object(main, "TTS", "piper"), \
-             patch("dialect_voice.tts.voice_path", side_effect=FileNotFoundError) as voice_path, \
-             patch.dict(os.environ, {"VOICE_OFFLINE": "0", "HF_HUB_OFFLINE": "0"}):
-            assert await main.voice_available(True)
-            for flag in ("VOICE_OFFLINE", "HF_HUB_OFFLINE"):
-                with patch.dict(os.environ, {flag: "1"}):
-                    assert not await main.voice_available(True)
-            voice_path.side_effect = None
-            with patch.dict(os.environ, {"HF_HUB_OFFLINE": "1"}):
-                assert await main.voice_available(True)
-            assert all(call.kwargs == {"download": False} for call in voice_path.call_args_list)
+        with patch.object(main, "TTS", "elevenlabs"), patch.object(main, "ELEVEN_KEY", "key"):
+            assert not await main.voice_available(True)  # ElevenLabs is the legacy engine's voice
+            assert await main.voice_available(False)
 
     asyncio.run(run())
 
