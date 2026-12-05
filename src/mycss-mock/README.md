@@ -157,7 +157,7 @@ Row amounts use the same stroke alphabet as the large numbers. Arrow labels sit 
 
 During the welcome the recording decides which figure is shown when, and during an answer the generative UI does. A cue set by the host takes the place of both.
 
-Every cue may also carry a `caption` (one line below the figure) and an `alt` text for screen readers; without `alt` the element describes the figure from its texts. `highlight` is the index of the part to point out; `emphasis` is `accent`, `normal` or `faint`. The full types and limits are in [`figures/spec.ts`](projects/voicebot-element/src/app/orb/figures/spec.ts).
+Every cue may also carry a `caption` (a one-line summary; it is not drawn, the screen shows the figure and the spoken words only, and screen readers get it in the figure's description) and an `alt` text for screen readers; without `alt` the element describes the figure from its texts. `highlight` is the index of the part to point out; `emphasis` is `accent`, `normal` or `faint`. The full types and limits are in [`figures/spec.ts`](projects/voicebot-element/src/app/orb/figures/spec.ts).
 
 Rules of the format:
 
