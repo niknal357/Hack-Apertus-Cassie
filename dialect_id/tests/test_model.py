@@ -111,3 +111,17 @@ def test_the_repository_manifest_names_the_v5_head():
     assert e.name == "dialect-v5" and e.front_end.repo == "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
     assert e.front_end.revision and e.license == "Apache-2.0"
     assert {s.name for s in e.specs} == {"dialect-id-v5.npz", "dialect-id-v5.json"} and all(s.sha256 for s in e.specs)
+
+
+def test_the_shipped_head_is_read_in_place_from_the_repository():
+    e = weights.entry()  # the repository's manifest
+    assert e.head == weights.ROOT / "dialect_id" / "models" / "dialect-id-v5.npz"
+    assert weights.state() == {"dialect-id-v5.npz": "ok", "dialect-id-v5.json": "ok"}
+    assert weights.fetch(quiet=True).head == e.head  # nothing copied, nothing downloaded
+
+
+def test_repo_paths_stay_inside_the_repository():
+    from types import SimpleNamespace
+    for bad in ("repo:../x.npz", "repo:/etc/passwd"):
+        with pytest.raises(ValueError):
+            weights.file_path(SimpleNamespace(url=bad, path=None))

@@ -1,8 +1,8 @@
 # Dialect from the caller's voice (optional)
 
 The pipeline knows the caller's dialect from a setting: the myCSS profile, `?dialect=` or `DIALECT`. With
-`DIALECT_ID=1` it also listens for it. This folder contains the Dialect-ID v5 runtime. Only the
-inference code is here; the weights are not in git.
+`DIALECT_ID=1` it also listens for it. This folder contains the Dialect-ID v5 runtime. The
+inference code and our trained head are here.
 
 ```
 turn audio (16 kHz) ─▶ phoneme recogniser ─▶ phoneme 1-3-grams ─▶ our classifier ─▶ 8 regions + "Other"
@@ -44,11 +44,13 @@ German.
 | File | Size | Where | Licence |
 |---|---|---|---|
 | `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (phoneme recogniser) | 1.26 GB | Hugging Face cache, pinned revision | Apache-2.0 |
-| `dialect-id-v5.npz`, `dialect-id-v5.json` (our head) | 2.8 MB | `CSS_MODELS_DIR` (`~/.cache/css-voicebot/models`) | Apache-2.0 |
+| `dialect-id-v5.npz`, `dialect-id-v5.json` (our head) | 2.8 MB | in this repository, [`models/`](models/) | Apache-2.0 |
 
-`translation/models/manifest.json`, section `dialect_id`, names both with revision or sha256. The head is fetched from
-the commit of the experiments branch that holds it (`git:<commit>:<path>`; `git fetch origin t3/c29d9263` once), or
-from `CSS_MODELS_MIRROR` / `sources.local.json` as for the translator ([README](../translation/models/README.md)).
+`translation/models/manifest.json`, section `dialect_id`, names both with revision or sha256. The head is read in
+place from `models/` (`repo:<path>`) and checked against its sha256; nothing is downloaded for it. Only the
+phoneme recogniser downloads, on the first start with `DIALECT_ID=1`. A retrained head can come from anywhere the
+translator's tool fetches from (`git:<commit>:<path>`, `CSS_MODELS_MIRROR`, `sources.local.json`, hf://, https://;
+[README](../translation/models/README.md)).
 
 ```bash
 python -m dialect_id status            # at the repository root: what is fetched, torch / transformers present
@@ -66,6 +68,6 @@ Voice (CC0) supplied the “Other” class. [FHNW dataset catalogue](https://cs.
 ## Tests
 
 `python -m pytest -q dialect_id/tests` (part of `./start.sh --test`): the policy against the experiment's reference
-code, the head maths, the weights tool, all without weights. `test_smoke.py` uses the real head when it is fetched,
+code, the head maths, the weights tool, all without weights. `test_smoke.py` uses the real head (in the repository),
 and the whole model when torch, the cached recogniser and `DIALECT_ID_SMOKE_WAV=a.wav:b.wav:c.wav` are there. The
 pipeline wiring is tested with a fake classifier in `demo-one/backend/test_ws_v2.py`.

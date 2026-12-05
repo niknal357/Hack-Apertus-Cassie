@@ -29,7 +29,7 @@
 #   TRANSLATOR_URL=http://host:8091   use a translator server that already runs (here or on a teammate's computer);
 #                               without either, the 70B over the gateway translates
 #   DIALECT_ID=1                also hear the caller's dialect from their voice (dialect_id/): it is suggested to the
-#                               page, never switched by itself. The pipeline fetches its 2.8 MB head from git; the phoneme recogniser
+#                               page, never switched by itself. Its 2.8 MB head is in dialect_id/models/; the phoneme recogniser
 #                               (1.26 GB) downloads on first start. Needs backend/requirements-dialect-id.txt
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
@@ -260,7 +260,7 @@ case "${1:-}" in
     if site_is_stale; then build_site; fi
     ;;
   *)
-    sed -n '2,34p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,35p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac

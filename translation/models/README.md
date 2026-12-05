@@ -11,7 +11,7 @@ manifest.json (git) ──▶ models fetch ──▶ ~/.cache/css-voicebot/model
 
 The tool is [`dialect_voice/models.py`](../runtime/dialect_voice/models.py); run it in `translation/runtime/`.
 
-The manifest's `dialect_id` section names the optional dialect classifier's head (2.8 MB, Apache-2.0) the same way; it is fetched with `python -m dialect_id fetch` at the repository root ([`dialect_id/`](../../dialect_id/README.md)).
+The manifest's `dialect_id` section names the optional dialect classifier's head (2.8 MB, Apache-2.0), which is in the repository itself (`repo:` paths, read in place and sha256 checked) ([`dialect_id/`](../../dialect_id/README.md)).
 
 ## Run the translator (any computer with an NVIDIA GPU, about 9 GB VRAM)
 

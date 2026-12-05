@@ -1,11 +1,12 @@
-"""Where the classifier's weights come from. None of them are in this folder.
+"""Where the classifier's weights come from.
 
 - The phoneme recogniser (front end, ``facebook/wav2vec2-xlsr-53-espeak-cv-ft``, Apache-2.0, 1.26 GB) is loaded by
   ``transformers`` from the Hugging Face cache at the revision pinned in the manifest.
-- Our head (``dialect_v5.npz`` + ``.json``, 2.8 MB) is stored outside this tree and covered by Apache-2.0. ``translation/models/manifest.json`` (section ``dialect_id``) names its files
-  with sha256; they are fetched into ``CSS_MODELS_DIR`` (default ``~/.cache/css-voicebot/models``) with the
-  translator's tool (``dialect_voice.models``: mirror, ``sources.local.json``, hf://, https://, paths) or, as
-  here, straight from the commit of the experiments branch that holds them (``git:<commit>:<path>``).
+- Our head (``dialect-id-v5.npz`` + ``.json``, 2.8 MB) is in this repository, in ``dialect_id/models/``:
+  covered by the repository's Apache-2.0 licence. ``translation/models/manifest.json`` (section ``dialect_id``) names the files
+  with sha256; ``repo:<path>`` is read in place (checked, not copied). Other sources (``git:<commit>:<path>``, a
+  mirror, ``sources.local.json``, hf://, https://, paths) are fetched into ``CSS_MODELS_DIR``
+  (default ``~/.cache/css-voicebot/models``) with the translator's tool (``dialect_voice.models``).
 """
 from __future__ import annotations
 
@@ -42,6 +43,27 @@ class Entry:
     license: str
 
 
+def file_path(spec) -> Path:
+    """Where a head file is read: ``repo:<path>`` in this repository, anything else in ``CSS_MODELS_DIR``."""
+    url = spec.url or ""
+    if url.startswith("repo:"):
+        rel = Path(url[5:])
+        if rel.is_absolute() or ".." in rel.parts:
+            raise ValueError(f"repo: path must stay inside the repository: {url!r}")
+        return ROOT / rel
+    return spec.path
+
+
+def _state(spec) -> str:
+    """missing | ok | unpinned | corrupt, at ``file_path``."""
+    p = file_path(spec)
+    if not p.is_file():
+        return "missing"
+    if not spec.sha256:
+        return "unpinned"
+    return "ok" if _m.checked_sha(p) == spec.sha256 else "corrupt"
+
+
 def entry(name: str | None = None, data: dict | None = None) -> Entry:
     data = data or _m.load_manifest()
     sec = data.get(SECTION) or {}
@@ -52,8 +74,8 @@ def entry(name: str | None = None, data: dict | None = None) -> Entry:
         raise LookupError(f"no dialect-ID model {name!r} in {_m.manifest_path()} (section {SECTION!r})")
     specs = {s.role: s for s in _m.files_of(e)}
     fe = e["front_end"]
-    return Entry(name=name, front_end=FrontEnd(fe["repo"], fe.get("revision")), head=specs["weights"].path,
-                 meta=specs["meta"].path, specs=tuple(specs.values()), license=str(e.get("license", "")))
+    return Entry(name=name, front_end=FrontEnd(fe["repo"], fe.get("revision")), head=file_path(specs["weights"]),
+                 meta=file_path(specs["meta"]), specs=tuple(specs.values()), license=str(e.get("license", "")))
 
 
 def _git_blob(url: str, dest: Path) -> None:
@@ -76,7 +98,7 @@ def _git_blob(url: str, dest: Path) -> None:
 
 def state(name: str | None = None) -> dict[str, str]:
     """File name -> missing | ok | unpinned | corrupt."""
-    return {s.name: _m.state(s) for s in entry(name).specs}
+    return {s.name: _state(s) for s in entry(name).specs}
 
 
 def fetch(name: str | None = None, quiet: bool = False) -> Entry:
@@ -85,6 +107,11 @@ def fetch(name: str | None = None, quiet: bool = False) -> Entry:
     e = entry(name)
     mirror = os.environ.get("CSS_MODELS_MIRROR", "").strip()
     for spec in e.specs:
+        if (spec.url or "").startswith("repo:"):  # in this repository: checked in place, never replaced
+            st = _state(spec)
+            if st in ("missing", "corrupt"):
+                raise FileNotFoundError(f"{file_path(spec)}: {st} (this checkout's copy; git checkout -- {spec.url[5:]})")
+            continue
         st = _m.state(spec)
         if st == "corrupt":
             spec.path.unlink()

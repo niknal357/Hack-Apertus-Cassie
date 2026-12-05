@@ -29,7 +29,7 @@
     }
   },
   "dialect_id": {
-    "about": "Dialect identification from the caller's voice (dialect_id/, used with DIALECT_ID=1). The head (our phoneme n-gram classifier) is fetched by `python -m dialect_id fetch` at the repository root; the front end is loaded by transformers from the Hugging Face cache at the pinned revision. git:<commit>:<path> reads the file from that commit of this repository (git fetch origin t3/c29d9263 first).",
+    "about": "Dialect identification from the caller's voice (dialect_id/, used with DIALECT_ID=1). The head (our phoneme n-gram classifier) is in this repository, dialect_id/models/ (repo:<path>, read in place and sha256 checked). The front end is loaded by transformers from the Hugging Face cache at the pinned revision.",
     "default": "dialect-v5",
     "models": {
       "dialect-v5": {
@@ -44,13 +44,13 @@
         "files": {
           "weights": {
             "name": "dialect-id-v5.npz",
-            "url": "git:4e76bd761a411cd7a884e7bd167ac637cc1f399b:experiments/dialect-id/model/dialect_v5.npz",
+            "url": "repo:dialect_id/models/dialect-id-v5.npz",
             "sha256": "fc42222eefd05156936c1b3693d71c9b555d1016447175fbd4d5fd5701d31798",
             "bytes": 2131192
           },
           "meta": {
             "name": "dialect-id-v5.json",
-            "url": "git:HEAD:dialect_id/models/dialect-id-v5.json",
+            "url": "repo:dialect_id/models/dialect-id-v5.json",
             "sha256": "3331effaf3ba6c33ad590952ca73617c2194c65cce9212d90102501f4d856a84",
             "bytes": 655383
           }
