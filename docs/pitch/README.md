@@ -2,7 +2,7 @@
 
 `Cassie_PitchDeck.pdf` is the pitch deck for the submission ZIP (max. 10 slides; this one has 8). Edit `deck.html`, then run `./build.sh` (headless Chrome) to rebuild the PDF and `contact-sheet.png`.
 
-`Cassie_PitchDeck.pptx` is the same deck for presenting in PowerPoint or Keynote: each slide is a picture of the HTML slide, and on the solution slide the phone is a video that starts by itself when the slide opens and stops on its last frame. Rebuild it after `./build.sh` with `uvx --with playwright --with python-pptx python make_pptx.py` (needs Google Chrome and ffmpeg).
+`Cassie_PitchDeck.pptx` is the same deck for presenting in PowerPoint or Keynote: each slide is a picture of the HTML slide, and on the solution slide the phone is a video that starts by itself when the slide opens and stops on its last frame. The underline under "does" draws itself in both. Rebuild it after `./build.sh` with `uvx --with playwright --with python-pptx python make_pptx.py` (needs Google Chrome and ffmpeg).
 
 - Colours and type follow the CSS style guide (navy `#00327D`, logo cyan `#00A4E0`, Mulish as the free Museo Sans substitute, OFL). Hack Apertus red `#E30613` marks Apertus only.
 - `assets/orb.svg` is Cassie's real orb, drawn by the voicebot's own `OrbField`: `npx esbuild render-orb.ts --bundle --platform=node --format=esm --outfile=/tmp/r.mjs && node /tmp/r.mjs 12 0 assets/orb.svg`.

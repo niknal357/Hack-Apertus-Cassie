@@ -1,13 +1,14 @@
-"""Build Cassie_PitchDeck.pptx from deck.html, with the app clip playing on the solution slide.
+"""Build Cassie_PitchDeck.pptx from deck.html, keeping the deck's motion.
 
-Every slide is a 1920 x 1080 picture of the HTML slide. On the solution slide the phone area
-is a video (the 3D phone with the real app clip, frame by frame from Chrome) that starts on
-its own when the slide opens and stays on its last frame.
+Every slide is a 1920 x 1080 picture of the HTML slide. On top of that, as PowerPoint objects
+that start on their own when the slide opens:
+- every `.draw` line (the underline under "does") is a navy bar that wipes in from the left;
+- on the solution slide the phone area is a video (the 3D phone with the real app clip, frame
+  by frame from Chrome) that plays once and stays on its last frame.
 
 Run from docs/pitch:  uvx --with playwright --with python-pptx python make_pptx.py
 Needs Google Chrome (H.264) and ffmpeg.
 """
-import copy
 import pathlib
 import subprocess
 import tempfile
@@ -15,86 +16,128 @@ import tempfile
 from lxml import etree
 from playwright.sync_api import sync_playwright
 from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Emu
 
 HERE = pathlib.Path(__file__).resolve().parent
 W, H, SCALE, FPS = 1280, 720, 1.5, 30
 CLIP = (0, 0, 560, 720)  # phone area on the solution slide, in CSS px (x, y, w, h)
+NAVY = RGBColor(0x00, 0x32, 0x7D)
 OUT = HERE / "Cassie_PitchDeck.pptx"
+P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 
-AUTOPLAY = """<p:timing xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:tnLst><p:par>
+# One automatic step when the slide opens; {effects} run together inside it.
+TIMING = """<p:timing xmlns:p="{P}"><p:tnLst><p:par>
 <p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>
 <p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>
 <p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>
 <p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
-<p:par><p:cTn id="5" presetID="1" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="afterEffect">
-<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
-<p:cmd type="call" cmd="playFrom(0.0)"><p:cBhvr><p:cTn id="6" dur="{dur}" fill="hold"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:cmd>
-</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>
+{effects}
+</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>
 </p:childTnLst></p:cTn>
 <p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>
 <p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>
-<p:video><p:cMediaNode vol="80000" mute="1"><p:cTn id="7" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn>
-<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cMediaNode></p:video>
-</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>"""
+{media}
+</p:childTnLst></p:cTn></p:par></p:tnLst>{build}</p:timing>"""
+
+PLAY = """<p:par><p:cTn id="{id}" presetID="1" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="afterEffect">
+<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
+<p:cmd type="call" cmd="playFrom(0.0)"><p:cBhvr><p:cTn id="{id1}" dur="{dur}" fill="hold"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:cmd>
+</p:childTnLst></p:cTn></p:par>"""
+
+MEDIA = """<p:video><p:cMediaNode vol="80000" mute="1"><p:cTn id="{id}" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn>
+<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cMediaNode></p:video>"""
+
+# Wipe from the left, eased slow-fast-slow like the CSS animation (.8 s after .35 s).
+WIPE = """<p:par><p:cTn id="{id}" presetID="22" presetClass="entr" presetSubtype="8" fill="hold" grpId="0" nodeType="afterEffect">
+<p:stCondLst><p:cond delay="350"/></p:stCondLst><p:childTnLst>
+<p:set><p:cBhvr><p:cTn id="{id1}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>
+<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>
+<p:animEffect transition="in" filter="wipe(left)"><p:cBhvr><p:cTn id="{id2}" dur="800" accel="50000" decel="50000"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>
+</p:childTnLst></p:cTn></p:par>"""
+
+
+def seek(video, t):
+    video.evaluate("(v, t) => new Promise(r => { v.onseeked = () => r(); v.currentTime = t; })", t)
 
 
 def capture(tmp: pathlib.Path):
-    shots, frames = [], []
+    slides = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=SCALE)
         page.goto((HERE / "deck.html").as_uri())
         page.evaluate("document.fonts.ready")
-        page.add_style_tag(content="html, body { overflow: hidden !important; }")
-        n = page.locator("section.slide").count()
-        for i in range(n):
+        # Lines that draw themselves become PowerPoint shapes, so the picture leaves them out.
+        page.add_style_tag(content="html, body { overflow: hidden !important; } .draw { visibility: hidden !important; }")
+        for i in range(page.locator("section.slide").count()):
             page.evaluate(f"window.scrollTo(0, {i * H})")
             page.wait_for_timeout(150)
-            video = page.locator(f"section.slide:nth-of-type({i + 1}) video.app")
+            sec = page.locator("section.slide").nth(i)
+            # Drawn size (without the animation's scaleX), in this slide's viewport coordinates.
+            info = {"lines": sec.locator(".draw").evaluate_all(
+                "els => els.map(e => { e.style.animation = 'none'; e.style.transform = 'none';"
+                " const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })")}
+            video = sec.locator("video.app")
             if video.count():
                 video.evaluate("v => { v.pause(); v.removeAttribute('poster'); }")
                 dur = video.evaluate("v => v.duration")
+                frames = []
                 for f in range(int(dur * FPS) + 1):
-                    t = min(f / FPS, dur - 0.001)
-                    video.evaluate("(v, t) => new Promise(r => { v.onseeked = () => r(); v.currentTime = t; })", t)
-                    p = tmp / f"f{f:04d}.png"
-                    page.screenshot(path=p, clip=dict(zip(("x", "y", "width", "height"), CLIP)))
-                    frames.append(p)
-                video.evaluate("(v, t) => new Promise(r => { v.onseeked = () => r(); v.currentTime = t; })", 0)
-                vid_slide, vid_dur = i, dur
-            p = tmp / f"slide{i}.png"
-            page.screenshot(path=p)
-            shots.append(p)
+                    seek(video, min(f / FPS, dur - 0.001))
+                    fp = tmp / f"f{f:04d}.png"
+                    page.screenshot(path=fp, clip=dict(zip(("x", "y", "width", "height"), CLIP)))
+                    frames.append(fp)
+                seek(video, 0)
+                mp4 = tmp / "phone.mp4"
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "f%04d.png"),
+                                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", str(mp4)], check=True)
+                info["video"] = (mp4, frames[0], dur)
+            info["shot"] = tmp / f"slide{i}.png"
+            page.screenshot(path=info["shot"])
+            slides.append(info)
         browser.close()
-    return shots, frames, vid_slide, vid_dur
+    return slides
 
 
 def main():
     with tempfile.TemporaryDirectory() as t:
-        tmp = pathlib.Path(t)
-        shots, frames, vid_slide, vid_dur = capture(tmp)
-        mp4 = tmp / "phone.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "f%04d.png"),
-                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", str(mp4)], check=True)
-
+        slides = capture(pathlib.Path(t))
         prs = Presentation()
         prs.slide_width, prs.slide_height = Emu(12192000), Emu(6858000)  # 13.333 x 7.5 in, 16:9
         px = prs.slide_width / W
-        blank = prs.slide_layouts[6]
-        for i, shot in enumerate(shots):
-            slide = prs.slides.add_slide(blank)
-            slide.shapes.add_picture(str(shot), 0, 0, prs.slide_width, prs.slide_height)
-            if i == vid_slide:
+        for info in slides:
+            slide = prs.slides.add_slide(prs.slide_layouts[6])
+            slide.shapes.add_picture(str(info["shot"]), 0, 0, prs.slide_width, prs.slide_height)
+            effects, media, build, nid = [], "", "", 5
+            for x, y, w, h in info["lines"]:
+                bar = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, *(round(v * px) for v in (x, y, w, h)))
+                bar.adjustments[0] = 0.5
+                bar.fill.solid()
+                bar.fill.fore_color.rgb = NAVY
+                bar.line.fill.background()
+                bar.shadow.inherit = False
+                bar.name = "Underline"
+                effects.append(WIPE.format(id=nid, id1=nid + 1, id2=nid + 2, spid=bar.shape_id))
+                build += f'<p:bldP spid="{bar.shape_id}" grpId="0" animBg="1"/>'
+                nid += 3
+            if "video" in info:
+                mp4, poster, dur = info["video"]
                 x, y, w, h = (round(v * px) for v in CLIP)
-                movie = slide.shapes.add_movie(str(mp4), x, y, w, h, poster_frame_image=str(frames[0]), mime_type="video/mp4")
+                movie = slide.shapes.add_movie(str(mp4), x, y, w, h, poster_frame_image=str(poster), mime_type="video/mp4")
                 movie.name = "Cassie app clip"
-                old = slide._element.find("{http://schemas.openxmlformats.org/presentationml/2006/main}timing")
+                effects.append(PLAY.format(id=nid, id1=nid + 1, dur=round(dur * 1000), spid=movie.shape_id))
+                media = MEDIA.format(id=nid + 2, spid=movie.shape_id)
+                nid += 3
+            if effects:
+                old = slide._element.find(f"{{{P}}}timing")
                 if old is not None:
                     slide._element.remove(old)
-                slide._element.append(etree.fromstring(AUTOPLAY.format(spid=movie.shape_id, dur=round(vid_dur * 1000))))
+                slide._element.append(etree.fromstring(TIMING.format(
+                    P=P, effects="\n".join(effects), media=media, build=f"<p:bldLst>{build}</p:bldLst>" if build else "")))
         prs.save(OUT)
-    print(f"{OUT.name}: {len(shots)} slides, clip on slide {vid_slide + 1}")
+    print(f"{OUT.name}: {len(slides)} slides")
 
 
 if __name__ == "__main__":
