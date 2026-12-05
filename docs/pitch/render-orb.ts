@@ -1,6 +1,6 @@
-import { OrbField } from '../src/mycss-mock/projects/voicebot-element/src/app/orb/orb-field';
+import { OrbField } from '../../src/mycss-mock/projects/voicebot-element/src/app/orb/orb-field';
 import { writeFileSync } from 'node:fs';
-import { figureFromCue } from '../src/mycss-mock/projects/voicebot-element/src/app/orb/figures';
+import { figureFromCue } from '../../src/mycss-mock/projects/voicebot-element/src/app/orb/figures';
 const f = (n: number) => +n.toFixed(2);
 class SvgCtx {
   fillStyle: any = '#000'; globalAlpha = 1; d = ''; out: string[] = [];
