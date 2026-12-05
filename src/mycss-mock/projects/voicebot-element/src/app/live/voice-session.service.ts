@@ -101,6 +101,7 @@ const RENDERABLE_CARD_TYPES = new Set([
   'sources',
   'line_chart',
   'handover',
+  'contact',
 ]);
 /** Server error codes the element tells the caller about in a short line of its own (see `notice`). */
 const NOTICE_CODES = new Set(['stt_failed', 'busy', 'engine_unavailable']);

@@ -667,6 +667,146 @@ a:focus-visible {
   }
 }
 
+/*
+ * CSS's contact options after a handover: a sheet at the bottom, drawn like the entries of
+ * the myCSS help panel (projects/mycss-mobile/src/app/app.css, .help). It rises slow, fast,
+ * slow, like everything else that moves here.
+ */
+.contact {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px);
+  background: rgb(0 50 125 / 0.25);
+  animation: contact-fade 0.35s var(--_ease) both;
+}
+
+.contact__card {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--_surface-strong);
+  border-radius: 12px;
+  background: var(--_background);
+  overflow: hidden;
+  animation: contact-rise 0.45s var(--_ease) both;
+}
+
+.contact--out {
+  animation: contact-fade 0.3s var(--_ease) reverse both;
+}
+
+.contact--out .contact__card {
+  animation: contact-rise 0.3s var(--_ease) reverse both;
+}
+
+@keyframes contact-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes contact-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.contact__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 8px 16px 16px;
+}
+
+.contact__title {
+  flex: 1;
+  margin: 0;
+  color: var(--_navy);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25.2px;
+}
+
+.contact__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--_navy);
+  cursor: pointer;
+}
+
+.contact__close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.contact__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--_surface-strong);
+  color: var(--_navy);
+  text-decoration: none;
+}
+
+.contact__row:active {
+  background: var(--_surface);
+}
+
+.contact__close:focus-visible,
+.contact__row:focus-visible {
+  outline: 2px solid var(--_blue);
+  outline-offset: -2px;
+}
+
+.contact__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.6px;
+}
+
+.contact__hours {
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+.contact__detail {
+  color: var(--_text-soft);
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+.contact__chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  fill: none;
+  stroke: var(--_navy);
+  stroke-width: 1.3;
+}
+
 /* No intro and no motion for visitors who asked for less of it. */
 @media (prefers-reduced-motion: reduce) {
   .logo__pen,
@@ -677,7 +817,11 @@ a:focus-visible {
   .source,
   .notice__text,
   .caption__words,
-  .caption__words--out {
+  .caption__words--out,
+  .contact,
+  .contact__card,
+  .contact--out,
+  .contact--out .contact__card {
     animation: none;
   }
 

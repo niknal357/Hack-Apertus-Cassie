@@ -2393,7 +2393,7 @@ class HarnessEngine:
                 if held and not t.pictured and not any(_topics_of(i) for i in t.topic_ids):
                     t.pictured = True
                     await self._ui(t, held)
-            if any(c.get("type") not in ("sources", "handover") for c in cards):
+            if any(c.get("type") not in ("sources", "handover", "contact") for c in cards):
                 t.pictured = True
             await self._ui(t, cards)
             if ev.kind == "sources":
