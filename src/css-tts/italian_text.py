@@ -107,6 +107,9 @@ def prepare(text: str) -> str:
     text = re.sub(r'\b(\d{4})-(\d\d)-(\d\d)\b', lambda m: _numeric_date(m[3], m[2], m[1], m[0]), text)
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: _numeric_date(m[1], m[2], m[3], m[0]), text)
     text = re.sub(rf'\b([12]?\d|3[01])(?:°|º)? ({_MONTH})\b(?: (\d{{4}})\b)?', lambda m: _date(m[1], m[2], m[3]) if int(m[1]) else m[0], text)
+    # article sub-numbers are not ordinals: art. 64a LAMal, art. 38a e 39a -> articolo sessantaquattro a
+    text = re.sub(r'\b(?i:articolo|capoverso) \d+[a-z]\b(?:(?:,| e| o) \d+[a-z]?\b)*',
+                  lambda m: re.sub(r'(?<=\d)(?=[a-z])', ' ', m[0]), text)
     # ordinals: 2° pilastro, 3ª fattura, 3a fattura (but "pilastro 3a" is the pillar's name, read as written)
     text = re.sub(r"(?<![\w.,'’])(?<!pilastro )([1-9]\d{0,3})(?:([°º])|(ª)|([oa])(?= [^\W\d_]))(?!\w)",
                   lambda m: _ordinal(int(m[1]), bool(m[3]) or m[4] == 'a'), text)

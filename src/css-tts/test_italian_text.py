@@ -43,6 +43,9 @@ for text, want in {
     'costa 300.–, sono 1\'000\'000 franchi': 'costa trecento franchi, sono un milione di franchi',
     '2° pilastro, 3ª fattura, 3a fattura, 21° anno, 23º, 11a volta, nel pilastro 3a':
         'secondo pilastro, terza fattura, terza fattura, ventunesimo anno, ventitreesimo, undicesima volta, nel pilastro tre a',
+    # article sub-numbers stay cardinal, real ordinals around them stay ordinal
+    'art. 64a LAMal, art. 12a OPre, Art. 38a e 39a OAMal, art. 12a cpv. 1, la 1a rata, la 3ª rata':
+        'articolo sessantaquattro a Lamal, articolo dodici a OPre, articolo trentotto a e trentanove a OAMal, articolo dodici a capoverso uno, la prima rata, la terza rata',
     # a bare run of more than 6 digits is a reference, read digit by digit; a separated one is an amount
     "polizza 87654321, CHF 1'250'000, 1.250.000 franchi, 1.250.000 persone, 654321":
         'polizza otto sette sei cinque quattro tre due uno, un milione duecentocinquantamila franchi, un milione duecentocinquantamila franchi, un milione duecentocinquantamila persone, seicentocinquantaquattromilatrecentoventuno',
