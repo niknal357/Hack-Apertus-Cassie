@@ -193,8 +193,9 @@ Code builds every card from structured data. Apertus never writes one.
 
 | What | Result |
 |---|---|
-| Label test, 66 turns (`evals/labels.py`) | 65 turns fully right, all 66 labels right, 28 of 29 calculations with every figure exact (59 of 63 turns before the ask-back label was removed) |
-| Refusal test, 117 turns in 94 calls (`evals/refusals.py`) | 116 turns right: all 72 answerable questions answered, all 7 medical and 2 emergency turns refused, 12 of 13 callers who only say what happened answered. Before the change 104: 9 were stopped by the medical check, 2 by the ask-back label, 2 by the test itself |
+| Label test, 66 turns (`evals/labels.py`) | 64 turns fully right, 65 of 66 labels right, 28 of 29 calculations with every figure exact (59 of 63 turns before the ask-back label was removed) |
+| Refusal test, 117 turns in 94 calls (`evals/refusals.py`) | 115 or 116 turns right in three runs: all 72 answerable questions answered, all 7 medical and 2 emergency turns refused, 11 or 12 of 13 callers who only say what happened answered. Before the change 104: 9 were stopped by the medical check, 2 by the ask-back label, 2 by the test itself |
+| The ten official questions as text, one call each (`data/data_description.md`) | 8 behave as expected. Question 4 says the rule and asks for the Franchise, not for what was already paid. Question 5 asks for the bill amount instead of naming the yearly limit of the Selbstbehalt |
 | Time to the label line, 4 calls at once | median 0.6 to 0.9 s over three runs |
 | First spoken sentence after the final transcript, live turns | 0.5 to 2.1 s |
 | Question check by css_guard | 0.12 to 1.0 s, beside the answer call |
