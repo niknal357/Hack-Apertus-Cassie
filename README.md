@@ -26,7 +26,7 @@ What runs in one turn, and where it lives:
 | The pipeline's end of the WebSocket: turns, snapshots, the engine | FastAPI service, on this computer only | `demo-one/backend/main.py` |
 | Swiss German speech to Standard German text, locally | Whisper (Flix) on MLX or faster-whisper | `demo-one/backend/stt_local.py` |
 | Personal numbers removed, emergency and medical questions caught, question read, routed, calculated, written and checked sentence by sentence | the harness with Apertus v1.5 70B (and 8B for the request check) | `css_harness/`, `css_contract/`, `css_deps/` |
-| Sources | 100 dated source cards | `knowledge/` |
+| Sources | 105 dated source cards | `knowledge/` |
 | With `BRIDGE_GUARD=1`: every sentence the model wrote is read for medical advice before it is spoken (and the question is classified) | the medical-advice guard with Apertus v1.5 70B | `css_guard/` |
 | Harness events to spoken dialect sentences and pictures | the bridge | `demo-one/backend/bridge.py` |
 | Standard German to the caller's dialect, numbers checked | prepared sentences, else the translator (local Apertus 1.5B + LoRA once its weights are there, else Apertus 70B over the gateway) | `translation/runtime/` |
@@ -59,7 +59,7 @@ Not part of a running turn, by design: the test lab (`harness_lab/`), the benchm
 | `css_harness/` | **The voicebot harness** (the core): streaming transcripts in, checked sentences, cards, clarifying questions and handovers out. Apertus 70B reads the question; code routes, calculates and checks. Start at [`css_harness/README.md`](css_harness/README.md). |
 | `harness_lab/` | **Test lab for the harness**: simulated streaming speech-to-text (with real Whisper errors), a player that reports what the caller heard, interruptions and "mhm", logged-in profiles, gateway faults, a deterministic oracle, train / validation / held-out scenarios, timeline reports. Start at [`harness_lab/README.md`](harness_lab/README.md). |
 | `css_contract/` | The interface between harness and lab: event types, dependencies, hard rules ([`CONTRACT.md`](css_contract/CONTRACT.md)). |
-| `css_deps/`, `knowledge/` | Real implementations of the harness's dependencies (Keera/CSCS gateway client with failover, profiles, clock, trace) and 100 dated source cards. |
+| `css_deps/`, `knowledge/` | Real implementations of the harness's dependencies (Keera/CSCS gateway client with failover, profiles, clock, trace) and 105 dated source cards. |
 
 Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `css_deps/llm.py` for the gateways, their routes and failover).
 

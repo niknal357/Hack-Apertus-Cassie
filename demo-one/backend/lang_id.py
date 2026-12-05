@@ -282,6 +282,12 @@ class PendingLook:
             return self._lang
 
 
+# Looks waiting for or running on the detector, over all connections of the process. A look over this gets no
+# detector (the speech-to-text model's own scores decide), so a slow detector never piles up audio.
+MAX_PENDING = max(1, int(os.environ.get("LANG_ID_MAX_PENDING", "4")))
+_PENDING = threading.BoundedSemaphore(MAX_PENDING)
+
+
 class Layer:
     """The language layer of one connection (one caller): a conversation and the detector that looks for it."""
 
@@ -300,7 +306,13 @@ class Layer:
         future = None
         # no look under one second, and none that could not change anything ("Ja genau" in a settled conversation)
         if self.detector is not None and self.pool is not None and heard_s >= MIN_S and NEED[settled][st] is not None:
-            future = self.pool.submit(self._detect, x)
+            if _PENDING.acquire(blocking=False):
+                try:
+                    future = self.pool.submit(self._detect, x)
+                except BaseException:
+                    _PENDING.release()
+                    raise
+                future.add_done_callback(lambda _f: _PENDING.release())
         _, _, last = self.conv.state()
         # Without a detector only a decode of the whole utterance gives scores for all of it. While the language
         # is open, do that at 3 s, and again at 10 s unless the 3 s look already agreed with the turn's language.

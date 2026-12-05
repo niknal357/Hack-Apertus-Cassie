@@ -1612,9 +1612,9 @@ class HarnessEngine:
         only). Every sentence goes through the same path as an answer (prepared, translator + number check,
         Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it.
         The words of that sound are kept with it for `intro_said`."""
-        dialect = self.dialect
-        audio, said = await self._intro(dialect, text_de)
-        self._intro_words[(dialect, text_de)] = said if audio else None
+        audio, said = await self._intro(self.dialect, text_de)
+        # the words of the sound just returned, whatever the dialect is by now (a chip may have changed it)
+        self._intro_words[text_de] = said if audio else None
         return audio
 
     async def _intro(self, dialect: str, text_de: str) -> tuple[str | None, str | None]:
@@ -1661,7 +1661,7 @@ class HarnessEngine:
     def intro_said(self, text_de: str = INTRO_DE) -> str | None:
         """The words of the sound `intro_audio` last returned to this caller for this text, in the session's
         dialect, for the captions; None before it has been made or where there is no sound."""
-        return self._intro_words.get((self.dialect, text_de))
+        return self._intro_words.get(text_de)
 
     async def set_dialect(self, dialect: str) -> None:
         """The caller picked another dialect chip: new voice and fillers from the next sentence on."""
@@ -1776,7 +1776,12 @@ class HarnessEngine:
         if detail == self.personal.detail:
             changed = False  # nearly every turn: nothing to keep
         elif self.personal.remembers:  # the setting is written to the learning file: not on the event loop
-            changed = await _in(_PREPARED_POOL, self.personal.heard, detail)
+            personal, token = self.personal, self.personal.token  # the customer of this turn, before any wait
+            changed = personal.heard(detail, keep=False)
+            if changed and token:
+                learned = await _in(_PREPARED_POOL, personal.keep_level, token, detail)
+                if self.personal is personal and personal.token == token:  # still the same customer
+                    personal.learned = learned
         else:
             changed = self.personal.heard(detail)
         if changed:

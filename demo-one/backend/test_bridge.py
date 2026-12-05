@@ -1139,6 +1139,8 @@ def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
             # The captions show the words that are heard: the dialect text of the files, not the Standard German.
             said = eng.intro_said(notice)
             assert said and said != notice and len(said.split()) >= 8, (d, said)
+            eng.dialect = "zh" if d != "zh" else "be"  # a chip changed the dialect after the sound was made
+            assert eng.intro_said(notice) == said  # the caption still shows the words of the sound that plays
         assert not tr.calls  # no translator was asked
         assert len(tts.texts) == 2 * len(bridge.DIALECTS) and "Hey, ich bi Cassie, de KI-Assischtänt vo de CSS." in tts.texts
         assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the greeting as main.py asks for it, nothing added

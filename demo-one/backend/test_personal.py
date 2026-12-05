@@ -218,6 +218,47 @@ def test_what_the_caller_asks_for_in_words_is_kept_for_the_next_call():
         run(go())
 
 
+def test_a_level_heard_for_one_customer_is_kept_for_that_customer():
+    """The write waits for a pool thread. If another customer logs in meanwhile, the level still goes to the
+    customer of the turn in which it was heard, and the new customer's settings are left alone."""
+    with tempfile.TemporaryDirectory() as tmp:
+        async def simpler(h: Harness, ev) -> None:
+            if isinstance(ev, Transcript) and ev.kind == "final":
+                h.state.detail = "fast"
+                h.emit(TurnDone(ev.turn_id, "answer", {"completed": True}))
+
+        async def go():
+            profiles = profiles_in(tmp)
+            eng, sessions, b = engine(profiles, token="lea", script=simpler)
+            await eng.start()
+            keep = Personal.keep_level
+
+            def slow_keep(personal, token, detail):
+                personal.token = "anna"  # Anna logged in while the write waited for its thread
+                return keep(personal, token, detail)
+
+            Personal.keep_level = slow_keep
+            try:
+                await eng.on_text(1, "Kürzer bitte.")
+                await b.wait_for("done", turn=1)
+            finally:
+                Personal.keep_level = keep
+            assert profiles.learning.get("lea")["detail_level"] == "fast"
+            assert profiles.learning.get("anna") == {} and eng.personal.learned == {}
+            await eng.close()
+        run(go())
+
+
+def test_signs_keep_no_turns_once_nothing_is_left_to_decide():
+    p = Personal(None, DIALECTS)
+    for turn in range(50):
+        p.noticed("repeats", turn)
+    assert sum(len(t) for t in p.seen.values()) <= 2  # decided after 2, then nothing more is kept
+    q = Personal(None, DIALECTS, adapt=False)
+    for turn in range(50):
+        q.noticed("interrupts", turn)
+    assert q.seen == {}
+
 def test_a_caller_who_asks_again_twice_gets_simple_answers():
     with tempfile.TemporaryDirectory() as tmp:
         async def again(h: Harness, ev) -> None:
