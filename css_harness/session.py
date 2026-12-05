@@ -111,6 +111,9 @@ class Turn:
     late: tuple[str, asyncio.Task] | None = None  # (text key, pending 70B guard call) after an 8B release
     watch: asyncio.Task | None = None  # waits for that 70B verdict and can take the turn over (_watch_late)
     undo: dict[str, Any] | None = None  # the state before this turn's commit, while that verdict is pending
+    pending: tuple | None = None  # what _watch_late was started with, so a barge-in can read a verdict that is in
+    takeover: tuple[Any, asyncio.Task | None] | None = None  # (handover plan, cut answer task): 70B verdict known,
+    #                                                          the handover not spoken yet. A barge-in leaves it alone.
     deadline: float = 0.0  # monotonic time at which the turn budget ends (0 = no budget: UI turns)
     seen: dict[str, dict[str, str]] = field(default_factory=dict)  # text key -> guard labels that arrived ("70b", "8b")
 
@@ -407,6 +410,11 @@ class HarnessSession:
 
     def _barge_in(self, old: Turn) -> None:
         """The caller took the turn while `old` was thinking or speaking."""
+        if old.takeover is not None or self._verdict_takes_over(old):
+            # The 70B verdict that takes this turn over is known and its handover is not spoken yet: the cut
+            # answer is cancelled and out of the state already, and the handover (144) is still said.
+            self._trace(old.turn_id, "barge_in", late_guard=True)
+            return
         running = old.task is not None and not old.task.done()
         pending = [s for s in old.record.says if s.status in ("queued", "started", "interrupted")]
         if not old.barged:
@@ -747,43 +755,65 @@ class HarnessSession:
         applies (_unvouched), unless the turn already is a medical handover (`handed`). Returns True if it took
         over. The answer's plan is in the state already (_speak_plan commits it at once, so a barge-in before
         the verdict keeps the turn's figures); a takeover puts the state back as it was before that commit.
+        Once the verdict is known, the takeover is marked and the commit rolled back before any await
+        (_begin_takeover), so a barge-in after that point neither keeps the figures nor stops the handover.
         The wait ends with the turn budget, and the 70B request never outlives this task: when the wait ends
         or this task is cancelled (barge-in, close), the request is cancelled and awaited."""
         timeout = float(self.opt["reader_timeout_s"])
         if turn.deadline:  # what is left of the turn budget
-            timeout = max(0.05, min(timeout, turn.deadline - time.monotonic()))
+            timeout = max(0.0, min(timeout, turn.deadline - time.monotonic()))
         try:
-            await asyncio.wait({g70}, timeout=timeout)
+            if timeout > 0:  # nothing left of the budget: no wait at all
+                await asyncio.wait({g70}, timeout=timeout)
         finally:
             if not g70.done():
                 g70.cancel()  # no verdict in time, or this watcher was cancelled
                 await asyncio.gather(g70, return_exceptions=True)
+        if turn.barged or turn.record.done:
+            return False
+        if turn.takeover is None:  # else a barge-in found the verdict first (_verdict_takes_over)
+            found = self._late_plan(turn, r, text, lang, had_id, g70, handed)
+            if found is None:
+                return False
+            self._begin_takeover(turn, *found)  # before any await: a barge-in from here on cannot undo it
+        pl, answer = turn.takeover  # type: ignore[misc]
+        if answer is not None and answer is not asyncio.current_task() and not answer.done():
+            await asyncio.gather(answer, return_exceptions=True)
+        if turn.barged or turn.record.done:
+            return False
+        turn.takeover = None  # the handover goes out now: from here a barge-in cuts it like any other speech
+        await self._speak_plan(turn, pl, lang)
+        return True
+
+    def _late_plan(self, turn: Turn, r: reader.Reading, text: str, lang: str, had_id: bool, g70: asyncio.Task,
+                   handed: bool = False) -> tuple[planner.Plan, str | None] | None:
+        """The handover a finished 70B guard call makes the turn take over with, and its label. None if the
+        verdict changes nothing. No await in here."""
         try:
             label = g70.result() if not g70.cancelled() else None
         except Exception:
             label = None
-        if turn.barged or turn.record.done:
-            return False
         if label in reader.POSITIVE:
             r2 = reader.merge_guards(r, text, label)
             if not ((r2.emergency and not r.emergency) or (r2.health_advice and not r.health_advice)):
-                return False  # nothing new (e.g. a MEDICAL label on a request the reader saw as harmless)
+                return None  # nothing new (e.g. a MEDICAL label on a request the reader saw as harmless)
             pl = planner.make_plan(r2, self.state, self._ctx(text, lang, had_id))
-            if not self._safety_handover(pl):
-                return False
-        elif label is None and "label_pending" in r.flags and not handed and self._unvouched(r, text):
-            pl = self._failsafe_plan(lang)
-            turn.checks["failsafe"] = True
-        else:
-            return False
-        # take the turn over from the answer task
-        me = asyncio.current_task()
-        answer, turn.task, turn.watch = turn.task, me, None
-        if answer is not None and answer is not me and not answer.done():
+            return (pl, label) if self._safety_handover(pl) else None
+        if label is None and "label_pending" in r.flags and not handed and self._unvouched(r, text):
+            return self._failsafe_plan(lang), label
+        return None
+
+    def _begin_takeover(self, turn: Turn, pl: planner.Plan, label: str | None) -> None:
+        """The 70B verdict takes the turn over from the answer task. Everything that must not be lost happens
+        here without an await: the answer is cancelled, the rest of its output is cancelled for the player, and
+        its commit is rolled back. `turn.takeover` then holds the handover until _watch_late speaks it; a
+        barge-in in between does not cancel it (_barge_in)."""
+        answer, watch = turn.task, turn.watch
+        owner = watch if watch is not None else asyncio.current_task()  # the watcher owns the turn from now on
+        turn.task, turn.watch, turn.pending = owner, None, None
+        if answer is not None and answer is not turn.task and not answer.done():
             answer.cancel()
-            await asyncio.gather(answer, return_exceptions=True)
-        if turn.barged or turn.record.done:
-            return False
+        turn.takeover = (pl, answer if answer is not turn.task else None)
         if turn.ack is not None:
             turn.ack.cancel()
         unfinished = self._unfinished(turn)
@@ -797,8 +827,21 @@ class HarnessSession:
         if any(id(x) in cut for x in self.state.last_answer):
             self.state.last_answer, self.state.last_cards = [], []
         turn.checks["late_guard"] = True
+        if pl.route == "failsafe":
+            turn.checks["failsafe"] = True
         self._trace(turn.turn_id, "late_guard", label=label, route=pl.route, cut_from=unfinished[0].seq if unfinished else None)
-        await self._speak_plan(turn, pl, lang)
+
+    def _verdict_takes_over(self, turn: Turn) -> bool:
+        """For a barge-in: the 70B call of this turn has ended but its watcher has not run yet. If that verdict
+        takes the turn over, the takeover starts here, so the barge-in cannot drop it."""
+        p = turn.pending
+        if (p is None or turn.barged or turn.record.done or turn.watch is None or turn.watch.done()
+                or not p[4].done()):
+            return False
+        found = self._late_plan(turn, *p)
+        if found is None:
+            return False
+        self._begin_takeover(turn, *found)
         return True
 
     # ------------------------------------------------------------------ answering track
@@ -910,8 +953,8 @@ class HarnessSession:
                 # A medical handover is still watched: a late 70B EMERGENCY must upgrade it to the 144 sentence
                 # (_watch_late takes over only if the 70B label adds something; MEDICAL on MEDICAL adds nothing).
                 if watched and pl.route != "failsafe" and not (pl.handover and pl.handover[0] == "emergency"):
-                    turn.watch = self._spawn(self._watch_late(turn, r, text, lang, clean.had_id, late[1],
-                                                              handed=self._safety_handover(pl)))
+                    turn.pending = (r, text, lang, clean.had_id, late[1], self._safety_handover(pl))
+                    turn.watch = self._spawn(self._watch_late(turn, *turn.pending))
                     # The 70B request ends with its watcher, also when the watcher is cancelled before it ran
                     # (a barge-in in the same loop step): then its own cleanup never runs.
                     turn.watch.add_done_callback(lambda _t, g=late[1]: g.cancel())
@@ -1169,7 +1212,7 @@ class HarnessSession:
         return snap
 
     def _rollback(self, turn: Turn) -> None:
-        """Undo this turn's commit (only _watch_late does this, when the 70B label takes the turn over)."""
+        """Undo this turn's commit (only _begin_takeover does this, when the 70B label takes the turn over)."""
         snap, turn.undo = turn.undo, None
         for k, v in (snap or {}).items():
             setattr(self.state, k, v)
