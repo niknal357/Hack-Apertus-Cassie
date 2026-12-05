@@ -183,4 +183,47 @@
       </svg>
     </button>
   </footer>
+
+  <!--
+    Live: CSS's own contact options after a handover, the same entries as in the myCSS help
+    panel. Cassie says where to look; the numbers are here, never in her words.
+  -->
+  @if (contactOpen()) {
+    <div class="contact" (click)="closeContact($event)" animate.leave="contact--out">
+      <div
+        class="contact__card"
+        role="dialog"
+        aria-labelledby="contact-title"
+        [attr.lang]="current()"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="contact__head">
+          <h2 id="contact-title" class="contact__title">{{ contact().title }}</h2>
+          <button
+            type="button"
+            class="contact__close"
+            [attr.aria-label]="contact().close"
+            [attr.title]="contact().close"
+            (click)="closeContact($event)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        @for (option of contact().options; track option.href) {
+          <a class="contact__row" [href]="option.href">
+            <span class="contact__text">
+              <span class="contact__name">{{ option.name }}</span>
+              @if (option.hours) {
+                <span class="contact__hours">{{ option.hours }}</span>
+              }
+              <span class="contact__detail">{{ option.label }}</span>
+            </span>
+            <svg class="contact__chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        }
+      </div>
+    </div>
+  }
 </section>

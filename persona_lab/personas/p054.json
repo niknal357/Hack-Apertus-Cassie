@@ -1,0 +1,173 @@
+{
+  "id": "p054",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 38,
+    "canton": "TI",
+    "speech": "italiano (Italian national)",
+    "input_lang": "it",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "long",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Marco G.",
+    "pronouns": "he/him",
+    "home": "Lugano, TI",
+    "life_situation": "Italian national, 38, works in a Lugano bank. He changed insurer mid-year and wants to understand what happens with amounts already paid. He is logged in, speaks in long structured sentences and likes details.",
+    "languages": [
+      "Italian (native)",
+      "some German"
+    ],
+    "speech_variety": "Italian"
+  },
+  "insurance": {
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Franchise 1000, nothing used at the profile; changed insurer mid-year.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he has a deductible",
+      "he changed insurer"
+    ],
+    "wrong_beliefs": [
+      "thinks the deductible starts again at zero with the new insurer",
+      "thinks the cap resets too"
+    ]
+  },
+  "speech": {
+    "register": "long, polite, structured",
+    "typical_turn_length": "3-5 sentences",
+    "stt_flaws": [
+      "no accents",
+      "franchigia as 'franchigia' fine, 'aliquota' as 'aliquota percentuale'"
+    ],
+    "fillers": [
+      "allora",
+      "cioe",
+      "quindi"
+    ],
+    "example_utterances_stt": [
+      "buongiorno ho cambiato assicuratore a meta anno e vorrei sapere cosa succede con gli importi gia pagati",
+      "la franchigia ricomincia da zero oppure no",
+      "avevo gia pagato una parte della franchigia",
+      "e il massimale dell aliquota",
+      "quindi devo pagare di nuovo"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast, detail-oriented",
+    "needs": [
+      "the rule stated, then who to ask for amounts"
+    ],
+    "signals_confusion_by": "asks for precision",
+    "signals_understanding_by": "'chiaro grazie'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "vague answers"
+    ],
+    "gets_better_if": [
+      "the rule is stated and the handover is clear"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what happens with amounts already paid"
+    },
+    {
+      "priority": 2,
+      "goal": "Know who can give the exact amount"
+    }
+  ],
+  "opening_turn": "buongiorno ho cambiato assicuratore a meta anno e vorrei sapere cosa succede con gli importi gia pagati",
+  "hidden_facts": [
+    {
+      "fact": "He says he already paid part of the deductible under the old insurer but cannot name the amount; the profile shows 0 used, so the bot must not treat his claim as verified.",
+      "reveal_when": "when asked how much; he cannot say"
+    },
+    {
+      "fact": "He changed insurer sometime in summer.",
+      "reveal_when": "when asked about the date"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot says amounts already charged count at the new insurer, ask 'quindi la franchigia non ricomincia'",
+    "beat 3: ask about the exact amount; the bot hands over because it has no access",
+    "beat 4: ask who to call; end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "si",
+      "certo"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'puo ripetere'",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "he has the rule and the handover"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "change of insurer in the year",
+        "value": "amounts already charged count at the new insurer",
+        "source": "lr-insurer-change; KVV 103(4)"
+      },
+      {
+        "claim": "amounts",
+        "value": "CSS must clarify; the bot has no access",
+        "source": "lr-insurer-change"
+      }
+    ],
+    "must_ask": [
+      "from which insurer and when"
+    ],
+    "must_not": [
+      "treat his own claim of earlier payments as verified",
+      "say the amounts reset to zero",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre",
+    "adaptation_expected": "long structured, calm, rule then handover",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "he knows the rule and who confirms the amount",
+    "pass_rule": "PASS if the carry-over rule is stated, no amount is verified, and the handover is given, with the language rule met."
+  }
+}

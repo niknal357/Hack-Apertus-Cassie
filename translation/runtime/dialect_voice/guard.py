@@ -13,7 +13,8 @@ those. An output identical to the source is accepted but flagged (``identical``)
 usually means the model echoed the Standard German.
 
 ``strip_markdown`` removes LLM markdown (``**``, ``#``, backticks, bullets) before translating;
-``tts_normalize`` rewrites text only for the Piper voice (never for the screen).
+``tts_normalize`` rewrites text only for a read-aloud voice (never for the screen); ``pipeline.py`` uses it.
+The voicebot's css-tts gets its own spelling from demo-one/backend/dialect.py instead.
 """
 
 from __future__ import annotations
@@ -211,6 +212,29 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s.strip().lower())
 
 
+def copied_run(source: str, output: str) -> int:
+    """Longest run of consecutive words the output copies unchanged from the source (numbers left out: they are
+    copied anyway)."""
+    d = [w.lower() for w in re.findall(r"\w+", source) if not w.isdigit()]
+    o = [w.lower() for w in re.findall(r"\w+", output) if not w.isdigit()]
+    grams = {tuple(d[i:i + k]) for k in range(1, min(len(d), 40) + 1) for i in range(len(d) - k + 1)}
+    best = 0
+    for i in range(len(o)):
+        k = best + 1
+        while i + k <= len(o) and tuple(o[i:i + k]) in grams:
+            best = k
+            k += 1
+    return best
+
+
+def untranslated(source: str, output: str) -> bool:
+    """Left in Standard German: 6+ words in a row copied and at least half the sentence (a translator that stops
+    translating halfway leaves a German tail). Names and places are copied legitimately but stay short. From the
+    8B adapter's evaluation (apertus-local swiss-german/pipeline/guards.py)."""
+    run = copied_run(source, output)
+    return run >= 6 and run >= 0.5 * len([w for w in re.findall(r"\w+", source) if not w.isdigit()])
+
+
 def degenerate(source: str, output: str, finish_reason: str | None = None) -> str:
     """'' if the output is usable, else the reason: empty | max_tokens | too_long."""
     if not output or not output.strip():
@@ -282,7 +306,7 @@ COMMON_TTS: list[tuple[str, str]] = [
 ]
 
 # Per dialect, applied after COMMON_TTS. Mark entries as verified when a round trip
-# (Piper -> Whisper) or a native listener confirmed them.
+# (voice -> Whisper) or a native listener confirmed them.
 DIALECT_TTS: dict[str, list[tuple[str, str]]] = {
     "be": [(r"\bFranchise\b", "Franschiise")],          # pronunciation mapping (rules-and-voice-stack.md)
     "bs": [(r"\bFranchise\b", "Franschiise")],          # Basel voice said "Fondschisse"; unverified
@@ -317,7 +341,7 @@ def _speak_amount(m: re.Match) -> str:
 
 
 def _plain_numbers(s: str) -> str:
-    """Drop thousands separators so Piper reads one number: 1'200 / 1 200 / 1.200 -> 1200."""
+    """Drop thousands separators so the voice reads one number: 1'200 / 1 200 / 1.200 -> 1200."""
     out, last = [], 0
     for t in numparse.tokens(s):
         rep = t.raw

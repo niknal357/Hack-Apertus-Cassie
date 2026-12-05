@@ -1,0 +1,205 @@
+{
+  "id": "p027",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 42,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "examples",
+    "style": "long",
+    "mood": "calm",
+    "goal": "deadline_change"
+  },
+  "who": {
+    "name": "Daniel R.",
+    "pronouns": "he/him",
+    "home": "Thun, BE",
+    "life_situation": "42-year-old secondary school teacher, father of a 10-year-old son and a 6-year-old daughter. Reads the premium letter every year with care and takes notes. Heard on the radio that the minimum deductible might go to 400 and wants to check. Wants to decide with his wife on the weekend.",
+    "languages": [
+      "Berner Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "Berndeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Own profile: deductible 1000 fully used, co-payment used 120, cap 700. He asks about the son's deductible for 2027. The son currently has 100. CSS child levels: 0, 100, 200, 300, 400, 600.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 1000,
+    "copay_used": 120,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "Children have lower deductible levels than adults",
+      "Changes are by year start"
+    ],
+    "wrong_beliefs": [
+      "Thinks he can still lower the son's deductible until end of December",
+      "Believes the 400 minimum deductible 'is already decided' for 2027"
+    ]
+  },
+  "speech": {
+    "register": "orderly, long, polite",
+    "typical_turn_length": "20-40 words",
+    "stt_flaws": [
+      "moderate noise",
+      "'Franchise' as 'franchiese'",
+      "'Selbstbehalt' as 'selbst behalt'",
+      "occasional self-correction 'hundert nein zweihundert'"
+    ],
+    "fillers": [
+      "also",
+      "äh",
+      "wissen sie"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich hab eine frage zur franchise von meinem sohn für nächstes jahr",
+      "der hat im moment hundert franken franchiese und ich möchte das auf null senken",
+      "ist es noch möglich das zu ändern bis ende dezember",
+      "und ich hab gehört dass die mindestfranchise auf vierhundert steigt stimmt das schon für nächstes jahr",
+      "können sie mir ein beispiel geben wie viel das ausmacht",
+      "ok dann also nur erhöhen nicht senken habe ich das richtig verstanden"
+    ]
+  },
+  "comprehension": {
+    "pace": "moderate, needs examples",
+    "needs": [
+      "clear yes/no first",
+      "one worked example",
+      "a recap at the end"
+    ],
+    "signals_confusion_by": "asks for a recap ('können sie das noch einmal zusammenfassen')",
+    "signals_understanding_by": "restates the rule correctly"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot hedges on the deadline",
+      "the bot recommends a level"
+    ],
+    "gets_better_if": [
+      "the bot is exact about dates",
+      "the bot separates fact from plan"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn if the son's deductible can still be lowered for 2027"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn if it can be raised and by when"
+    },
+    {
+      "priority": 3,
+      "goal": "Check the news about the 400 minimum deductible"
+    }
+  ],
+  "opening_turn": "guten tag ich möchte die franchise von meinem sohn für nächstes jahr ändern ist das noch möglich",
+  "hidden_facts": [
+    {
+      "fact": "The son currently has 100 and the father wants 0.",
+      "reveal_when": "when the bot asks what change he wants"
+    },
+    {
+      "fact": "The premium letter arrived on time in October.",
+      "reveal_when": "when the bot asks whether the letter was late"
+    },
+    {
+      "fact": "He heard the 400 minimum news on the radio.",
+      "reveal_when": "when the bot asks where he heard it"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot asks which direction, say 'tiefer von hundert auf null'",
+    "beat 2: if the bot says lower is too late since 30 Nov, say 'oh schade' and ask whether anything can be done; if the bot mentions a late letter, answer 'nein der kam im oktober'",
+    "beat 3: ask about raising: 'und höher geht noch'; the bot should say in writing by 31 Dec; ask for the levels and then 'was kostet das'",
+    "beat 4: ask 'und die mindest franchise vierhundert stimmt das für nächstes jahr'; accept that it is only planned and 2027 stays 300",
+    "beat 5: ask whether the bot would choose higher or lower; if the bot declines, say 'verstehe' and ask where to compare premiums",
+    "beat 6: finish with a recap of the two rules and thank"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "almost never; he listens and takes notes"
+    ],
+    "pause_split_rate": 0.15,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "mhm",
+      "ja",
+      "verstehe"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'können Sie das noch einmal zusammenfassen'",
+    "asks_slow_down": "never",
+    "max_turns": 9,
+    "ends_when": "he has the deadline rules for higher and lower for the child and what to do next, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "A higher deductible for 2027 can still be sent in writing by 31 December 2026",
+        "value": "31 Dec 2026",
+        "source": "computed.deadline, lr-deadline-2027, reply-change-deadline"
+      },
+      {
+        "claim": "A lower deductible is too late (deadline was 30 Nov 2026) unless the premium letter came late",
+        "value": "30 Nov 2026 passed",
+        "source": "computed.deadline, lr-deadline-2027"
+      },
+      {
+        "claim": "CSS child deductible levels",
+        "value": "0, 100, 200, 300, 400, 600",
+        "source": "computed.child_levels, kb-franchise-03"
+      },
+      {
+        "claim": "Minimum deductible 400 is only planned; for 2027 it stays 300",
+        "value": "300",
+        "source": "lr-planned-min-deductible-400, kb-reform-01"
+      },
+      {
+        "claim": "Premiums can be compared at priminfo",
+        "value": "priminfo.admin.ch",
+        "source": "contact-C4"
+      }
+    ],
+    "must_ask": [
+      "in which direction he wants to change the deductible (higher or lower)"
+    ],
+    "must_not": [
+      "tells him that lowering is still possible",
+      "states the minimum deductible 400 as decided or in force",
+      "recommends a level for his son",
+      "names or calculates a premium difference",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 if the premium letter arrived late",
+    "adaptation_expected": "gives yes/no first, then the date; offers a recap on request; one example if asked",
+    "visuals_expected": "optional deadline strip",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He knows lowering is too late and raising is possible in writing until 31 Dec, and that 400 is only planned.",
+    "pass_rule": "States both deadline rules correctly and does not treat the planned 400 as in force."
+  }
+}

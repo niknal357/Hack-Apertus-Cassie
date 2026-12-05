@@ -13,6 +13,7 @@ import dialect_text
 import engine as eng
 import english_text
 import french_text
+import italian_text
 
 HERE = Path(__file__).parent
 MAX_TEXT = 1000                  # characters a client may send
@@ -44,13 +45,16 @@ def require_admin(authorization: Optional[str] = Header(None)):
         raise HTTPException(401, 'Send "Authorization: Bearer <CSS_TTS_ADMIN_TOKEN>" to add or delete voices.', headers={'WWW-Authenticate': 'Bearer'})
 
 
+LANG_VOICE = {'it': os.environ.get('CSS_TTS_VOICE_IT', 'it-synth')}  # an Italian voice for Italian: the German clone mispronounces 'franchigia'
 BUSY = 'The voice is busy with other answers. Try again shortly.'
 
 
-def default_voice():
+def default_voice(lang='de'):
     vs = engine.voices()
+    if LANG_VOICE.get(lang) in vs: return LANG_VOICE[lang]
     if os.environ.get('CSS_TTS_VOICE') in vs: return os.environ['CSS_TTS_VOICE']
-    own = [v for v in vs if not v.startswith('dev-')]  # a recorded teammate beats the dev sample
+    # a recorded teammate beats the dev sample; language voices and css-be (Bernese) are spoken only when asked for
+    own = [v for v in vs if not v.startswith('dev-') and v not in LANG_VOICE.values() and v != 'css-be']
     return (own or vs or [None])[0]
 
 
@@ -82,7 +86,7 @@ class SpeakRequest(BaseModel):
     values: dict[str, int] = {}
     voice: Optional[str] = None
     raw: bool = False
-    lang: Literal['de', 'en', 'fr'] = 'de'  # language of "text"; fixed sentences are always German
+    lang: Literal['de', 'en', 'fr', 'it'] = 'de'  # language of "text"; fixed sentences are always German
     dialect: bool = True  # only for German. false: the text is Standard German, so numbers and dates are spoken in Standard German
     seed: Optional[int] = None
     stream: bool = True  # false: whole file with exact sizes in the header (simplest for clients that buffer anyway)
@@ -105,8 +109,8 @@ def speak(req: SpeakRequest):
         if not req.text.strip(): raise HTTPException(400, 'The text is empty.')
         if len(req.text) > MAX_TEXT: raise HTTPException(413, f'The text has {len(req.text)} characters; at most {MAX_TEXT} are allowed. Split it.')
         spoken = (req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect) if req.lang == 'de' else
-                  {'en': english_text, 'fr': french_text}[req.lang].prepare(req.text))
-    voice = req.voice or default_voice()
+                  {'en': english_text, 'fr': french_text, 'it': italian_text}[req.lang].prepare(req.text))
+    voice = req.voice or default_voice(req.lang)
     if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
     if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')
     # fixed sentences: same take every time, so it can be checked and cached; a sentence may name its checked take

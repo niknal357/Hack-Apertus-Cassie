@@ -13,8 +13,8 @@ Swiss German audio in, Standard German text out, one encoder pass per utterance;
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL. In the legacy engine German
-answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English and French ones
-as they are; Italian has captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
+answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English and French
+ones as they are, Italian ones in css-tts's Italian voice. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -34,9 +34,8 @@ from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from importlib.util import find_spec
 from pathlib import Path
-from typing import AsyncIterator, Awaitable, Callable, Protocol
+from typing import Any, AsyncIterator, Awaitable, Callable, Protocol
 from uuid import UUID
 
 import anthropic
@@ -80,7 +79,7 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
-TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy), Piper (harness)
+TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy), no voice (harness)
 TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
 MIME = "audio/wav" if TTS == "css-tts" else "audio/mpeg"  # what the legacy engine's `say` carries
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
@@ -662,6 +661,66 @@ STT_QUEUE = STTDispatcher(STT_WORKERS, max(0, int(os.getenv("STT_MAX_QUEUE", "8"
 # One thread, and a look starts only inside a transcription the STT queue admitted, so looks are bounded with it.
 LANG_DETECTOR = None
 LANG_POOL = ThreadPoolExecutor(1, thread_name_prefix="lang")
+# Dialect identification from the caller's voice (dialect_id/ at the repository root), off unless DIALECT_ID=1.
+# It hears each committed turn that speech-to-text recognised as German, after speech-to-text and beside the answer,
+# on one thread of its own; at most DIALECT_ID_BACKLOG turns wait for it, further turns are not scored. The voice
+# speaks the dialect heard most over the whole conversation (dialect_id.Policy.most_heard): when that is another one
+# than the dialect in use, the voice switches to it from the next sentence on, and the browser gets `dialect_heard`.
+DIALECT_ID = os.environ.get("DIALECT_ID", "").strip() == "1"
+DIALECT_MODEL = None  # dialect_id.Classifier once loaded (None: off, loading or failed)
+DIALECT_POOL = ThreadPoolExecutor(1, thread_name_prefix="dialect-id")
+def _backlog_size() -> int:
+    try:
+        return max(1, int(os.getenv("DIALECT_ID_BACKLOG", "").strip() or 4))
+    except ValueError:
+        print("DIALECT_ID_BACKLOG is not a number: 4", flush=True)
+        return 4
+
+
+DIALECT_BACKLOG = threading.BoundedSemaphore(_backlog_size())  # a bad or empty setting never stops the start
+dialect_id_loading: asyncio.Task | None = None
+dialect_id_failed = False
+
+
+def load_dialect_id():
+    import dialect_id  # torch and transformers: only with DIALECT_ID=1
+    return dialect_id.load(device=os.environ.get("DIALECT_ID_DEVICE", "").strip() or None)
+
+
+def dialect_scores(data: str, stale=lambda: False, model=None):
+    """One turn's audio (the browser's base64 WAV) -> dialect_id.TurnScore, or None when its conversation ended
+    meanwhile. Runs on DIALECT_POOL and frees its backlog slot only here, when the worker is done with the audio:
+    the job is never cancelled (see `Connection.dialect_heard`), so queued audio stays within DIALECT_ID_BACKLOG."""
+    try:
+        if stale():
+            return None
+        return (model or DIALECT_MODEL).score(decode_wav(base64.b64decode(data, validate=True)))
+    finally:
+        DIALECT_BACKLOG.release()
+
+
+async def warm_dialect_id() -> None:
+    global DIALECT_MODEL, dialect_id_failed
+    if stt_loading:
+        await asyncio.gather(stt_loading, return_exceptions=True)  # never in the way of speech-to-text's start
+        if stt_loading is None or stt_loading.cancelled():
+            return  # shutting down: no 1.26 GB load that nothing can interrupt any more
+    try:
+        DIALECT_MODEL = await asyncio.get_running_loop().run_in_executor(DIALECT_POOL, load_dialect_id)
+        print(f"dialect-id: {DIALECT_MODEL.name} loaded ({getattr(DIALECT_MODEL, 'device', '?')})", flush=True)
+    except Exception as exc:
+        dialect_id_failed = True
+        print(f"dialect-id could not be loaded, the dialect stays a setting: {exc!r:.400}", flush=True)
+
+
+def dialect_id_readiness() -> dict:
+    """For /api/ready, with DIALECT_ID=1 only. Optional: it never makes the pipeline not ready."""
+    model = DIALECT_MODEL
+    return {"enabled": True, "loaded": model is not None, "failed": dialect_id_failed,
+            "loading": bool(dialect_id_loading and not dialect_id_loading.done()),
+            "model": getattr(model, "name", None), "device": getattr(model, "device", None),
+            "policy": {"allow": list(model.policy.allow), "tau": model.policy.tau, "min_turns": model.policy.min_utts}
+            if model is not None else None}
 
 
 def load_whisper():
@@ -925,18 +984,22 @@ async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
 
 async def tts_css(text: str, lang: str, d: str) -> str | None:
     lang = lang or guess_lang(text)
-    if lang not in ("de", "en", "fr"):
-        return None  # shortcut: captions only, css-tts has no number words for it; lift when it does
+    if lang not in ("de", "en", "fr", "it"):
+        return None  # captions only: css-tts speaks no other language
     try:
-        if lang != "de":
+        if lang != "de":  # read as written; css-tts writes the numbers out and picks its voice for the language
             body = {"text": text, "lang": lang, "stream": False}
         else:  # "dialect" decides how css-tts says numbers
             spoken = await to_dialect(text, d)
-            body = {"text": dialect.for_voice(spoken) if spoken else text, "dialect": bool(spoken), "stream": False}
-        r = await http.post(f"{TTS_URL}/speak", json=body)  # no seed: it then writes no answer to its disk cache
+            body = {"text": dialect.for_voice(spoken, d) if spoken else text, "dialect": bool(spoken), "stream": False}
+        # also for the Standard German fallback: the caller keeps hearing one person; css-tts picks the voice for en and it
+        voice = dialect.VOICE.get(d) if lang == "de" else None
+        r = await http.post(f"{TTS_URL}/speak", json={**body, "voice": voice} if voice else body)  # no seed: it then writes no answer to its disk cache
+        if r.status_code == 404 and voice:  # this css-tts does not have the voice: its default voice, as before
+            r = await http.post(f"{TTS_URL}/speak", json=body)
         r.raise_for_status()
         if lang != "de" and r.headers.get("content-language") != lang:
-            raise RuntimeError(f"this css-tts is too old for {lang}, it would say German numbers")
+            raise RuntimeError(f"this css-tts is too old for {lang!r}, it would say German numbers")
         return base64.b64encode(r.content).decode()
     except Exception as e:  # captions still work without audio
         print("TTS failed:", repr(e)[:200])
@@ -1476,7 +1539,7 @@ async def warm_stt():
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global http, claude, whisper, stt_loading, stt_load_failed, LANG_DETECTOR
+    global http, claude, whisper, stt_loading, stt_load_failed, LANG_DETECTOR, dialect_id_loading, dialect_id_failed
     if http.is_closed:
         http = httpx.AsyncClient(timeout=HTTP_TIMEOUT)
     if claude and claude.is_closed():
@@ -1484,13 +1547,17 @@ async def lifespan(_app: FastAPI):
     stt_load_failed = False
     if STT != "elevenlabs":
         stt_loading = asyncio.create_task(warm_stt())
+    if DIALECT_ID and DIALECT_MODEL is None:
+        dialect_id_failed = False
+        dialect_id_loading = asyncio.create_task(warm_dialect_id())
     try:
         yield
     finally:
-        if stt_loading:
-            stt_loading.cancel()
-            await asyncio.gather(stt_loading, return_exceptions=True)
-        stt_loading, whisper, LANG_DETECTOR = None, None, None
+        tasks = [t for t in (dialect_id_loading, stt_loading) if t]
+        for task in tasks:  # all cancelled before any is awaited: the dialect load never starts on the way out
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        stt_loading, whisper, LANG_DETECTOR, dialect_id_loading = None, None, None, None
         await close_shared()
         await http.aclose()
         if claude:
@@ -1518,15 +1585,7 @@ async def live() -> dict:
 
 
 async def voice_available(harness: bool) -> bool:
-    if harness and (find_spec("piper") or find_spec("piper_tts")):
-        try:
-            from dialect_voice.tts import voice_path
-            if os.getenv("VOICE_OFFLINE") == "1" or os.getenv("HF_HUB_OFFLINE") == "1":
-                voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
-            return True
-        except (ImportError, OSError):
-            pass
-    if TTS != "css-tts":
+    if TTS != "css-tts":  # the harness engine speaks only through css-tts
         return not harness and bool(ELEVEN_KEY)
     try:
         response = await http.get(f"{TTS_URL}/health", timeout=0.4)
@@ -1558,6 +1617,8 @@ async def readiness() -> JSONResponse:
     else:
         checks["gateway_configured"] = bool(claude) if default_mode() == "claude" else bool(LLM_BASE_URL and LLM_API_KEY)
         checks["voice_available"] = await voice_available(False)
+    if DIALECT_ID:
+        details["dialect_id"] = dialect_id_readiness()
     ready = all(checks.values())
     return JSONResponse({"status": "ready" if ready else "not_ready", **checks, **details, "stt_queue_depth": STT_QUEUE.depth,
                          "stt_loading": bool(stt_loading and not stt_loading.done()),
@@ -1597,11 +1658,11 @@ def default_mode() -> str:
     return "apertus"
 
 
-def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None):
+def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None, consent: bool = False):
     """`harness` is imported only when asked for: bridge.py pulls in css_harness and the dialect voice."""
     if name == "harness":
         import bridge  # worker C's module, next to this file
-        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token})
+        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token, "consent": consent})
     s = Session(send)
     s.mode, s.dialect = mode, dialect
     return s
@@ -1620,6 +1681,7 @@ class Connection:
         self.allow_controls = os.getenv("ALLOW_CLIENT_CONTROLS", "1") != "0"
         self.header_profile = headers.get("x-voicebot-profile-token")
         self.profile_token = DEFAULT_PROFILE if self.header_profile is None else self.header_profile or None
+        self.consent = False  # `config.consent`: the customer's yes to keeping their learning profile
         try:
             self.call_id = str(UUID(headers["x-voicebot-call-id"]))
         except (KeyError, ValueError):
@@ -1635,13 +1697,21 @@ class Connection:
         self.language = lang_id.Layer(LANG_DETECTOR, LANG_POOL)
         self.inc = IncrementalSTT(transcribe, STT_POOL, self.language)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
+        # dialect from the voice (DIALECT_ID=1): this conversation's evidence and the newest German snapshot, scored
+        # when its turn is committed
+        self.dialect_call = None
+        self.closed_dialect = False  # the socket closed: queued dialect work is skipped
+        self.dialect_audio: tuple[int, str] | None = None
+        self.dialect_gen = 0
+        self.dialect_turns: dict[int, Any] = {}  # turn -> its counted evidence (log-probabilities)
+        self.dialect_dropped: set[int] = set()   # turns the browser merged into the next one: not counted
 
     async def send(self, **msg) -> None:
         async with self.lock:
             await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
 
     def ready(self) -> dict:
-        tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "dialect voice (Piper)"
+        tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "none (TTS is not css-tts)"
         if TTS == "css-tts":  # both engines speak through the css-tts service then (the harness engine: bridge.CssTTS)
             tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
         return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
@@ -1662,12 +1732,13 @@ class Connection:
         self.inc.drop()
         self.snapshot_errors.clear()
         self.language.reset()  # the new engine starts a new conversation, in German
+        self.forget_dialect()
         for job in list(self.jobs):
             job.cancel()
         if old:
             await old.close()
         try:
-            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token)
+            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token, self.consent)
             self.engine_name, self.dialect = name, dialect
             await self.send(**self.ready())
             await self.engine.start()
@@ -1755,6 +1826,11 @@ class Connection:
             await self.send(type="transcript", turn=turn, text=shown, lang=lang, final=final)
         if not final and not getattr(self.engine, "sends_endpoint", False):
             await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
+        if DIALECT_MODEL is not None:
+            german = bool(text) and lang == "de"
+            self.dialect_audio = (turn, data) if german and not final else None
+            if german and final:
+                self.listen_dialect(turn, data)
         # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
         await asyncio.shield(self.to_engine(turn, text, lang, final, heard))
 
@@ -1784,9 +1860,87 @@ class Connection:
                 await self.stt_task
                 return
         if code:
+            self.dialect_audio = None  # the turn failed: its audio is not kept
             await self.audio_error(turn, code)
         else:
+            if self.dialect_audio and self.dialect_audio[0] == turn:  # the committed snapshot is the whole turn
+                self.listen_dialect(*self.dialect_audio)
+                self.dialect_audio = None
             await self.engine.on_commit(turn)
+
+    def forget_dialect(self) -> None:
+        """A new conversation: the voice's dialect evidence starts anew; scores still running are dropped."""
+        self.dialect_call, self.dialect_audio = None, None
+        self.dialect_turns.clear()
+        self.dialect_dropped.clear()
+        self.dialect_gen += 1
+
+    def drop_dialect_turn(self, turn: int) -> None:
+        """The caller went on after a commit and the browser sends the turn again inside the next one (an
+        `interrupt` with nothing spoken): its evidence must not count twice."""
+        if DIALECT_MODEL is None:
+            return
+        self.dialect_dropped.add(turn)
+        if self.dialect_turns.pop(turn, None) is not None:
+            self.dialect_call = DIALECT_MODEL.call()
+            for lp in self.dialect_turns.values():
+                self.dialect_call.add(lp)
+
+    def listen_dialect(self, turn: int, data: str) -> None:
+        """Score a final German turn off the event loop; the answer never waits for it."""
+        if DIALECT_MODEL is None:
+            return
+        if not DIALECT_BACKLOG.acquire(blocking=False):
+            print(f"call {self.call_id}: dialect-id busy, turn {turn} not scored")
+            return
+        gen = self.dialect_gen
+        try:
+            job = DIALECT_POOL.submit(dialect_scores, data, lambda: gen != self.dialect_gen or self.closed_dialect,
+                                      DIALECT_MODEL)
+        except RuntimeError:  # the pool is shut down
+            DIALECT_BACKLOG.release()
+            return
+        self.spawn(self.dialect_heard(turn, job, gen))
+
+    async def dialect_heard(self, turn: int, job, generation: int) -> None:
+        """The turn's score joins the call's evidence. The decision goes to the turn trace (the engine's
+        `on_dialect_id`). When the dialect heard most over the conversation is not the one in use, the voice
+        switches to it (`set_dialect`: same conversation, from the next sentence on) and the browser is told."""
+        try:
+            # shielded: cancelling this task (reset, a new profile, the socket closing) must not cancel the job in
+            # the pool, whose worker frees the backlog slot (`dialect_scores`)
+            score = await asyncio.shield(asyncio.wrap_future(job))
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            print(f"call {self.call_id}: dialect-id failed on turn {turn} ({type(exc).__name__})")
+            return
+        if score is None or generation != self.dialect_gen or DIALECT_MODEL is None or turn in self.dialect_dropped:
+            return  # a new conversation started meanwhile, or the browser sent this turn again in the next one
+        if self.dialect_call is None:
+            self.dialect_call = DIALECT_MODEL.call()
+        if score.logprobs is not None:
+            self.dialect_turns[turn] = score.logprobs
+        d = self.dialect_call.add(score.logprobs)
+        print(f"call {self.call_id}: dialect-id turn {turn}: top {d.top} {d.confidence:.2f} after {d.turns} turns"
+              f" -> {d.dialect or 'none'}{f' ({d.switch})' if d.switch else ''}, {score.ms:.0f} ms")
+        if hasattr(self.engine, "on_dialect_id"):
+            await self.engine.on_dialect_id(turn, {**d.as_dict(), "current": self.dialect,
+                                                   "evidence": score.logprobs is not None, "ms": round(score.ms)})
+        # a tie keeps the dialect in use: the voice changes only for a dialect heard more than it
+        if d.dialect in DIALECTS and d.dialect != self.dialect and d.switch == "auto" and self.engine is not None \
+                and d.probs.get(d.dialect, 0) > d.probs.get(self.dialect, 0) \
+                and generation == self.dialect_gen and not self.closed_dialect:
+            previous, self.dialect = self.dialect, d.dialect
+            if hasattr(self.engine, "set_dialect"):
+                await self.engine.set_dialect(d.dialect)  # keeps the conversation; new voice and fillers
+            else:
+                self.engine.dialect = d.dialect  # the legacy engine: only its css-tts voice uses it
+            msg = {"type": "dialect_heard", "turn": turn, "dialect": d.dialect, "previous": previous,
+                   "confidence": round(d.confidence, 3), "switch": "auto"}
+            async with self.lock:  # checked again under the send lock: a reset while this waited drops it
+                if generation == self.dialect_gen and not self.closed_dialect:
+                    await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
 
     async def intro(self) -> None:
         """First start: say and show that this is an AI (legal notice). `text` is the notice alone; `spoken` is
@@ -1819,6 +1973,8 @@ class Connection:
                 token = msg["profile_token"]
                 token = (token.strip() or None) if isinstance(token, str) else None
                 changed, self.profile_token = token != self.profile_token, token
+                if changed:
+                    self.consent = False  # the yes belongs to the customer who gave it
                 if changed and self.engine is not None and hasattr(self.engine, "set_profile"):
                     # A question still being transcribed or committed was asked by the customer before: it must
                     # not be answered from the next one's profile.
@@ -1826,10 +1982,15 @@ class Connection:
                     self.inc.drop()
                     self.snapshot_errors.clear()
                     self.language.reset()  # another customer: their conversation starts in German
+                    self.forget_dialect()
                     for job in list(self.jobs):
                         job.cancel()
                     # the engine was created when the socket opened, before this message: tell it now
                     await self.engine.set_profile(self.profile_token)
+            if isinstance(msg.get("consent"), bool):  # the answer to "Darf ich mir merken, wie ich Ihnen erkläre?"
+                self.consent = msg["consent"] and self.profile_token is not None  # only for a logged-in customer
+                if self.engine is not None and hasattr(self.engine, "set_consent"):
+                    await self.engine.set_consent(self.consent)
             name = msg.get("engine") if self.allow_controls and msg.get("engine") in ENGINES else self.engine_name
             dialect = msg.get("dialect") if msg.get("dialect") in DIALECTS else self.dialect
             if self.engine and name == self.engine_name and dialect == self.dialect:
@@ -1847,6 +2008,8 @@ class Connection:
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
+            if not msg.get("heard") and not msg.get("spoken_ms") and isinstance(msg.get("turn"), int):
+                self.drop_dialect_turn(msg["turn"])  # nothing was said yet: the browser merges this turn into the next
             await self.engine.on_interrupt(msg)
         elif kind == "playback":  # the browser started/finished/cut a `say`; engines that track playback use it
             if hasattr(self.engine, "on_playback"):
@@ -1858,8 +2021,11 @@ class Connection:
             if self.intro_task:
                 self.intro_task.cancel()
             self.language.reset()  # a new conversation starts in German again
+            self.forget_dialect()
             await self.engine.reset()
         elif kind == "audio":
+            if self.dialect_audio and self.dialect_audio[0] != msg.get("turn"):
+                self.dialect_audio = None  # a held snapshot of an earlier turn that was never committed
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
             final = msg.get("final", True) is not False
             if self.stt_turn != msg["turn"]:
@@ -1875,13 +2041,17 @@ class Connection:
             self.spawn(self.commit(msg["turn"]))
         elif kind == "resume":
             await self.drop_stt()
+            self.dialect_audio = None  # the caller goes on: the next snapshot or the final audio holds the turn
             self.snapshot_errors.pop(msg["turn"], None)
             await self.engine.on_resume(msg["turn"])
         elif kind == "text":
+            self.dialect_audio = None  # typed: a held snapshot is not this turn's
             await self.drop_stt()
             await self.engine.on_text(msg["turn"], msg["text"])
 
     async def close(self) -> None:
+        self.closed_dialect = True  # its queued turns are skipped by the worker
+        self.dialect_audio = None
         await self.drop_stt()
         self.inc.drop()
         jobs = list(self.jobs)

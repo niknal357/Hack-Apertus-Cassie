@@ -244,6 +244,12 @@ export interface HandoverCard {
   [key: string]: unknown;
 }
 
+/** CSS's phone numbers are never said: the screen opens CSS's own contact options instead. */
+export interface ContactCard {
+  type: 'contact';
+  [key: string]: unknown;
+}
+
 export interface GenericCard {
   type: string;
   title?: string;
@@ -262,6 +268,7 @@ export type StageCard =
   | SourcesCard
   | LineChartCard
   | HandoverCard
+  | ContactCard
   | GenericCard;
 
 export interface UiMessage {
@@ -274,6 +281,19 @@ export interface UiMessage {
 export interface DoneMessage {
   type: 'done';
   turn: number;
+}
+
+/**
+ * Only with DIALECT_ID=1: the voice now speaks `dialect`, the dialect heard most in the caller's German turns so
+ * far (`previous` was the one in use). Already switched on the server, in the same conversation: nothing to ask.
+ */
+export interface DialectHeardMessage {
+  type: 'dialect_heard';
+  turn: number;
+  dialect: Dialect;
+  previous: Dialect;
+  confidence: number;
+  switch: 'auto';
 }
 
 export interface ErrorMessage {
@@ -296,6 +316,7 @@ export type ServerMessage =
   | CancelMessage
   | UiMessage
   | DoneMessage
+  | DialectHeardMessage
   | ErrorMessage;
 
 export interface CaptionWord {

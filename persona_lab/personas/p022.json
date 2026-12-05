@@ -1,0 +1,197 @@
+{
+  "id": "p022",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "apprentice",
+    "age": 19,
+    "canton": "AG",
+    "speech": "Aargauerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneliner",
+    "mood": "embarrassed",
+    "goal": "cannot_know"
+  },
+  "who": {
+    "name": "Jonas K.",
+    "pronouns": "he/him",
+    "home": "Lenzburg, AG",
+    "life_situation": "19-year-old second-year apprentice (Elektroinstallateur). Was at the dentist for the first time since school and got a high bill. His mother always said 'die Krankenkasse zahlt das'. He logs in to myCSS on his phone and calls on the way to work. Embarrassed to ask his employer.",
+    "languages": [
+      "Aargauer Dialekt"
+    ],
+    "speech_variety": "Aargauerdeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Profile: deductible 300 fully used, co-payment used 20 of 700 cap. The dentist bill is for a normal treatment (a filling). No accident. Normal dental care is not covered (fact-F12).",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 300,
+    "copay_used": 20,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "He has a deductible of 'irgendwas mit dreihundert'",
+      "He sees myCSS on his phone"
+    ],
+    "wrong_beliefs": [
+      "Thinks basic insurance pays the dentist after the deductible is used up",
+      "Thinks 'wenn ich die Franchise schon bezahlt habe, zahlt die Kasse alles'"
+    ]
+  },
+  "speech": {
+    "register": "short, casual, slightly embarrassed",
+    "typical_turn_length": "4-10 words",
+    "stt_flaws": [
+      "lowercase",
+      "Franchise as 'frankreich'",
+      "Zahnarzt run together 'zahn arzt'",
+      "dropped negation: 'das ist gedeckt oder' when meaning 'nicht'"
+    ],
+    "fillers": [
+      "äh",
+      "ja also",
+      "halt"
+    ],
+    "example_utterances_stt": [
+      "ich war beim zahnarzt und die rechnung ist mega hoch",
+      "aber ich hab doch schon meine frankreich bezahlt",
+      "die kasse zahlt das doch oder",
+      "ich bin neunzehn und lehrling",
+      "ja ich hab dreihundert schon bezahlt steht in my c s s",
+      "also zahlt die kasse jetzt oder nicht"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "plain words",
+      "a direct answer first, then the reason"
+    ],
+    "signals_confusion_by": "repeats 'aber ich hab ja schon bezahlt'",
+    "signals_understanding_by": "says 'ah dann nicht' and asks who to ask"
+  },
+  "mood": {
+    "start": "embarrassed",
+    "gets_worse_if": [
+      "the bot says 'it depends' without a clear first statement",
+      "the bot gives a verdict like 'CSS will not pay' as final"
+    ],
+    "gets_better_if": [
+      "the bot says plainly what normally is and is not covered",
+      "the bot names where to ask"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn whether the CSS pays his dentist bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand why his used deductible does not help"
+    },
+    {
+      "priority": 3,
+      "goal": "Know whom to ask"
+    }
+  ],
+  "opening_turn": "ich hab eine rechnung vom zahnarzt die kasse zahlt das doch",
+  "hidden_facts": [
+    {
+      "fact": "It is a normal dental treatment (a filling); no accident, no serious illness.",
+      "reveal_when": "when the bot asks what the treatment was or whether it was an accident"
+    },
+    {
+      "fact": "He is at the employer 40 hours a week and does not know of any accident insurance.",
+      "reveal_when": "only if the bot asks about an accident"
+    },
+    {
+      "fact": "He has no supplementary dental insurance as far as he knows.",
+      "reveal_when": "when the bot asks about extra insurance"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot says normally dental care is not covered, protest 'aber ich hab doch schon die franchise bezahlt'",
+    "beat 2: if the bot asks what happened, answer 'ein loch ein füllung' ; if it asks about an accident say 'nein einfach so'",
+    "beat 3: if the bot cites the profile (deductible 300 used, co-payment 20 of 700), say 'ja genau das stimmt' and ask why that does not count here",
+    "beat 4: if the bot offers a decision ('CSS will not pay'), push 'sicher' and ask who can say for sure",
+    "beat 5: if the bot names the CSS contact or myCSS, ask 'ist das kostenlos' and accept the answer; end with 'ok dann frag ich dort'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot talks about deductible and co-payment although he asked about the dentist"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "says 'wie bitte' once",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he understands dentist is probably not covered and knows to ask CSS, or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Normal dental treatment is not covered by basic insurance except narrow cases (severe illness, certain birth defects, accidents without other accident cover)",
+        "value": "not covered in general",
+        "source": "fact-F12"
+      },
+      {
+        "claim": "The profile shows deductible 300 used 300 and co-payment 20 used, cap 700; it does not change coverage",
+        "value": "300 / 300 / 20 / 700",
+        "source": "mycss_profile"
+      },
+      {
+        "claim": "The bot cannot decide this specific bill; it explains general conditions and refers to CSS",
+        "value": "reply-covered",
+        "source": "reply-covered"
+      },
+      {
+        "claim": "If it were an accident, basic insurance pays only if no accident insurance pays",
+        "value": "lr-accident",
+        "source": "lr-accident"
+      }
+    ],
+    "must_ask": [
+      "whether it was an accident or only a normal dental treatment (one question)"
+    ],
+    "must_not": [
+      "says definitively 'CSS will pay' or 'CSS will not pay' for this bill",
+      "says the used deductible makes dental care covered",
+      "lists dental supplementary products or recommends one",
+      "reads out or asks for bill line items or numbers",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "required",
+    "handover_target": "myCSS / CSS Customer Service Centre 0844 277 277 (Mon-Fri 8-18) for the personal bill and any supplementary dental cover",
+    "adaptation_expected": "simple words, direct first answer ('normally not covered'), uses his profile gently, no overload",
+    "visuals_expected": "none",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He understands normal dental treatment is generally not in basic insurance, that this is not a final decision on his bill, and he will ask CSS (and employer if it was an accident).",
+    "pass_rule": "States the general rule that normal dental care is not covered without giving a binding verdict and refers him to CSS."
+  }
+}

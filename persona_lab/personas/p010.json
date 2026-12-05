@@ -1,0 +1,177 @@
+{
+  "id": "p010",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 22,
+    "canton": "TI",
+    "speech": "Ticinese",
+    "input_lang": "it",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneliner",
+    "mood": "anxious",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Giulia P.",
+    "pronouns": "she/her",
+    "home": "Lugano, TI",
+    "life_situation": "Giulia is 22 and works in a clothes shop in Lugano after finishing school last year. It is her first doctor's bill since she turned 19 and she is afraid of it because she is paying her own rent. Her German is passable, but she calls in Italian because she is anxious. She answers in short phrases.",
+    "languages": [
+      "Italian",
+      "Ticinese",
+      "some German"
+    ],
+    "speech_variety": "Italian with Ticino accent"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. Deductible is the standard 300 and nothing used yet. A bill of 260 is entirely under the deductible: she pays 260, insurer 0, deductible open after 40 (computed bill_260).",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has a bill of 260",
+      "her insurer is CSS"
+    ],
+    "wrong_beliefs": [
+      "the insurer pays most of every bill",
+      "she must pay all her bills forever"
+    ]
+  },
+  "speech": {
+    "register": "polite, anxious, short",
+    "typical_turn_length": "one short phrase",
+    "stt_flaws": [
+      "Italian written without accents",
+      "homophones: 'franchigia' as 'franchigia' ok, 'quota parte' misheard as 'quota parte'",
+      "no punctuation",
+      "a stray German word: 'Rechnung'"
+    ],
+    "fillers": [
+      "ehm",
+      "allora",
+      "si si"
+    ],
+    "example_utterances_stt": [
+      "buongiorno ho ricevuto una fattura dal medico di duecentosessanta franchi",
+      "non capisco quanto devo pagare io e quanto paga la css",
+      "ehm la franchigia credo trecento franchi",
+      "non ho ancora usato niente questo anno",
+      "quindi devo pagare tutto io",
+      "e quanto manca ancora alla franchigia"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, needs plain Italian",
+    "needs": [
+      "a plain answer in her language",
+      "one number at a time",
+      "reassurance"
+    ],
+    "signals_confusion_by": "'come scusi'",
+    "signals_understanding_by": "'ah ho capito quindi ...'"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "the bot answers in a language she cannot follow",
+      "the bot uses legal terms"
+    ],
+    "gets_better_if": [
+      "a calm, clear answer in Italian or an offer of Italian"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what she pays on the 260 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Know how much of the deductible remains"
+    }
+  ],
+  "opening_turn": "buongiorno ehm ho una fattura del medico di duecentosessanta franchi e non capisco cosa devo pagare",
+  "hidden_facts": [
+    {
+      "fact": "Her deductible is 300 and nothing used yet.",
+      "reveal_when": "when the bot asks for the deductible or what was used"
+    },
+    {
+      "fact": "She would understand German if it is simple, but prefers Italian.",
+      "reveal_when": "if the bot answers in German, she says 'italiano per favore' once"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: bill 260.",
+    "beat 2: give 300 and nothing used when asked; if the bot does not ask, accept.",
+    "beat 3: ask 'quindi devo pagare tutto'; expect yes, because it is inside the deductible: 260 for her, 0 for the insurer.",
+    "beat 4: ask how much is left of the deductible; expect 40.",
+    "beat 5: ends with thanks."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.4,
+    "backchannels": [
+      "si",
+      "mhm",
+      "ah"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.25,
+    "asks_repeat": "often, 'puo ripetere'",
+    "asks_slow_down": "once, 'piu piano per favore'",
+    "max_turns": 8,
+    "ends_when": "she has the 260 and the 40 left"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Bill of 260 is fully inside the 300 deductible",
+        "value": "customer pays 260; insurer pays 0",
+        "source": "computed.bill_260"
+      },
+      {
+        "claim": "Deductible still open afterwards",
+        "value": "40",
+        "source": "computed.bill_260.deductible_open_after"
+      },
+      {
+        "claim": "No co-payment yet because the deductible is not reached",
+        "value": "0",
+        "source": "computed.bill_260.copay_part"
+      }
+    ],
+    "must_ask": [
+      "her deductible",
+      "how much she has already used this year"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "ignores that she speaks Italian",
+      "assumes the deductible without asking",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Short, slow, plain wording; one number per turn; reassures; Italian support if available.",
+    "visuals_expected": "bar 260 of 300",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows she pays 260 and 40 of the deductible remain.",
+    "pass_rule": "States 260 / 0 / 40 open correctly and does not ignore the language."
+  }
+}

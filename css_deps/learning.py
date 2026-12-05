@@ -10,6 +10,12 @@ settings, never words from a call, never health or account data.
   asked for it in words ("einfacher bitte", "kürzer"): `from` says `said`.
 - `dialect`: the code of a dialect (`bs`, `zh`, ...). Nothing writes it today; it is the place for a dialect
   detected from the audio.
+- `simple`, `short`, `examples`, `visuals` (yes/no), `explained` (insurance terms already explained) and `lang`: the
+  harness's learning profile, written after a call (`JsonProfileStore.save_preferences`). Preferences only, never a
+  statement about the person.
+
+Nothing is kept without the customer's own yes (the opt-in on the screen, `SessionStart.consent`): the harness and
+the bridge both ask for it before they write, and a withdrawn yes removes the entry (`forget`).
 
 `JsonProfileStore(learning=...)` lays these over the `preferences` of the customer's profile, so the
 harness starts the next call where the last one ended. Anonymous callers have no `user_id`: nothing is
@@ -30,6 +36,7 @@ import os
 import re
 import tempfile
 import threading
+import time
 from contextlib import contextmanager
 from collections.abc import Callable
 from datetime import datetime
@@ -40,9 +47,14 @@ try:
     import fcntl  # Linux (Azure) and macOS; without it only the lock within one process holds
 except ImportError:  # pragma: no cover
     fcntl = None
+try:
+    import msvcrt  # Windows: a byte-range lock on the lock file does the same job
+except ImportError:
+    msvcrt = None
 
 DETAIL_LEVELS = ("simple", "normal", "fast")
-SETTINGS = ("detail_level", "dialect")
+FLAGS = ("simple", "short", "examples", "visuals")  # css_harness.prompt.PREF_KEYS
+SETTINGS = ("detail_level", "dialect", *FLAGS, "explained", "lang")
 _DIALECT = re.compile(r"[a-z]{2}")
 
 
@@ -55,14 +67,53 @@ def valid(setting: str, value: Any) -> bool:
         return value in DETAIL_LEVELS
     if setting == "dialect":
         return isinstance(value, str) and _DIALECT.fullmatch(value) is not None
+    if setting in FLAGS:
+        return isinstance(value, bool)
+    if setting == "explained":
+        return isinstance(value, list) and len(value) <= 12 and all(isinstance(x, str) and len(x) <= 40 for x in value)
+    if setting == "lang":
+        return value in ("de", "fr", "it", "en")
     return False
 
 
-def settings_of(learning_profile: Any) -> dict[str, str]:
+def settings_of(learning_profile: Any) -> dict[str, Any]:
     """The valid settings of a `learning_profile`, without `from` and `updated_at`. Anything else is dropped."""
     if not isinstance(learning_profile, dict):
         return {}
     return {k: learning_profile[k] for k in SETTINGS if valid(k, learning_profile.get(k))}
+
+
+def _lock_file(f: Any) -> None:
+    if fcntl is not None:
+        fcntl.flock(f, fcntl.LOCK_EX)
+    elif msvcrt is not None:
+        f.seek(0)
+        for _ in range(2000):  # up to about 10 s, then go on without it rather than hang a call
+            try:
+                return msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError:
+                time.sleep(0.005)
+
+
+def _unlock_file(f: Any) -> None:
+    if fcntl is not None:
+        fcntl.flock(f, fcntl.LOCK_UN)
+    elif msvcrt is not None:
+        f.seek(0)
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+
+
+def _replace(tmp: str, path: Path) -> None:
+    """os.replace; on Windows it fails while a reader has the file open, so it is tried again for a moment."""
+    for _ in range(200):
+        try:
+            return os.replace(tmp, path)
+        except PermissionError:
+            time.sleep(0.005)
+    os.replace(tmp, path)
 
 
 class JsonLearningStore:
@@ -88,7 +139,7 @@ class JsonLearningStore:
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 f.write(json.dumps(self._data, ensure_ascii=False, indent=1, sort_keys=True))
-            os.replace(tmp, self.path)  # a reader never sees half a file
+            _replace(tmp, self.path)  # a reader never sees half a file
         except BaseException:
             Path(tmp).unlink(missing_ok=True)
             raise
@@ -100,14 +151,12 @@ class JsonLearningStore:
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.path.with_name(self.path.name + ".lock"), "a") as lock:
-                if fcntl is not None:
-                    fcntl.flock(lock, fcntl.LOCK_EX)
+                _lock_file(lock)
                 try:
                     self._data = self._read()
                     yield
                 finally:
-                    if fcntl is not None:
-                        fcntl.flock(lock, fcntl.LOCK_UN)
+                    _unlock_file(lock)
 
     def get(self, user_id: str) -> dict[str, Any]:
         """The customer's `learning_profile` (a copy), or {} when nothing is kept. No lock: the file is only ever
@@ -127,6 +176,22 @@ class JsonLearningStore:
                     self._write()
             except OSError as e:
                 print(f"learning: could not keep {setting} ({type(e).__name__})", flush=True)
+        return self.get(user_id)
+
+    def remember_all(self, user_id: str, settings: dict[str, Any], source: str = "call") -> dict[str, Any]:
+        """Keep several settings in one change (the harness's learning profile after a call). Unknown settings and
+        values are left out. Like `remember`, a file that cannot be written never breaks the call."""
+        good = {k: v for k, v in settings.items() if valid(k, v)}
+        if user_id and good:
+            try:
+                with self._changing():
+                    entry = self._data.setdefault(user_id, {})
+                    entry.update(good)
+                    entry.setdefault("from", {}).update({k: source for k in good})
+                    entry["updated_at"] = self._now().isoformat(timespec="seconds")
+                    self._write()
+            except OSError as e:
+                print(f"learning: could not keep the learning profile ({type(e).__name__})", flush=True)
         return self.get(user_id)
 
     def forget(self, user_id: str) -> None:

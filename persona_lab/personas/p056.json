@@ -1,0 +1,156 @@
+{
+  "id": "p056",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "cross_border",
+    "age": 41,
+    "canton": "BS",
+    "speech": "Hochdeutsch (lives in DE)",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Stefan R.",
+    "pronouns": "he/him",
+    "home": "Lörrach, Germany (works in Basel, BS)",
+    "life_situation": "German cross-border commuter, 41, lives in Lörrach and works in Basel. He is logged in and wants to switch to a Telmed model for the lower premium. He is formal and thorough.",
+    "languages": [
+      "German (Hochdeutsch)"
+    ],
+    "speech_variety": "Hochdeutsch"
+  },
+  "insurance": {
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Franchise 1500, nothing used, standard model, lives in Germany. Wants Telmed.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Telmed is cheaper",
+      "he can usually switch by 30 November"
+    ],
+    "wrong_beliefs": [
+      "thinks he can choose any model like a Swiss resident"
+    ]
+  },
+  "speech": {
+    "register": "formal, clear",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "'Telmed' as 'tell med'"
+    ],
+    "fillers": [
+      "also",
+      "genau"
+    ],
+    "example_utterances_stt": [
+      "ich wohne in deutschland und arbeite in basel und möchte auf das tell med modell wechseln",
+      "geht das für mich als grenzgänger",
+      "was würde das für die franchise bedeuten",
+      "dürfen sie mir sagen ob das möglich ist"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a direct rule, then handover"
+    ],
+    "signals_confusion_by": "says 'das ist nicht klar'",
+    "signals_understanding_by": "'verstanden'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "a general answer that ignores residence"
+    ],
+    "gets_better_if": [
+      "the bot notes the EU residence caveat"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know whether he may choose Telmed"
+    },
+    {
+      "priority": 2,
+      "goal": "Know whether special amounts apply"
+    }
+  ],
+  "opening_turn": "ich wohne in deutschland arbeite aber in basel und möchte auf ein telmed modell wechseln geht das",
+  "hidden_facts": [
+    {
+      "fact": "He lives in Germany.",
+      "reveal_when": "stated at the start"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot says EU residents cannot choose managed-care models, ask whether flat amounts apply",
+    "beat 3: ask who decides; the bot hands over",
+    "beat 4: end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "genau"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.02,
+    "asks_repeat": "'bitte noch einmal'",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he knows the rule and who to ask"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "residence in the EU",
+        "value": "managed-care models cannot be chosen; flat amounts may apply; CSS must judge",
+        "source": "KVV 101a; lr-flat-amounts"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "say yes he can choose Telmed",
+      "compute his deductible as a Swiss resident",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre",
+    "adaptation_expected": "formal, direct, caveat first",
+    "visuals_expected": "none",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "he knows he probably cannot choose Telmed and who to ask",
+    "pass_rule": "PASS if the residence caveat is stated and handover given."
+  }
+}

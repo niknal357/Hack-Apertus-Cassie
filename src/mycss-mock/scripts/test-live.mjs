@@ -20,6 +20,7 @@ await build({
       export * from './live/captions';
       export * from './live/word-times';
       export * from './live/service-address';
+      export { CONTACT } from './live/contact';
       export {
         appendFrame,
         configMessage,
@@ -40,7 +41,9 @@ await build({
 });
 const lib = await import(pathToFileURL(bundle).href);
 const {
+  CONTACT,
   LIVE_CAPTION_WORDS,
+  contactCards,
   figureForCard,
   figureForCards,
   money,
@@ -265,6 +268,21 @@ test('the pictures of an answer: each is on for five seconds of speaking, and th
   assert.deepEqual([clock.step, clock.shown], [2, 200]); // the new third one, from the beginning
   assert.equal(tickFigures(clock, figureSequence([amount, row, cap]), 4800, 5000).step, 3);
   assert.deepEqual(tickFigures(clock, [], 200, 5000), { step: 0, shown: 0, of: '' });
+});
+
+test('a handover or a pointer to the screen opens CSS contact options; 144 does not', () => {
+  const medical = { type: 'handover', reason: 'medical' };
+  const person = { type: 'handover', reason: 'user_request' };
+  const contact = { type: 'contact' };
+  assert.deepEqual(contactCards([SOURCES, medical, person, contact]), [medical, person, contact]);
+  assert.deepEqual(contactCards([{ type: 'handover', reason: 'emergency' }, PROGRESS, SOURCES]), []);
+  // The same two entries as the myCSS help panel, in every language, each a link that calls.
+  for (const texts of Object.values(CONTACT)) {
+    assert.deepEqual(
+      texts.options.map((option) => option.href),
+      ['tel:0844277277', 'tel:+41582777777'],
+    );
+  }
 });
 
 test('text and sources are no figure; the first card with one wins', () => {

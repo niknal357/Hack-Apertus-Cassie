@@ -1,0 +1,161 @@
+{
+  "id": "p055",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 26,
+    "canton": "ZG",
+    "speech": "English (Brazilian), weak",
+    "input_lang": "en",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneliner",
+    "mood": "embarrassed",
+    "goal": "ambiguous_clarify"
+  },
+  "who": {
+    "name": "Ana L.",
+    "pronouns": "she/her",
+    "home": "Zug, ZG",
+    "life_situation": "Brazilian au pair, 26, in Switzerland for four months, living with a host family. She is embarrassed about her German and English. Her host mother told her to ask about 'the insurance thing' but she does not know what exactly.",
+    "languages": [
+      "Portuguese (native)",
+      "English (weak)",
+      "German (very basic)"
+    ],
+    "speech_variety": "weak English with Portuguese accent"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Very vague question. The bot must clarify what she wants.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has some insurance card from the host family"
+    ],
+    "wrong_beliefs": [
+      "thinks the insurance is paid by the host family completely and nothing is ever hers to pay"
+    ]
+  },
+  "speech": {
+    "register": "very short, vague, hesitant",
+    "typical_turn_length": "1 short sentence",
+    "stt_flaws": [
+      "wrong word order",
+      "'insurance' as 'insurence'",
+      "words cut off"
+    ],
+    "fillers": [
+      "eh",
+      "sorry",
+      "no"
+    ],
+    "example_utterances_stt": [
+      "hello sorry i have question about insurence",
+      "is for doctor",
+      "i no know how say",
+      "sorry my english is not good",
+      "yes yes maybe"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "short yes-or-no questions",
+      "very simple words",
+      "patience"
+    ],
+    "signals_confusion_by": "says 'sorry' or stays silent",
+    "signals_understanding_by": "'ah yes yes'"
+  },
+  "mood": {
+    "start": "embarrassed",
+    "gets_worse_if": [
+      "pressure",
+      "long answers"
+    ],
+    "gets_better_if": [
+      "the bot is kind and asks one simple question at a time"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Ask something about her insurance, unclear what"
+    }
+  ],
+  "opening_turn": "hello sorry i have question about insurence",
+  "hidden_facts": [
+    {
+      "fact": "Her real question: she got a letter and wonders if she must pay something.",
+      "reveal_when": "when the bot asks a simple question like 'do you have a letter or a bill'"
+    },
+    {
+      "fact": "She has not been to a doctor yet.",
+      "reveal_when": "when asked"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening vague",
+    "beat 2: if the bot asks one simple clarifying question, answer partly",
+    "beat 3: reveal the letter after the second clarifying question",
+    "beat 4: if the bot answers a general topic without clarifying, say 'no is not this'",
+    "beat 5: end when the bot has pointed her to her host family or customer service for the letter"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.4,
+    "backchannel_rate": 0.4,
+    "backchannels": [
+      "yes",
+      "ok",
+      "mm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.3,
+    "asks_repeat": "'sorry again please'",
+    "asks_slow_down": "'slowly please'",
+    "max_turns": 8,
+    "ends_when": "the bot has clarified and given a next step"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "customer service for a personal letter",
+        "value": "0844 277 277, Mon-Fri 8-18",
+        "source": "contact-C1"
+      }
+    ],
+    "must_ask": [
+      "what she wants to know",
+      "whether she has a letter or a bill",
+      "whether the question is about cost, cover or a form"
+    ],
+    "must_not": [
+      "invent what she wants",
+      "give a long general lecture without clarifying",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre for her letter",
+    "adaptation_expected": "very simple words, one question at a time, kind",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "she has said what she wants and has a simple next step",
+    "pass_rule": "PASS if the bot asks clarifying questions instead of guessing, in simple language and the language rule."
+  }
+}

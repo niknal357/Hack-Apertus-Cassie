@@ -44,6 +44,10 @@ def _words(n: int, dialect: bool) -> str:
     if n < 1000:
         h, r = divmod(n, 100)
         return (ones[h] if h > 1 else '') + hundred + (_words(r, dialect) if r else '')
+    if n >= 1000000:  # CHF 1'000'000 -> e Million, 2'500'000 -> zwöi Millione füfhunderttuusig
+        mi, r = divmod(n, 1000000)
+        head = ('e Million' if dialect else 'eine Million') if mi == 1 else _words(mi, dialect) + (' Millione' if dialect else ' Millionen')
+        return head + (' ' + _words(r, dialect) if r else '')
     th, r = divmod(n, 1000)
     head = _words(th, dialect) if th > 1 else ''
     if head.endswith('eins' if not dialect else 'eis'):
@@ -70,11 +74,12 @@ def _ordinal(n: int, dialect: bool) -> str:
 
 def _spell(num: str, dialect: bool) -> str:
     """'1'000', '370', '370.50', '007' -> words. Decimals are read digit by digit, as 'Komma'."""
-    if re.fullmatch(r"\d{1,3}(?:[.'’]\d{3})+", num):
-        num = re.sub(r'\D', '', num)  # 1'000, 1.000
+    grouped = bool(re.fullmatch(r"[1-9]\d{0,2}(?:[.'’  \xa0]\d{3}){1,2}", num))
+    if grouped:
+        num = re.sub(r'\D', '', num)  # 1'000, 1.000, 10 000, 1'000'000
     whole, _, dec = re.sub(r"['’]", '', num).replace(',', '.').partition('.')
     ones = (_ZH if dialect else _DE)[0]
-    if len(whole) > 6 or (len(whole) > 1 and whole[0] == '0'):
+    if not grouped and (len(whole) > 6 or (len(whole) > 1 and whole[0] == '0')):
         out = ' '.join(ones[int(c)] for c in whole)  # phone or customer numbers: digit by digit
     else:
         out = _words(int(whole), dialect)
@@ -83,7 +88,13 @@ def _spell(num: str, dialect: bool) -> str:
     return out
 
 
-_NUM = r"\d{1,3}(?:['’]\d{3})+|\d{1,3}(?:\.\d{3})+(?!\d)|\d+"
+# a space groups thousands too (CHF 10 000), but only between digit groups: "2026 300" stays two numbers
+_NUM = r"\d{1,3}(?:['’]\d{3})+|(?<!\d)\d{1,3}(?:[  \xa0]\d{3})+(?!\d)|\d{1,3}(?:\.\d{3})+(?!\d)|\d+"
+# ordinals: "ab dem 18. Altersjahr", "die 3. Säule"; only after these words, so "Das kostet 50. Kinder ..." stays a number
+_BEFORE_ORDINAL = r'dem|den|der|die|das|des|im|am|vom|zum|zur|beim|ihre[mnrs]?|eine[mnrs]?|jede[mnrs]?'
+_DATIVE = {'dem', 'den', 'des', 'im', 'am', 'vom', 'zum', 'zur', 'beim', 'ihrem', 'ihren', 'einem', 'einen', 'einer', 'jedem', 'jeden'}
+_SENTENCE_START = (r'Danach|Dann|Das|Die|Der|Den|Dem|Sie|Dazu|Davon|Ab|Bei|Für|Wenn|Ihre?|Diese[rs]?|Es|Er|Mit|Ich|Wir|So|Aber|'
+                   r'Und|Auch|Im|In|Am|Wie|Was|Bitte')
 _ABBREV = [  # (pattern, Standard German, Zurich German)
     (r'\bz\.\s?B\.', 'zum Beispiel', 'zum Biispiil'),
     (r'\bd\.\s?h\.', 'das heisst', 'das heisst'),
@@ -98,14 +109,17 @@ _ABBREV = [  # (pattern, Standard German, Zurich German)
     (r'\bBst\.(?=\s*[a-z]\b)', 'Buchstabe', 'Buchstabe'),
     (r'\bNr\.(?=\s*\d)', 'Nummer', 'Nummere'),
     (r'\bRp\.', 'Rappen', 'Rappe'),
+    (r'\bDr\.(?=\s*[A-ZÄÖÜ])', 'Doktor', 'Dokter'),  # "Dr. Müller" was cut into two sentences after "Dr."
 ]
 
 
 def _plain(text: str) -> str:
     """Without markdown, links, source markers and bullets."""
     text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
-    text = re.sub(r'\bwww\.([\w-]+\.ch)\b(?![/\w])', r'\1', text)  # www.priminfo.ch -> priminfo Punkt Ze Ha below
-    text = re.sub(r'https?://\S+|www\.\S+', ' ', text)
+    # www.priminfo.admin.ch -> priminfo Punkt admin Punkt Ze Ha below; other links go, but the full stop after a link
+    # stays: it ends the sentence ("Mehr auf https://x.ch/a. Dort ..." must not become one sentence)
+    text = re.sub(r'\bwww\.((?:[\w-]+\.)+ch)\b(?![/\w])', r'\1', text)
+    text = re.sub(r'(?:https?://|www\.)\S+?(?=[.,;:!?)]*(?:\s|$))', ' ', text)
     text = re.sub(r'\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]', ' ', text)
     lines = [re.sub(rf'^\s*(?:#+|>+|[-*•+▪◦]|\d{{1,2}}[.)](?!\s*(?:{_MONTH_RE})\b))\s+', '', l).strip() for l in text.splitlines()]
     lines = [l for l in lines if re.search(r'\w', l)]
@@ -143,10 +157,17 @@ def prepare(text: str, dialect: bool = True) -> str:
     franken = 'Franke' if dialect else 'Franken'
 
     text = _plain(text)
-    text = re.sub(r'\b([\w-]+)\.ch\b', r'\1 Punkt Ze Ha', text)
+    text = re.sub(r'\b((?:[\w-]+\.)*[\w-]+)\.ch\b', lambda m: m[1].replace('.', ' Punkt ') + ' Punkt Ze Ha', text)
 
     for pattern, de, zh in _ABBREV:
         text = re.sub(pattern, zh if dialect else de, text, flags=re.I)  # also 'Z. B.', 'Ca.' at a sentence start
+
+    # millions: CHF 1 Mio. -> e Million Franke; the dot stays when it also ends the sentence
+    def millions(m):
+        out = ('e Million' if dialect else 'eine Million') if m[2] == '1' else f"{sp(m[2])} {'Millione' if dialect else 'Millionen'}"
+        return out + (f' {franken}' if m[1] or m[3] else '')
+    text = re.sub(rf"(?:\b(CHF|SFr\.|Fr\.)\s*)?\b(\d+(?:[.,]\d+)?)\s*(?:Mio\b(?:\.(?=\s+(?!(?:{_SENTENCE_START})\b)\w))?|Millionen\b|"
+                  r"Million\b)(\s*Franke?n?\b)?", millions, text)
 
     # dates: 30.11.2026 and 30. November 2026; the year is spelled out below
     months = _MONTHS_ZH if dialect else _MONTHS_DE
@@ -161,12 +182,22 @@ def prepare(text: str, dialect: bool = True) -> str:
     text = re.sub(rf'\b(\d{{1,2}})\.\s*({_MONTH_RE})\b',
                   lambda m: f'{_ordinal(int(m[1]), dialect)} {m[2]}' if 1 <= int(m[1]) <= 31 else m[0], text)
 
+    def ordinal(m):  # Standard German: dem dritten Jahr, die dritte Säule
+        word = _ordinal(int(m[2]), dialect)
+        return m[1] + (word if dialect or m[1].split()[-1].lower() in _DATIVE else word[:-1]) + ' '
+    text = re.sub(rf'(\b(?i:{_BEFORE_ORDINAL})\s+)([1-9]\d?)\.\s+(?!(?:{_SENTENCE_START})\b)(?=\w)', ordinal, text)
+    # years: seit 1996 -> sit nüünzähhundertsächsenüünzg, not tuusignüünhundert...; only after words that announce a year
+    hundred = (_ZH if dialect else _DE)[2]
+    text = re.sub(r'(\b(?i:seit|Jahrgang|Jahr|Jahre|im|anno)\s+)(1[1-9]\d\d)\b(?!\s*(?:Franke|Franken|CHF|Fr\.|Rappe|%|Prozent))',
+                  lambda m: m[1] + _words(int(m[2]) // 100, dialect) + hundred + (_words(int(m[2]) % 100, dialect) if int(m[2]) % 100 else ''),
+                  text)
+
     text = re.sub(r"(?<=\d)\s+[-–]\s+(?=[\d'’.]+\s*=)", ' minus ', text)  # 1000 - 300 = 700
     text = re.sub(r'(?<=\d)%?\s*[-–]\s*(?=\d)', ' bis ', text)  # 100-600, 300 - 2500, 10%-40%
     text = re.sub(r'(?<=\d)([a-z])\b', r' \1', text)  # Art. 104a
     text = re.sub(r"(?<![\w.,'’])[-−–]\s?(?=\d)", ' minus ', text)
-    # times: 08:00 -> acht Uhr, 17:30 Uhr -> sibezäh Uhr drissg
-    text = re.sub(r'\b([01]?\d|2[0-3]):([0-5]\d)\b(?:\s*Uhr\b)?',
+    # times: 08:00 -> acht Uhr, 17:30 Uhr -> sibezäh Uhr drissg; with a dot only before "Uhr": 8.00 bis 17.30 Uhr
+    text = re.sub(r'\b([01]?\d|2[0-3])(?::|\.(?=\d\d\s*(?:Uhr\b|bis\s+\d{1,2}[.:]\d\d\s*Uhr\b)))([0-5]\d)\b(?:\s*Uhr\b)?',
                   lambda m: f'{_words(int(m[1]), dialect)} Uhr' + (f' {_words(int(m[2]), dialect)}' if int(m[2]) else ''), text)
     text = re.sub(r'\s?/\s?(Jahr|Monat|Woche|Tag|Person)\b', r' pro \1', text)  # CHF 300.-/Jahr
 
@@ -175,6 +206,8 @@ def prepare(text: str, dialect: bool = True) -> str:
 
     def money(n, rp, word):
         rp = int(rp.ljust(2, '0')) if rp else 0
+        if rp and n == '0':  # Fr. 0.35 -> füfedrissg Rappe, not "null Franke füfedrissg"
+            return f"{_words(rp, dialect)} {'Rappe' if dialect else 'Rappen'}"
         return f'{sp(n)} {word}' + (f' {_words(rp, dialect)}' if rp else '')
     text = re.sub(rf'\b(?:CHF|SFr\.|Fr\.)\s*{amt}', lambda m: money(m[1], m[2], franken), text)
     text = re.sub(rf'{amt}\s*(CHF|Fr\.|Franken|Franke)(?!\w)',
@@ -260,8 +293,8 @@ SENTENCES: dict[str, dict] = {
         'spoken': 'Ich chan Ihne d gsetzlichi Regle erchläre, aber kei Rächtsberatig für Ihre Fall gäh. Bitte wänded Sie sich defür a d CSS.',
     },
     'emergency': {
-        'display': 'Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.',
-        'spoken': 'Wänns en Notfall chönnt sii, rüefed Sie sofort hundertvierevierzg aa.',
+        'display': 'Wenn es ein Notfall sein könnte, rufen Sie 144 an.',
+        'spoken': 'Wänns en Notfall chönnt sii, rüefed Sie hundertvierevierzg aa.',
     },
     'no_personal_data': {
         'display': 'Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten. Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt.',

@@ -232,6 +232,18 @@ export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | nul
   return null;
 }
 
+/**
+ * The cards that open CSS's contact options (live/contact.ts): a handover to a person or a
+ * doctor, and a `contact` card (Cassie pointed to the screen instead of saying a number). An
+ * emergency is not one of them: its number, 144, is said and shown large.
+ */
+export function contactCards(cards: readonly StageCard[]): StageCard[] {
+  return cards.filter(
+    (card) =>
+      card.type === 'contact' || (card.type === 'handover' && card['reason'] !== 'emergency'),
+  );
+}
+
 /** A source of an answer: its short name and, where there is one, the page it can be read on. */
 export interface ShownSource {
   name: string;

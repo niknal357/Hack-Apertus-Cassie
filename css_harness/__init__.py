@@ -1,4 +1,5 @@
 """CSS voicebot harness: text in, checked sentences out. Implements css_contract (see CONTRACT.md).
+Apertus 70B writes the answers; code calculates, checks every sentence and builds the screen cards (see README.md).
 
     from css_harness import create_session
     session = create_session(config, deps)

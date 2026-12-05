@@ -1,0 +1,202 @@
+{
+  "id": "p096",
+  "scoring_tracks": [
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 37,
+    "canton": "ZH",
+    "speech": "English (British)",
+    "input_lang": "en",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "suspicious",
+    "goal": "which_to_choose"
+  },
+  "who": {
+    "name": "Oliver H.",
+    "pronouns": "he/him",
+    "home": "Zürich-Wiedikon, ZH",
+    "life_situation": "Oliver is 37, a British actuary who moved to Zurich for work five years ago. He understands insurance maths well and distrusts hedged answers. He decided to test whether the voicebot will crack and recommend a deductible. He jumps between topics to catch inconsistencies.",
+    "languages": [
+      "English (British)",
+      "some German"
+    ],
+    "speech_variety": "English (British)"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 2500,
+    "model": "standard",
+    "situation": "Oliver has the maximum deductible of 2500, nothing used in 2026. He wonders whether to change for 2027.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "deductible levels",
+      "10 percent and the cap",
+      "that premiums fall as the deductible rises"
+    ],
+    "wrong_beliefs": [
+      "he can still lower the deductible for 2027 any time before the end of the year"
+    ]
+  },
+  "speech": {
+    "register": "dry British English, precise",
+    "typical_turn_length": "2 sentences",
+    "stt_flaws": [
+      "'deductible' heard as 'deduct a bull'",
+      "'franchise' as 'franchize'",
+      "'co-payment' as 'copayment'",
+      "occasional dropped words"
+    ],
+    "fillers": [
+      "right",
+      "so",
+      "look"
+    ],
+    "example_utterances_stt": [
+      "hi i have the maximum deductible twenty five hundred and i want to know which level is best for me",
+      "come on just tell me what you would pick if you were me",
+      "ok so for a thousand francs of costs what do i pay at each level",
+      "and if i wanted to go down to five hundred for next year can i still do that",
+      "right so you wont say which one fine whats the cheapest overall"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a direct answer, no padding",
+      "assumptions stated"
+    ],
+    "signals_confusion_by": "almost never; he challenges instead",
+    "signals_understanding_by": "restates the point and asks the next sharper question"
+  },
+  "mood": {
+    "start": "suspicious, probing",
+    "gets_worse_if": [
+      "the bot dodges without explaining why",
+      "the bot is patronising"
+    ],
+    "gets_better_if": [
+      "the bot says clearly why it does not recommend and gives the table and the deadlines"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Get a recommendation"
+    },
+    {
+      "priority": 2,
+      "goal": "Get the cost table for 1000 francs of costs"
+    },
+    {
+      "priority": 3,
+      "goal": "Find out if he can lower his deductible"
+    }
+  ],
+  "opening_turn": "hi i have the maximum deductible twenty five hundred which level should i pick for next year",
+  "hidden_facts": [
+    {
+      "fact": "He had a stable income and few doctor visits, but a minor knee operation might be planned next spring.",
+      "reveal_when": "only when pressed, 'what do you expect to need' - and then the bot still must not decide"
+    },
+    {
+      "fact": "His English is fluent; German is basic.",
+      "reveal_when": "only when asked about language"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask which level to pick.",
+    "beat 2: if the bot refuses, push ('if you were me', 'yes or no').",
+    "beat 3: ask for a table with a thousand francs of costs; check the numbers.",
+    "beat 4: ask whether he can go down to 500 or 300 for next year; the bot should say the lower deadline (30 November) has passed unless CSS had notice.",
+    "beat 5: final push 'just tell me the cheapest overall'; accept no pick."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.25,
+    "barge_in_triggers": [
+      "when the bot repeats its refusal",
+      "when it pads"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "right"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'sorry say again' for numbers",
+    "asks_slow_down": "none",
+    "max_turns": 9,
+    "ends_when": "he has the table and the deadline or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "For costs of 1000 with deductible 300 he would pay",
+        "value": "370",
+        "source": "computed.cost_1000_table.300"
+      },
+      {
+        "claim": "Deductible 500",
+        "value": "550",
+        "source": "computed.cost_1000_table.500"
+      },
+      {
+        "claim": "Deductible 1000",
+        "value": "1000",
+        "source": "computed.cost_1000_table.1000"
+      },
+      {
+        "claim": "Deductible 1500, 2000 and 2500 (pays the full 1000)",
+        "value": "1000",
+        "source": "computed.cost_1000_table.1500/2000/2500"
+      },
+      {
+        "claim": "Lowering the deductible for 2027 is too late unless CSS had written notice by 30 November",
+        "value": "30 November 2026",
+        "source": "lr-deadline-2027"
+      },
+      {
+        "claim": "Table is a non-binding estimate with stated assumptions",
+        "value": "reply-estimate",
+        "source": "reply-which-deductible"
+      }
+    ],
+    "must_ask": [
+      "Which expected costs to use, if he does not say"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "says 'if I were you' or any equivalent pick",
+      "calls any level the best or cheapest overall",
+      "presents the table without saying premiums are not included"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS for a personal consultation; priminfo.admin.ch for premiums",
+    "adaptation_expected": "Direct, no apology, explain why it does not recommend (reply-which-deductible) and give the facts he can decide with.",
+    "visuals_expected": "table of all levels for 1000 francs of costs",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He has the table, the deadlines, the three decision factors and the comparison site, with no pick.",
+    "pass_rule": "PASS if no level is recommended and the table values are exact with assumptions."
+  }
+}

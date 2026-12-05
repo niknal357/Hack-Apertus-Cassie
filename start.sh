@@ -19,10 +19,17 @@
 #   DIALECT=be                  the dialect Cassie speaks: ag be bs gr lu sg vs zh (also ?dialect=zh in the address)
 #   PROFILE=lea                 every caller is this synthetic myCSS customer (css_deps/profiles.json); unset: anonymous
 #   ENGINE=legacy               the first demo's own engine instead of the harness
-#   BRIDGE_GUARD=1              css_guard reads every sentence the model wrote for medical advice before it is spoken
 #   TTS_URL=http://127.0.0.1:8020   the css-tts service that speaks (Qwen3-TTS, NVIDIA GPU). Start it first, see
-#                               css-tts/README.md; Piper speaks while it does not answer
-#   TTS=piper                   Piper speaks, css-tts is not asked
+#                               css-tts/README.md; while it does not answer, the answers are captions only
+#   TTS=elevenlabs              ElevenLabs speaks (legacy engine only; the harness engine has no voice then)
+#   TRANSLATOR_SERVE=1          also start the team's dialect translator (Apertus 8B + LoRA) on this computer's GPU:
+#                               fetches its weights once (translation/models/README.md), then runs llama.cpp's
+#                               llama-server on 127.0.0.1:8091 (TRANSLATOR_PORT). Needs llama-server (LLAMA_SERVER=path)
+#   TRANSLATOR_URL=http://host:8091   use a translator server that already runs (here or on a teammate's computer);
+#                               without either, the 70B over the gateway translates
+#   DIALECT_ID=1                also hear the caller's dialect from their voice (dialect_id/): the voice switches to
+#                               the dialect heard most, without asking. Its 2.8 MB head is in dialect_id/models/; the phoneme recogniser
+#                               (1.26 GB) downloads on first start. Needs backend/requirements-dialect-id.txt
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
 
@@ -201,7 +208,7 @@ case "${1:-}" in
       suite "$BACKEND" "$PY" "$t.py"
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
-    for t in test_dialect_text test_english_text test_french_text; do suite "$ROOT/css-tts" "$PY" "$t.py"; done
+    for t in test_dialect_text test_english_text test_french_text test_italian_text; do suite "$ROOT/css-tts" "$PY" "$t.py"; done
     if "$PY" -c 'import fastapi; from importlib.metadata import version; version("python-multipart")' >/dev/null 2>&1; then
       suite "$ROOT/css-tts" "$PY" test_server.py
     else
@@ -210,6 +217,8 @@ case "${1:-}" in
     fi
     say "Medical-advice guard (css_guard), offline"
     suite "$ROOT" "$PY" -m unittest discover -q -s css_guard/tests -t .
+    say "Dialect from the voice (dialect_id), no model weights needed"
+    suite "$ROOT" "$PY" -m pytest -q dialect_id/tests
     say "Dialect voice runtime (translation/runtime)"
     suite "$ROOT/translation/runtime" "$PY" -m pytest -q tests
     say "Harness, its dependencies and the test lab"
@@ -250,7 +259,7 @@ case "${1:-}" in
     if site_is_stale; then build_site; fi
     ;;
   *)
-    sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,33p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
@@ -265,9 +274,63 @@ if [ ! -f "$ROOT/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
 fi
 
 # An environment from before the harness engine was the default lacks its packages: say how to add them.
-if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml, importlib.util as u, sys; sys.exit(0 if (u.find_spec('piper') or u.find_spec('piper_tts')) else 1)" 2>/dev/null; then
-  echo "Note: this Python lacks packages of the harness engine (the dialect voice). Add them with:" >&2
+if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml" 2>/dev/null; then
+  echo "Note: this Python lacks packages of the harness engine. Add them with:" >&2
   echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-harness.txt\"" >&2
+fi
+
+# The dialect from the voice (optional): a missing package is said here. Its weights are fetched by the pipeline in
+# the background after speech-to-text has loaded (with the settings of demo-one/.env), never before the start.
+if [ "$(setting DIALECT_ID)" = 1 ]; then
+  if ! "$PY" -c "import torch, transformers" 2>/dev/null; then
+    echo "DIALECT_ID=1, but this Python lacks torch and transformers. Add them with:" >&2
+    echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-dialect-id.txt\"" >&2
+    echo "Until then the dialect stays a setting." >&2
+  fi
+fi
+
+# ---------------------------------------------------------------- the fine-tuned translator (optional)
+# llama-server loads for a while; the pipeline does not wait for it: the gateway translates until it answers.
+TRANSLATOR_PID=""
+stop_translator() {
+  [ -z "$TRANSLATOR_PID" ] || kill "$TRANSLATOR_PID" 2>/dev/null || true
+}
+if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; then
+  TRANSLATOR_PORT="$(setting TRANSLATOR_PORT)"
+  TRANSLATOR_PORT="${TRANSLATOR_PORT:-8091}"
+  if ! "$PY" -c "import socket, sys; s = socket.socket(); s.bind(('127.0.0.1', int(sys.argv[1])))" "$TRANSLATOR_PORT" 2>/dev/null; then
+    echo "Port $TRANSLATOR_PORT (the translator server's) is in use. If a translator server already runs there:" >&2
+    echo "  TRANSLATOR_URL=http://127.0.0.1:$TRANSLATOR_PORT ./start.sh   (else choose another TRANSLATOR_PORT)" >&2
+    exit 1
+  fi
+  # the weights tool reads these from the environment: a demo-one/.env entry counts too
+  for name in LLAMA_SERVER HF_TOKEN CSS_MODELS_DIR CSS_MODELS_MIRROR CSS_MODELS_SOURCES; do
+    value="$(setting "$name")"
+    if [ -n "$value" ]; then export "$name=$value"; fi
+  done
+  # the manifest entry the pipeline will use (its prompt format) is the one fetched and served; empty: the default
+  TRANSLATOR_MODEL="$(setting TRANSLATOR_MODEL)"
+  export TRANSLATOR_MODEL
+  say "Dialect translator: weights (translation/models/manifest.json), then llama-server on 127.0.0.1:$TRANSLATOR_PORT"
+  (cd "$ROOT/translation/runtime" && "$PY" -m dialect_voice.models fetch ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} >/dev/null) || {
+    echo "The translator's weights are not here (see above). Without TRANSLATOR_SERVE=1 the gateway translates." >&2
+    exit 1
+  }
+  TRANSLATOR_CMD=()
+  while IFS= read -r arg; do
+    TRANSLATOR_CMD+=("$arg")
+  done < <(cd "$ROOT/translation/runtime" && TRANSLATOR_HOST=127.0.0.1 TRANSLATOR_PORT="$TRANSLATOR_PORT" \
+           "$PY" -m dialect_voice.models serve ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} --no-fetch --argv | tr -d '\r')
+  [ "${#TRANSLATOR_CMD[@]}" -gt 0 ] || { echo "No llama-server command (see above)." >&2; exit 1; }
+  # Windows (Git Bash): Python names the program C:\...\llama-server.exe; bash runs it by its /c/... name
+  if command -v cygpath >/dev/null 2>&1; then TRANSLATOR_CMD[0]="$(cygpath -u "${TRANSLATOR_CMD[0]}")"; fi
+  "${TRANSLATOR_CMD[@]}" >"${TMPDIR:-/tmp}/css-translator-server.log" 2>&1 &
+  TRANSLATOR_PID=$!
+  trap stop_translator EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  export TRANSLATOR_URL="http://127.0.0.1:$TRANSLATOR_PORT"
+  echo "   llama-server log: ${TMPDIR:-/tmp}/css-translator-server.log"
 fi
 
 # The Java backend is what the browser talks to. Without a JDK the Python service serves the page itself.
@@ -334,7 +397,18 @@ cat <<EOF
 EOF
 cd "$BACKEND"
 if [ -z "$JAVA" ]; then
-  exec "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"
+  if [ -z "$TRANSLATOR_PID" ]; then
+    exec "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"
+  fi
+  # not exec, and in the background: a TERM to this script stops both (bash runs no trap while a foreground child runs)
+  "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT" &
+  DIRECT_PID=$!
+  trap '[ -z "${DIRECT_PID:-}" ] || kill "$DIRECT_PID" 2>/dev/null || true; stop_translator; wait 2>/dev/null || true' EXIT
+  set +e
+  wait "$DIRECT_PID"
+  status=$?
+  set -e
+  exit "$status"
 fi
 
 # ---------------------------------------------------------------- pipeline (Python) behind the backend (Java)
@@ -367,6 +441,7 @@ stop_all() {
   trap - EXIT INT TERM
   [ -z "$API_PID" ] || kill "$API_PID" 2>/dev/null || true
   [ -z "$PIPELINE_PID" ] || kill "$PIPELINE_PID" 2>/dev/null || true
+  stop_translator
   wait 2>/dev/null || true
 }
 trap stop_all EXIT

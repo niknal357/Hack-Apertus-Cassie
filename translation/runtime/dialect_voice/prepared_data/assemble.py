@@ -1,7 +1,8 @@
 """Merge translator output into ``<dialect>.json`` (one file per dialect).
 
 Input: a directory with ``<d>.jsonl`` lines ``{"id", "gsw", "confidence"}`` (one per entry of
-``sources_de.json``, see README.md). Each line is checked again here: same slots, same numbers
+``sources_de.json``, see README.md). An id without a line keeps its entry from the existing ``<d>.json`` when
+the German text is unchanged, so only new or changed sentences need translating. Each line is checked again here: same slots, same numbers
 (``dialect_voice.numparse``), nothing missing. Every entry is written with
 ``needs_native_review: true``; set it to false only after a native speaker approved the line.
 
@@ -43,9 +44,12 @@ def check(src: dict, text: str) -> str | None:
 
 
 def assemble(indir: Path, dialect: str) -> dict:
-    sources = json.loads((HERE / "sources_de.json").read_text())
+    sources = json.loads((HERE / "sources_de.json").read_text(encoding="utf-8"))
+    out = HERE / f"{dialect}.json"
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    kept = {e["id"]: e for e in old.get("entries", [])}
     rows = {}
-    for line in (indir / f"{dialect}.jsonl").read_text().splitlines():
+    for line in (indir / f"{dialect}.jsonl").read_text(encoding="utf-8").splitlines():
         if line.strip():
             r = json.loads(line)
             rows[r["id"]] = r
@@ -53,7 +57,10 @@ def assemble(indir: Path, dialect: str) -> dict:
     for s in sources:
         r = rows.get(s["id"])
         if r is None:
-            raise SystemExit(f"{dialect}: missing {s['id']}")
+            k = kept.get(s["id"])
+            if k is None or k["de"] != s["de"]:
+                raise SystemExit(f"{dialect}: missing {s['id']}")
+            r = {"gsw": k["dialect"], "confidence": k.get("confidence", "medium")}
         text = tidy(r["gsw"])
         bad = check(s, text)
         if bad:
@@ -62,7 +69,7 @@ def assemble(indir: Path, dialect: str) -> dict:
                         "source": s["source"], "confidence": r.get("confidence", "medium"),
                         "needs_native_review": True})
     return {"dialect": dialect, "needs_native_review": True,
-            "made_by": "DeepSeek translators from translation/profiles/<d>.md, 2026-12-04; not native-checked",
+            "made_by": old.get("made_by", "DeepSeek translators from translation/profiles/<d>.md, 2026-12-04; not native-checked"),
             "entries": entries}
 
 

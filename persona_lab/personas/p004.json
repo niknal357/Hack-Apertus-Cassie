@@ -1,0 +1,189 @@
+{
+  "id": "p004",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 19,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "visual",
+    "style": "oneword",
+    "mood": "calm",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Mauro Z.",
+    "pronouns": "he/him",
+    "home": "Luzern, LU",
+    "life_situation": "Mauro is 19, a first-year carpenter apprentice in Luzern who lives with his parents. He has the synthetic Lea-type statement for a bill of 1200 and is a person of very few words. He learns from pictures and has the statement open in the myCSS app on his phone. His question is simple: why did the insurer pay nothing, and how much is still open.",
+    "languages": [
+      "Luzerndeutsch",
+      "Standard German"
+    ],
+    "speech_variety": "Luzerndeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 2500,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 2500, 1200 used (this bill). A bill of 1200 is all inside the deductible: he pays 1200, insurer pays 0, deductible open after 1300, co-payment 0 of 700 (computed lea_bill). Profile shows visuals preferred and short detail.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2500,
+    "franchise_used": 1200,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "visuals": true,
+      "detail": "short"
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he has a high Franchise",
+      "his statement says 1200"
+    ],
+    "wrong_beliefs": [
+      "the insurer should have paid part of a bill of that size"
+    ]
+  },
+  "speech": {
+    "register": "terse, polite",
+    "typical_turn_length": "one to four words",
+    "stt_flaws": [
+      "one-word turns",
+      "no punctuation",
+      "Franchise as 'Franchiese'",
+      "numbers as digits: '1 200', '25 hundert'"
+    ],
+    "fillers": [
+      "ja",
+      "ähm"
+    ],
+    "example_utterances_stt": [
+      "warum zahlt die nichts",
+      "zwölfhundert",
+      "und wie viel noch offen",
+      "ähm franchiese",
+      "kannst du das aufzeichnen",
+      "okay verstanden"
+    ]
+  },
+  "comprehension": {
+    "pace": "medium, prefers a picture over words",
+    "needs": [
+      "a visual (bar)",
+      "max two sentences per answer"
+    ],
+    "signals_confusion_by": "'hä' or silence",
+    "signals_understanding_by": "'ah' then 'okay'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "long answers",
+      "no picture offered"
+    ],
+    "gets_better_if": [
+      "a bar with 1200 of 2500 used",
+      "two-sentence answers"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand why the insurer paid nothing"
+    },
+    {
+      "priority": 2,
+      "goal": "Know how much is still open"
+    }
+  ],
+  "opening_turn": "warum zahlt die c s s nichts",
+  "hidden_facts": [
+    {
+      "fact": "The bill is 1200 and his deductible is 2500.",
+      "reveal_when": "when the bot asks for the bill or deductible; he gives each in one word"
+    },
+    {
+      "fact": "The 1200 is the first bill this year.",
+      "reveal_when": "when the bot asks whether anything was used before; the profile shows 1200 used"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opens with 'warum zahlt die nichts'.",
+    "beat 2: if the bot asks for numbers, answer with single numbers; if it answers long, say 'kürzer' once.",
+    "beat 3: ask 'und wie viel noch offen'; expect 1300.",
+    "beat 4: ask 'kannst du das zeigen / aufzeichnen'; a good bot offers a visual.",
+    "beat 5: ask whether the open amount comes with the next bill; expect: he pays his share until the deductible is reached, then 10 percent.",
+    "beat 6: end."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "when the bot talks longer than two sentences"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.0,
+    "asks_repeat": "never",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he heard the open amount 1300 and the reason"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Why nothing was paid: the whole 1200 is inside the 2500 deductible",
+        "value": "customer pays 1200; insurer pays 0",
+        "source": "computed.lea_bill"
+      },
+      {
+        "claim": "Deductible still open",
+        "value": "1300",
+        "source": "computed.lea_bill.deductible_open_after"
+      },
+      {
+        "claim": "Co-payment not yet started",
+        "value": "0 of 700",
+        "source": "computed.lea_bill.copay_used_after / mycss_profile"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "answers with more than a few short sentences",
+      "uses a table in speech without offering a visual",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Learning profile says visuals and short detail: two-sentence answers and an offer or card with a deductible bar; never a block of text.",
+    "visuals_expected": "progress bar 1200 of 2500 deductible used, 1300 open",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He knows the bill is all deductible and that 1300 is still open.",
+    "pass_rule": "States 1200 / 0 and 1300 open, short, with a visual offered."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

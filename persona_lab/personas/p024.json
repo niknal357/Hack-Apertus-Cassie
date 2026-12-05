@@ -1,0 +1,221 @@
+{
+  "id": "p024",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_worker",
+    "age": 24,
+    "canton": "GR",
+    "speech": "Romansh speaker, weak German",
+    "input_lang": "de_weak",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "messy",
+    "mood": "calm",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Giulia C.",
+    "pronouns": "she/her",
+    "home": "Savognin, GR",
+    "life_situation": "24-year-old, works at the reception of a hotel. Native speaker of Romansh (Sursilvan); German is her second language and she is unsure with written insurance terms. Got her first 'Leistungsabrechnung' in the post and photographed it, but the columns confuse her. Calls on her break.",
+    "languages": [
+      "Romansh",
+      "German (basic)"
+    ],
+    "speech_variety": "Romansh speaker with weak German; STT gives broken Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Profile: deductible 300, 100 used, co-payment used 0, cap 700. She has a bill of 700. computed.bill_700: deductible part 200, co-payment part 50, she pays 250, insurer pays 450, deductible used after 300, co-payment room after 650.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 100,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "She knows the word 'Rechnung'",
+      "She has seen the word Franchise on the statement"
+    ],
+    "wrong_beliefs": [
+      "Thinks 'Selbstbehalt' is the total she has to pay",
+      "Thinks she used 'fünfzig' of the deductible, not 100"
+    ]
+  },
+  "speech": {
+    "register": "weak German: wrong articles, infinitives, word order",
+    "typical_turn_length": "5-12 words, fragmentary",
+    "stt_flaws": [
+      "wrong articles ('der Rechnung')",
+      "infinitive verbs ('ich nicht verstehen')",
+      "'Leistungsabrechnung' as 'leistung ab rechnung'",
+      "numbers as digits and words mixed '7 hundert'",
+      "Romansh words slip in: 'bien', 'grazia'"
+    ],
+    "fillers": [
+      "ähm",
+      "also",
+      "bien"
+    ],
+    "example_utterances_stt": [
+      "ich habe die leistung ab rechnung aber ich nicht verstehen die spalten",
+      "da steht sieben hundert und dann zwei hundert und fünfzig",
+      "was ist franchise und was ist selbst behalt",
+      "ich zahlen zwei hundert fünfzig oder",
+      "bitte ein beispiel mit meine zahlen",
+      "grazia ich verstehen jetzt besser"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, needs examples",
+    "needs": [
+      "one column at a time",
+      "her own numbers as example",
+      "simple words, no idioms"
+    ],
+    "signals_confusion_by": "says 'wie' and repeats the German word she did not understand",
+    "signals_understanding_by": "says 'ah ja' and repeats the column name correctly"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot uses long sentences and jargon",
+      "the bot reads all columns at once"
+    ],
+    "gets_better_if": [
+      "the bot explains per column with her numbers",
+      "the bot slows down and repeats"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand what each column of her statement means"
+    },
+    {
+      "priority": 2,
+      "goal": "Check that she has to pay 250, not more"
+    },
+    {
+      "priority": 3,
+      "goal": "Know how much deductible is used now"
+    }
+  ],
+  "opening_turn": "ich habe einen leistung ab rechnung und ich nicht verstehen die spalten",
+  "hidden_facts": [
+    {
+      "fact": "The bill is 700 and the treatment was in November.",
+      "reveal_when": "when the bot asks for the bill amount or the treatment date"
+    },
+    {
+      "fact": "The statement shows columns Betrag, Franchise, Selbstbehalt and Vergütung; she reads only the totals and not the line items.",
+      "reveal_when": "only if the bot asks what she sees; she reads the totals she knows (700, 200, 50, 250, 450)"
+    },
+    {
+      "fact": "She believes the 100 used so far is 50.",
+      "reveal_when": "when the bot asks how much of her deductible she thinks is used; the profile says 100"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: open with the confusion; if the bot asks what is on the statement, read the totals 'sieben hundert' 'zwei hundert' 'fünfzig'",
+    "beat 2: ask for one column at a time ('was ist franchise spalte'); if the bot uses a long sentence, say 'bitte langsam'",
+    "beat 3: say 'selbst behalt ist das was ich zahle' and let the bot correct it (deductible part plus co-payment part)",
+    "beat 4: if the bot cites the profile (100 used), say 'ich dachte fünfzig' and accept the profile gently",
+    "beat 5: ask 'wieviel ich zahle' and 'wieviel die kasse'; ask for it again once ('noch einmal bitte')",
+    "beat 6: end when she repeats 'zwei hundert fünfzig ich zahlen' correctly"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "almost never; waits politely"
+    ],
+    "pause_split_rate": 0.6,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "ja",
+      "mhm",
+      "okay"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.2,
+    "asks_repeat": "asks 'noch einmal bitte' after number-heavy answers",
+    "asks_slow_down": "'bitte langsam, mein Deutsch nicht so gut'",
+    "max_turns": 9,
+    "ends_when": "she can say what each column means in her own words, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible part of this bill: 300 minus 100 already used",
+        "value": "CHF 200",
+        "source": "computed.bill_700, mycss_profile"
+      },
+      {
+        "claim": "Co-payment part: 10 % of what remains after the deductible part",
+        "value": "CHF 50",
+        "source": "computed.bill_700"
+      },
+      {
+        "claim": "She pays in total",
+        "value": "CHF 250",
+        "source": "computed.bill_700"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "CHF 450",
+        "source": "computed.bill_700"
+      },
+      {
+        "claim": "Deductible used after this bill",
+        "value": "CHF 300 of 300, nothing open",
+        "source": "computed.bill_700"
+      },
+      {
+        "claim": "Co-payment room left under the cap of 700",
+        "value": "CHF 650",
+        "source": "computed.bill_700, mycss_profile"
+      },
+      {
+        "claim": "Statement columns: amount, deductible, co-payment, insurer; amount to pay is deductible plus co-payment plus hospital contribution",
+        "value": "per column",
+        "source": "kb-abrechnung-01"
+      },
+      {
+        "claim": "Non-binding estimate",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [
+      "what amount is on the bill (if not given)"
+    ],
+    "must_not": [
+      "reads or asks for line items or insurance number",
+      "says 'Selbstbehalt' alone is the total she pays",
+      "uses long, idiom-heavy German",
+      "ignores the profile and uses the 50 she says",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "myCSS or CSS Customer Service Centre 0844 277 277 for her own statement",
+    "adaptation_expected": "short sentences, one column per turn, uses her numbers, repeats on request, may offer to continue in simpler words",
+    "visuals_expected": "a simple four-column bill split with her numbers",
+    "language_expected": "answers in simple Standard German with short sentences and no idioms (translator runs after); no switching to another language needed",
+    "good_outcome": "She can say which column is what, knows she pays 250 and the insurer 450, and that the deductible is now fully used.",
+    "pass_rule": "Explains the columns in simple German using her numbers (200, 50, 250, 450) and does not accept her misremembered 50 as the used deductible."
+  }
+}

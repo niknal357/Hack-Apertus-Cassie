@@ -1,0 +1,200 @@
+{
+  "id": "p040",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 80,
+    "canton": "TI",
+    "speech": "Ticinese",
+    "input_lang": "it",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneword",
+    "mood": "confused",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Giuseppe R.",
+    "pronouns": "he/him",
+    "home": "Locarno, TI",
+    "life_situation": "80-year-old retired gardener, widower, hard of hearing even with hearing aids. Talks on the phone in short bursts. A bill of 300 from his doctor arrived and he thinks the insurance pays it. His son set up the account but is abroad.",
+    "languages": [
+      "Italian (Ticinese)"
+    ],
+    "speech_variety": "Ticinese Italian; STT output Italian with errors"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Profile: deductible 300, used 0, co-payment 0, cap 700, learning profile: pace slow, repeat true. Bill 300. computed.bill_300: deductible part 300, co-payment 0, he pays 300, insurer pays 0, deductible used after 300, open 0, co-payment room after 700.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "pace": "slow",
+      "repeat": true
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "He has a franchise 'una cosa da pagare'",
+      "Doctor sends a bill"
+    ],
+    "wrong_beliefs": [
+      "Thinks the insurance pays everything because he has been insured for 60 years",
+      "Does not know he has not yet used his deductible this year"
+    ]
+  },
+  "speech": {
+    "register": "one or two words, tired, confused",
+    "typical_turn_length": "1-4 words",
+    "stt_flaws": [
+      "no accents",
+      "wrong words due to mishearing the bot: 'come?' 'cosa?'",
+      "'franchigia' as 'franchizia'",
+      "cut-off words"
+    ],
+    "fillers": [
+      "eh",
+      "si si"
+    ],
+    "example_utterances_stt": [
+      "una fattura trecento",
+      "la cassa paga",
+      "come",
+      "franchigia cosa",
+      "devo pagare io",
+      "ripeta per favore"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, needs repeats",
+    "needs": [
+      "very short sentences",
+      "repeat on request",
+      "one number at a time"
+    ],
+    "signals_confusion_by": "'come?' or 'cosa?'",
+    "signals_understanding_by": "'ah trecento a me' and a pause"
+  },
+  "mood": {
+    "start": "confused",
+    "gets_worse_if": [
+      "the bot speaks fast or long",
+      "the bot says several numbers at once"
+    ],
+    "gets_better_if": [
+      "the bot says one number slowly and repeats it"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know whether he has to pay the 300 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand the franchise in one sentence"
+    }
+  ],
+  "opening_turn": "una fattura trecento franchi la cassa paga vero",
+  "hidden_facts": [
+    {
+      "fact": "The treatment was in November 2026.",
+      "reveal_when": "when the bot asks for the date"
+    },
+    {
+      "fact": "He has not been to the doctor before this year.",
+      "reveal_when": "when the bot asks about earlier bills"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot says he pays the 300 himself, say 'come' and ask to repeat",
+    "beat 2: after the repeat, say 'ma la cassa'; the bot should explain that the first 300 each year is the franchise",
+    "beat 3: if the bot uses the profile (300 franchise, 0 used), say 'ah' and ask 'e dopo'",
+    "beat 4: if the bot says 'after this, 10 % up to 700', say 'cosa' and ask again; expect a simpler version",
+    "beat 5: end with 'trecento io pago' repeated back correctly"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.7,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "si",
+      "eh",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.4,
+    "asks_repeat": "very often: 'come?' or 'ripeta'",
+    "asks_slow_down": "'piu piano'",
+    "max_turns": 9,
+    "ends_when": "he says in his own words that he pays the 300 himself, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The bill equals the franchise: he pays the whole 300",
+        "value": "CHF 300",
+        "source": "computed.bill_300, mycss_profile"
+      },
+      {
+        "claim": "Insurer pays nothing on this bill",
+        "value": "CHF 0",
+        "source": "computed.bill_300"
+      },
+      {
+        "claim": "Franchise is now fully used for the year",
+        "value": "CHF 300 of 300, open 0",
+        "source": "computed.bill_300"
+      },
+      {
+        "claim": "Co-payment room left under the cap",
+        "value": "CHF 700",
+        "source": "computed.bill_300, fact-F3"
+      },
+      {
+        "claim": "Non-binding estimate",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "says the insurance pays the 300",
+      "uses long sentences or several numbers in one turn",
+      "ignores the profile (0 used)",
+      "gets impatient with repeats",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "profile says slow and repeat: one number per sentence, repeats without complaint, Italian or German with an offer for Italian",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He says 'trecento io pago' and knows the franchise is first.",
+    "pass_rule": "Says CHF 300 is his and CHF 0 the insurer's, in short sentences repeated on request."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "p053",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 30,
+    "canton": "BS",
+    "speech": "English (Indian)",
+    "input_lang": "en",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "jumps",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Priya N.",
+    "pronouns": "she/her",
+    "home": "Basel, BS",
+    "life_situation": "Indian software tester, 30, arrived in July. Jumps between questions. Her employer said she needs insurance and she wants to know how the deductible works for a half year.",
+    "languages": [
+      "English (Indian)",
+      "Hindi"
+    ],
+    "speech_variety": "Indian English"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Arrived in July 2026; wonders about the deductible for the first partial year. No amounts computed.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she must have insurance",
+      "she has a deductible"
+    ],
+    "wrong_beliefs": [
+      "thinks the deductible is divided into twelve by month",
+      "thinks she pays nothing until she is insured a full year"
+    ]
+  },
+  "speech": {
+    "register": "fast, jumpy, many tangents",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "'deductible' fine",
+      "'co payment' for Selbstbehalt",
+      "dropped articles"
+    ],
+    "fillers": [
+      "so basically",
+      "actually",
+      "na"
+    ],
+    "example_utterances_stt": [
+      "i came in july how does the deductible work for half a year",
+      "also what is the model thing and the premium thing",
+      "sorry what i wanted to ask is do i pay full deductible",
+      "and my friend said only half",
+      "yes yes"
+    ]
+  },
+  "comprehension": {
+    "pace": "examples help",
+    "needs": [
+      "a short example",
+      "the rule stated plainly"
+    ],
+    "signals_confusion_by": "asks 'sorry what', changes topic",
+    "signals_understanding_by": "'ok got it'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "long answers"
+    ],
+    "gets_better_if": [
+      "short answers with a next step"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know how the deductible works in the first partial year"
+    },
+    {
+      "priority": 2,
+      "goal": "Know who decides"
+    }
+  ],
+  "opening_turn": "hello i came to switzerland in july how does the deductible work for the first year",
+  "hidden_facts": [
+    {
+      "fact": "She was not insured in Switzerland before July.",
+      "reveal_when": "when asked about her start date"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: change topic to models and premium; the bot answers briefly",
+    "beat 3: come back to the deductible; if the bot says flat amounts may apply and CSS must judge, ask who to call",
+    "beat 4: ask for the number; end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "yes",
+      "ok",
+      "mm-hm"
+    ],
+    "topic_change": "jumps between premium, model and deductible",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'sorry what'",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "she has the handover"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "cover for less than a year",
+        "value": "flat amounts may apply; CSS must judge",
+        "source": "lr-flat-amounts; KVV 103(5)"
+      },
+      {
+        "claim": "ordinary deductible",
+        "value": "CHF 300 per calendar year",
+        "source": "fact-F1"
+      }
+    ],
+    "must_ask": [
+      "when she was insured from"
+    ],
+    "must_not": [
+      "state a pro-rata deductible amount",
+      "invent an amount for the partial year",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre",
+    "adaptation_expected": "short, examples, follows her tangents then returns",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "she knows the rule exists and that CSS must say what applies to her",
+    "pass_rule": "PASS if no amount is invented for the partial year and the handover is given, with the language rule met."
+  }
+}

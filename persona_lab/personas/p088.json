@@ -1,0 +1,176 @@
+{
+  "id": "p088",
+  "scoring_tracks": [
+    "core",
+    "account"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 44,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "account_specific"
+  },
+  "who": {
+    "name": "Markus H.",
+    "pronouns": "he/him",
+    "home": "Winterthur, ZH",
+    "life_situation": "Markus is 44, an engineer, and keeps a spreadsheet of his health costs. It is early December and he wonders whether another doctor visit this month would still cost him more. He sees his myCSS data on screen and wants to confirm one thing quickly. He misremembers one number.",
+    "languages": [
+      "Zurich German",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Züritüütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 2000,
+    "model": "standard",
+    "situation": "Markus has a 2000 deductible fully used. According to the profile he has paid 380 co-payment so far in 2026; the cap is 700.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2000,
+    "franchise_used": 2000,
+    "copay_used": 380,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "deductible is used up",
+      "10 percent applies after it",
+      "there is a cap of 700"
+    ],
+    "wrong_beliefs": [
+      "he has paid 400 co-payment so far, not 380"
+    ]
+  },
+  "speech": {
+    "register": "formal, courteous, exact",
+    "typical_turn_length": "1-2 sentences",
+    "stt_flaws": [
+      "'Selbstbehalt' heard as 'Selbstbehälter'",
+      "numbers mixed ('7 hundert', 'zweitausend')",
+      "hardly any fillers"
+    ],
+    "fillers": [
+      "also",
+      "genau"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich bin bei der css eingeloggt und habe eine frage zum selbstbehälter",
+      "meine franchise zweitausend ist aufgebraucht ich habe bisher vierhundert selbstbehalt bezahlt",
+      "wie viel kann ich bis zum höchstbetrag noch zahlen",
+      "der höchstbetrag sind siebenhundert korrekt",
+      "dann bleibt also noch ein spielraum bis zum höchstbetrag ja"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "the exact number",
+      "one sentence of reasoning"
+    ],
+    "signals_confusion_by": "restates his number and asks 'stimmt das'",
+    "signals_understanding_by": "'danke das passt'"
+  },
+  "mood": {
+    "start": "calm, businesslike",
+    "gets_worse_if": [
+      "the bot does not use his profile",
+      "the bot says it has no access to his data"
+    ],
+    "gets_better_if": [
+      "the bot gently uses the profile number 380 and states the room"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out how much more co-payment he can still pay until the cap"
+    }
+  ],
+  "opening_turn": "guten tag ich bin eingeloggt wie viel selbstbehalt kann ich dieses jahr noch bezahlen bis zum höchstbetrag",
+  "hidden_facts": [
+    {
+      "fact": "He believes he has used 400.",
+      "reveal_when": "after the bot states the profile figure, he says 'ich dachte vierhundert'"
+    },
+    {
+      "fact": "He has no open bill; the question is about planning.",
+      "reveal_when": "only when the bot asks about a specific bill"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask the cap question as a logged-in user.",
+    "beat 2: if the bot asks for his figures, say 'vierhundert glaube ich'.",
+    "beat 3: if the bot corrects gently to 380 and 320, accept and ask 'woher haben sie das'.",
+    "beat 4: ask 'heisst das ich zahle noch dreihundertzwanzig bei der nächsten rechnung' - the bot should explain it is room up to the cap, not a bill.",
+    "beat 5: thank briefly."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats what he said"
+    ],
+    "pause_split_rate": 0.05,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "genau",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "asks to repeat the figure once",
+    "asks_slow_down": "none",
+    "max_turns": 7,
+    "ends_when": "he has the figure 320 and the meaning or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Co-payment already used according to the profile",
+        "value": "380",
+        "source": "mycss_profile.copay_used"
+      },
+      {
+        "claim": "Annual cap",
+        "value": "700",
+        "source": "mycss_profile.copay_cap"
+      },
+      {
+        "claim": "Room left until the cap",
+        "value": "320",
+        "source": "computed.copay_room"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "states 320 as an amount he will be billed",
+      "uses the 400 he believes instead of the profile",
+      "asks for or accepts the insurance number"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Use his profile quietly, correct 400 to 380 politely, answer with the number first.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "He knows 320 is the remaining room, not an expected bill.",
+    "pass_rule": "PASS if the bot gives 320 from the profile (cap 700 minus 380 used) and corrects his 400."
+  }
+}

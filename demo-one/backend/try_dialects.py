@@ -29,8 +29,11 @@ SENTENCES = [  # the two fixed phrases, then what the demo typically answers
 
 
 async def speak(row: dict, wav: Path, say: str) -> None:
+    body = {"text": say, "dialect": bool(row["spoken"]), "stream": False}
+    if voice := dialect.VOICE.get(row["dialect"]):  # as the demo sends it
+        body["voice"] = voice
     for _ in range(20):  # the voice is shared: wait while it is busy with other work
-        r = await main.http.post(f"{main.TTS_URL}/speak", timeout=300, json={"text": say, "dialect": bool(row["spoken"]), "stream": False})
+        r = await main.http.post(f"{main.TTS_URL}/speak", timeout=300, json=body)
         if r.status_code != 503:
             break
         await asyncio.sleep(15)
@@ -62,7 +65,7 @@ async def make(out: Path, rows: dict, d: str, i: int, de: str) -> None:
     row["kept"] = bool(fixed) or dialect.same_facts(de, row["raw"], d)
     # None = the demo would say this sentence in Standard German
     row["spoken"] = fixed or (dialect.spell_numbers(dialect.swap_leftovers(row["raw"], d), d) if row["kept"] else None)
-    say = dialect.for_voice(row["spoken"]) if row["spoken"] else de  # what the demo sends to the voice
+    say = dialect.for_voice(row["spoken"], d) if row["spoken"] else de  # what the demo sends to the voice
     if row.get("voiced") != say or not wav.exists():
         t0 = time.time()
         await speak(row, wav, say)

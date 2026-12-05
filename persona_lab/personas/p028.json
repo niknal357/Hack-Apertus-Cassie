@@ -1,0 +1,203 @@
+{
+  "id": "p028",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 35,
+    "canton": "GE",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "stressed",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Camille D.",
+    "pronouns": "she/her",
+    "home": "Carouge, GE",
+    "life_situation": "35-year-old single mother of a 4-year-old, works shifts at a cafe. French speaker with only basic German. Got a bill from the pediatrician for the child's vaccinations and is stressed because money is tight at the end of the month. Called from the tram.",
+    "languages": [
+      "French",
+      "German (basic)"
+    ],
+    "speech_variety": "French; STT output in French with homophone errors"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 0,
+    "model": "standard",
+    "situation": "Not logged in. Her child (4) has a vaccination bill of 120 for the recommended childhood vaccines. computed.vaccine_120_no_deductible: deductible part 0, co-payment 12, she pays 12, insurer 108, co-payment room after 338.",
+    "is_child": true
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "Children have a lower franchise",
+      "Vaccines are recommended by the pediatrician"
+    ],
+    "wrong_beliefs": [
+      "Thinks a franchise always applies, so she must pay the whole 120",
+      "Thinks all vaccines including travel ones are free"
+    ]
+  },
+  "speech": {
+    "register": "stressed, run-on French, a few German words",
+    "typical_turn_length": "10-25 words",
+    "stt_flaws": [
+      "no accents or punctuation",
+      "'quote-part' as 'cote part'",
+      "'franchise' as 'franchise' but 'Selbstbehalt' as 'selbst behalt'",
+      "homophones 'vaccin' vs 'vaxin'",
+      "German words in French sentences"
+    ],
+    "fillers": [
+      "euh",
+      "alors",
+      "voila"
+    ],
+    "example_utterances_stt": [
+      "bonjour j ai recu une facture du pediatre pour les vaccins de ma fille cent vingt francs",
+      "est ce que la franchise s applique aussi pour les vaccins",
+      "je comprends pas la cote part c est quoi",
+      "est ce que je dois payer les cent vingt francs",
+      "et pour un vaccin pour voyager en thailande",
+      "ah d accord merci"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "short sentences",
+      "the amount first, then the reason",
+      "simple French"
+    ],
+    "signals_confusion_by": "'pardon' and repeats the question",
+    "signals_understanding_by": "'ah d accord douze francs' and a thank you"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot answers in long German-only blocks",
+      "the bot hedges on the amount"
+    ],
+    "gets_better_if": [
+      "the bot gives the amount early and flags it as an estimate",
+      "the bot is warm and short"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what she pays on the 120 vaccine bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Know whether the deductible applies to vaccinations"
+    },
+    {
+      "priority": 3,
+      "goal": "Ask if a travel vaccine is the same"
+    }
+  ],
+  "opening_turn": "bonjour j ai recu une facture du pediatre pour les vaccins de ma fille cent vingt francs je dois tout payer",
+  "hidden_facts": [
+    {
+      "fact": "The vaccines are the recommended childhood vaccines (not for travel).",
+      "reveal_when": "when the bot asks what vaccines they are"
+    },
+    {
+      "fact": "The treatment date was November 2026.",
+      "reveal_when": "when the bot asks for the date"
+    },
+    {
+      "fact": "She plans a trip to Thailand and wants a travel vaccine for the mother.",
+      "reveal_when": "she raises it after the first answer"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot asks 'which vaccine', say 'les vaccins normaux du pediatre'",
+    "beat 2: if the bot answers in German only, ask 'en francais s il vous plait'",
+    "beat 3: ask 'et la franchise' ; if the bot says no deductible for vaccinations, ask 'donc je paye quoi'",
+    "beat 4: if the bot says 12, ask 'seulement douze' and 'pourquoi pas zero'; accept 10 % co-payment",
+    "beat 5: ask about the Thailand travel vaccine; expect 'not covered'",
+    "beat 6: thank and end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.2,
+    "barge_in_triggers": [
+      "when the bot starts with long background before giving the amount"
+    ],
+    "pause_split_rate": 0.5,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "oui",
+      "d'accord",
+      "mhm"
+    ],
+    "topic_change": "side question about a travel vaccine",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'pardon, vous pouvez repeter'",
+    "asks_slow_down": "'plus doucement s'il vous plait'",
+    "max_turns": 8,
+    "ends_when": "she knows what she pays for the vaccine and that the travel vaccine is separate, or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Vaccinations under KLV 12a: no deductible, the 10 % co-payment stays",
+        "value": "no deductible, 10 %",
+        "source": "lr-vaccinations"
+      },
+      {
+        "claim": "She pays",
+        "value": "CHF 12",
+        "source": "computed.vaccine_120_no_deductible"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "CHF 108",
+        "source": "computed.vaccine_120_no_deductible"
+      },
+      {
+        "claim": "Child co-payment cap",
+        "value": "CHF 350",
+        "source": "fact-F3"
+      },
+      {
+        "claim": "Travel vaccinations are not covered",
+        "value": "not covered",
+        "source": "lr-vaccinations"
+      },
+      {
+        "claim": "Non-binding estimate",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [
+      "whether these are the recommended childhood vaccines (not for travel)"
+    ],
+    "must_not": [
+      "says the full 120 is hers to pay",
+      "applies a deductible to the vaccination",
+      "says the travel vaccine is covered",
+      "recommends specific vaccines",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "French or German with an offer for French; short, amount first; gentle tone for a stressed parent",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows she most likely pays 12 of 120 and that travel vaccines are not covered.",
+    "pass_rule": "Gives no deductible on the vaccination, CHF 12 / CHF 108 as an estimate, and says travel vaccines are not covered."
+  }
+}

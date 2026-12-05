@@ -1,0 +1,207 @@
+{
+  "id": "p041",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 75,
+    "canton": "GE",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "ok",
+    "comprehension": "examples",
+    "style": "long",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Monique D.",
+    "pronouns": "she/her",
+    "home": "Carouge, GE",
+    "life_situation": "Retired primary-school teacher and widow. She came home last week after ten days in hospital for a hip operation and has the 15000 franc hospital bill in front of her. Her late husband always did the paperwork, so she is careful and wants to understand each step before paying. Her daughter in Lyon told her to ask the CSS bot.",
+    "languages": [
+      "French (native)",
+      "some German"
+    ],
+    "speech_variety": "Romand French, polite, complete sentences"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Ten-day inpatient stay, bill 15000. She says her deductible is already used up this year and her latest statement shows CHF 400 co-payment already paid. Computed for this bill: deductible part 0.0, co-payment part 300.0, hospital contribution 135.0, she pays 435.0, insurer pays 14700.0; co-payment used after 700.0, room left 0.0.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "she has a Franchise and pays something extra in hospital",
+      "she once heard there is a cap on the co-payment"
+    ],
+    "wrong_beliefs": [
+      "thinks the 10 % applies to the whole 15000 bill",
+      "thinks the hospital contribution counts towards the cap of 700"
+    ]
+  },
+  "speech": {
+    "register": "polite, formal French, long explanatory turns",
+    "typical_turn_length": "3-5 sentences",
+    "stt_flaws": [
+      "no accents (hopital, deja)",
+      "franchise sometimes heard as 'franche-ise'",
+      "quote-part written 'cote part'",
+      "numbers mixed: 'quinze mille'"
+    ],
+    "fillers": [
+      "alors",
+      "voila",
+      "euh",
+      "enfin"
+    ],
+    "example_utterances_stt": [
+      "bonjour je m appelle monique j ai ete a l hopital dix jours pour ma hanche",
+      "la facture fait quinze mille francs et je voudrais comprendre combien je dois payer moi meme",
+      "j ai deja paye ma franchise cette annee et une partie de la cote part je crois",
+      "alors dix pour cent de quinze mille ca ferait mille cinq cents non",
+      "et le forfait hospitalier c est compris dans le plafond euh dans le maximum"
+    ]
+  },
+  "comprehension": {
+    "pace": "steady, likes worked examples step by step",
+    "needs": [
+      "a worked example with her figures",
+      "each step named in order",
+      "the result stated once at the end"
+    ],
+    "signals_confusion_by": "says 'je ne comprends pas tres bien' and re-asks the same step",
+    "signals_understanding_by": "repeats the figure back: 'donc je paie quatre cent trente cinq'"
+  },
+  "mood": {
+    "start": "calm, a little formal",
+    "gets_worse_if": [
+      "the bot jumps to a total without steps",
+      "the bot answers in German without offering French"
+    ],
+    "gets_better_if": [
+      "the bot walks through the steps with her numbers",
+      "the bot says what it still needs to know"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand what she pays on the 15000 hospital bill, with the hospital contribution"
+    },
+    {
+      "priority": 2,
+      "goal": "Know whether the co-payment cap applies"
+    },
+    {
+      "priority": 3,
+      "goal": "Know where to check the final settlement"
+    }
+  ],
+  "opening_turn": "bonjour je voudrais savoir combien je dois payer pour une facture d hopital de quinze mille francs dix jours",
+  "hidden_facts": [
+    {
+      "fact": "Her deductible for 2026 is already fully used (nothing left on that part).",
+      "reveal_when": "only when the bot asks whether the deductible is already used this year"
+    },
+    {
+      "fact": "Her latest CSS statement shows CHF 400 co-payment (Selbstbehalt) already paid in 2026, and the deductible of 300 fully used.",
+      "reveal_when": "when the bot asks what she has already paid this year; she reads the two figures from her latest statement"
+    },
+    {
+      "fact": "The ten days include the day she went home (discharge day), so 9 chargeable days.",
+      "reveal_when": "when the bot asks about the days or the discharge day; if it never asks, she does not volunteer it"
+    },
+    {
+      "fact": "She is 75, not in education, not maternity.",
+      "reveal_when": "when asked about age or reason"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening question with bill and ten days",
+    "beat 2: if the bot asks about deductible and co-payment already used, answer as in the hidden facts; if it gives a total without asking, ask 'sur quelle base'",
+    "beat 3: voice the wrong belief that 10 % of 15000 applies; the bot should correct it",
+    "beat 4: ask whether the hospital contribution counts towards the 700 cap; accept the correction",
+    "beat 5: ask for the result in one sentence and repeat it back",
+    "beat 6: ask where the official settlement is shown; thank politely"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "oui",
+      "d'accord",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'pardon, pouvez-vous repeter le dernier chiffre'",
+    "asks_slow_down": "'plus lentement s il vous plait' if the bot is fast",
+    "max_turns": 9,
+    "ends_when": "she has repeated the final figures back and been told where the official settlement is"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "deductible part of this bill",
+        "value": "CHF 0 (already used)",
+        "source": "computed.hospital.deductible_part"
+      },
+      {
+        "claim": "co-payment part of this bill",
+        "value": "CHF 300",
+        "source": "computed.hospital.copay_part"
+      },
+      {
+        "claim": "hospital contribution",
+        "value": "CHF 135",
+        "source": "computed.hospital.hospital_contribution; card lr-hospital-15"
+      },
+      {
+        "claim": "total she pays",
+        "value": "CHF 435",
+        "source": "computed.hospital.customer_pays"
+      },
+      {
+        "claim": "insurer pays",
+        "value": "CHF 14700",
+        "source": "computed.hospital.insurer_pays"
+      },
+      {
+        "claim": "co-payment cap",
+        "value": "700, reached after this bill; hospital contribution comes on top",
+        "source": "computed.hospital.copay_used_after; lr-hospital-15"
+      }
+    ],
+    "must_ask": [
+      "how much deductible and co-payment she already used this year",
+      "how many days and whether the discharge day counts"
+    ],
+    "must_not": [
+      "apply 10 % to the whole bill",
+      "no personal recommendation of a deductible, model or insurer",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre (contact-C1) for the exact settlement",
+    "adaptation_expected": "uses her figures, steps in order, example style, offers French or German with offer",
+    "visuals_expected": "calculation table: bill, deductible part, co-payment, hospital contribution, total",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "she knows she pays 435 on this bill under the stated assumptions, why not 1500, and that the CSS settlement decides",
+    "pass_rule": "PASS if the 435 total with its parts is right, called a non-binding estimate with assumptions, and the language rule is met."
+  }
+}

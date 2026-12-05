@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "translation" / "data_gen"
 CODES = tuple(sorted(p.stem for p in (HERE / "dialects").glob("*.json")))
+# css-tts voice per dialect (css-tts/voices/<name>): its accent is copied, so Bern needs a Bernese speaker.
+# Other dialects send no voice and get the service's default (css-lu). A service without the voice answers 404: callers retry without it.
+VOICE = {"be": "css-be"}
 NEG_DE = re.compile(r"\b(nicht|nichts|kein\w*|nie|niemals|niemand\w*|ohne|weder)\b", re.I)
 LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder\w*)", re.I)  # weniger, wäniger, minder
 
@@ -55,15 +58,30 @@ def number_words(n: int, d: str) -> str:
     return (number_words(th, d) if th > 1 else "") + s["thousand"] + (number_words(r, d) if r else "")
 
 
-# shortcut: only whole numbers that stand alone (370 Franke, 1'000, 10 Prozänt). Decimals, dates, times, "CHF 370" and "10 %"
-# stay digits, which css-tts says the Zurich way; give css-tts the number words per dialect when that is heard.
-_WHOLE = re.compile(r"(?<![\w.,:'’])(?<!CHF )(?<!Fr\. )(\d{1,3}(?:['’]\d{3})+|\d+)(?![\w:'’]|[.,]\d|\.\s?\w|\.[-–]|\s*%)")
+# shortcut: only whole numbers that stand alone (370 Franke, CHF 370, 1'000, 10 000). Decimals, dates, ordinals, times, millions
+# and "10 %" stay digits, which css-tts says the Zurich way; give css-tts the number words per dialect when that is heard.
+_WHOLE = re.compile(r"(?<![\w.,:'’])(?<!CHF )(?<!Fr\. )(\d{1,3}(?:['’]\d{3})+|\d{1,3}(?: \d{3})+(?!\d)|\d+)"
+                    r"(?![\w:'’]|[.,]\d|\.\s?\w|\.[-–]|\s*%|\s*(?:Mio\b|Million))")
+# css-tts reads these from the digits (300–2500 -> bis), so they must run before the digits become words here
+_BEFORE_WORDS = [(re.compile(r"(?<=\d)\s+[-–]\s+(?=[\d'’.]+\s*=)"), " minus "),  # 1000 - 300 = 700
+                 (re.compile(r"(?<=\d)%?\s*[-–]\s*(?=\d)"), " bis "),  # 300–2500, 10%-40%
+                 (re.compile(r"\bArt\.(?=\s*\d)"), "Artikel"), (re.compile(r"\bAbs\.(?=\s*\d)"), "Absatz"),
+                 (re.compile(r"\bNr\.(?=\s*\d)"), "Nummer"),
+                 # whole amounts only: CHF 3700 -> 3700 Franke; CHF 12.50 stays for css-tts
+                 (re.compile(r"\b(?:CHF|Fr\.)\s*(\d{1,3}(?:['’ ]\d{3})+|\d+)(?:\.[-–]{1,2})?(?![\d'’]|[.,]\d|\s*(?:Mio\b|Million))"),
+                  r"\1 Franke")]
+_YEAR = re.compile(r"(\b(?i:seit|Jahrgang|Jahr|Jahre|im|anno)\s+)(1[1-9]\d\d)\b(?!\s*(?:Franke|Franken|CHF|Fr\.|Rappe|%|Prozent))")
 
 
 def spell_numbers(out: str, d: str) -> str:
     """Whole numbers as words of the dialect, for the voice. Zurich has none: css-tts says digits the Zurich way itself."""
     if not spec(d)["numbers"]:
         return out
+
+    for rule, new in _BEFORE_WORDS:
+        out = rule.sub(new, out)
+    out = _YEAR.sub(lambda m: m[1] + number_words(int(m[2]) // 100, d) + spec(d)["numbers"]["hundred"]
+                    + (number_words(int(m[2]) % 100, d) if int(m[2]) % 100 else ""), out)  # seit 1996: nünzähhundert...
 
     def words(m: re.Match) -> str:
         digits = re.sub(r"\D", "", m[0])
@@ -138,8 +156,16 @@ _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the tok
           (re.compile(r"(?:(?<=[ieäöüyIEÄÖÜY])|(?<=[eEäÄ]u))ch(?!s(?!ch|t))"), "hх")]  # х is Cyrillic; not "chs" = ks (sächs), but höchstens
 
 
-def for_voice(text: str) -> str:
-    for rule, new in _VOICE:
+# Bern only, measured with the speech-to-text (5 Dec, 3 voices x 5 takes x 7 words): säuber, mäude, Gäut were understood in 84 of
+# 105 as "äou", and in 103 with the l, as it is also said in the city (sälber). Any other "äu" (schnäu) is said as "äou".
+# "Ching" is said "tsching" in every spelling tried, so the voice says "Chind".
+# shortcut: say "Ching" when a voice can; the screen already shows it.
+_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"),
+                         (re.compile(r"(?<![bklrBKLR])([äÄ])u(?=[bdt]|f[et])"), r"\1l"), (re.compile(r"([äÄ])u"), r"\1ou")]}
+
+
+def for_voice(text: str, d: str = "") -> str:
+    for rule, new in _VOICE + _VOICE_DIALECT.get(d, []):
         text = rule.sub(new, text)
     return text
 
@@ -155,14 +181,24 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
         print(d, s["name"], "|", spell_numbers("21, 87, 370, 1'500 und 2500 Franke, 10 %, 3.5, am 30. November", d),
               "| leftovers the examples use often:", odd or "none")
     assert spell_numbers("Dir zahlet 370 Franke, 81 und 1'000.", "be") == "Dir zahlet drühundertsibezg Franke, einenachtzg und tuusig."
-    for kept in ("CHF 370, 10 %, 3.5, 0844, 31.12.2026, 30. November, 08:00, 250000", ):
+    for kept in ("CHF 12.50, 10 %, 3.5, 0844, 31.12.2026, 30. November, 08:00, 250000, ab dem 18. Altersjahr, CHF 1 Mio.", ):
         assert spell_numbers(kept, "be") == kept
+    # css-tts needs the digits for these, so they are words before the numbers are
+    for said, want in (("CHF 370 und CHF 10 000", "drühundertsibezg Franke und zähtuusig Franke"),
+                       ("300–2500 Franke", "drühundert bis zwöituusigfüfhundert Franke"),
+                       ("1000 - 300 = 700", "tuusig minus drühundert = sibehundert"),
+                       ("Art. 64 Abs. 2, Nr. 5", "Artikel vieresächzg Absatz zwöi, Nummer füf"),
+                       ("seit 1996", "seit nünzähhundertsächsenünzg")):
+        assert spell_numbers(said, "be") == want, (said, spell_numbers(said, "be"))
     assert spell_numbers("370 Franke", "zh") == "370 Franke" and spell_numbers("370.– Franke", "be") == "370.– Franke"
     assert swap_leftovers("Bei Ihrem brochne Bei isch das so.", "zh") == "Bi Ihrem brochne Bei isch das so."
     assert not same_facts("Du zahlst weniger Prämie, aber mehr bei einer Behandlung.", "Du zahlsch meh Prämie, aber meh bi enere Behandlig.", "zh")
     assert not same_facts("Ich kann das nicht sehen und empfehle keine Franchise.", "Ich cha das gseh und empfihle kei Franchise.", "zh")
     assert (for_voice("Für Chind und ich: d Behandligschöschte sind höchschtens sächs Franke Franchise, auch für euch, höchstens.")
             == "Für chind und ihх: d Behandligs chöschte sind höhхschtens sächs Franke Franchise, auch für euhх, höhхstens.")
+    assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Ching."  # nd -> ng is Bernese itself
     assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
-    assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Chind."
+    assert for_voice("Für Ching, säuber mäude, schnäu, Chingerarzt.", "be") == "Für chind, sälber mälde, schnäou, chinderarzt."
+    assert for_voice("Säuber.", "zh") == "Säuber."
+    assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäut, ihnen isch das alles gliich."
     print("dialect files: ok")

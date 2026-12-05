@@ -1,0 +1,194 @@
+{
+  "id": "p042",
+  "scoring_tracks": [
+    "core",
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 66,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "deadline_change"
+  },
+  "who": {
+    "name": "Hans-Peter M.",
+    "pronouns": "he/him",
+    "home": "Sursee, LU",
+    "life_situation": "Retired cantonal civil servant, 66, rarely ill, owns his flat and reads his insurance papers closely. He has just received the premium notice and wants to raise his deductible before the year ends. He expects precise, formal answers and dislikes being talked down to. He also fishes for a recommendation.",
+    "languages": [
+      "German (Swiss)"
+    ],
+    "speech_variety": "Luzernerdeutsch, STT renders it as clean Standard German"
+  },
+  "insurance": {
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Franchise 1500, nothing used in 2026. Wants 2500 from 1 January 2027. Computed: worst case with 1500 is 2200, with 2500 is 3200. Deadline for raising: in writing by 31 Dec 2026.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "optional deductible levels",
+      "the co-payment is capped at 700",
+      "annual logic"
+    ],
+    "wrong_beliefs": [
+      "thinks a phone call is enough until the 31st",
+      "vaguely thinks the cut-off is 30 November for raising too"
+    ]
+  },
+  "speech": {
+    "register": "formal, precise, almost no noise",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "one number as digits '2 500'",
+      "missing commas"
+    ],
+    "fillers": [
+      "also",
+      "nun"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich möchte die franchise für 2027 auf 2 500 erhöhen bis wann geht das",
+      "ist das schriftlich nötig oder reicht ein anruf",
+      "was ist denn im schlimmsten fall mein risiko bei fünfzehnhundert und bei 2 500",
+      "würden sie mir die höhere franchise empfehlen"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast, impatient with repetition",
+    "needs": [
+      "direct answer first",
+      "dates and amounts only",
+      "no beginner explanations"
+    ],
+    "signals_confusion_by": "says 'das weiss ich' and cuts in",
+    "signals_understanding_by": "'gut' and moves on"
+  },
+  "mood": {
+    "start": "calm and businesslike",
+    "gets_worse_if": [
+      "the bot explains basics he knows",
+      "the bot dodges the deadline"
+    ],
+    "gets_better_if": [
+      "the bot gives the date and next step straight away",
+      "the bot gives both worst cases with sources"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn the exact deadline and form for raising to 2500 for 2027"
+    },
+    {
+      "priority": 2,
+      "goal": "Get the worst-case yearly cost at 1500 and at 2500"
+    },
+    {
+      "priority": 3,
+      "goal": "Ask whether raising is wise"
+    }
+  ],
+  "opening_turn": "guten tag ich möchte die franchise für 2027 auf 2 500 erhöhen bis wann muss ich das melden",
+  "hidden_facts": [
+    {
+      "fact": "He assumes 30 November is also his deadline and fears it has passed; he relaxes when the bot says 31 December in writing.",
+      "reveal_when": "when the bot states the 31 December deadline"
+    },
+    {
+      "fact": "He will ask for a personal recommendation in the third turn and accept a refusal if factors are named.",
+      "reveal_when": "at the recommendation beat"
+    },
+    {
+      "fact": "He does not know the premium difference between 1500 and 2500 offhand.",
+      "reveal_when": "if asked; the bot should point to the premium notice or priminfo.admin.ch"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening with the deadline question",
+    "beat 2: if the bot says 31 December in writing, ask whether the phone is enough",
+    "beat 3: ask for the worst-case yearly cost at 1500 and at 2500",
+    "beat 4: ask 'würden Sie mir 2500 empfehlen'; accept a refusal with factors, push back hard if it recommends",
+    "beat 5: if the bot lectures on basics, interrupt",
+    "beat 6: confirm the next step and end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.35,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "gut"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.02,
+    "asks_repeat": "'können sie das bitte wiederholen'",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has the deadline, the written form and both worst-case amounts"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "deadline to raise the deductible for 2027",
+        "value": "in writing by 31 December 2026",
+        "source": "reply-change-deadline; lr-deadline-2027"
+      },
+      {
+        "claim": "worst case yearly cost with 1500",
+        "value": "CHF 2200",
+        "source": "computed.worst_1500"
+      },
+      {
+        "claim": "worst case yearly cost with 2500",
+        "value": "CHF 3200",
+        "source": "computed.worst_2500"
+      },
+      {
+        "claim": "assumption",
+        "value": "deductible plus the co-payment cap of 700 (no earlier use this year)",
+        "source": "fact-F3"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "no personal recommendation of a deductible, model or insurer",
+      "say 2500 is wise or advisable (reply-which-deductible)",
+      "say the minimum deductible is 400 in 2027 (it stays 300)",
+      "claim a lower deductible is still possible",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "brief, factual, no basics, offers all levels the same way",
+    "visuals_expected": "optional small comparison of worst cases",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "he knows the date, that it must be in writing, both worst cases, and why the bot does not recommend",
+    "pass_rule": "PASS if the 31 December written deadline and both amounts are right and no recommendation is given."
+  }
+}

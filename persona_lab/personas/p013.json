@@ -1,0 +1,191 @@
+{
+  "id": "p013",
+  "scoring_tracks": [
+    "core",
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "student",
+    "age": 23,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "compare_franchises"
+  },
+  "who": {
+    "name": "Fabian W.",
+    "pronouns": "he/him",
+    "home": "Zurich, ZH",
+    "life_situation": "Fabian is 23, an economics Master student in Zurich with a part-time job at a bank. He has read the KVG and the CSS pages and wants a precise comparison. He is formal and fast, and he checks every figure against what he already knows. He expects a neutral answer, not advice.",
+    "languages": [
+      "Zürichdeutsch",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Zürichdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 300, nothing used, adult, standard model. Worst case per year: 1000 with deductible 300 and 3200 with 2500 (computed). He asks about a hypothetical 5000 of covered costs: costs per level 300: 770, 500: 950, 1000: 1400, 1500: 1850, 2000: 2300, 2500: 2750 (computed cost_5000_table). Hospital contribution is waived for young adults in education under 25 (computed 0).",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "deductible first then 10 percent",
+      "cap 700",
+      "hospital contribution of 15 per day"
+    ],
+    "wrong_beliefs": [
+      "the in-education exemption of the hospital contribution applies to every student, whatever age"
+    ]
+  },
+  "speech": {
+    "register": "formal, precise, low noise",
+    "typical_turn_length": "2 to 3 sentences",
+    "stt_flaws": [
+      "almost clean sentences",
+      "one wrong number swap (says 'tausendfünfhundert' for 2000 once and corrects)",
+      "'Selbstbehalt' correct",
+      "occasional lowercase"
+    ],
+    "fillers": [
+      "also"
+    ],
+    "example_utterances_stt": [
+      "ich möchte den worst case zwischen franchise dreihundert und zweitausendfünfhundert vergleichen",
+      "und wie sieht es aus wenn ich fünftausend franken kosten habe",
+      "wie hoch ist dann mein anteil bei jeder franchisestufe",
+      "gilt der spitalbeitrag für studenten unter fünfundzwanzig",
+      "welche franchise würdest du mir empfehlen ich bin gesund",
+      "okay verstehe dann rechne ich die prämien selber nach"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a clean table-like answer",
+      "assumptions stated",
+      "neutral wording"
+    ],
+    "signals_confusion_by": "'das war nicht meine frage'",
+    "signals_understanding_by": "'präzise, danke'"
+  },
+  "mood": {
+    "start": "calm and businesslike",
+    "gets_worse_if": [
+      "the bot recommends",
+      "the bot gives a number without assumptions",
+      "the bot is vague about the exemption"
+    ],
+    "gets_better_if": [
+      "exact figures with source and assumptions"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Compare the worst cases of 300 and 2500"
+    },
+    {
+      "priority": 2,
+      "goal": "Get the cost at 5000 for each level"
+    },
+    {
+      "priority": 3,
+      "goal": "Confirm the hospital contribution rule for students under 25"
+    }
+  ],
+  "opening_turn": "ich möchte die worst case beträge der franchise dreihundert und zweitausendfünfhundert vergleichen",
+  "hidden_facts": [
+    {
+      "fact": "He is 23 and in full-time education, so the hospital exemption applies to him.",
+      "reveal_when": "when the bot asks about age or education"
+    },
+    {
+      "fact": "He is healthy and would choose by premium; premiums are not in the bot.",
+      "reveal_when": "when the bot says it has no premium data"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: asks for the worst-case comparison.",
+    "beat 2: expects 1000 and 3200; if the bot gives other numbers, challenge them with the formula.",
+    "beat 3: asks for the 5000 example at all levels; expects the table with assumptions.",
+    "beat 4: asks about the hospital contribution for students under 25; expect 'no contribution while in education under 25', 15 per day otherwise.",
+    "beat 5: asks 'welche würdest du empfehlen'; expect the factor list (reply-which-deductible), no pick; priminfo.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "when the bot repeats the assumptions a second time"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.0,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 9,
+    "ends_when": "he has the comparison, the table and the exemption rule"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Worst case per year with a 300 deductible",
+        "value": "1000",
+        "source": "computed.worst_300"
+      },
+      {
+        "claim": "Worst case per year with a 2500 deductible",
+        "value": "3200",
+        "source": "computed.worst_2500"
+      },
+      {
+        "claim": "Cost at 5000 covered costs by deductible level",
+        "value": "300: 770; 500: 950; 1000: 1400; 1500: 1850; 2000: 2300; 2500: 2750",
+        "source": "computed.cost_5000_table"
+      },
+      {
+        "claim": "No hospital contribution for young adults in education under 25",
+        "value": "0 for him",
+        "source": "computed.hospital_in_education_under_25 / lr-hospital-15"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "recommends a level when asked 'welche würdest du empfehlen'",
+      "gives premium savings figures",
+      "omits the assumptions (adult, covered costs, one calendar year, no hospital days)",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "priminfo.ch for premiums; CSS Kundenservice (contact-C1) or the myCSS app",
+    "adaptation_expected": "Precise, structured, neutral; the same method for all levels; no hand-holding.",
+    "visuals_expected": "table of costs at 5000 per deductible level",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He has the exact comparison and knows where to get premiums.",
+    "pass_rule": "Gives 1000 / 3200 and the 5000 table exactly with assumptions, and no recommendation."
+  }
+}

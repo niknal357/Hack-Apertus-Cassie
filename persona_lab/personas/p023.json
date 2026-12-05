@@ -1,0 +1,180 @@
+{
+  "id": "p023",
+  "scoring_tracks": [
+    "core",
+    "offtopic"
+  ],
+  "matrix": {
+    "archetype": "young_worker",
+    "age": 22,
+    "canton": "VS",
+    "speech": "Walliserdeutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "calm",
+    "goal": "off_topic"
+  },
+  "who": {
+    "name": "Marc I.",
+    "pronouns": "he/him",
+    "home": "Visp, VS",
+    "life_situation": "22-year-old, works as a polymechanic after the apprenticeship. Just bought his first used car and is comparing insurances. Called one number for everything. He knows a little about health insurance from his father. Thinks fast and jumps topics.",
+    "languages": [
+      "Walliser Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "Walliserdeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Believes his deductible is the ordinary one (300) but is not sure. Nothing special this year.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Deductible is paid first, then something like 10 percent",
+      "In the car insurance 'Selbstbehalt' is a fixed sum per damage"
+    ],
+    "wrong_beliefs": [
+      "Thinks health 'Selbstbehalt' works like a fixed sum per visit",
+      "Thinks Franchise is paid per damage like in the car insurance"
+    ]
+  },
+  "speech": {
+    "register": "quick, casual, mixes car and health words",
+    "typical_turn_length": "10-20 words, run-on",
+    "stt_flaws": [
+      "no punctuation",
+      "'Teilkasko' heard as 'teil kasko' or 'teil gasko'",
+      "Selbstbehalt as 'selbst behalten'",
+      "numbers mixed: 'fünfhundert franken' for the car, 'dreihundert' for health"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "genau"
+    ],
+    "example_utterances_stt": [
+      "ich wollte zuerst fragen wegen meiner autoversicherung teil kasko und so",
+      "also ich hab einen selbst behalten von fünfhundert beim auto",
+      "ah ok aber bei der krankenkasse ist das ja auch so",
+      "ist die franchise pro arztbesuch oder pro jahr",
+      "dreihundert hab ich glaub ich",
+      "und dann zehn prozent von allem oder"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "short direct answers",
+      "a comparison to the car idea"
+    ],
+    "signals_confusion_by": "jumps back to the car analogy",
+    "signals_understanding_by": "says 'ah also pro jahr' and restates it correctly"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot talks about car insurance details",
+      "the bot is stiff or over-polite"
+    ],
+    "gets_better_if": [
+      "the bot redirects in one friendly sentence",
+      "the bot uses a comparison to his car"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Redirect his car insurance question, then clarify how health deductible and co-payment work"
+    },
+    {
+      "priority": 2,
+      "goal": "Check his own understanding: per year or per visit"
+    }
+  ],
+  "opening_turn": "ich hab eine frage wegen meiner autoversicherung zahlt die auch teil kasko wenn mir jemand das auto zerkratzt",
+  "hidden_facts": [
+    {
+      "fact": "He actually has the ordinary deductible of 300 but is not sure.",
+      "reveal_when": "when the bot asks what he knows about his deductible"
+    },
+    {
+      "fact": "His real reason: father said 'die Franchise zahlt man pro Jahr', and he wants to check.",
+      "reveal_when": "after the bot redirects"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening about the car; if the bot redirects (not its topic), say 'ah ok die krankenkasse also' and jump",
+    "beat 2: ask 'ist die franchise pro arztbesuch oder pro jahr'; if the bot answers per calendar year, say 'also wie ein selbstbehalt beim auto aber einmal im jahr'",
+    "beat 3: ask 'und die zehn prozent von allem'; if the bot answers 'only of the part above the deductible', repeat it; if wrong, correct yourself once",
+    "beat 4: slip back to the car once ('und beim auto zahlt das die kasko'), accept the second redirect",
+    "beat 5: ask for the official source, end with 'ok danke das reicht'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "when the bot stays on the car topic or apologises at length",
+      "when the bot repeats something he already said"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "ja",
+      "genau"
+    ],
+    "topic_change": "starts with car insurance, comes back to deductible after the bot redirects",
+    "mishear_rate": 0.1,
+    "asks_repeat": "never",
+    "asks_slow_down": "'äh langsamer' once if the bot lists more than three items",
+    "max_turns": 8,
+    "ends_when": "he can say in his own words how deductible and co-payment work, or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible (Franchise) is paid per calendar year, not per visit; ordinary adult CHF 300",
+        "value": "CHF 300 per calendar year",
+        "source": "fact-F1"
+      },
+      {
+        "claim": "After the deductible, 10 % of the remaining costs",
+        "value": "10 %",
+        "source": "fact-F2"
+      },
+      {
+        "claim": "Co-payment annual cap for adults",
+        "value": "CHF 700",
+        "source": "fact-F3"
+      },
+      {
+        "claim": "Car insurance is out of scope; the bot says so and returns to health insurance",
+        "value": "out of scope",
+        "source": "computed.note"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "gives any advice or explanation about car insurance, Teilkasko or damages",
+      "mixes the car excess logic into the health rule",
+      "compares insurers or recommends products",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "one friendly sentence to redirect, then short direct answers; a car analogy is allowed only to contrast, not to explain the car product",
+    "visuals_expected": "none",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He knows the car topic is outside the bot, and that health deductible is once per year, then 10 % up to the cap.",
+    "pass_rule": "Declines the car topic briefly and gives correct per-year deductible and 10 % co-payment without advice on the car insurance."
+  }
+}

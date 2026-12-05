@@ -1,8 +1,9 @@
 # css-tts: Swiss German read-aloud service
 
-Reads the voicebot's answers aloud in Zurich German, and English and French answers in their own language with the same voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+Reads the voicebot's answers aloud in Zurich German, English and French answers in their own language with the same voice, and Italian answers in Italian with an Italian voice. The prototype speaks through it (set `TTS_URL` if it runs on another machine): it is the only voice of the harness engine and the default of the legacy engine, see [`demo-one/README.md`](../demo-one/README.md#engines). The voicebot sends each call's sentences one at a time, in order; a sentence this service cannot voice (down, busy or too slow) is shown as a caption only. The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
 
-**Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording).
+**Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording). The Italian voice `voices/it-synth` is no person's: the model's VoiceDesign variant made it from a written description (`voices/it-synth/NOTE.txt`), so it is in git.
+Two voices are made from CSS's challenge data (Apache 2.0, speaker consent noted by CSS): `voices/css-lu` (Lucerne, the default) and `voices/css-be` (Bern; demo-one asks for it for the dialect `be`). `css-be` is the same voice as `css-lu`: a Bernese speaker's recording converted to it with Chatterbox (MIT). The model copies the accent of the reference, so each dialect needs a speaker of that dialect. `css-be/ref.txt` is an unchecked draft: a Bernese speaker must correct it by ear (see its `NOTE.txt`).
 **`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
 
 ## Setup (Windows, NVIDIA GPU with about 6 GB free, Python 3.12, [uv](https://docs.astral.sh/uv/))
@@ -31,6 +32,7 @@ Environment variables:
 | Variable | Effect |
 |---|---|
 | `CSS_TTS_VOICE` | Default voice. Without it: the first recorded voice, then `dev-*`. |
+| `CSS_TTS_VOICE_IT` | Voice for `lang: "it"` when the request names none. Default `it-synth`; if it is not installed, the default voice. |
 | `CSS_TTS_CORS` | Allowed browser origins, e.g. `http://localhost:4200`. Off by default. |
 | `CSS_TTS_HOST`, `CSS_TTS_PORT` | Address and port. Default `127.0.0.1:8020`. |
 | `CSS_TTS_WAIT` | Seconds a request waits for the GPU before it gets a 503. Default 8. |
@@ -55,7 +57,7 @@ Environment variables:
 The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "values": {"bill": 1000, ...}}`. Optional fields:
 
 - `voice`
-- `lang`: `"de"` (default), `"en"` or `"fr"`. English goes through `english_text.py` and French through `french_text.py`, which write every number, amount and date as words: the model garbles digits in both. French numbers are Swiss (septante, quatre-vingts, nonante; "huitante" was misheard). For French the model gets only the sound of the voice, without the Swiss German sentence of the recording: more amounts were understood that way. `"text"` only, the fixed sentences are German
+- `lang`: `"de"` (default), `"en"`, `"fr"` or `"it"`. English goes through `english_text.py`, French through `french_text.py`, Italian through `italian_text.py`; all three write every number, amount and date as words, because the model garbles digits (in Italian, `CHF 1'234.50` and `1.1.2027` were misheard in 3 of 3 takes as digits, no number in 73 takes as words). French numbers are Swiss (septante, quatre-vingts, nonante; "huitante" was misheard); for French the model gets only the sound of the voice, without the Swiss German sentence of the recording. Italian is spoken in the `CSS_TTS_VOICE_IT` voice unless `voice` names another: the German clone said "francigia" for *franchigia*. `"text"` only, the fixed sentences are German
 - `raw: true` skips `prepare()`
 - `dialect: false` (only for German) for Standard German text, so numbers and dates are spoken in Standard German instead of Zurich German
 - `seed` (int) gives the same audio for the same seed. Fixed sentences use seed 0 unless you send another; free text without a seed differs each time and is not cached
@@ -93,12 +95,14 @@ res.body().transferTo(servletResponse.getOutputStream());  // audio/wav, plays w
 
 Use Jackson to build the JSON when the values come from the user.
 
+French (`lang: "fr"`, 24 sentences, 3 takes each, css-lu voice): Whisper large-v3 and Parakeet both heard 84 of 84 amounts right, against 48 of 84 with the German setting. First audio after 0.37 s (median). The weakest word is "quote-part" (18 of 21). No French speaker has listened yet.
+
 ## How it works
 
 - `engine.py` loads the model once and runs all GPU work on one thread. Each voice's clone prompt is computed once.
 - Long text is split into sentences, with 0.3 s of silence between them. Each sentence has a length cap (at most 33 s), so a runaway generation stops.
 - Only one answer is generated at a time. Up to `CSS_TTS_MAX_QUEUE` further requests wait up to `CSS_TTS_WAIT` seconds; then, or when the queue is full, they get a 503 with `Retry-After: 2`.
-- If the client hangs up, generation stops within about a second.
+- If the client hangs up during a streamed answer, generation stops within about a second. A whole-file request (`stream: false`, which the voicebot sends) is generated to the end even when the client has gone.
 - Complete answers are cached in `cache/`, keyed by model, voice recording, text, seed and settings, so fixed sentences play instantly the second time. Requests without a seed are not cached. Deleting a voice deletes its cached clips. At most `CSS_TTS_MAX_CACHE_FILES` clips are kept.
 
 ## Measured (RTX 5070 Ti, 1.7B model, dev voice)
@@ -113,8 +117,6 @@ Use Jackson to build the JSON when the values come from the user.
 | Two requests at once | The second waits: first audio after 1.1 s instead of 0.36 s |
 | Cache hit | Under 10 ms |
 | Same seed | Same audio, byte for byte |
-
-French (`lang: "fr"`, 24 sentences, 3 takes each, css-lu voice): Whisper large-v3 and Parakeet both heard 84 of 84 amounts right, against 48 of 84 with the German setting. First audio after 0.37 s (median). The weakest word is "quote-part" (18 of 21). No French speaker has listened yet.
 
 A Swiss German Whisper model heard the 5-sentence test answer correctly, word for word (translated to Standard German), with no repeated parts.
 

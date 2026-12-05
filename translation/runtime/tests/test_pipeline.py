@@ -1,8 +1,19 @@
 import threading
 import time
+from dataclasses import dataclass
 
 from dialect_voice.pipeline import PlaybackClock, SpeakJob, speak_stream
-from dialect_voice.tts import Audio
+
+
+@dataclass
+class Audio:
+    pcm: bytes
+    sample_rate: int
+    seconds: float
+
+    @property
+    def duration(self) -> float:
+        return len(self.pcm) / 2 / self.sample_rate
 
 
 class FakeTranslator:
@@ -109,7 +120,7 @@ class FlakyTranslator(FakeTranslator):
 class FlakyTTS(FakeTTS):
     def synthesize(self, text, d):
         if "630" in text:
-            raise RuntimeError("piper")
+            raise RuntimeError("voice down")
         return super().synthesize(text, d)
 
 
@@ -127,7 +138,7 @@ def test_tts_error_skips_sentence_and_continues():
     r = speak_stream(tokens(TEXT + " Danke."), "be", lambda p, sr, st: got.append(st.index),
                      translator=FakeTranslator(0), tts=FlakyTTS())
     assert r.error is None and got == [0, 1, 3]
-    assert r.sentences[2].skipped and "piper" in r.sentences[2].error
+    assert r.sentences[2].skipped and "voice down" in r.sentences[2].error
 
 
 def broken_stream(text):

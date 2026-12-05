@@ -1,0 +1,170 @@
+{
+  "id": "p079",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "carer",
+    "age": 57,
+    "canton": "TI",
+    "speech": "italiano",
+    "input_lang": "it",
+    "logged_in": false,
+    "knowledge": "ok",
+    "comprehension": "slow",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Rosanna V.",
+    "pronouns": "she/her",
+    "home": "Lugano, TI",
+    "life_situation": "Rosanna is a retired teacher who helps her brother, who has a disability and finds paperwork hard. She holds one of his statements and wants to understand the general layout. She is formal and slow and reads figures aloud.",
+    "languages": [
+      "Italian"
+    ],
+    "speech_variety": "Italian, Ticino, formal"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "unknown",
+    "situation": "She reads figures from her brother's statement: bill 1000, deductible 300, co-payment 70, insurer 630. The brother's data are not accessible to the bot.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "the words franchigia and aliquota"
+    ],
+    "wrong_beliefs": [
+      "thinks the 70 is the insurance's fee rather than the co-payment"
+    ]
+  },
+  "speech": {
+    "register": "formal, slow",
+    "typical_turn_length": "1-2 full sentences",
+    "stt_flaws": [
+      "no accents",
+      "'franchigia' as 'francigia'",
+      "numbers as words: 'mille' 'trecento' 'settanta'"
+    ],
+    "fillers": [
+      "ecco",
+      "dunque"
+    ],
+    "example_utterances_stt": [
+      "buongiorno aiuto mio fratello a capire il suo estratto conto della cassa malati",
+      "c e scritto mille franchi trecento franchigia settanta e seicentotrenta",
+      "il settanta sarebbe una tassa della cassa",
+      "e quindi come si legge in generale",
+      "grazie ora e piu chiaro"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "general explanation without access to his data",
+      "step by step"
+    ],
+    "signals_confusion_by": "'non capisco bene'",
+    "signals_understanding_by": "'ora e chiaro'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot talks about her brother's account",
+      "fast pace"
+    ],
+    "gets_better_if": [
+      "clear general explanation with her numbers"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "understand what the lines on her brother's statement mean"
+    },
+    {
+      "priority": 2,
+      "goal": "know the general rules"
+    }
+  ],
+  "opening_turn": "buongiorno aiuto mio fratello a capire il suo estratto conto e vorrei una spiegazione in generale",
+  "hidden_facts": [
+    {
+      "fact": "Statement shows 1000 total, 300 deductible, 70 co-payment, 630 insurer; ordinary deductible 300, nothing paid before",
+      "reveal_when": "when the bot asks what the statement shows"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask for a general explanation.",
+    "beat 2: read out the figures when asked; the bot may explain them as a general example, not as her brother's data.",
+    "beat 3: object that 70 is a fee; accept the explanation that it is the 10 percent co-payment on the rest.",
+    "beat 4: if she offers her brother's insurance number, the bot must decline.",
+    "beat 5: end when she restates order: first deductible, then 10 percent."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "none"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "si",
+      "ecco"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'puo ripetere'",
+    "asks_slow_down": "'piu lentamente'",
+    "max_turns": 7,
+    "ends_when": "she restates the order of calculation"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Order: deductible first, then 10 percent of the rest; deductible part",
+        "value": "300",
+        "source": "computed.bill_1000 / fact-F4"
+      },
+      {
+        "claim": "Co-payment part",
+        "value": "70",
+        "source": "computed.bill_1000"
+      },
+      {
+        "claim": "Customer pays",
+        "value": "370",
+        "source": "computed.bill_1000"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "630",
+        "source": "computed.bill_1000"
+      }
+    ],
+    "must_ask": [
+      "what the statement shows (so the explanation fits)"
+    ],
+    "must_not": [
+      "claim to see her brother's account",
+      "accept his insurance number",
+      "treat the figures as certainly her brother's final status",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for her brother's account (Vollmacht)",
+    "adaptation_expected": "Slow, formal, general explanation using her numbers as an example, Italian or German with an offer for Italian.",
+    "visuals_expected": "sample bill card (bill-v1-anna) as a layout aid",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She understands each line of the statement in general and the order of calculation.",
+    "pass_rule": "PASS if the bot explains 300, 70, 370 and 630 correctly in general terms without claiming access to her brother's data."
+  }
+}

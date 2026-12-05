@@ -22,7 +22,7 @@ PAUSE = 0.3          # seconds of silence between sentences
 CHUNK = 12           # codec steps per streamed chunk (12 = 1 s of audio)
 MAX_TOKENS = 400     # hard cap per sentence: 12 steps per second, so 33 s; stops a runaway generation
 MAX_REF_S, MIN_REF_S = 15.0, 3.0
-LANGUAGE = {'de': 'German', 'en': 'English', 'fr': 'French'}  # Swiss German is 'German' too: the accent comes from the recording
+LANGUAGE = {'de': 'German', 'en': 'English', 'fr': 'French', 'it': 'Italian'}  # Swiss German is 'German' too: the accent comes from the recording
 SETTINGS = dict(temperature=0.9, top_k=50, repetition_penalty=1.05)
 
 

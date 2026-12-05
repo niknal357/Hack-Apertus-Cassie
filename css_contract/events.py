@@ -16,7 +16,7 @@ class SessionStart:
     lang: Lang = "de"
     dialect: str | None = None
     profile_token: str | None = None
-    consent: bool = True
+    consent: bool = False  # to keep the learning profile across calls: asked separately, off until the caller says yes
     type: Literal["session_start"] = "session_start"
 
 
@@ -101,7 +101,7 @@ class Cancel:
 @dataclass(frozen=True)
 class Card:
     turn_id: int
-    kind: Literal["cost_split", "calc_steps", "sources", "deadline", "compare", "profile"]
+    kind: Literal["cost_split", "calc_steps", "sources", "deadline", "compare", "profile", "key_facts", "contact"]
     data: dict[str, Any] = field(default_factory=dict)
     type: Literal["card"] = "card"
 

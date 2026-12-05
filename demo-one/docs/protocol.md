@@ -14,8 +14,8 @@ The server has two engines behind one interface (`Engine` in `main.py`). The bro
 
 | Engine | What answers | What the caller hears |
 | --- | --- | --- |
-| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect, English and French by css-tts (WAV), Italian captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
-| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | German only in dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper`. English and French as written, by css-tts only |
+| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect, English, French and Italian by css-tts (WAV). With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
+| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | German only in dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), captions only for a sentence css-tts cannot voice. English and French as written, by css-tts only |
 
 If the harness cannot start, the server sends `error` with code `engine_unavailable` and closes with 1011. Set `ENGINE_FALLBACK=legacy` to have the legacy engine take over.
 
@@ -52,7 +52,8 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 
 | Type | Fields | Meaning |
 | --- | --- | --- |
-| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?`, `consent?` (bool) | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| | | `consent` is the logged-in customer's answer to "Darf ich mir merken, wie ich Ihnen am besten erkläre?" (harness engine). Off until it is sent as `true`, ignored for an anonymous caller, and off again when the profile changes. Without it nothing is read from or written to the customer's stored learning profile; `false` after a yes deletes what was stored |
 | | | A `config` without `dialect` leaves the dialect to the server (harness engine, `backend/personal.py`): the logged-in customer's own from the profile, else `DIALECT`. The page has no control for the dialect or the detail level |
 | `hello` | | Sent once after the start tap. The server answers with `intro` |
 | `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. At capacity it can displace a queued uncommitted snapshot. A newer `audio` drops a transcription that is still running |
@@ -79,6 +80,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | `cancel` | `turn`, `from_seq?`, `reason?` | Stop the turn's audio now. `reason: "late_guard"` (a late safety flag): drop queued sentences with `seq >= from_seq`, but **play** sentences of the turn that arrive after the cancel (the handover). No reason: drop everything of the turn, also what arrives later |
 | `ui` | `turn`, `replace`, `cards` | Pictures for the stage. `replace: true` replaces what is shown |
 | `done` | `turn` | The turn is finished |
+| `dialect_heard` | `turn`, `dialect`, `previous`, `confidence`, `switch` (`auto`) | Only with `DIALECT_ID=1`: the voice now speaks `dialect`, the dialect heard most in the caller's German turns of this conversation (any of the 8), instead of `previous`. Already switched on the server, from the next sentence on, in the same conversation: nothing to ask. Sent while or after the turn is answered, each time the dialect heard most changes. The myCSS voice agent keeps it as its dialect (not saved), so a later `config` does not switch back |
 | `error` | `turn`, `message`, `code?` | A turn failure is followed by `done`. Connection-level errors carry `turn: null`. Pipeline codes include `invalid_message`, `engine_unavailable`, `stt_failed` and `busy`. |
 
 ## Rules in the browser
@@ -162,6 +164,9 @@ The harness engine also sends pictures for an answer that explains a rule and ha
 in `bridge.py` picks them by the source cards the answer rests on (a `flow`, or `key_facts` with one fact and an `icon`).
 A picture goes out with the sentence that says its number or its words (a `ui` without `replace`, just before that
 `say`), so no amount is shown that was not said; for a caller who asks about a child the adults' amounts are left out.
+The source cards are those each sentence cites (`Say.source_ids`) and those of the `sources` card, which the harness
+sends once the answer is written; the harness's own list of facts for a rule (`key_facts` from `card_visual`) is sent
+only where the rule has no topic picture.
 When a turn carries a `handover` card, the screen shows the telephone only.
 
 ```json

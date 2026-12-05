@@ -49,13 +49,13 @@ await session.close()
 | `Status` | UI state | `turn_id`, `state` = `listening` / `thinking` / `speaking` / `idle` |
 | `Say` | one sentence to speak and show, already checked | `turn_id`, `seq`, `text`, `lang`, `numbers` (amounts as written in the text, for the translator's number guard), `source_ids`, `fixed` (prepared legal text, keep verbatim), `layer` = `fast` / `deep`, `last` (last sentence of the turn) |
 | `Cancel` | drop sentences not yet spoken | `turn_id`, `from_seq` |
-| `Card` | structured UI data | `turn_id`, `kind` = `cost_split` / `calc_steps` / `sources` / `deadline` / `compare` / `profile`, `data` (JSON) |
+| `Card` | structured UI data | `turn_id`, `kind` = `cost_split` / `calc_steps` / `sources` / `deadline` / `compare` / `profile` / `key_facts` (`title`, `facts` = label and value pairs) / `contact` (no data: the screen opens CSS's own contact options, because CSS's phone numbers are never said), `data` (JSON) |
 | `Clarify` | the turn ends with a question back | `turn_id`, `missing` (e.g. `["franchise", "bill", "franchise_used"]`) |
 | `Handover` | to a person | `turn_id`, `reason` = `medical` / `emergency` / `account` / `out_of_scope` / `disagreement` / `no_source` / `user_request`, `summary` (neutral, no health details), `needs_consent` |
 | `TurnDone` | the turn is complete | `turn_id`, `behaviour` = `answer` / `calculate` / `clarify` / `factors` / `handover` / `fixed`, `checks` (name → passed), `timings` (ms: `first_say_after_final`, `llm_calls`, …) |
 | `Trace` | debug record, never contains personal data | `turn_id`, `stage`, `data` |
 
-**Order within a turn:** `Status(thinking)` → `Say`/`Card` … → optional `Clarify`/`Handover` → `TurnDone`. A `Say` with `last=True` comes before `TurnDone`.
+**Order within a turn:** `Status(thinking)` → `Say`/`Card` … → optional `Clarify`/`Handover` → `TurnDone`. A `Say` with `last=True` comes before `TurnDone`. Sentences are spoken while Apertus is still writing, so `last` is a hint for the player: when the checks hold back what Apertus wrote after a sentence that is already out, that sentence stays the final one without `last=True`. `TurnDone` is what ends a turn.
 
 **Hard rules the lab checks:**
 1. No `Say` for a turn before its `Transcript(kind="final")`. A fast layer may say one short acknowledgement with no facts after `final`.
@@ -85,6 +85,7 @@ await session.close()
 6. **Language:** answer in the caller's language. `de` covers Swiss German callers, then `fr` and `en`. `it` if supported, else `de`.
 7. **`UiEvent` payloads:**
    - `login`: `payload["profile_token"]`.
+   - `consent`: `payload["granted"]` (bool): the logged-in customer's answer to whether their learning profile may be kept between calls. Same meaning as `SessionStart.consent` (default `False`). Without it the harness reads and writes no stored preferences; a `False` after a yes deletes what was stored.
    - `detail_level`: `payload["level"]`, one of `simple` / `normal` / `fast`.
    - `card_tap`: `payload["card_kind"]` plus `payload["field"]`.
 
@@ -134,7 +135,7 @@ await session.close()
 | Field | Interface | Real implementation | Lab implementation |
 |---|---|---|---|
 | `llm` | `LLM.chat(route, messages, **opts)` and `LLM.stream(...)`, OpenAI-compatible; routes are names like `fast`, `deep` | Keera / CSCS gateway from `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (+ `LLM_FAST_NAME`) | the same real client wrapped with a spy, fault injection (latency, 429, timeout) and a record/replay cache |
-| `profiles` | `ProfileProvider.get(token) -> Profile or None` | myCSS (future) | synthetic people (Lea, Anna, …) |
+| `profiles` | `ProfileProvider.get(token) -> Profile or None`; optional `save_preferences(token, preferences)` and `delete_preferences(token)` for the learning profile (how the caller likes things explained, never a label for the person) | myCSS (future) | synthetic people (Lea, Anna, …) |
 | `knowledge` | `KnowledgeBase.cards() -> list[SourceCard]`, `search(query, lang, k)` | dated source cards in the repo | the same cards, optionally a reduced set |
 | `clock` | `Clock.now() -> datetime` (Europe/Zurich) | system clock | frozen or scripted time (deadline cases) |
 | `handover` | `HandoverSink.submit(Handover)` | advisor queue (future) | records it |

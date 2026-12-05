@@ -101,6 +101,7 @@ const RENDERABLE_CARD_TYPES = new Set([
   'sources',
   'line_chart',
   'handover',
+  'contact',
 ]);
 /** Server error codes the element tells the caller about in a short line of its own (see `notice`). */
 const NOTICE_CODES = new Set(['stt_failed', 'busy', 'engine_unavailable']);
@@ -1729,6 +1730,15 @@ export class VoiceSessionService implements OnDestroy {
         DIALECTS.includes(serverDialect)
       ) {
         this.dialect.set(serverDialect);
+      }
+      return;
+    }
+
+    // The voice switched to the dialect heard most (DIALECT_ID=1). Not saved in the browser; a later `config` (where
+    // the dialect is chosen in the address or saved) carries it, so it does not switch the voice back.
+    if (msg.type === 'dialect_heard') {
+      if (DIALECTS.includes(msg.dialect)) {
+        this.dialect.set(msg.dialect);
       }
       return;
     }

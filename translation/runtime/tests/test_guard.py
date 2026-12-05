@@ -276,3 +276,14 @@ def test_weder_after_a_comparative_is_than_not_a_negation():
     assert not facts_match(src, "Si zahle nid meh weder 300 Franke.")  # "nid" added
     assert not facts_match("Sie zahlen 300 Franken.", "Si zahle weder 300 Franke.")  # no comparison: still a "not"
     assert not facts_match("Sie zahlen mehr.", "Si zahle meh, weder d Franchise no de Sälbschtbehalt.")
+
+
+def test_untranslated_german_tail():
+    from dialect_voice.guard import copied_run, untranslated
+    src = "Die Franchise ist der Betrag, den Sie jedes Jahr selbst an die Arztkosten bezahlen."
+    half = "D Franchise isch dr Betrag, den Sie jedes Jahr selbst an die Arztkosten bezahlen."
+    assert copied_run(src, half) == 10 and untranslated(src, half)
+    # names and places are copied legitimately but stay short
+    assert not untranslated("Die Filialen in Genf und London am 15. Januar.", "D Filiale z Genf und London am 15. Januar.")
+    assert untranslated("Sie können das Formular online ausfüllen und direkt an uns senden.",
+                        "Sie können das Formular online ausfüllen und direkt an uns senden.")
