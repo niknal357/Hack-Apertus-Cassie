@@ -88,7 +88,7 @@ const LIVE_PROBE_MS = 1200;
  * The assistant greets this long after the orb began to form: most of it is there, and
  * its last blobs fall into place during her first words.
  */
-const GREETS_AT_MS = 1100;
+const GREETS_AT_MS = 1350;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
