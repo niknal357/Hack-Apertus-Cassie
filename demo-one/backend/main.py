@@ -762,10 +762,13 @@ async def tts_css(text: str, lang: str, d: str) -> str | None:
         return None  # shortcut: captions only, css-tts would say German numbers in fr/it/en; lift when it speaks them
     try:
         spoken = await to_dialect(text, d)
+        body = {"text": dialect.for_voice(spoken, d) if spoken else text, "dialect": bool(spoken), "stream": False}
+        voice = dialect.VOICE.get(d)  # also for the Standard German fallback: the caller keeps hearing one person
         async with tts_lock:
             # "dialect" decides how css-tts says numbers. No seed: it then writes no answer to its disk cache.
-            r = await http.post(f"{TTS_URL}/speak", json={"text": dialect.for_voice(spoken) if spoken else text,
-                                                         "dialect": bool(spoken), "stream": False})
+            r = await http.post(f"{TTS_URL}/speak", json={**body, "voice": voice} if voice else body)
+            if r.status_code == 404 and voice:  # this css-tts does not have the voice: its default voice, as before
+                r = await http.post(f"{TTS_URL}/speak", json=body)
         r.raise_for_status()
         return base64.b64encode(r.content).decode()
     except Exception as e:  # captions still work without audio

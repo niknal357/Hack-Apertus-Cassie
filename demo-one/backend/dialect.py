@@ -11,6 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "translation" / "data_gen"
 CODES = tuple(sorted(p.stem for p in (HERE / "dialects").glob("*.json")))
+# css-tts voice per dialect (css-tts/voices/<name>): its accent is copied, so Bern needs a Bernese speaker.
+# Other dialects send no voice and get the service's default (css-lu). A service without the voice answers 404: callers retry without it.
+VOICE = {"be": "css-be"}
 NEG_DE = re.compile(r"\b(nicht|nichts|kein\w*|nie|niemals|niemand\w*|ohne|weder)\b", re.I)
 LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder\w*)", re.I)  # weniger, wäniger, minder
 
@@ -133,12 +136,19 @@ def check(d: str) -> None:
 # "Chind" starts with the back ch in 15 of 16 (5 before); ch after a front vowel is the back ch in about half (15% before).
 # shortcut: ch after a consonant (Milch, durch) and the hard t at the end of "Chind" stay; respell them when a spelling is found.
 _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the token " Ch" belongs to English and French words
+          (re.compile(r"\b([Dd])r\b(?!\.)"), r"\1er"),  # the article "vo dr CSS" was read as "Doktor CSS"; "Dr. Müller" stays one
           (re.compile(r"(?<=s)(?=ch[oö]scht)"), " "),  # Behandligschöschte: joined, the voice says a real "sch"
           (re.compile(r"(?:(?<=[ieäöüyIEÄÖÜY])|(?<=[eEäÄ]u))ch(?!s(?!ch|t))"), "hх")]  # х is Cyrillic; not "chs" = ks (sächs), but höchstens
 
 
-def for_voice(text: str) -> str:
-    for rule, new in _VOICE:
+# Bern only, heard by the speech-to-text (5 Dec, 2 Bernese voices x 3 takes x 4 sentences): the word with "äu" (mäude, säuber) was
+# understood in 15 of 24 takes, as "äou" in 21. "Ching" is said "tsching" in every spelling tried, so the voice says "Chind".
+# shortcut: say "Ching" when a voice can; the screen already shows it.
+_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"), (re.compile(r"([äÄ])u"), r"\1ou")]}
+
+
+def for_voice(text: str, d: str = "") -> str:
+    for rule, new in _VOICE + _VOICE_DIALECT.get(d, []):
         text = rule.sub(new, text)
     return text
 
@@ -162,5 +172,9 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
     assert not same_facts("Ich kann das nicht sehen und empfehle keine Franchise.", "Ich cha das gseh und empfihle kei Franchise.", "zh")
     assert (for_voice("Für Chind und ich: d Behandligschöschte sind höchschtens sächs Franke Franchise, auch für euch, höchstens.")
             == "Für chind und ihх: d Behandligs chöschte sind höhхschtens sächs Franke Franchise, auch für euhх, höhхstens.")
-    assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Chind."
+    assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Ching."  # nd -> ng is Bernese itself
+    assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
+    assert for_voice("Für Ching, säuber mäude, Chingerarzt.", "be") == "Für chind, säouber mäoude, chinderarzt."
+    assert for_voice("Säuber.", "zh") == "Säuber."
+    assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäud, ihnen isch das alles gliich."
     print("dialect files: ok")

@@ -128,6 +128,8 @@ call('DELETE', '/voices/smoke-test')
 st, _, b, _ = call('POST', '/voices', *multipart({'name': 'smoke-test', 'transcript': transcript, 'consent': 'true'}, audio))
 check(f'add voice from {kind}', st == 201 and 7 < json.loads(b).get('seconds', 0) < 9, b[:200].decode(errors='replace'))
 error_is('add same voice again -> 409', 409, 'POST', '/voices', *multipart({'name': 'smoke-test', 'transcript': transcript, 'consent': 'true'}, audio))
+v = json.loads(call('GET', '/voices')[2])
+check('css-be is not the default beside another voice', v['default_voice'] != 'css-be' or v['voices'] == ['css-be'], v['default_voice'])
 check('voice listed', 'smoke-test' in json.loads(call('GET', '/voices')[2])['voices'])
 check('delete voice', call('DELETE', '/voices/smoke-test')[0] == 200 and 'smoke-test' not in json.loads(call('GET', '/voices')[2])['voices'])
 

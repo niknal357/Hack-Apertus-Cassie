@@ -978,6 +978,22 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
             bridge.TTS = orig
 
 
+def test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it():
+    """`be` asks for css-tts's Bernese voice (dialect.VOICE), other dialects for none; a service without that
+    voice answers 404 and is asked again without one (its default voice)."""
+    service = FakeCssTts()
+    tts = bridge.CssTTS(url="http://tts.test", client=service)
+    tts.ask("Für Ching.", "be", seed=0)
+    tts.ask("Für Chind.", "zh")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "seed": 0, "voice": "css-be"},
+                              {"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+    post = service.post
+    service.post = lambda url, json=None: _Reply(404) if json.get("voice") else post(url, json)
+    service.bodies.clear()
+    assert tts.ask("Für Ching.", "be")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+
+
 def test_profile_change_starts_the_conversation_anew():
     from css_contract import SessionStart
 

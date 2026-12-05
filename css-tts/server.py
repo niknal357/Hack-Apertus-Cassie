@@ -33,7 +33,8 @@ if os.environ.get('CSS_TTS_CORS'):  # e.g. http://localhost:4200 for the Angular
 def default_voice():
     vs = engine.voices()
     if os.environ.get('CSS_TTS_VOICE') in vs: return os.environ['CSS_TTS_VOICE']
-    own = [v for v in vs if not v.startswith('dev-')]  # a recorded teammate beats the dev sample
+    # a recorded teammate beats the dev sample; css-be is the Bernese voice, spoken only when asked for by name
+    own = [v for v in vs if not v.startswith('dev-') and v != 'css-be']
     return (own or vs or [None])[0]
 
 
