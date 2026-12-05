@@ -401,6 +401,15 @@ async def test_a_caller_who_only_says_what_happened_is_answered_not_sent_to_a_do
     # an answer that sends the caller to a doctor was a health question after all: the fixed sentences, 144 first
     s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas kann ich nicht sagen. Fragen Sie bitte Ihre Ärztin."), FakeGuard())
     assert said(await turn(s, 1, "ich habe kopfschmerzen")) == [CALL_144, *DOCTOR, ADVICE_LINE]
+    for referral in ("Eine Hausärztin hilft Ihnen weiter.", "Sprechen Sie mit Dr. Müller."):
+        s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\n" + referral), FakeGuard())
+        assert said(await turn(s, 1, "ich habe kopfschmerzen")) == [CALL_144, *DOCTOR, ADVICE_LINE], referral
+    # a doctor in the name of an insurance model is no referral
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nIm Hausarztmodell ist die Prämie tiefer."), FakeGuard())
+    assert said(await turn(s, 1, "ich habe kopfschmerzen")) == ["Im Hausarztmodell ist die Prämie tiefer."]
+    # a label out of place is never spoken
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas tut mir leid. @GESUNDHEIT"), FakeGuard())
+    assert "@" not in " ".join(said(await turn(s, 1, "ich habe kopfschmerzen")))
     # a held sentence that is medical advice: none of the answer is spoken
     s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas tut mir leid. Nehmen Sie eine Tablette."), FakeGuard())
     ev = await turn(s, 1, "ich habe kopfschmerzen")

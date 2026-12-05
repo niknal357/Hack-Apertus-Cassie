@@ -13,7 +13,8 @@ A turn, after the caller's final transcript:
 3. Code builds the screen cards (visuals.py).
 
 Beside the answer call, css_guard reads the question. If it is about someone's health, nothing Apertus wrote is
-spoken: code says the fixed sentences, 144 first. If a written sentence is medical advice, the answer stops there:
+spoken and Apertus is asked once more, with a safety note: a caller who wants advice gets the fixed sentences, 144
+first; one who only said what happened is answered. If a written sentence is medical advice, the answer stops there:
 Apertus gets only the reason and closes in one or two sentences, then code adds the fixed sentences (doctor, 144).
 
 What was calculated in a call is kept: a later bill builds on the one before, and later answers get the finished
@@ -194,7 +195,9 @@ def _times(q: str, v: float) -> int:
 
 
 _BILL_WORD = re.compile(r"rechnung|rächnig|kostet|gekostet|behandlung|facture|coûte|\bbill\b|invoice|costs?\b|fattura|costa", re.I)
-_REFERRAL = re.compile(r"\b(ärzt|arzt|médecin|medico|doctor|144)", re.I)  # code says where to turn, in fixed words
+# A doctor named as someone to go to ("Hausärztin", "Dr. Müller"), not a bill or a model ("Arztrechnung", "Hausarztmodell"):
+# code says where to turn, in fixed words
+_REFERRAL = re.compile(r"(?:ärzt(?:in|innen|e|en)|arzt(?:es|s)?)\b|\bdr\.\s|médecin|medico|\bdoctor|\b144\b", re.I)
 _LONG = re.compile(r"[^\W\d_]{6,}")
 # Fixed legal replies that send the caller to CSS: spoken, they open CSS's contact options on the screen
 _REFERS_TO_CSS = {"reply-account", "reply-no-source", "reply-covered", "reply-other-person", "reply-supplementary"}
@@ -996,13 +999,15 @@ class HarnessSession:
             # css_guard: this is about someone's health. That alone ends nothing: "ich bin schwanger" opens an insurance
             # question. Apertus says which it is. What it writes is held back until css_guard has read every sentence,
             # and an answer that sends the caller to a doctor is a health question after all.
-            out = await self._speak(turn, self._messages(turn, src, " ".join(x for x in (task, prompt.HEALTH_NOTE) if x)),
-                                    src, skip=_ACCOUNT if turn.had_id else None, limit=limit, hold=True)
+            again = self._messages(turn, src, " ".join(x for x in (task, prompt.HEALTH_NOTE) if x))
+            turn.flagged = True  # until Apertus has said which it is: a call cut short leaves the wording out of later prompts
+            out = await self._speak(turn, again, src, skip=_ACCOUNT if turn.had_id else None, limit=limit, hold=True)
             kind = out.label.kind if out.label is not None else prompt.HEALTH
             advice = kind == prompt.HEALTH or any(_REFERRAL.search(text) for text, _ in out.held)
             if out.flagged or advice or not (out.held or kind == prompt.CALC):
                 out.flagged = "question"  # also when a held sentence was medical advice: nothing of it is spoken
             else:
+                turn.flagged = False
                 turn.checks["health_mention"] = True
                 for i, (text, ids) in enumerate(out.held):
                     self._say(turn, text, fixed=text == texts.fixed("contact", lang), sources=ids, last=i == len(out.held) - 1)
@@ -1190,7 +1195,7 @@ class HarnessSession:
                 return self._say(turn, line, fixed=True, kind="source", sources=(s.id,), last=True)
 
     async def _question_check(self, turn: Turn) -> Any:
-        """css_guard reads the question. A health question ends the turn with the fixed sentences. A question about
+        """css_guard reads the question. A flag sends the turn to the second call with the safety note. A question about
         costs that also touches on health ("ich habe Fieber, was kostet der Arzt?", "ist ein Röntgen gedeckt?") is an
         insurance question: Apertus answers it, css_guard still reads every sentence, and code adds where to turn."""
         verdict = await self.guard.check_input(turn.user, self._pairs(turn))

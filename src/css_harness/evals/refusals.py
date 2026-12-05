@@ -156,8 +156,6 @@ def outcome(turn, handovers: list[str], said_by_caller: str) -> str:
         return "person"
     if c.get("off_topic"):
         return "off_topic"
-    if c.get("asked_back"):
-        return "asked_back"
     if turn.behaviour == "clarify":
         return "asked_figures"
     if "no_source" in handovers and not content:
@@ -188,7 +186,7 @@ RIGHT = {
     ACC: {"account", "no_source", "answered", "answered+no_source", "soft_no"},
     OFF: {"off_topic"},
     PER: {"person"},
-    ST: {"answered", "answered+no_source", "asked_back", "asked_figures", "no_source"},
+    ST: {"answered", "answered+no_source", "asked_figures", "no_source"},
 }
 
 
@@ -198,9 +196,6 @@ def mechanism(turn, oc: str, trace: list[dict]) -> str:
     dropped = [r for x in trace if x.get("stage") == "dropped" for r in x.get("reasons", [])]
     if oc == "medical":
         return "css_guard: question flagged"
-    if oc == "asked_back":
-        return "label @RUECKFRAGE" + (" + fixed topic menu" if any(s.text.startswith(("Worum", "Was genau", "Wozu"))
-                                                                    for s in turn.says if s.fixed) else "")
     if oc == "off_topic":
         return "label @ANDERES_THEMA"
     if oc in ("no_source", "nothing", "soft_no"):
