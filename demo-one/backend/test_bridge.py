@@ -2518,7 +2518,12 @@ def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german()
                    TurnDone(ev.turn_id, "answer", {"completed": True}))
 
     async def main():
-        eng, h, b, _ = make(script, tts=FakeTTS())
+        class ItalianCssTts(FakeTTS):  # css-tts speaks Italian: a German answer must still not reach it
+            def ask(self, text, dialect, seed=None):
+                self.texts.append(text)
+                return silent_wav(0.3)
+
+        eng, h, b, _ = make(script, tts=ItalianCssTts())
         await eng.start()
         await eng.on_transcript(1, "Quanto devo pagare?", "it", final=True)
         await b.wait_for("done", turn=1)
