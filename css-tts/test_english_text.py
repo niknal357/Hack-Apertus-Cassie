@@ -34,6 +34,9 @@ for text, want in {
     'at 08:00 or 17:30 in myCSS': "at eight o'clock or seventeen thirty in my CSS",
     'May 300 francs be paid in March 2027?': 'May three hundred francs be paid in March twenty twenty-seven?',
     'Let me think for a second.': 'Let me think for a second.',
+    # a bare run of more than 6 digits is a reference, read digit by digit; a separated one is an amount
+    "policy 87654321, CHF 1'250'000, 1,250,000 francs, 1,250,000 people, 123456":
+        'policy eight seven six five four three two one, one million two hundred fifty thousand francs, one million two hundred fifty thousand francs, one million two hundred fifty thousand people, one hundred twenty-three thousand four hundred fifty-six',
 }.items():
     got = prepare(text)
     assert got == want, f'\n got: {got!r}\nwant: {want!r}'

@@ -42,6 +42,9 @@ for text, want in {
     'costa 300.–, sono 1\'000\'000 franchi': 'costa trecento franchi, sono un milione di franchi',
     '2° pilastro, 3ª fattura, 3a fattura, 21° anno, 23º, 11a volta, nel pilastro 3a':
         'secondo pilastro, terza fattura, terza fattura, ventunesimo anno, ventitreesimo, undicesima volta, nel pilastro tre a',
+    # a bare run of more than 6 digits is a reference, read digit by digit; a separated one is an amount
+    "polizza 87654321, CHF 1'250'000, 1.250.000 franchi, 1.250.000 persone, 654321":
+        'polizza otto sette sei cinque quattro tre due uno, un milione duecentocinquantamila franchi, un milione duecentocinquantamila franchi, un milione duecentocinquantamila persone, seicentocinquantaquattromilatrecentoventuno',
 }.items():
     got = prepare(text)
     assert got == want, f'\n got: {got!r}\nwant: {want!r}'

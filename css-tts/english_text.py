@@ -43,17 +43,18 @@ def _digits(s: str) -> str:
     return ' '.join(_ONES[int(c)] for c in s if c.isdecimal())
 
 
-def _number(num: str) -> str:
+def _number(num: str, amount: bool = False) -> str:
     """'1,200', '12.5', '007' -> words"""
     whole, _, dec = re.sub(r"['’,\u202f\xa0 ]", '', num).partition('.')
-    if len(whole) > 12 or (len(whole) > 1 and whole[0] == '0'): out = _digits(whole)
+    grouped = amount or not num.partition('.')[0].isdecimal()
+    if len(whole) > (12 if grouped else 6) or (len(whole) > 1 and whole[0] == '0'): out = _digits(whole)
     else: out = words(int(whole))
     return out + (f' point {_digits(dec)}' if dec else '')
 
 
 def _money(num: str, cents: str | None, swiss: str | None = None) -> str:
     c = int((cents or '0').ljust(2, '0'))
-    n = _number(num)
+    n = _number(num, True)
     out = f"{n} {swiss or ''}franc" + ('' if n == 'one' else 's')
     return out + (f' and {words(c)} centime' + ('' if c == 1 else 's') if c else '')
 

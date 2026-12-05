@@ -31,6 +31,9 @@ for text, want in {
     'de 8h à 17h30, à 08:00, à 1 h et à 21 h': 'de huit heures à dix-sept heures trente, à huit heures, à une heure et à vingt et une heures',
     'Voici :\n- la franchise\n- la quote-part': 'Voici: la franchise. la quote part.',
     'Un instant, je réfléchis.': 'Un instant, je réfléchis.',
+    # a bare run of more than 6 digits is a reference, read digit by digit; a separated one is an amount
+    "Police 87654321, CHF 1'250'000, 1 250 000 francs, 1'250'000 personnes, 123456":
+        'Police huit sept six cinq quatre trois deux un, un million deux cent cinquante mille francs, un million deux cent cinquante mille francs, un million deux cent cinquante mille personnes, cent vingt-trois mille quatre cent cinquante-six',
 }.items():
     got = prepare(text)
     assert got == want, f'\n got: {got!r}\nwant: {want!r}'

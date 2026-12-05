@@ -46,17 +46,18 @@ def _digits(s: str) -> str:
     return ' '.join(_ONES[int(c)] for c in s if c.isdecimal())
 
 
-def _number(num: str) -> str:
+def _number(num: str, amount: bool = False) -> str:
     """"1'200", '12,5', '007' -> words"""
+    grouped = amount or bool(re.match(r"\d{1,3}(?:[.' ]\d{3})+(?!\d)", num))
     if re.fullmatch(r'\d{1,3}(?:\.\d{3})+', num): num = num.replace('.', '')
     whole, _, dec = re.sub(r"[' ]", '', num).replace(',', '.').partition('.')
-    out = _digits(whole) if len(whole) > 12 or (len(whole) > 1 and whole[0] == '0') else words(int(whole))
+    out = _digits(whole) if len(whole) > (12 if grouped else 6) or (len(whole) > 1 and whole[0] == '0') else words(int(whole))
     return out + (f' virgule {_digits(dec)}' if dec else '')
 
 
 def _money(num: str, cents: str | None) -> str:
     c = int((cents or '0').ljust(2, '0'))
-    n = _number(num)
+    n = _number(num, True)
     out = n + (' de' if re.search(r'(?:million|milliard)s?$', n) else '') + (' franc' if n in ('zéro', 'un') else ' francs')
     return out + (f' et {words(c)} centime' + ('' if c == 1 else 's') if c else '')
 

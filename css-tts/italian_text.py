@@ -40,17 +40,18 @@ def _digits(s: str) -> str:
     return ' '.join(_ONES[int(c)] for c in s if c.isdecimal())
 
 
-def _number(num: str) -> str:
+def _number(num: str, amount: bool = False) -> str:
     """"1'200", '1.200', '12.5', '4,4', '007' -> words"""
     m = re.fullmatch(rf'({_NUM})(?:[.,](\d+))?', num)
     whole, dec = re.sub(r"['’. \xa0]", '', m[1]), m[2]
-    out = _digits(whole) if len(whole) > 12 or (len(whole) > 1 and whole[0] == '0') else words(int(whole))
+    grouped = amount or not m[1].isdecimal()
+    out = _digits(whole) if len(whole) > (12 if grouped else 6) or (len(whole) > 1 and whole[0] == '0') else words(int(whole))
     return out + (f' virgola {_digits(dec)}' if dec else '')
 
 
 def _money(num: str, cents: str | None) -> str:
     c = int((cents or '0').ljust(2, '0'))
-    n = _number(num)
+    n = _number(num, True)
     out = 'un franco' if n == 'uno' else f"{n}{' di' if n.endswith(('milione', 'milioni', 'miliardo', 'miliardi')) else ''} franchi"
     return out + (f" e {'un centesimo' if c == 1 else words(c) + ' centesimi'}" if c else '')
 
