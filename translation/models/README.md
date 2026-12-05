@@ -38,6 +38,25 @@ server is asked again after 5 s. Prepared sentences never wait for either. The n
 every translation, and a sentence the server leaves half in Standard German (6+ words copied, at least half the
 sentence) goes to the next translator.
 
+## Over a Cloudflare quick tunnel
+
+For a teammate's GPU on another network: the server stays on `127.0.0.1` and
+[`cloudflared`](https://github.com/cloudflare/cloudflared/releases) gives it a public https address. That address is
+open to anyone, so lock it with a key, the same one on both ends:
+
+```bash
+# on the GPU computer (the weights from a USB stick: CSS_MODELS_MIRROR=E:/models python -m dialect_voice.models fetch)
+TRANSLATOR_API_KEY=<shared secret> python -m dialect_voice.models serve        # passes --api-key to llama-server
+cloudflared tunnel --url http://127.0.0.1:8091                                  # prints https://<name>.trycloudflare.com
+# on the voicebot's computer (demo-one/.env)
+TRANSLATOR_URL=https://<name>.trycloudflare.com
+TRANSLATOR_API_KEY=<shared secret>
+```
+
+`python -m dialect_voice.models status` with both set shows `ok  lora=v2-lora-f16.gguf`; a wrong or missing key
+shows `key: WRONG OR MISSING`. `/health` answers without the key, everything else needs it. The address changes every
+time `cloudflared` restarts. Measured through a quick tunnel (RTX 5080 behind it): 0.2 to 0.35 s per sentence.
+
 ## Publish weights (once per new adapter, on the computer that has them)
 
 Pick a host. The sha256 in the manifest is what makes any host safe to use: a changed or broken file is refused.
@@ -92,5 +111,6 @@ The sha256s still have to be in the manifest (`models pin`, no `--url-prefix` ne
 | `HF_TOKEN` | `~/.cache/huggingface/token` | for private Hugging Face repos; never sent to the storage host the Hub redirects to |
 | `LLAMA_SERVER` | `llama-server` on the `PATH` | the llama.cpp server binary |
 | `TRANSLATOR_HOST`, `TRANSLATOR_PORT` | `127.0.0.1`, manifest (8091) | where `models serve` listens |
-| `TRANSLATOR_URL` | — | the voicebot's translator server; unset: no server translator |
+| `TRANSLATOR_URL` | — | the voicebot's translator server (http or https); unset: no server translator |
+| `TRANSLATOR_API_KEY` | — | shared key: `serve` passes it to llama-server as `--api-key`, the voicebot sends it as a bearer token; unset: no key |
 | `TRANSLATOR_MODEL` | manifest `default_translator` | which manifest entry (prompt format) the voicebot uses |

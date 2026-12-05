@@ -143,6 +143,7 @@ def test_hugging_face_urls(monkeypatch):
 
 
 def test_server_command(setup, monkeypatch):
+    monkeypatch.delenv("TRANSLATOR_API_KEY", raising=False)
     argv = M.server_argv(binary="llama-server")
     cache = setup / "cache"
     assert argv == ["llama-server", "-m", str(cache / "base.gguf"), "--lora", str(cache / "lora.gguf"),
@@ -260,3 +261,9 @@ def test_a_read_only_cache_still_checks(setup, monkeypatch):
         raise PermissionError("read-only")
     monkeypatch.setattr(type(p), "write_text", refuse)
     assert M.checked_sha(p) == sha(b"x")
+
+
+def test_server_command_with_an_api_key(setup, monkeypatch):
+    monkeypatch.setenv("TRANSLATOR_API_KEY", "s3cret")
+    argv = M.server_argv(binary="llama-server")
+    assert argv[-2:] == ["--api-key", "s3cret"]

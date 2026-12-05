@@ -314,6 +314,8 @@ def server_argv(name: str | None = None, host: str | None = None, port: int | No
     port = port or int(os.environ.get("TRANSLATOR_PORT", "").strip() or cfg.get("port", 8091))
     argv += ["-ngl", str(cfg.get("gpu_layers", 99)), "-c", str(cfg.get("ctx", 4096)),
              "-np", str(cfg.get("parallel", 4)), "--host", host, "--port", str(port)]
+    if key := os.environ.get("TRANSLATOR_API_KEY", "").strip():
+        argv += ["--api-key", key]  # behind a public tunnel: every request but /health needs this bearer token
     return argv
 
 
@@ -379,8 +381,8 @@ def _status(name: str | None) -> None:
             try:
                 names = ",".join(Path(a.get("path", "")).name for a in tr.adapters() if a.get("scale", 1))
                 lora = f"  lora={names or 'NONE (base model only)'}"
-            except Exception:
-                lora = ""
+            except Exception as e:
+                lora = "  key: WRONG OR MISSING (set TRANSLATOR_API_KEY)" if "401" in str(e) else ""
         print(f"\nserver   {url}: {h}{lora}")
 
 
