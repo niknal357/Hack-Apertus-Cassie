@@ -122,7 +122,9 @@ French (`lang: "fr"`, css-lu voice), measured on 2026-12-05 with `eval/evaluate.
 - If the client hangs up during a streamed answer, generation stops within about a second. A whole-file request (`stream: false`, which the voicebot sends) is generated to the end even when the client has gone.
 - Complete answers are cached in `cache/`, keyed by model, voice recording, text, seed and settings, so fixed sentences play instantly the second time. Requests without a seed are not cached. Deleting a voice deletes its cached clips. At most `CSS_TTS_MAX_CACHE_FILES` clips are kept.
 
-## Measured (RTX 5070 Ti, 1.7B model, dev voice)
+## Measured (RTX 5070 Ti, 1.7B model)
+
+The table was measured on the research voice `dev-eth-zh`, which does not ship.
 
 | | Result |
 |---|---|
@@ -135,11 +137,16 @@ French (`lang: "fr"`, css-lu voice), measured on 2026-12-05 with `eval/evaluate.
 | Cache hit | Under 10 ms |
 | Same seed | Same audio, byte for byte |
 
-A Swiss German Whisper model heard the 5-sentence test answer correctly, word for word (translated to Standard German), with no repeated parts.
+On that research voice, a Swiss German Whisper model heard the 5-sentence test answer correctly, word for word (translated to Standard German), with no repeated parts. Its full listening test is [`eval/results.txt`](eval/results.txt); those figures are not the product's.
+
+**The shipped voice `css-lu`** (5 Dec 2026, with the audio levelling, [`eval/results_css-lu.txt`](eval/results_css-lu.txt)): 81 clips, seeds 1 2 3. Right for both Whisper judges: all amounts in 22 of 42 clips (196 of 231 single amounts), key words in 53 of 72, negation in 30 of 30. The calculation, half of the clips with amounts, is often wrong: amounts right in 7 of 21 clips, key words in 11 of 21. First audio after 0.42 s (median), generation 0.41 s per second of audio; other models shared the GPU. The run before the levelling and before 1200 and 1800 were said as hundreds ([`eval/results_css-lu_before-levelling.txt`](eval/results_css-lu_before-levelling.txt)) had 25 of 42, 198 of 231, 53 of 72, 30 of 30, and 10 of 21 amounts and 10 of 21 key words in the calculation. So the new run is not better. Whisper is an indicator, not proof.
+
+Re-run on the shipped voice: `set CSS_TTS_CACHE=0& set HF_HUB_OFFLINE=1& .venv\Scripts\python server.py`, then `<test env>\python eval\evaluate.py --voice css-lu --seeds 1 2 3` (needs a test environment, see the top of [`eval/evaluate.py`](eval/evaluate.py)).
 
 ## Limits
 
 - **Nobody has listened yet.** The fixed sentences are Zurich German words in the Lucerne speaker's accent; whether a Zurich listener accepts that is unknown. A native speaker must check every fixed sentence. Pin a good take with `seed`: the cache then keeps that take.
+- **The machine judges often mishear amounts.** On the shipped voice both Whisper judges heard every amount in only 22 of 42 clips, in the calculation in 7 of 21 (see Measured).
 - Needs an NVIDIA GPU. The fast library uses CUDA graphs and has no CPU mode.
 - Mid-sentence pronunciation varies from take to take unless you pin a `seed`.
 - No login for speaking. The service binds to 127.0.0.1 (`CSS_TTS_HOST` changes that), so keep it behind the Java backend. Adding and deleting voices needs `CSS_TTS_ADMIN_TOKEN`; the demo page sends no token, so it records only with `CSS_TTS_DEV=1`.

@@ -410,7 +410,7 @@ def report(recs, log=print):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--server', default='http://127.0.0.1:8020')
-    ap.add_argument('--voice', help='voice to test (default: the server default)')
+    ap.add_argument('--voice', default='css-lu', help='voice to test (default: css-lu, the voice that ships)')
     ap.add_argument('--seeds', type=int, nargs='+', default=[1, 2, 3])
     ap.add_argument('--clips', help='folder to save every clip (16 kHz wav)')
     ap.add_argument('--json', help='file to save all records')
@@ -423,6 +423,7 @@ def main():
         return report(flag(recs))
     health = json.load(urllib.request.urlopen(a.server + '/health'))
     if health['status'] != 'ready': sys.exit(f'server not ready: {health}')
+    if a.voice not in health['voices']: sys.exit(f'voice {a.voice} is not on the server (it has {health["voices"]}); pass --voice')
     voice = a.voice or health['default_voice']
     print(f'voice {voice}, model {health["model"]}, seeds {a.seeds}' + (f', lang {a.lang}' if a.lang != 'de' else ''))
     judges = Judges(a.lang)
