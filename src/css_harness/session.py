@@ -1022,7 +1022,10 @@ class HarnessSession:
             task = prompt.NO_CALC  # a rule, not our formula
             if not _NO_FORMULA.search(q):
                 self._trace(turn.id, "read", lang=turn.lang, emergency=False, route="calculate")  # the host's "I am calculating"
-                if await self._calculate(turn, src, label.fields, asked) != "answer":
+                step = await self._calculate(turn, src, label.fields, asked)
+                if step == "explain":
+                    return await self._explain_then_ask(turn, src, limit)
+                if step != "answer":
                     return self._doctor_too(turn)
                 task = prompt.NO_FIGURES  # no bill to calculate: the question is answered from the sources
                 turn.checks["no_figures"] = True
@@ -1336,8 +1339,6 @@ class HarnessSession:
         return True
 
     def _messages(self, turn: Turn, src: Sources, task: str = "", facts: bool = True) -> list[dict[str, str]]:
-        if src.nothing_fits and not task:
-            task = "Hinweis des Systems: Die Suche hat zu dieser Frage keine passende Quelle gefunden."
         return prompt.build(src, question=_HEALTH if turn.flagged else turn.ask or turn.user, lang=turn.lang,
                             history=self._history(turn), profile=self.profile, prefs=self.prefs, today=self._today(),
                             task=task, own=self._own(), calc_facts=self.fig.facts if facts else "")
@@ -1618,6 +1619,30 @@ class HarnessSession:
 
     # ------------------------------------------------------------------ calculation
 
+    async def _explain_then_ask(self, turn: Turn, src: Sources, limit: int | None) -> None:
+        """The caller has a bill but named no figure. Apertus answers what was asked ("kommt da noch ein Selbstbehalt
+        dazu?"), then code asks for the figures. When Apertus wrote nothing that can be said, the rule stands in, in
+        fixed words."""
+        lang = turn.lang
+        out = await self._speak(turn, self._messages(turn, src, prompt.NO_FIGURES), src, limit=limit, final=False)
+        if out.flagged:
+            self._asked = ()
+            return await self._wrap_up(turn, src, out)
+        if out.said:
+            turn.checks["no_figures"] = True
+            cited = self._cited(src, out)
+            self._show(turn, src, out, cited)
+            if self.opt["name_source"] and not turn.says[-1].text.rstrip().endswith("?"):
+                self._name_source(turn, cited)
+        else:
+            self._say(turn, texts.clarify("rule", lang), fixed=True, kind="clarify", sources=("core-reihenfolge",))
+        if any(x.text.rstrip().endswith("?") for x in turn.says):
+            self._asked = ()  # Apertus ended on a question of its own: not a second one
+        else:
+            self._say(turn, texts.clarify("ask_bill_franchise", lang), fixed=True, kind="clarify", last=True)
+            self._emit(Clarify(turn.id, self._asked))
+        self._doctor_too(turn)
+
     def _asked_figure(self, q: str, asked: tuple[str, ...]) -> dict[str, str] | None:
         """Cassie asked for one figure and the caller answered with just a number: no model needed to read it."""
         m = _JUST_A_NUMBER.match(q)
@@ -1823,6 +1848,8 @@ class HarnessSession:
         if missing:
             self._asked, self._asks = missing, asks + 1
             turn.behaviour = "clarify"
+            if len(missing) == 2 and src is not None and not answering and not checker.amounts(turn.user):
+                return "explain"  # a bill, but no figure in the caller's words: their question first, then the figures
             # the caller asked something: the rule first, once per call, then the figure that is missing
             rule = texts.clarify("rule", lang)
             if len(missing) == 2 or not (answering or any(x.text == rule for t in self.order for x in t.says)):
