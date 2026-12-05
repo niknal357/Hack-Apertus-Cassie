@@ -200,9 +200,9 @@ def test_negation_moved_to_the_other_clause_falls_back():
     assert r.fallback and r.reason == "negation" and r.text == src
 
 
-def test_negation_clauses_that_do_not_line_up_use_the_total():
-    # the output joins two clauses into one: only the total is compared
-    assert negations_match("Das zahlt die CSS nicht, und auch keine Prämie.", "Das zahlt d CSS nöd und au kei Prämie.")
+def test_negation_clauses_that_do_not_line_up_fail():
+    # the output joins two clauses into one: alignment is lost
+    assert not negations_match("Das zahlt die CSS nicht, und auch keine Prämie.", "Das zahlt d CSS nöd und au kei Prämie.")
     assert not negations_match("Das zahlt die CSS nicht, und auch keine Prämie.", "Das zahlt d CSS und au kei Prämie.")
     # "weder ... noch" across a comma is still one negation, in its own clause
     assert negations_match("Weder die Franchise, noch der Selbstbehalt.", "Weder d Franchise, no de Sälbschtbehalt.")
@@ -222,3 +222,9 @@ def test_prepared_sentences_pass_negation_guard():
             if not negations_match(e["de"], e["dialect"]):
                 bad.append((p.stem, e["id"], e["de"], e["dialect"]))
     assert n >= 143 * 8 and not bad, bad
+
+
+def test_merged_clauses_cannot_move_negation():
+    source = "Sie zahlen die Franchise, aber nicht den Selbstbehalt."
+    result = guarded_translate(lambda _: "Si zahle kei Franchise und de Sälbschtbehalt scho", source)
+    assert result.fallback and result.reason == "negation" and result.text == source

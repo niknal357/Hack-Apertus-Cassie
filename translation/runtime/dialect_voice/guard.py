@@ -103,11 +103,11 @@ def negations_match(source: str, output: str) -> bool:
     "Sie müend 300 Franke zahle" (lost) or an added "nöd" both fail. Same idea as demo-one/backend/dialect.py
     same_facts, but strict: an extra negation can flip a clause just as a lost one does. When source and output
     have the same number of clauses, each clause must keep its own count: "Sie zahlen keine Franchise, aber den
-    Selbstbehalt" -> "Si zahle d Franchise, aber kei Sälbschtbehalt" fails. Otherwise only the totals count."""
+    Selbstbehalt" -> "Si zahle d Franchise, aber kei Sälbschtbehalt" fails. A negated multi-clause source requires matching clause counts."""
     src, out = clause_negations(source), clause_negations(output, dialect_side=True)
     if sum(src) != sum(out):
         return False
-    return len(src) != len(out) or src == out
+    return len(src) <= 1 or not any(src) or src == out
 
 
 @dataclass
