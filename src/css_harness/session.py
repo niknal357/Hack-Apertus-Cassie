@@ -992,7 +992,23 @@ class HarnessSession:
         task = " ".join(x for x in (_ID_NOTE if turn.had_id else "", turn.hint) if x)
         out = await self._speak(turn, self._messages(turn, src, task), src, gate=gate,
                                 skip=_ACCOUNT if turn.had_id else None, limit=limit, fresh=True)
+        if out.flagged == "question":
+            # css_guard: this is about someone's health. That alone ends nothing: "ich bin schwanger" opens an insurance
+            # question. Apertus says which it is. What it writes is held back until css_guard has read every sentence,
+            # and an answer that sends the caller to a doctor is a health question after all.
+            out = await self._speak(turn, self._messages(turn, src, " ".join(x for x in (task, prompt.HEALTH_NOTE) if x)),
+                                    src, skip=_ACCOUNT if turn.had_id else None, limit=limit, hold=True)
+            kind = out.label.kind if out.label is not None else prompt.HEALTH
+            advice = kind == prompt.HEALTH or any(_REFERRAL.search(text) for text, _ in out.held)
+            if out.flagged or advice or not (out.held or kind == prompt.CALC):
+                out.flagged = "question"  # also when a held sentence was medical advice: nothing of it is spoken
+            else:
+                turn.checks["health_mention"] = True
+                for i, (text, ids) in enumerate(out.held):
+                    self._say(turn, text, fixed=text == texts.fixed("contact", lang), sources=ids, last=i == len(out.held) - 1)
         label = out.label or prompt.Label(prompt.ANSWER, {}, False)
+        if label.kind == prompt.HEALTH:
+            out.flagged = "question"
         if label.kind == prompt.CALC and not out.flagged and not out.said:
             turn.checks.update(label=label.kind, label_given=label.given)
             task = prompt.NO_CALC  # a rule, not our formula
@@ -1383,7 +1399,7 @@ class HarnessSession:
                         line, _, delta = text.partition("\n")
                         head["label"] = prompt.parse_label(line)
                         turn.marks.setdefault("label_ms", _ms(turn.t0))
-                        if head["label"].kind == prompt.CALC:
+                        if head["label"].kind in (prompt.CALC, prompt.HEALTH):
                             return
                     elif (m := re.match(r"(@ANTWORT|@KEINE_QUELLE|@ANDERES_THEMA|@R(?:UE|Ü)CKFRAGE)[ \t]*:?[ \t]+(\S.*)", text, re.S | re.I)):
                         head["label"], delta = prompt.parse_label(m.group(1)), m.group(2)  # answer on the label line
@@ -1399,7 +1415,7 @@ class HarnessSession:
                     pending = None
         if not started:  # the stream ended inside the label line
             head["label"] = prompt.parse_label(buf)
-            if head["label"].kind == prompt.CALC or buf.lstrip().startswith("@"):
+            if head["label"].kind in (prompt.CALC, prompt.HEALTH) or buf.lstrip().startswith("@"):
                 return
             sents.feed(buf)
         for s in sents.flush():

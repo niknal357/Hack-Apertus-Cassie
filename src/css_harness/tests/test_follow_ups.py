@@ -223,7 +223,7 @@ async def test_a_new_caller_starts_without_the_offers_of_the_one_before():
 
 
 async def test_a_long_reply_about_an_ailment_after_an_offer_is_a_health_question_not_a_cost_question():
-    llm = FakeLLM(BOTH, "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]")
+    llm = FakeLLM(BOTH, "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]", "@GESUNDHEIT")
     s = on(llm, FakeGuard())
     assert said(await ask(s, 1, "wie ist das mit franchise und selbstbehalt"))[-1] == Q["calc"]
     ev = await ask(s, 2, "ich habe seit gestern kopfschmerzen und kann deswegen heute den ganzen tag kaum noch schlafen oder lesen")

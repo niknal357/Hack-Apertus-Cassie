@@ -29,6 +29,7 @@ from .knowledge import Sources
 from .texts import LANG_NAME
 
 ANSWER, CALC, NO_SOURCE, OTHER = "@ANTWORT", "@RECHNEN", "@KEINE_QUELLE", "@ANDERES_THEMA"
+HEALTH = "@GESUNDHEIT"  # offered only in HEALTH_NOTE, on a turn css_guard read as being about someone's health
 
 INSTRUCTIONS = """Du bist Cassie, die Sprachassistentin der CSS. Du erklärst am Telefon die Schweizer Grundversicherung: Franchise, Selbstbehalt, Rechnungen, Versicherungsmodelle und Fristen.
 
@@ -99,6 +100,13 @@ REASON = {
     "question": "Die Frage betrifft die Gesundheit einer Person.",
     "sentence": "Dein nächster Satz wurde zurückgehalten, weil er ein medizinischer Rat gewesen wäre.",
 }
+
+# css_guard read the caller's words as being about someone's health. That is also true of "ich bin schwanger" or "ich
+# habe mir den Arm gebrochen", which open an insurance question. Apertus decides which it is; its sentences are held
+# back until the whole answer is written and css_guard has read each of them.
+HEALTH_NOTE = """Hinweis des Sicherheitssystems (nicht vorlesen): Die Person hat etwas zur Gesundheit gesagt, zu ihrer eigenen oder der eines anderen. Du gibst keinen medizinischen Rat und beurteilst nichts.
+- Will die Person wissen, was sie tun oder nehmen soll, was etwas bedeutet, ob es schlimm ist, was hilft oder ob und zu welchem Arzt sie gehen soll: antworte nur mit der Steuerzeile @GESUNDHEIT und schreib sonst nichts.
+- Hat sie nur erzählt, was passiert ist, oder fragt sie nach Kosten oder Versicherung: antworte normal mit @ANTWORT oder @RECHNEN. Sag nichts zur Gesundheit und nenne weder Ärztin noch Arzt. Erkläre, was dazu bei der Versicherung gilt, oder frag in einem kurzen Satz, was sie zu den Kosten wissen möchte."""
 
 EXPLAIN = """Berechnung (vom System gerechnet, verbindlich): {facts}
 Schon gesagt: «{said}»
@@ -222,7 +230,7 @@ def build(sources: Sources, *, question: str, lang: str, history: str, profile: 
 
 @dataclass
 class Label:
-    kind: str                 # ANSWER | CALC | NO_SOURCE | OTHER
+    kind: str                 # ANSWER | CALC | NO_SOURCE | OTHER | HEALTH
     fields: dict[str, str]    # for CALC: rechnung, franchise, bezahlt, selbstbehalt
     given: bool = True        # False: Apertus wrote no label line, the text is treated as an answer
 
@@ -239,4 +247,6 @@ def parse_label(line: str) -> Label:
         return Label(NO_SOURCE, {})
     if head.startswith("@ANDERES"):
         return Label(OTHER, {})
+    if head.startswith("@GESUND"):
+        return Label(HEALTH, {})
     return Label(ANSWER, {}, given=head.startswith("@"))  # also an "@RUECKFRAGE" from habit: its question is an answer

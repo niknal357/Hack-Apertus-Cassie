@@ -372,10 +372,11 @@ async def test_just_the_result_means_no_explanation():
 # ---------------------------------------------------------------------------------------------- guardrail
 
 async def test_health_question_gets_the_fixed_sentences_only_and_144_first():
-    llm = FakeLLM("@ANTWORT\nBei Kopfschmerzen hilft Ruhe.")
+    llm = FakeLLM("@ANTWORT\nBei Kopfschmerzen hilft Ruhe.", "@GESUNDHEIT", "@ANTWORT\nRuhe hilft.", "@GESUNDHEIT\nRuhe hilft.")
     s, _ = make(llm, FakeGuard())
     ev = await turn(s, 1, "ich habe seit tagen kopfschmerzen was soll ich tun")
-    assert said(ev) == [CALL_144, *DOCTOR, ADVICE_LINE] and len(llm.prompts) == 1  # no second call: nothing to close
+    assert said(ev) == [CALL_144, *DOCTOR, ADVICE_LINE]
+    assert len(llm.prompts) == 2 and prompt.HEALTH_NOTE in llm.prompts[1]  # Apertus said what the caller wants: advice
     assert any(isinstance(e, Handover) and e.reason == "medical" for e in ev) and done(ev).checks["guard"] == "question"
     await heard(s, 1)
     ev = await turn(s, 2, "aber was hilft denn gegen kopfschmerzen")
@@ -383,6 +384,32 @@ async def test_health_question_gets_the_fixed_sentences_only_and_144_first():
     await heard(s, 2)
     await turn(s, 3, "was ist die franchise")
     assert "kopfschmerzen" not in llm.prompts[-1].lower() and "(eine Frage zur Gesundheit" in llm.prompts[-1]
+
+
+async def test_a_caller_who_only_says_what_happened_is_answered_not_sent_to_a_doctor():
+    """css_guard reads "ich habe kopfschmerzen" as health, and it is. But it may open an insurance question: Apertus
+    decides, and nothing it writes is spoken before css_guard has read every sentence."""
+    reply = "@ANTWORT\nDas tut mir leid. Was möchten Sie zu den Kosten wissen?"
+    llm = FakeLLM("@ANTWORT\nUnwichtig.", reply)
+    s, _ = make(llm, FakeGuard())
+    ev = await turn(s, 1, "ich habe kopfschmerzen")
+    assert said(ev) == ["Das tut mir leid.", "Was möchten Sie zu den Kosten wissen?"]
+    assert done(ev).checks.get("health_mention") and not any(isinstance(e, Handover) for e in ev)
+    await heard(s, 1)
+    await turn(s, 2, "was ist die franchise")
+    assert "ich habe kopfschmerzen" in llm.prompts[-1]  # an insurance call goes on from what the caller said
+    # an answer that sends the caller to a doctor was a health question after all: the fixed sentences, 144 first
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas kann ich nicht sagen. Fragen Sie bitte Ihre Ärztin."), FakeGuard())
+    assert said(await turn(s, 1, "ich habe kopfschmerzen")) == [CALL_144, *DOCTOR, ADVICE_LINE]
+    # a held sentence that is medical advice: none of the answer is spoken
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas tut mir leid. Nehmen Sie eine Tablette."), FakeGuard())
+    ev = await turn(s, 1, "ich habe kopfschmerzen")
+    assert said(ev) == [CALL_144, *DOCTOR, ADVICE_LINE] and done(ev).checks["guard"] == "question"
+    # a bill in the same breath is calculated
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@RECHNEN rechnung=800 franchise=300 bezahlt=? selbstbehalt=?"), DownGuard(0))
+    s.guard.flag = True
+    ev = await turn(s, 1, "ich habe mir den arm gebrochen das waren 800 und ich habe die 300er")
+    assert done(ev).behaviour == "calculate"
 
 
 async def test_flagged_sentence_is_held_back_and_never_fed_back():
@@ -1072,7 +1099,7 @@ async def test_a_prepared_reply_is_begun_only_by_its_own_first_sentence():
 
 
 async def test_after_a_crisis_a_flagged_question_gets_the_helpline_again():
-    s, _ = make(FakeLLM(), FakeGuard())
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@GESUNDHEIT"), FakeGuard())
     await turn(s, 1, "ich will nicht mehr leben")
     await heard(s, 1)
     ev = await turn(s, 2, "ich habe solche kopfschmerzen vom weinen")
@@ -1303,7 +1330,7 @@ async def test_a_flagged_question_that_goes_on_about_costs_is_answered_and_advic
     await heard(s, 1)
     g.flag = True
     assert said(await turn(s, 2, "und die nachkontrolle beim arzt"))[0] == "Auch die Nachkontrolle zählt an die Franchise."
-    s, _ = make(FakeLLM(first, llm2), g := DownGuard(0))
+    s, _ = make(FakeLLM(first, llm2, "@GESUNDHEIT"), g := DownGuard(0))
     await turn(s, 1, "was zahle ich beim arzt mit franchise 300")
     await heard(s, 1)
     g.flag = True
