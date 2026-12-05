@@ -78,10 +78,13 @@ The backend runs an open Whisper model locally (`backend/stt_local.py`). It turn
 | --- | --- | --- |
 | `LOCAL_STT_MODEL` | `Flix-AI/flix-swissgerman-full` (Apache-2.0) | Hugging Face repo or local folder. `gcoli/whisper-large-v3-turbo-swiss-german-mit` is faster but turned 1000 into "einhausend" in our test |
 | `STT_BACKEND` | `mlx` on Apple Silicon, else `faster-whisper` | `mlx`: mlx-whisper on the Mac GPU (a plain Hugging Face checkpoint is converted once into `~/.cache/demo-one-stt/`). `faster-whisper`: NVIDIA GPU, else CPU (uses the repo's `ct2/` folder, or converts once with `transformers` + `torch`) |
+| `STT_WORKERS` | `1` | Parallel faster-whisper workers. MLX always runs on one thread. |
+| `STT_MAX_QUEUE` | `8` | Waiting audio requests across calls. Finals go before snapshots. A full queue drops new snapshots and reports `busy` on final audio or a dropped snapshot's commit. |
+| `STT_OFFLINE` | `0` | `1` loads STT from local files and caches. `HF_HUB_OFFLINE=1` also enables this. |
 
 Measured on the shared M4 (16 GB, other jobs running), 2 to 5 s Piper dialect questions, warm: Flix on MLX 1.7 to 2.3 s per question, every amount right; gcoli turbo on MLX 1.3 to 2.1 s; gcoli turbo with transformers on MPS 1.7 to 2.1 s. `backend/bench_stt.py clip.wav …` measures it.
 
-- **First start:** downloads the model (3 GB for Flix). The server answers only after the model is loaded and warmed up.
+- **First start:** downloads the model (3 GB for Flix). Calls wait for the model to warm up. The pipeline serves its HTTP probes during warm-up.
 - **Cloud instead:** `STT=elevenlabs` sends the recorded audio to ElevenLabs (closed API, development only). It is never used unless you set it.
 - **Privacy:** either way the server writes no audio and no transcripts to disk or to the log. The routing line in the log (`plan {…}`) can contain amounts from the question.
 
@@ -110,13 +113,13 @@ The server log shows every look: `language: turn 2, early look at 4.1s (whisper-
 
 ## Engines
 
-The **harness engine** is the default: it answers with Samuel's `css_harness` through `backend/bridge.py`, in the caller's dialect (`DIALECT`, default `be`, or `?dialect=zh` in the address, or the dialect chips in the DEV sheet of the older screen). `ENGINE=legacy` (or `?engine=legacy`) is the first demo's own engine described above; it also steps in, with a notice, when the harness cannot start. See [docs/protocol.md](docs/protocol.md#engines).
+The **harness engine** is the default: it answers with Samuel's `css_harness` through `backend/bridge.py`, in the caller's dialect (`DIALECT`, default `be`, or `?dialect=zh` in the address, or the dialect chips in the DEV sheet of the older screen). `ENGINE=legacy` (or `?engine=legacy`) is the first demo's own engine described above; it can take over after a harness startup failure when you set `ENGINE_FALLBACK=legacy`. By default a failed startup sends `engine_unavailable` and closes the call. See [docs/protocol.md](docs/protocol.md#engines).
 
 What the harness engine uses, and its switches:
 
 - **Apertus:** the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` / `LLM_FAST_NAME` answers first. If the team's Infomaniak key is found (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID` in a `.env`), Infomaniak is the failover; `BRIDGE_GATEWAY=infomaniak` puts it first instead.
 - **Medical-advice guard (`BRIDGE_GUARD=1`, off by default):** the team's `css_guard` reads every sentence the 70B wrote, while it is translated and voiced, so it adds no wait. A sentence it counts as medical advice is not spoken, nor what the model wrote after it; the harness's fixed "Das kann ich medizinisch nicht beurteilen …" takes its place, once, with the handover card. Its reading of the question (about someone's health, or only about insurance) goes to the log; what is answered is still decided by the harness's own request check, which also catches emergencies. Fixed texts are not put to the guard. It costs one 70B call per written sentence and one per question.
-- **Dialect text:** a sentence prepared in advance (137 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the `LLM_*` endpoint and Infomaniak, in the order above. A number guard checks every translation.
+- **Dialect text:** a sentence prepared in advance (143 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the `LLM_*` endpoint and Infomaniak, in the order above. A number guard checks every translation.
 - **Voice:** the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers. Start it separately, see [`css-tts/README.md`](../css-tts/README.md#run). Piper dialect voices step in while it does not answer; `TTS=piper` uses them alone.
 - **Customer:** callers are anonymous. `PROFILE=lea` (or `?profile=lea` in the address) logs every caller in as a synthetic myCSS customer from `css_deps/profiles.json`; then "Wie viel von meiner Franchise habe ich schon bezahlt?" is answered from that profile.
 - **User customization** (`backend/personal.py`): Cassie adapts to the caller; there is nothing a caller can set. The dialect is the logged-in customer's own (`preferences.dialect` in `css_deps/profiles.json`: Lea Basel, Anna Bern, Noah St. Gallen, Marco Zurich, Rosa Lucerne) unless the address names one with `?dialect=`. The detail level (simple, normal, brief) comes, strongest first, from what the caller asks for in words ("einfacher bitte", "kürzer"), from what the same customer asked for in an earlier call, from the profile (Rosa: simple), and otherwise from how they talk in this call: two requests to hear an answer again make the answers simple, two answers cut short by talking over them make them brief (`BRIDGE_ADAPT=0` turns these two off). Only what a logged-in customer asked for in words is kept for the next call, in `~/apertus-data/runs/learning.json` (`css_deps/learning.py`; never words from a call). Before a demo, `python -m css_deps forget` from the repository root empties it. Nothing is kept for anonymous callers.
@@ -125,7 +128,7 @@ What the harness engine uses, and its switches:
 
 ## Fixed replies and personal numbers
 
-**Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
+**Personal numbers.** The caption and harness use `css_harness.sanitize.clean` to remove identifiers, including IBANs and birth dates that follow a birth-date cue. The harness receives the original recognition result so it can detect that an identifier was spoken. The legacy engine also uses `backend/privacy.py` for split identifiers and its language-specific notice. Names and health details can remain in text. Speech recognition receives the audio.
 
 **Emergencies:** before anything else, the small model checks every turn for an acute emergency and the large one confirms an alarm (`Session.alarm`). Then the assistant says 144 first, or 144 and 143 in a crisis, and nothing about costs. Keywords in `backend/replies.py` are the safety net when the models miss one or do not answer. This adds one short model call per turn.
 
@@ -138,6 +141,9 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | Variable | Needed | Default | Meaning |
 | --- | --- | --- | --- |
 | `ENGINE` | no | `harness` | `legacy` picks the first demo's own engine |
+| `ENGINE_FALLBACK` | no | | Set to `legacy` to allow fallback after a harness startup failure. |
+| `ALLOW_CLIENT_CONTROLS` | no | `1` | Set to `0` to ignore engine, mode and profile choices in browser config. The Java handshake's `X-Voicebot-Profile-Token` takes precedence in both settings. |
+| `MODE` | no | `apertus` | `ENGINE=legacy MODE=claude` selects the development mode when its key is present. |
 | `DIALECT` | no | `be` | The dialect Cassie speaks: `ag be bs gr lu sg vs zh` |
 | `PROFILE` | no | | A synthetic myCSS customer every caller is logged in as (`lea`, `anna`, … in `css_deps/profiles.json`). Harness engine |
 | `BRIDGE_LEARNING` | no | on | `0`: nothing a customer asked for is kept between calls. Harness engine |
@@ -229,13 +235,14 @@ demo-one/
 
 ## Check that it works
 
-The only automated test is the speech-to-text self-check. The other checks were used during the build:
+Run the backend checks from `demo-one/backend`:
 
 - **Speech-to-text:** `./.venv/Scripts/python test_stt.py` checks the language choice, number words, WAV decoding, and that silence and noise give no text.
 - **The caller's language:** `./.venv/Scripts/python test_lang_id.py` checks the rules with a scripted detector (no model). `experiments/lang-id/replay.py` and `e2e.py` run recorded clips through the real detector and the real speech-to-text.
 - **Backend alone, typed question** (no microphone, no browser):
   `./.venv/Scripts/python wstest.py apertus "Meine Franchise ist 300, die Rechnung 1000. Was zahle ich?"`
   It prints every message with its time. `--wav file.wav` in place of the question sends a recording (16 kHz mono 16-bit WAV, like the browser). `WSTEST_URL` selects another server.
+- **Pipeline probes.** `/api/live` reports liveness. `/api/ready` reports STT, queue depth and capacity, gateway configuration, voice availability and harness dependencies. It returns HTTP 503 until these checks pass. With Piper installed, the first call can download a missing voice. With `VOICE_OFFLINE=1` or `HF_HUB_OFFLINE=1`, readiness requires the local voice files or a ready css-tts service. The harness also reports `fewshot_loaded`; translation can proceed without examples.
 - **Health:** `curl http://127.0.0.1:8787/api/health` lists the active models and the speech-to-text in use.
 - **Typed question in the app:** DEV button, "Test ohne Mikrofon".
 - **Frontend with live reload:** `npx ng serve --port 4310` in `frontend/`; `/ws` and `/api` are passed on to the backend on 8787.
@@ -261,7 +268,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 - Tested on one Android phone (Samsung S25 Ultra, Chrome) and in headless Chrome. Talking over the assistant in loudspeaker mode was tuned with a simulated echo and a few runs on that phone, not measured across devices.
 - The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); English answers are spoken by css-tts only (captions while it is away: Piper has no English voice), French ones have captions but no voice, Italian callers get the German answer as captions, and the dialect texts are not reviewed by native speakers.
 - The dialect is a setting (`DIALECT`, `?dialect=`), not heard from the caller's speech.
-- The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 99 source cards in `knowledge/` and checks every sentence.
+- The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 105 source cards in `knowledge/` and checks every sentence.
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
 - Started on its own (`uvicorn main:app`, `restart.sh`, or `DIRECT=1 ./start.sh`), the Python service serves the page itself and the browser talks to it directly. That is the way of the first demo and of a computer without a JDK; the prototype (`./start.sh`) puts the Java backend of the CSS stack in between.
 - The franchise comparison covers adults and assumes the legal maximum premium discount unless the customer names their own premium difference.

@@ -1,9 +1,10 @@
 package ch.cassie.voicebot;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.net.URI;
-import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -19,6 +20,7 @@ import jakarta.websocket.Session;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.BinaryMessage;
 import org.springframework.web.socket.CloseStatus;
@@ -26,6 +28,7 @@ import org.springframework.web.socket.adapter.NativeWebSocketSession;
 import org.springframework.web.socket.PingMessage;
 import org.springframework.web.socket.PongMessage;
 import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketHttpHeaders;
 import org.springframework.web.socket.WebSocketMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;
@@ -38,9 +41,11 @@ import org.springframework.web.socket.handler.WebSocketSessionDecorator;
  *
  * <p>What this backend adds is what belongs in front of a pipeline: which pages may connect, how large a
  * message may be, a ping that keeps a silent call open and ends a dead one, and one log line per conversation
- * with counts and no content. It reads no message. Of the browser's request nothing goes on to the pipeline:
- * no header (cookie, token, address) and no query. What the pipeline learns about a call is what the page itself
- * writes into the protocol's messages.
+ * with counts and no content. It also decides whether a call may start at all: how many may be open at once, in
+ * all and from one client address. It reads no message. Of the browser's request nothing goes on to the pipeline:
+ * no header (cookie, token, address) and no query. What it adds on its own connection to the pipeline are two
+ * headers: the call's id ({@value #CALL_ID}) and, when the gateway in front names the logged-in customer, that
+ * name ({@value #PROFILE_TOKEN}).
  */
 @Component
 class VoiceRelay extends AbstractWebSocketHandler {
@@ -49,10 +54,16 @@ class VoiceRelay extends AbstractWebSocketHandler {
     private static final Long SEND_PATIENCE_MS = 120_000L;
     private static final String CALL = VoiceRelay.class.getName() + ".call";
     private static final CloseStatus NO_PIPELINE = new CloseStatus(1013, "voice pipeline unavailable");
+    private static final CloseStatus BUSY = new CloseStatus(1013, "busy");
+    private static final CloseStatus TOO_MANY_MESSAGES = new CloseStatus(1008, "too many messages");
+    /** Headers of the connection to the pipeline, set by this backend only. */
+    static final String CALL_ID = "X-Voicebot-Call-Id";
+    static final String PROFILE_TOKEN = "X-Voicebot-Profile-Token";
 
     private final VoicebotProperties settings;
     private final StandardWebSocketClient pipelineSockets;
     private final Set<Call> calls = ConcurrentHashMap.newKeySet();
+    private final Admission admission;
     private final AtomicLong counter = new AtomicLong();
     private final ScheduledExecutorService clock = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "voice-ping");
@@ -65,6 +76,12 @@ class VoiceRelay extends AbstractWebSocketHandler {
     VoiceRelay(VoicebotProperties settings, StandardWebSocketClient pipelineSockets) {
         this.settings = settings;
         this.pipelineSockets = pipelineSockets;
+        this.admission = new Admission(settings.maxCalls(), settings.maxCallsPerClient());
+    }
+
+    /** The calls open now (tests). */
+    int openCalls() {
+        return admission.open();
     }
 
     @PostConstruct
@@ -108,24 +125,75 @@ class VoiceRelay extends AbstractWebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(WebSocketSession browser) {
-        Call call = new Call(counter.incrementAndGet(), browser);
+        long id = counter.incrementAndGet();
+        Admission.Ticket ticket = admission.admit(
+                client(browser.getRemoteAddress(), browser.getHandshakeHeaders(), settings.trustedProxy()));
+        if (ticket == null) {
+            // Before the pipeline hears of it: a full backend costs the pipeline nothing.
+            log.warn("call {} turned away: busy ({} calls open)", id, admission.open());
+            try {
+                browser.close(BUSY);
+            } catch (IOException | RuntimeException e) {
+                // already gone
+            }
+            return;
+        }
+        Call call = new Call(id, UUID.randomUUID().toString(), browser, ticket);
         browser.getAttributes().put(CALL, call);
         patient(browser);
         calls.add(call);
         URI address = settings.pipeline("ws", "/ws");
         try {
-            // Nothing of the browser's request goes along: no cookie, no token, no address, no query.
-            WebSocketSession pipeline = pipelineSockets.execute(new PipelineSide(call), null, address)
+            // Nothing of the browser's request goes along: no cookie, no token, no address, no query. Only what
+            // this backend sets itself.
+            WebSocketSession pipeline = pipelineSockets.execute(new PipelineSide(call),
+                            upstreamHeaders(call.callId, browser.getHandshakeHeaders()), address)
                     .get(settings.connectTimeout().toMillis(), TimeUnit.MILLISECONDS);
             call.connected(pipeline);
-            log.info("call {} opened", call.id);
+            log.info("call {} opened ({} {})", call.id, CALL_ID, call.callId);
         } catch (Exception e) {
             if (e instanceof InterruptedException) {
                 Thread.currentThread().interrupt();
             }
-            log.warn("call {}: the pipeline at {} did not accept it: {}", call.id, address, e.toString());
+            log.warn("call {} ({}): the pipeline at {} did not accept it: {}", call.id, call.callId, address, e.toString());
             call.end(NO_PIPELINE, "backend");
         }
+    }
+
+    /**
+     * The headers of the connection to the pipeline: the call's id always, and the customer's profile token
+     * whenever {@code voicebot.identity-header} is set. A caller the gateway did not name gets an empty token:
+     * the pipeline then treats the call as anonymous and ignores a profile the browser names itself.
+     */
+    WebSocketHttpHeaders upstreamHeaders(String callId, HttpHeaders fromBrowser) {
+        WebSocketHttpHeaders headers = new WebSocketHttpHeaders();
+        headers.set(CALL_ID, callId);
+        String name = settings.identityHeader();
+        if (!name.isEmpty()) {
+            String token = fromBrowser == null ? null : fromBrowser.getFirst(name);
+            headers.set(PROFILE_TOKEN, token == null ? "" : token.trim());
+        }
+        return headers;
+    }
+
+    /**
+     * Whom a call counts for: the address of the connection, or behind a trusted gateway the first address of
+     * {@code X-Forwarded-For} (the gateway must set that header, not add to one the client sent).
+     */
+    static String client(InetSocketAddress remote, HttpHeaders headers, boolean trustedProxy) {
+        if (trustedProxy && headers != null) {
+            String forwarded = headers.getFirst("X-Forwarded-For");
+            if (forwarded != null) {
+                String first = forwarded.split(",", 2)[0].trim();
+                if (!first.isEmpty()) {
+                    return first;
+                }
+            }
+        }
+        if (remote == null) {
+            return "unknown";
+        }
+        return remote.getAddress() != null ? remote.getAddress().getHostAddress() : remote.getHostString();
     }
 
     /**
@@ -224,7 +292,10 @@ class VoiceRelay extends AbstractWebSocketHandler {
     private final class Call {
 
         final long id;
+        /** Names the call to the pipeline and in both logs. */
+        final String callId;
         final WebSocketSession browser;
+        final Admission.Ticket ticket;
         final long opened = System.nanoTime();
         final AtomicBoolean ended = new AtomicBoolean();
         /** A connection takes one writer at a time: a message piece, a ping or the close. */
@@ -235,15 +306,19 @@ class VoiceRelay extends AbstractWebSocketHandler {
         volatile boolean awaitingPong;  // a ping was sent and not answered yet
         volatile long pingSent;         // when
         long messageBytes;  // of the browser's message that is arriving, piece by piece
+        long minuteStarted = System.nanoTime();  // the browser's messages are counted per minute
+        int messagesThisMinute;
         // each written by the one thread that reads its connection, read by whoever ends the call
         volatile long messagesIn;
         volatile long bytesIn;
         volatile long messagesOut;
         volatile long bytesOut;
 
-        Call(long id, WebSocketSession browser) {
+        Call(long id, String callId, WebSocketSession browser, Admission.Ticket ticket) {
             this.id = id;
+            this.callId = callId;
             this.browser = browser;
+            this.ticket = ticket;
         }
 
         void connected(WebSocketSession session) {
@@ -266,11 +341,30 @@ class VoiceRelay extends AbstractWebSocketHandler {
             if (piece.isLast()) {
                 messageBytes = 0;
                 messagesIn++;
+                if (tooMany()) {
+                    log.warn("call {}: more than {} messages in a minute", id, settings.maxMessagesPerMinute());
+                    end(TOO_MANY_MESSAGES, "backend");
+                    return;
+                }
             }
             WebSocketSession to = pipeline;
             if (to == null || !send(to, toPipeline, piece)) {
                 end(CloseStatus.SERVER_ERROR, "pipeline");
             }
+        }
+
+        /** Whether this message is one more than a minute allows. */
+        private boolean tooMany() {
+            int limit = settings.maxMessagesPerMinute();
+            if (limit <= 0) {
+                return false;
+            }
+            long now = System.nanoTime();
+            if (now - minuteStarted >= TimeUnit.MINUTES.toNanos(1)) {
+                minuteStarted = now;
+                messagesThisMinute = 0;
+            }
+            return ++messagesThisMinute > limit;
         }
 
         void fromPipeline(TextMessage piece) {
@@ -317,6 +411,7 @@ class VoiceRelay extends AbstractWebSocketHandler {
                 return;
             }
             calls.remove(this);
+            ticket.release();
             CloseStatus sendable = sendable(status);
             // Both ends, also the one that ended it: closing a closed connection does nothing, and one that only
             // failed (a message could not be passed on, an error on the line) would otherwise stay open.
@@ -325,8 +420,8 @@ class VoiceRelay extends AbstractWebSocketHandler {
             if (other != null) {
                 close(other, toPipeline, "browser".equals(by) ? sendable : CloseStatus.GOING_AWAY);
             }
-            log.info("call {} ended by the {} (code {}) after {} s: {} messages / {} bytes in, {} messages / {} bytes out",
-                    id, by, status.getCode(), TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - opened),
+            log.info("call {} ({}) ended by the {} (code {}) after {} s: {} messages / {} bytes in, {} messages / {} bytes out",
+                    id, callId, by, status.getCode(), TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - opened),
                     messagesIn, bytesIn, messagesOut, bytesOut);
         }
 

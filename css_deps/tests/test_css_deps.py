@@ -75,6 +75,7 @@ def test_knowledge_profiles_clock_trace(tmp_path):
     assert SystemClock().now().tzinfo is not None
     t = JsonlTrace(tmp_path / "t.jsonl")
     t.write({"stage": "x", "text": "AHV 756.1234.5678.97"})
+    assert t.flush()
     assert "756.1234" not in (tmp_path / "t.jsonl").read_text(encoding="utf-8")
 
 

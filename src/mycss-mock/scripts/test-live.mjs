@@ -20,6 +20,14 @@ await build({
       export * from './live/captions';
       export * from './live/word-times';
       export * from './live/service-address';
+      export {
+        appendFrame,
+        configMessage,
+        MAX_UTTERANCE_FRAMES,
+        mergeFrames,
+        pickFiller,
+        reconnectDelayMs,
+      } from './live/protocol';
       export { readFigureSpec } from './orb/figures/index';
     `,
     resolveDir: app,
@@ -42,6 +50,12 @@ const {
   sourcesWord,
   spokenCaption,
   webLink,
+  appendFrame,
+  configMessage,
+  MAX_UTTERANCE_FRAMES,
+  mergeFrames,
+  pickFiller,
+  reconnectDelayMs,
 } = lib;
 
 // The examples of demo-one/docs/protocol.md.
@@ -329,6 +343,107 @@ test("an address that is none falls back to the page's own site", () => {
     vad: 'https://my.css.example/voicebot/assets/vad/',
     onnx: 'https://my.css.example/voicebot/assets/onnx/',
   });
+});
+
+// A handover (demo-one/backend/bridge.py map_card "handover"): who takes over, as a figure.
+const HANDOVER = (reason) => ({ type: 'handover', title: 'Weiter zu einer Person', reason });
+
+test('an emergency shows 144 large, with a phone', () => {
+  const spec = figureForCard(HANDOVER('emergency'));
+  assert.deepEqual(spec, { kind: 'amount', text: '144', icon: 'phone' });
+  assert.ok(readFigureSpec(spec), 'the orb accepts the 144 figure');
+});
+
+test('a medical handover shows a doctor, any other a person, with the card\'s title', () => {
+  for (const [reason, icon] of [
+    ['medical', 'doctor'],
+    ['no_source', 'person'],
+    ['account', 'person'],
+    ['', 'person'],
+    [undefined, 'person'],
+  ]) {
+    const spec = figureForCard(HANDOVER(reason));
+    assert.equal(spec.kind, 'icon', String(reason));
+    assert.equal(spec.name, icon, String(reason));
+    assert.equal(spec.caption, 'Weiter zu einer Person');
+    assert.ok(readFigureSpec(spec), `the orb accepts the ${reason} handover`);
+  }
+  assert.equal(figureForCard({ type: 'handover', reason: 'medical' }).caption, undefined);
+});
+
+test('a handover wins over the picture of the answer it replaces; an emergency over the rest', () => {
+  assert.equal(figureForCards([COST_SPLIT, HANDOVER('medical')]).name, 'doctor');
+  assert.equal(figureForCards([HANDOVER('medical'), HANDOVER('emergency')]).text, '144');
+  assert.equal(figureForCards([PROGRESS, SOURCES]).kind, 'meter');
+});
+
+// Reconnecting: 1 s, doubled each try, at most 15 s, spread by 30 % either way.
+test('reconnect waits 1 s, 2 s, 4 s, 8 s, then 15 s at most', () => {
+  const middle = () => 0.5;
+  assert.deepEqual(
+    [0, 1, 2, 3, 4, 5, 20].map((n) => reconnectDelayMs(n, middle)),
+    [1000, 2000, 4000, 8000, 15000, 15000, 15000],
+  );
+  assert.equal(reconnectDelayMs(0, () => 0), 700);
+  assert.equal(reconnectDelayMs(0, () => 1), 1300);
+  assert.equal(reconnectDelayMs(3, () => 0), 5600);
+  assert.equal(reconnectDelayMs(10, () => 0), 10500);
+  for (let n = 0; n < 50; n++) {
+    const ms = reconnectDelayMs(n);
+    assert.ok(ms >= 700 && ms <= 15000, `${n}: ${ms}`);
+  }
+});
+
+test('an utterance stops growing at the server\'s 60 s of audio', () => {
+  assert.ok(MAX_UTTERANCE_FRAMES * 512 <= 60 * 16000, 'the cap fits into 60 s at 16 kHz');
+  assert.ok(MAX_UTTERANCE_FRAMES * 512 > 59 * 16000, 'and is close to it');
+  const frames = [];
+  const frame = new Float32Array(512);
+  let added = 0;
+  for (let i = 0; i < MAX_UTTERANCE_FRAMES + 50; i++) added += appendFrame(frames, frame) ? 1 : 0;
+  assert.equal(frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(added, MAX_UTTERANCE_FRAMES);
+  assert.equal(appendFrame([1, 2, 3], frame, 3), false);
+});
+
+test('two utterances merged keep the first 60 s, not the last', () => {
+  const merged = mergeFrames(['a1', 'a2', 'a3'], ['b1', 'b2'], 4);
+  assert.deepEqual(merged, { frames: ['a1', 'a2', 'a3', 'b1'], full: true });
+  assert.deepEqual(mergeFrames(['a1'], ['b1'], 4), { frames: ['a1', 'b1'], full: false });
+  assert.deepEqual(mergeFrames(['a1', 'a2'], ['b1', 'b2'], 4), { frames: ['a1', 'a2', 'b1', 'b2'], full: false });
+  const long = Array.from({ length: MAX_UTTERANCE_FRAMES }, (_, i) => i);
+  const all = mergeFrames(long, ['later']);
+  assert.equal(all.frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(all.frames[0], 0, 'the beginning of the question stays');
+  assert.ok(all.full);
+});
+
+test('config sends the model only when chosen here', () => {
+  assert.deepEqual(configMessage({}), { type: 'config' });
+  assert.deepEqual(configMessage({ engine: 'harness', dialect: 'zh' }), {
+    type: 'config',
+    engine: 'harness',
+    dialect: 'zh',
+  });
+  assert.deepEqual(configMessage({ mode: 'apertus', profile: 'lea' }), {
+    type: 'config',
+    mode: 'apertus',
+    profile_token: 'lea',
+  });
+});
+
+test('a filler kind with one clip ("Mhm") gives that clip every time', () => {
+  const mhm = { id: 'ack_mhm' };
+  let recent = [];
+  for (let i = 0; i < 5; i++) {
+    const clip = pickFiller([mhm], recent);
+    assert.equal(clip, mhm);
+    recent = [...recent.filter((id) => id !== clip.id), clip.id].slice(-3);
+  }
+  assert.equal(pickFiller([], []), null);
+  const two = [{ id: 'a' }, { id: 'b' }];
+  assert.equal(pickFiller(two, ['a']).id, 'b');
+  assert.equal(pickFiller(two, ['b', 'a']).id, 'b', 'all used: the one used longest ago');
 });
 
 // A clip at 16 kHz: silence, then a tone for each [from, to] in seconds.

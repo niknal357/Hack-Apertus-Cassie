@@ -40,7 +40,9 @@ SIGNS = {"repeats": (2, "simple"), "interrupts": (2, "fast")}
 
 
 class Personal:
-    def __init__(self, profiles: Any, dialects: tuple[str, ...], home: str | None = None, adapt: bool = True):
+    def __init__(self, profiles: Any, dialects: tuple[str, ...], home: str | None = None, adapt: bool = True,
+                 pool: Any = None):
+        self.pool = pool    # the thread pool the learning file is read on at a login (None: asyncio's own)
         self.profiles = profiles  # css_contract.ProfileProvider, or None (tests): everyone is anonymous
         self.learning = getattr(profiles, "learning", None)  # css_deps.learning.JsonLearningStore, or None
         self.dialects = dialects
@@ -79,7 +81,9 @@ class Personal:
             self.customer = getattr(profile, "display_name", None) or self.token
             self.base = self._settings(getattr(profile, "preferences", None))
             if self.learning is not None:
-                self.learned = self._settings(self.learning.get(self.token))
+                # a file read: not on the event loop, which every call shares
+                kept = await asyncio.get_running_loop().run_in_executor(self.pool, self.learning.get, self.token)
+                self.learned = self._settings(kept)
         # the level the harness session starts with (the harness reads the same from the profile it is given)
         if "detail_level" in self.learned:
             self.detail, self.detail_from = self.learned["detail_level"], "remembered"
@@ -100,25 +104,33 @@ class Personal:
         self.dialect_from = "default"
         return self.home  # e.g. after a logout: not the dialect of the customer before
 
-    def heard(self, detail: Any) -> bool:
-        """After a turn: the harness's level. True when the caller changed it in words; it is then kept."""
+    def heard(self, detail: Any, keep: bool = True) -> bool:
+        """After a turn: the harness's level. True when the caller changed it in words; it is then kept (with
+        `keep=False` the caller writes it later with `keep_level`, off the event loop)."""
         if detail not in DETAIL_LEVELS or detail == self.detail:
             return False
         self.detail, self.detail_from = detail, "said"
-        if self.remembers and self.token:
-            self.learned = self._settings(self.learning.remember(self.token, "detail_level", detail, "said"))
+        if keep and self.remembers and self.token:
+            self.learned = self.keep_level(self.token, detail)
         return True
+
+    def keep_level(self, token: str, detail: str) -> dict[str, str]:
+        """Write the level for `token` (the customer of the turn, named when it was heard) and return what is now
+        kept for them. Changes nothing on this object, so it may run on another thread."""
+        return self._settings(self.learning.remember(token, "detail_level", detail, "said"))
 
     def noticed(self, sign: str, turn: int) -> str | None:
         """A sign of how the caller talks showed in `turn` (`repeats`, `interrupts`). Returns the level to give
         the harness when it is time to adapt, else None. Never kept beyond the call."""
         if sign not in SIGNS:
             return None
+        times, level = SIGNS[sign]
+        if not self.adapt or self.detail_from != "default":
+            return None  # nothing to decide any more: no turn is kept
         turns = self.seen.setdefault(sign, set())
         turns.add(turn)
-        times, level = SIGNS[sign]
-        if not self.adapt or self.detail_from != "default" or len(turns) < times:
-            return None
+        if len(turns) < times:
+            return None  # once decided, the check above returns first: the set never grows past `times`
         self.detail, self.detail_from = level, sign
         return level
 

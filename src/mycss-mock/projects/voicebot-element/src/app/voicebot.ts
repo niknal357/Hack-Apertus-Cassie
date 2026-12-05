@@ -75,6 +75,16 @@ interface Texts {
   noMic: string;
   /** Live: something went wrong with an answer. */
   failed: string;
+  /** Live: the speech was not understood (server code "stt_failed", unless the server sends its own text). */
+  notHeard: string;
+  /** Live: the service takes no more calls just now (code "busy"). */
+  busy: string;
+  /** Live: the answering engine could not start (code "engine_unavailable"). */
+  unavailable: string;
+  /** Live: the link broke during a turn; the service starts a new conversation. */
+  restarted: string;
+  /** Live: the caller spoke longer than 60 s; only the beginning is answered. */
+  tooLong: string;
   /** Live: the name of the group of first questions, for screen readers. Not shown. */
   invite: string;
   /** Live: first questions to press instead of saying one. Each can be answered as it stands. */
@@ -154,6 +164,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnecting…',
     noMic: 'No microphone. Tap to try again',
     failed: 'That did not work. Please ask again',
+    notHeard: 'I did not understand you, please say it again',
+    busy: 'All lines are busy. Please try again shortly',
+    unavailable: 'The assistant is not available just now',
+    restarted: 'Connection lost. A new conversation has started',
+    tooLong: 'That was long. I answer the first minute; please ask shorter questions',
     invite: 'Just ask, in your own words',
     starters: [
       'What is the deductible?',
@@ -169,6 +184,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Verbindung wird wiederhergestellt…',
     noMic: 'Kein Mikrofon. Zum Wiederholen tippen',
     failed: 'Das hat nicht geklappt. Bitte nochmals fragen',
+    notHeard: 'Ich habe Sie nicht verstanden, bitte wiederholen Sie.',
+    busy: 'Gerade sind alle Leitungen besetzt. Bitte gleich nochmals versuchen',
+    unavailable: 'Die Assistentin ist gerade nicht verfügbar',
+    restarted: 'Verbindung unterbrochen. Ein neues Gespräch hat begonnen',
+    tooLong: 'Das war lang. Ich beantworte die erste Minute, bitte fragen Sie kürzer',
     invite: 'Fragen Sie einfach, so wie Sie reden',
     starters: [
       'Was ist die Franchise?',
@@ -184,6 +204,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnexion…',
     noMic: 'Pas de micro. Touchez pour réessayer',
     failed: 'Cela n’a pas marché. Veuillez redemander',
+    notHeard: 'Je ne vous ai pas compris, veuillez répéter',
+    busy: 'Toutes les lignes sont occupées. Veuillez réessayer bientôt',
+    unavailable: 'L’assistante n’est pas disponible pour le moment',
+    restarted: 'Connexion perdue. Une nouvelle conversation a commencé',
+    tooLong: 'C’était long. Je réponds à la première minute, posez des questions plus courtes',
     invite: 'Posez votre question, tout simplement',
     starters: [
       'C’est quoi, la franchise\u202f?',
@@ -199,6 +224,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Riconnessione…',
     noMic: 'Nessun microfono. Tocca per riprovare',
     failed: 'Non ha funzionato. Chiedi di nuovo',
+    notHeard: 'Non l’ho capita, per favore ripeta',
+    busy: 'Tutte le linee sono occupate. Riprovi tra poco',
+    unavailable: 'L’assistente non è disponibile al momento',
+    restarted: 'Connessione persa. È iniziata una nuova conversazione',
+    tooLong: 'Era lungo. Rispondo al primo minuto, faccia domande più brevi',
     invite: 'Chieda pure, con parole sue',
     starters: [
       'Che cos’è la franchigia?',
@@ -467,6 +497,7 @@ export class Voicebot implements OnInit {
       this.session.introPhase() === 'docked' &&
       this.session.orbState() === 'idle' &&
       !this.session.lastError() &&
+      !this.session.notice() &&
       this.liveFigure() === null &&
       this.liveCaptions().length === 0,
   );
@@ -502,7 +533,7 @@ export class Voicebot implements OnInit {
   });
   /**
    * Live: a word from the screen that is not Cassie's speech: no connection, no microphone,
-   * or something went wrong. It is shown lower than the captions, below the orb in its
+   * the service's short line (not understood, busy, a new conversation), or something went wrong. It is shown lower than the captions, below the orb in its
    * resting place, and the orb stays where it is. Not while Cassie is speaking: her words
    * come first.
    */
@@ -510,6 +541,21 @@ export class Voicebot implements OnInit {
     if (!this.isLive() || this.liveCaptions().length) return '';
     // Nor while the orb moves up for her greeting: it would show for a moment and go again.
     if (this.session.introPhase() === 'centered') return '';
+    // A short line of the service's (not understood, busy, a new conversation); while the link is down
+    // only "busy" and "not available" stay, the rest gives way to "reconnecting".
+    const told = this.session.notice();
+    const lasting = told?.code === 'busy' || told?.code === 'engine_unavailable';
+    if (told && (this.session.connected() || lasting)) {
+      const texts = this.text();
+      const own: Record<string, string> = {
+        stt_failed: texts.notHeard,
+        busy: texts.busy,
+        engine_unavailable: texts.unavailable,
+        restarted: texts.restarted,
+        too_long: texts.tooLong,
+      };
+      return told.text ?? own[told.code] ?? texts.failed;
+    }
     if (this.session.started() && !this.session.connected()) return this.text().offline;
     // The service's own error texts are long and in German: the screen says it short.
     if (this.session.lastError()) {

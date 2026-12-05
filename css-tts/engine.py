@@ -13,7 +13,9 @@ HERE = Path(__file__).parent
 MODEL = os.environ.get('CSS_TTS_MODEL', 'Qwen/Qwen3-TTS-12Hz-1.7B-Base')
 FAKE = os.environ.get('CSS_TTS_FAKE') == '1'
 CACHE = os.environ.get('CSS_TTS_CACHE', '1') == '1'
-WAIT = float(os.environ.get('CSS_TTS_WAIT', '30'))  # seconds a request may wait for the GPU before "busy"
+WAIT = float(os.environ.get('CSS_TTS_WAIT', '8'))  # seconds a request may wait for the GPU before "busy"; a caller is on the line
+MAX_QUEUE = int(os.environ.get('CSS_TTS_MAX_QUEUE', '4'))  # requests that may wait at once; more get "busy" at once
+MAX_CACHE_FILES = int(os.environ.get('CSS_TTS_MAX_CACHE_FILES', '500'))  # cached clips kept on disk; the oldest go first
 SR = 24000           # model output rate; uploaded references are stored at this rate too
 PAUSE = 0.3          # seconds of silence between sentences
 CHUNK = 12           # codec steps per streamed chunk (12 = 1 s of audio)
@@ -103,6 +105,7 @@ class Engine:
         self.voices_dir.mkdir(exist_ok=True)
         self.status, self.error, self.load_seconds, self.sr = 'loading', None, None, SR
         self.gpu = threading.Lock()   # one generation at a time
+        self.waiting, self._wlock = 0, threading.Lock()  # requests waiting for the GPU (at most MAX_QUEUE)
         self.jobs = queue.Queue()     # all model work runs on one thread (CUDA graphs are captured there)
         self.prompts = {}             # (voice, fingerprint) -> precomputed clone prompt
         threading.Thread(target=self._worker, daemon=True).start()
@@ -137,13 +140,34 @@ class Engine:
     def delete_voice(self, name):
         if name not in self.voices(): raise KeyError(name)
         if self.status == 'loading': raise NotReady('The voice model is still loading.')
-        if not self.gpu.acquire(timeout=WAIT): raise Busy()  # never pull a voice out from under a running answer
+        if not self._acquire_gpu(): raise Busy()  # never pull a voice out from under a running answer
         try:
             shutil.rmtree(self.voices_dir / name)
             shutil.rmtree(self.cache_dir / name, ignore_errors=True)  # clips spoken in that voice go with it
         finally:
             self.gpu.release()
         self.prompts = {k: v for k, v in self.prompts.items() if k[0] != name}
+
+    def _acquire_gpu(self):
+        """Take the GPU lock. Waits at most WAIT seconds, and only if fewer than MAX_QUEUE others wait already:
+        a full queue answers "busy" at once instead of letting callers hang."""
+        if self.gpu.acquire(blocking=False): return True
+        with self._wlock:
+            if self.waiting >= MAX_QUEUE: return False
+            self.waiting += 1
+        try:
+            return self.gpu.acquire(timeout=WAIT)
+        finally:
+            with self._wlock: self.waiting -= 1
+
+    def _prune_cache(self, keep=None):
+        """At most MAX_CACHE_FILES clips in the cache: the least recently used go first (a hit touches its file)."""
+        try:
+            files = sorted(self.cache_dir.glob('*/*.pcm'), key=lambda f: f.stat().st_mtime)
+        except OSError:  # a file vanished while sorting (another prune, a voice deleted): next time
+            return
+        for f in files[:max(0, len(files) - MAX_CACHE_FILES)]:
+            if f != keep: f.unlink(missing_ok=True)
 
     # ---- model thread ----
     def _worker(self):
@@ -208,6 +232,8 @@ class Engine:
             key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, {'language': LANGUAGE[lang], **SETTINGS}, LEVEL], ensure_ascii=False).encode()).hexdigest()
             hit = self.cache_dir / voice / f'{key}.pcm'
             if not (use_cache and hit.is_file()): return hit, None
+            try: os.utime(hit)  # recently used: the cache cap removes it last
+            except OSError: pass
 
             def read():
                 with open(hit, 'rb') as f:
@@ -216,7 +242,7 @@ class Engine:
         hit, found = cached()
         if found: return found
         if self.status != 'ready': raise NotReady(self.error or 'The voice model is still loading.')
-        if not self.gpu.acquire(timeout=WAIT): raise Busy()
+        if not self._acquire_gpu(): raise Busy()
         try:  # while we waited, the same answer may have been generated, or the voice replaced
             hit, found = cached()
         except BaseException:
@@ -254,12 +280,12 @@ class Engine:
                     f.close(); f = None
                     try: tmp.replace(hit)
                     except OSError: pass  # Windows: someone is reading the same clip right now; keep theirs
+                    else: self._prune_cache(keep=hit)
             finally:
                 cancel.set()  # client gone or error: the model thread stops at the next chunk
                 if f: f.close()
                 if tmp: tmp.unlink(missing_ok=True)
         return stream(), None
-    # shortcut: the cache folder grows without limit; delete css-tts/cache/ when it gets big, or add an LRU if it ever matters
 
 
 if __name__ == '__main__':  # self-check of the levelling: a chunk 20 dB too quiet comes out at the level of a normal one

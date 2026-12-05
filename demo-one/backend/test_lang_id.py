@@ -504,6 +504,28 @@ def test_over_the_websocket_the_engine_is_told_the_language_and_how_sure_it_is()
             sys.modules["bridge"] = bridge
 
 
+def test_a_slow_detector_never_piles_up_audio():
+    """Looks over LANG_ID_MAX_PENDING get no detector (the speech-to-text scores decide) instead of queueing."""
+    release = threading.Event()
+
+    class Stuck:
+        name = "stuck"
+
+        def probs(self, x):
+            release.wait(5)
+            return {"de": 1.0}
+
+    pool = ThreadPoolExecutor(1)
+    x = np.zeros(int(lang_id.SAMPLE_RATE * 2.5), dtype=np.float32)
+    looks = [lang_id.Layer(Stuck(), pool).look(1, x) for _ in range(30)]
+    try:
+        assert sum(look.future is not None for look in looks) == lang_id.MAX_PENDING
+    finally:
+        release.set()
+        pool.shutdown(wait=True)
+    assert lang_id._PENDING.acquire(blocking=False)  # every slot came back
+    lang_id._PENDING.release()
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

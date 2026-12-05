@@ -1,6 +1,6 @@
 """Smoke test against a running server. Usage: python smoke_test.py [http://127.0.0.1:8020]
 Starts nothing. Adds and deletes a voice called "smoke-test". Exit code 0 = all passed."""
-import io, json, math, re, struct, sys, time, urllib.error, urllib.request, uuid
+import io, json, math, os, re, struct, sys, time, urllib.error, urllib.request, uuid
 from urllib.parse import unquote
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -10,7 +10,10 @@ failed = []
 
 def call(method, path, body=None, ctype='application/json'):
     data = json.dumps(body).encode() if ctype == 'application/json' and body is not None else body
-    req = urllib.request.Request(URL + path, data=data, method=method, headers={'Content-Type': ctype} if data else {})
+    headers = {'Content-Type': ctype} if data else {}
+    if os.environ.get('CSS_TTS_ADMIN_TOKEN'):  # adding/deleting voices needs it (or CSS_TTS_DEV=1 on the server)
+        headers['Authorization'] = 'Bearer ' + os.environ['CSS_TTS_ADMIN_TOKEN']
+    req = urllib.request.Request(URL + path, data=data, method=method, headers=headers)
     t = time.time()
     try:
         with urllib.request.urlopen(req, timeout=300) as r:

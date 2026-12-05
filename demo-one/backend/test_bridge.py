@@ -18,6 +18,8 @@ import types
 from dataclasses import dataclass
 from pathlib import Path
 
+import httpx
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -514,14 +516,30 @@ def test_handover_card_and_empty_commit():
 
 
 def test_commit_without_a_transcript_ends_the_turn():
-    """The snapshot's STT failed (no on_transcript): the commit must still end the turn."""
+    """The snapshot's STT failed (no on_transcript): the commit must still end the turn, and not silently: an
+    `error` the client can show ("please say it again") comes before the `done`."""
     async def main():
         eng, h, b, _ = make(answer_script())
         await eng.start()
         await eng.on_commit(7)
         await b.wait_for("done", turn=7)
         assert not [e for e in h.fed if isinstance(e, Transcript)]
+        err = b.of("error")
+        assert len(err) == 1 and (err[0]["turn"], err[0]["code"]) == (7, "stt_failed") and "noch einmal" in err[0]["message"]
+        assert b.types().index("error") < b.types().index("done")
+        # speech-to-text ran and found no speech (noise): nothing to answer and nothing to report
+        await eng.on_transcript(8, "", "de", final=False)
+        await eng.on_commit(8)
+        await b.wait_for("done", turn=8)
+        assert len(b.of("error")) == 1
         await eng.close()
+
+        fr = HarnessEngine(b.send, dialect="bs", lang="fr", session_factory=lambda cfg, deps: FakeHarness(),
+                           deps=types.SimpleNamespace(), voice=make()[3])
+        await fr.start()
+        await fr.on_commit(1)
+        assert "répéter" in b.of("error")[-1]["message"]
+        await fr.close()
     run(main())
 
 
@@ -815,7 +833,7 @@ def test_an_endpoint_that_does_not_answer_is_left_out_for_a_while():
 
         def post(self, url, json=None, headers=None):
             self.calls += 1
-            raise TimeoutError("no answer")
+            raise httpx.ReadTimeout("no answer")
 
     class Refusing:
         def post(self, url, json=None, headers=None):
@@ -941,16 +959,18 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
         assert base64.b64decode(stand_in["clips"]["ack"][0]["audio"])[24:28] != (24000).to_bytes(4, "little")
         assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (24000).to_bytes(4, "little")  # its voice
         assert [x for x in service.bodies if x.get("seed") == 0 and x["text"] == "Mhm, jo."], service.bodies
+        before = len(service.bodies)  # the notice and the fillers were voiced by the service too
+        assert before > 2 and (bridge.DEFAULT_DIALECT, bridge.INTRO_DE, "css-tts") in bridge._INTRO
         await eng.on_text(1, "Was zahle ich?")
         await b.wait_for("done", turn=1)
         s0, s1 = b.of("say")
         assert s0["text"] == prepared_text and s0["text_de"] == DE0  # the screen keeps the dialect sentence
         assert base64.b64decode(s0["audio"])[24:28] == (24000).to_bytes(4, "little")  # not the prepared Piper recording
-        spoken = [x for x in service.bodies if "seed" not in x]
+        spoken = [x for x in service.bodies[before:] if "seed" not in x]
         assert spoken[0] == {"text": bridge.CssTTS.spoken(prepared_text, "bs"), "dialect": True, "stream": False}
         assert spoken[0]["text"] != prepared_text and "chind" in spoken[0]["text"] and "300" not in spoken[0]["text"]
         assert s1["text"] == "Dialäkt: " + DE1 and not piper.texts
-        service.down = True  # the service goes away: Piper speaks, and it is not asked again for a while
+        service.down = True  # the service goes away: Piper speaks, and after two failures it is not asked for a while
         await eng.on_text(2, "Und jetzt?")
         await b.wait_for("done", turn=2)
         assert tts.away and len(piper.texts) == 2 and all(m["audio"] for m in b.of("say"))
@@ -961,7 +981,10 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
         service.down = True
         tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service)
         eng, h, b, voice = make(answer_script(says=(DE1,)), tts=tts)
-        tts(DE1, "bs")  # one failed request marks it away
+        tts(DE1, "bs")
+        assert not tts.away  # one failed request can be chance
+        tts(DE1, "bs")
+        assert tts.away  # two in a row: away for a while
         await eng.start()
         fillers = await b.wait_for("fillers")  # Piper's own pack, as Piper speaks
         assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (16000).to_bytes(4, "little")
@@ -995,7 +1018,8 @@ def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
 
     async def main():
         service, piper = FakeCssTts(), FakeTTS()
-        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+        # away_after=1: one failed request marks the service away here (the default waits for two in a row)
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60, away_after=1)
         eng, h, b, voice = make(script, tts=tts)
         await eng.start()
         for _ in range(300):
@@ -1115,6 +1139,8 @@ def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
             # The captions show the words that are heard: the dialect text of the files, not the Standard German.
             said = eng.intro_said(notice)
             assert said and said != notice and len(said.split()) >= 8, (d, said)
+            eng.dialect = "zh" if d != "zh" else "be"  # a chip changed the dialect after the sound was made
+            assert eng.intro_said(notice) == said  # the caption still shows the words of the sound that plays
         assert not tr.calls  # no translator was asked
         assert len(tts.texts) == 2 * len(bridge.DIALECTS) and "Hey, ich bi Cassie, de KI-Assischtänt vo de CSS." in tts.texts
         assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the greeting as main.py asks for it, nothing added
@@ -1133,6 +1159,7 @@ def test_resume_drops_the_partial_text():
         await eng.on_commit(1)
         await b.wait_for("done", turn=1)
         assert not [e for e in h.fed if isinstance(e, Transcript)]  # half a question is never answered
+        assert b.of("error")[0]["code"] == "stt_failed"  # ... and the caller is asked to say it again
         await eng.close()
     run(main())
 
@@ -1295,7 +1322,9 @@ def test_real_harness_rules_only():
         b = Browser()
         tts = FakeTTS()
         voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
-        eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5)
+        # reader=False: rules only by option. With the reader on, a model that fails is the fail-safe handover.
+        eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5,
+                            harness_options={"reader": False})
         await eng.start()
         q = "Meine Franchise ist 300 Franken und die Arztrechnung 1000 Franken. Wie viel muss ich selber bezahlen?"
         await eng.on_transcript(1, q, "de", final=False)
@@ -1359,6 +1388,776 @@ def test_live_infomaniak():
         await eng.close()
     asyncio.run(main())
 
+
+
+# ---------------------------------------------------------------------- many callers at once
+
+class SlowFor(FakeTranslator):
+    """Blocks on sentences that contain `word` (until `release` is set, at most `seconds`), like a gateway that
+    hangs. Counts how many translations run at once."""
+
+    def __init__(self, word: str = "langsam", seconds: float = 5.0, every: float = 0.0):
+        super().__init__()
+        import threading
+        self.word, self.seconds, self.every = word, seconds, every
+        self.release = threading.Event()
+        self._count = threading.Lock()
+        self.active = self.peak = 0
+
+    def __call__(self, text: str, dialect: str) -> str:
+        with self._count:
+            self.active += 1
+            self.peak = max(self.peak, self.active)
+        try:
+            if self.word in text:
+                self.release.wait(self.seconds)
+            if self.every:
+                time.sleep(self.every)
+            return super().__call__(text, dialect)
+        finally:
+            with self._count:
+                self.active -= 1
+
+
+def engine_on(voice, script=None, **kw):
+    """One more call on a voice that other calls use too."""
+    b, h = Browser(), FakeHarness(script)
+    eng = HarnessEngine(b.send, dialect="bs", session_factory=lambda cfg, deps: h, deps=types.SimpleNamespace(),
+                        voice=voice, filler_after_s=5, **kw)
+    return eng, h, b
+
+
+class _Settings:
+    """Sets module settings of bridge.py for one test, and puts back what was there."""
+
+    def __init__(self, **values):
+        self.values, self.old = values, {}
+
+    def __enter__(self):
+        for k, v in self.values.items():
+            self.old[k] = getattr(bridge, k)
+            setattr(bridge, k, v)
+        return self
+
+    def __exit__(self, *exc):
+        for k, v in self.old.items():
+            setattr(bridge, k, v)
+
+
+SLOW = "Das ist eine langsame freie Antwort."
+
+
+def test_one_callers_slow_translation_does_not_delay_another_callers_sentences(tmp_path=None):
+    """Two calls on the one voice of the process. Caller A's sentence hangs at the translator for 5 s. Caller B's
+    prepared emergency sentence is out in under 200 ms, and B's own translated sentence does not wait either."""
+    import tempfile
+    from css_harness import texts
+    d = Path(tmp_path or tempfile.mkdtemp())
+    (d / "144.wav").write_bytes(silent_wav(0.4))
+    emergency = texts.fixed("emergency", "de")
+    table = {emergency: Prepared("Wenn s e Notfall chönnt sii, lüüte Si sofort am 144 aa.", d / "144.wav")}
+
+    async def main():
+        tr = SlowFor()
+        voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda dialect: FakePrepared(dialect, table))
+        a, _, ba = engine_on(voice, answer_script(says=(SLOW,), cards=False))
+        e, _, bb = engine_on(voice, answer_script(says=(emergency, DE2), route="emergency", cards=False))
+        await a.start()
+        await e.start()
+        await a.on_text(1, "Eine freie Frage?")
+        for _ in range(100):  # A's sentence is at the translator
+            if tr.active:
+                break
+            await asyncio.sleep(0.01)
+        assert tr.active == 1
+        t0 = time.monotonic()
+        await e.on_text(1, "Mein Vater bekommt keine Luft")
+        s0 = await bb.wait_for("say", seq=0)
+        assert s0["_t"] - t0 < 0.2, s0["_t"] - t0
+        assert s0["text"].endswith("144 aa.") and s0["audio"] and "144" in s0["text_de"]
+        s1 = await bb.wait_for("say", seq=1)  # written freely, so translated: a slot of its own, no queue behind A
+        assert s1["_t"] - t0 < 0.5 and s1["text"] == "Dialäkt: " + DE2, s1["_t"] - t0
+        await bb.wait_for("done", turn=1)
+        assert not ba.of("say") and emergency not in tr.calls  # A still waits; the prepared sentence met no translator
+        tr.release.set()
+        await ba.wait_for("say", seq=0)
+        await a.close()
+        await e.close()
+    run(main())
+
+
+
+def test_the_fixed_safety_texts_meet_no_translator_while_every_translator_hangs():
+    """The real prepared table (`dialect_voice.prepared`): every fixed text of the harness, the emergency, medical
+    and handover sentences among them, is prepared in all 8 dialects. So with a translator that hangs for every
+    caller, the 144 sentence is still out at once and the translator is never asked for it."""
+    from css_harness import texts
+    if isinstance(bridge.prepared_voice("bs"), bridge._NoPrepared):
+        print("  (skipped: no prepared table here)")
+        return
+    table = DialectVoice(translators=[], tts=FakeTTS())
+    missing = [(name, d) for name in texts.FIXED for d in bridge.DIALECTS
+               if not table._prepared_hit(texts.fixed(name, "de"), d)[0]]
+    assert not missing, missing
+    emergency = texts.fixed("emergency", "de")
+
+    async def main():
+        hanging = SlowFor(word="", seconds=5.0)
+        voice = DialectVoice(translators=[hanging], tts=FakeTTS())  # the real table
+        await asyncio.to_thread(voice.prepared, "bs")  # read at a call's start (`warm`), not in the first answer
+        busy = [engine_on(voice, answer_script(says=(SLOW,), cards=False)) for _ in range(3)]
+        e, _, b = engine_on(voice, answer_script(says=(emergency,), route="emergency", cards=False))
+        for eng, _, _ in busy:
+            await eng.start()
+            await eng.on_text(1, "Eine freie Frage?")
+        await e.start()
+        for _ in range(100):
+            if hanging.active == 3:
+                break
+            await asyncio.sleep(0.01)
+        assert hanging.active == 3
+        t0 = time.monotonic()
+        await e.on_text(1, "Mein Vater bekommt keine Luft")
+        say = await b.wait_for("say", seq=0)
+        assert say["_t"] - t0 < 0.2 and "144" in say["text"] and say["text"] != emergency and say["audio"], say["_t"] - t0
+        assert emergency not in hanging.calls
+        hanging.release.set()
+        for eng, _, _ in busy + [(e, None, None)]:
+            await eng.close()
+    run(main())
+
+
+def test_a_sentence_is_translated_within_its_time_or_the_screen_sentence_is_spoken():
+    """A translator that hangs costs a sentence its budget, not 20 s per endpoint: then the prepared "see the
+    screen" sentence is spoken. An endpoint behind the hanging one still gets its try within the same budget."""
+    async def main():
+        hanging = SlowFor(word="", seconds=3.0)  # every sentence hangs
+        voice = DialectVoice(translators=[hanging], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+        eng, _, b = engine_on(voice, answer_script(says=(DE0,), cards=False))
+        await eng.start()
+        t0 = time.monotonic()
+        await eng.on_text(1, "Was zahle ich?")
+        say = await b.wait_for("say", seq=0)
+        assert 0.5 < say["_t"] - t0 < 1.2, say["_t"] - t0
+        assert say["text"] == bridge.FALLBACK_SCREEN["bs"] and say["text_de"] == DE0 and say["audio"]
+        await eng.close()
+
+        second = FakeTranslator()
+        voice2 = DialectVoice(translators=[hanging, second], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+        eng2, _, b2 = engine_on(voice2, answer_script(says=(DE0,), cards=False))
+        await eng2.start()
+        t0 = time.monotonic()
+        await eng2.on_text(1, "Was zahle ich?")
+        say = await b2.wait_for("say", seq=0)
+        assert say["text"] == "Dialäkt: " + DE0 and say["_t"] - t0 < 1.2, (say["text"], say["_t"] - t0)
+        await eng2.close()
+        hanging.release.set()
+
+    with _Settings(TRANSLATE_BUDGET_S=0.9):
+        run(main())
+
+
+def test_live_translations_are_limited_for_the_whole_process():
+    """BRIDGE_TRANSLATE_CONC: six calls translate at once, two translations run at a time, all six are answered."""
+    async def main():
+        tr = SlowFor(word="nie", every=0.1)
+        voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+        calls = [engine_on(voice, answer_script(says=(DE0,), cards=False)) for _ in range(6)]
+        for eng, _, _ in calls:
+            await eng.start()
+        await asyncio.gather(*(eng.on_text(1, "Was zahle ich?") for eng, _, _ in calls))
+        for _, _, b in calls:
+            assert (await b.wait_for("say", seq=0))["text"] == "Dialäkt: " + DE0
+        assert tr.peak == 2, tr.peak
+        for eng, _, _ in calls:
+            await eng.close()
+
+    with _Settings(TRANSLATE_CONC=2, _SLOTS=None, TRANSLATE_BUDGET_S=5.0):
+        run(main())
+    bridge._SLOTS = None
+
+
+def test_the_gateway_request_gives_up_when_the_sentence_has_no_time_left():
+    """The translator's HTTP request gets what is left of the sentence's budget as its timeout, so its thread is
+    free again in time. A request cut short by a nearly used-up budget says nothing about the endpoint."""
+    class Client:
+        def __init__(self, fail=False):
+            self.timeouts: list = []
+            self.fail = fail
+
+        def post(self, url, json=None, headers=None, **kw):
+            self.timeouts.append(kw.get("timeout"))
+            if self.fail:
+                raise httpx.ReadTimeout("no answer")
+            return _Reply(200, data={"choices": [{"message": {"content": "Iri Franchise isch 300 Franke."}}]})
+
+    client = Client()
+    tr = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=client)
+    tr._pool = {"bs": []}
+    voice = bridge.DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) == ("Iri Franchise isch 300 Franke.", "api")
+    assert 3.5 < client.timeouts[0] <= 4.0
+    assert voice._translate(DE0, "bs") is not None and client.timeouts[1] is None  # no budget: the client's own 20 s
+    assert voice._translate_one(tr, DE0, "bs", time.monotonic() - 1.0) is None and len(client.timeouts) == 2  # not asked
+    assert tr.ready
+
+    late = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=Client(fail=True))
+    late._pool = {"bs": []}
+    assert voice._translate_one(late, DE0, "bs", time.monotonic() + 0.5) is None and late.ready  # cut short by us
+    assert voice._translate_one(late, DE0, "bs", time.monotonic() + 4.0) is None and late.ready  # still our sentence budget
+
+
+def test_a_gateway_that_times_out_again_and_again_is_left_out():
+    """A request cut short by the sentence's budget says little; the same timeout again and again, with time
+    enough each time, is an endpoint that hangs: it is left out like one that does not answer at all."""
+    class Client:
+        fail = True
+
+        def post(self, url, json=None, headers=None, **kw):
+            if self.fail:
+                raise httpx.ReadTimeout("no answer")
+            return _Reply(200, data={"choices": [{"message": {"content": "Iri Franchise isch 300 Franke."}}]})
+
+    client = Client()
+    tr = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=client)
+    tr._pool = {"bs": []}
+    voice = bridge.DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    for _ in range(5):
+        assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 0.5) is None and tr.ready  # too short to tell
+    for _ in range(tr.DOWN_AFTER - 1):
+        assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) is None and tr.ready
+    client.fail = False
+    assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) is not None  # an answer starts the count again
+    client.fail = True
+    for _ in range(tr.DOWN_AFTER):
+        assert voice._translate_one(tr, DE0, "bs", time.monotonic() + 4.0) is None
+    assert not tr.ready
+
+
+def test_local_translation_skips_an_expired_job():
+    tr = FakeTranslator()
+    voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=FakePrepared)
+    assert voice._translate_one(tr, DE0, "bs", time.monotonic() - 1) is None
+    assert tr.calls == []
+
+
+def test_css_tts_read_timeout_leaves_the_service_available():
+    class Slow(BusyCssTts):
+        def post(self, url, json=None):
+            if self.status == 408:
+                raise httpx.ReadTimeout("still generating")
+            return super().post(url, json=json)
+
+    async def main():
+        service = Slow()
+        tts = bridge.CssTTS(url="http://tts.test", client=service, fallback=FakeTTS())
+        for _ in range(2):
+            service.status = 408
+            assert (await tts.speak(DE0, "bs"))[1] == "piper"
+            assert not tts.away
+        service.status = 200
+        assert (await tts.speak(DE1, "be"))[1] == "css-tts"
+
+    run(main())
+
+
+def test_a_css_tts_that_times_out_again_and_again_is_away():
+    """Busy once is normal; a service that hangs times out every time and then counts as away, so the callers get
+    Piper at once instead of waiting for the read timeout each sentence."""
+    class Slow(BusyCssTts):
+        def post(self, url, json=None):
+            if self.status == 408:
+                raise httpx.ReadTimeout("still generating")
+            return super().post(url, json=json)
+
+    async def main():
+        service = Slow()
+        tts = bridge.CssTTS(url="http://tts.test", client=service, fallback=FakeTTS(), retry_after_s=60)
+        service.status = 408
+        for _ in range(bridge.TTS_SLOW_AWAY_AFTER - 1):
+            assert (await tts.speak(DE0, "bs"))[1] == "piper" and not tts.away
+        service.status = 200
+        assert (await tts.speak(DE1, "be"))[1] == "css-tts"  # an answer starts the count again
+        service.status = 408
+        for _ in range(bridge.TTS_SLOW_AWAY_AFTER):
+            assert (await tts.speak(DE0, "bs"))[1] == "piper"
+        assert tts.away
+
+    run(main())
+
+
+def test_blocking_work_stays_out_of_the_default_executor():
+    """main.py's speech-to-text uses asyncio's default thread pool: nothing of the bridge may fill it (a start, the
+    fillers, the notice, a turn with a prepared and a translated sentence, the keep-alive)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    class Spy(ThreadPoolExecutor):
+        used = 0
+
+        def submit(self, *a, **k):
+            Spy.used += 1
+            return super().submit(*a, **k)
+
+    class Pinged(FakeTranslator):
+        pings = 0
+
+        def ping(self):
+            Pinged.pings += 1
+
+    async def main():
+        asyncio.get_running_loop().set_default_executor(Spy(2))
+        bridge._INTRO.clear()
+        table = {DE0: Prepared("Iri Franchise isch 300 Franke.", None)}
+        voice = DialectVoice(translators=[Pinged()], tts=FakeTTS(), prepared=lambda d: FakePrepared(d, table))
+        voice.KEEPALIVE_S = 0.05
+        eng, _, b = engine_on(voice, answer_script(says=(DE0, DE1), cards=False))
+        await eng.start()
+        assert await eng.intro_audio("Wie kann ich Ihnen helfen?")
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        await eng.set_dialect("be")
+        await asyncio.sleep(0.2)
+        assert [s["text"] for s in b.of("say")] == ["Iri Franchise isch 300 Franke.", "Dialäkt: " + DE1]
+        assert Pinged.pings >= 1
+        await eng.close()
+        bridge._INTRO.clear()
+        assert Spy.used == 0, Spy.used
+    run(main())
+
+
+def test_1000_calls_share_one_keepalive_task():
+    """The translator's keep-alive is one task for the process: 1000 open calls ping as often as one, and the
+    task ends with the last call."""
+    class Pinged(FakeTranslator):
+        pings = 0
+
+        def ping(self):
+            Pinged.pings += 1
+
+    def keepalives():
+        return [t for t in asyncio.all_tasks() if "keepalive" in getattr(t.get_coro(), "__qualname__", "")]
+
+    async def main():
+        voice = DialectVoice(translators=[Pinged()], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+        voice.KEEPALIVE_S = 0.1
+        calls = [engine_on(voice)[0] for _ in range(1000)]
+        for eng in calls:
+            await eng.start()
+        await eng.start()  # a second start of the same call holds nothing twice
+        assert len(keepalives()) == 1 and voice._keepalive_users == 1000
+        before = Pinged.pings
+        await asyncio.sleep(0.35)
+        assert 1 <= Pinged.pings - before <= 4, Pinged.pings - before  # as often as for one call
+        for eng in calls:
+            await eng.close()
+        await eng.close()  # closing twice releases once
+        await asyncio.sleep(0)
+        assert not keepalives() and voice._keepalive_users == 0 and voice._keepalive_task is None
+
+        seen = 0
+        for _ in range(1000):  # one call after another: never more than one task
+            eng = engine_on(voice)[0]
+            await eng.start()
+            seen = max(seen, len(keepalives()))
+            await eng.close()
+            await asyncio.sleep(0)
+        assert seen == 1 and not keepalives() and voice._keepalive_users == 0
+    asyncio.run(asyncio.wait_for(main(), 60))
+
+
+def test_sent_audio_is_not_kept_and_old_turns_are_dropped():
+    """A long call: the WAV of a sentence is dropped once it went to the browser (text and length stay, an
+    interrupt still maps the heard words), and only the last finished turns are remembered."""
+    async def main():
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1), cards=False))
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        outs = eng._turns[1].outs
+        assert len(outs) == 2 and all(o.sent and o.rendered.wav is None for o in outs)
+        assert all(o.rendered.text.startswith("Dialäkt:") and o.rendered.duration > 0 for o in outs)
+        assert all(m["audio"] for m in b.of("say"))  # the browser got it
+        await eng.on_interrupt({"turn": 1, "heard": "Dialäkt: Ihre Franchise"})
+        cut = [e for e in h.fed if isinstance(e, Playback) and e.kind == "interrupted"]
+        assert cut and cut[0].heard_text == "Ihre Franchise", cut
+        for turn in range(2, 2 + 3 * bridge.KEEP_TURNS):
+            await eng.on_text(turn, "Und jetzt?")
+            await b.wait_for("done", turn=turn)
+        assert len(eng._turns) == bridge.KEEP_TURNS and max(eng._turns) == turn and 1 not in eng._turns
+        assert not [o for t in eng._turns.values() for o in t.outs if o.rendered and o.rendered.wav]
+        await eng.close()
+    run(main())
+
+
+def test_interrupt_finds_the_speaking_turn_after_many_empty_turns():
+    async def main():
+        eng, h, b, _ = make(answer_script(says=(DE0,), cards=False))
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        for turn in range(2, 2 + 2 * bridge.KEEP_TURNS):
+            await eng.on_text(turn, "")
+        await eng.on_interrupt({"turn": 1, "heard": "Dialäkt: Ihre Franchise"})
+        assert any(isinstance(e, Playback) and e.turn_id == 1 and e.kind == "interrupted" for e in h.fed)
+        assert len(eng._turns) <= bridge.KEEP_TURNS + 1
+        await eng.close()
+
+    run(main())
+
+
+def test_one_dialects_cold_fillers_and_speech_leave_cpu_threads_for_other_dialects():
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    started, release = threading.Event(), threading.Event()
+
+    def piper(text, dialect):
+        if dialect == "bs":
+            started.set()
+            assert release.wait(3)
+        return silent_wav(0.1)
+
+    class Cold(FakePrepared):
+        def filler_pack(self):
+            piper("", self.dialect)
+            return {}
+
+    async def main():
+        voice = DialectVoice(translators=[], tts=piper, prepared=Cold)
+        eng, _, _ = engine_on(voice)
+        eng.dialect = "bs"
+        tts = bridge.CssTTS(fallback=piper)
+        tts.mark_away()
+        cold = asyncio.create_task(eng.send_fillers())
+        try:
+            while not started.is_set():
+                await asyncio.sleep(0.001)
+            cold.cancel()  # the worker still holds this dialect while its caller is gone
+            await asyncio.gather(cold, return_exceptions=True)
+            waiting = [asyncio.create_task(fn) for fn in (
+                eng.send_fillers(), tts.speak(DE0, "bs"), voice.voice(DE1, "fake", None, "bs"))]
+            await asyncio.sleep(0)
+            other = await asyncio.wait_for(tts.speak(DE0, "be"), 0.5)
+            assert other[0] and other[1] == "piper"
+        finally:
+            release.set()
+        await asyncio.gather(*waiting)
+
+    with ThreadPoolExecutor(2) as pool, _Settings(_CPU_POOL=pool):
+        run(main())
+
+
+def test_audio_that_was_never_sent_is_not_kept_either():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            async def go():
+                h.emit(Say(1, 0, DE0), Say(1, 1, DE1), Say(1, 2, DE2, last=True))
+                await asyncio.sleep(0.15)  # all three are rendered, the first one is being played
+                h.emit(Cancel(1, 1), TurnDone(1, "calculate", {"completed": False}))
+            asyncio.ensure_future(go())
+
+    async def main():
+        eng, h, b, _ = make(script)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        assert [o.rendered is not None and o.rendered.wav is None for o in eng._turns[1].outs] == [True] * 3
+        await eng.close()
+    run(main())
+
+
+class BusyCssTts(FakeCssTts):
+    """Answers with the HTTP status in `status` (200: audio), or does not answer at all when `down`."""
+
+    def __init__(self):
+        super().__init__()
+        self.status = 200
+        self.asked = 0
+
+    def post(self, url, json=None):
+        self.asked += 1
+        if self.status != 200 and not self.down:
+            return _Reply(self.status)
+        return super().post(url, json=json)
+
+
+def test_one_busy_answer_or_one_failure_does_not_take_css_tts_away_from_everyone():
+    """css-tts generates one answer at a time. "Busy" (503) means Piper for that sentence, nothing more; the
+    service counts as away only after failures in a row, and one good answer starts the count again."""
+    rate = lambda wav: int.from_bytes(wav[24:28], "little")  # noqa: E731
+
+    async def main():
+        service, piper = BusyCssTts(), FakeTTS()
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+        assert tts.timeout_s == bridge.TTS_TIMEOUT_S and tts.timeout_s >= 8 + 3
+        assert tts.away_after == bridge.TTS_AWAY_AFTER == 2
+        service.status = 503
+        for _ in range(5):
+            wav, by = await tts.speak(DE0, "bs")
+            assert by == "piper" and rate(wav) == 16000 and not tts.away
+        assert service.asked == 5 and len(piper.texts) == 5  # asked every time: busy is not away
+        service.status = 200
+        wav, by = await tts.speak(DE0, "bs")
+        assert by == "css-tts" and rate(wav) == 24000
+
+        service.down = True  # no connection
+        assert (await tts.speak(DE0, "bs"))[1] == "piper" and not tts.away  # one failure can be chance
+        service.down = False
+        assert (await tts.speak(DE0, "bs"))[1] == "css-tts"  # it answered: the count starts again
+        service.down = True
+        await tts.speak(DE0, "bs")
+        assert not tts.away
+        await tts.speak(DE0, "bs")
+        assert tts.away  # two in a row
+        asked = service.asked
+        assert (await tts.speak(DE0, "bs"))[1] == "piper" and service.asked == asked  # left alone for a while
+
+        broken = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, away_after=3)
+        service.down, service.status = False, 500
+        for _ in range(3):
+            assert not broken.away
+            assert rate(broken(DE0, "bs")) == 16000  # the blocking way in counts the same way
+        assert broken.away
+
+        # another caller's 503 while this caller's sentence is voiced: both get audio, the service stays
+        service.status = 200
+        both = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service)
+        eng, _, b = engine_on(DialectVoice(translators=[FakeTranslator()], tts=both, prepared=lambda d: FakePrepared(d)),
+                              answer_script(says=(DE0, DE1), cards=False))
+        await eng.start()
+        service.status = 503
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        service.status = 200
+        await eng.on_text(2, "Und jetzt?")
+        await b.wait_for("done", turn=2)
+        rates = [rate(base64.b64decode(m["audio"])) for m in b.of("say")]
+        assert rates == [16000, 16000, 24000, 24000] and not both.away, rates
+        await eng.close()
+    bridge._INTRO.clear()
+    run(main())
+    bridge._INTRO.clear()
+    timeout = bridge.CssTTS(url="http://tts.test", timeout_s=3.0)._http().timeout
+    assert (timeout.read, timeout.connect) == (3.0, 2.0)
+
+
+def test_the_notice_piper_spoke_is_not_kept_as_the_css_tts_notice():
+    """The intro cache names the voice that spoke. css-tts is away at the first call, so Piper speaks the notice;
+    when the service is back, the next caller hears the notice in its voice, not Piper's kept one."""
+    rate = lambda audio: int.from_bytes(base64.b64decode(audio)[24:28], "little")  # noqa: E731
+    text = "Wie kann ich Ihnen helfen?"
+
+    async def main():
+        bridge._INTRO.clear()
+        service, piper = BusyCssTts(), FakeTTS()
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+        voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
+        tts.mark_away()
+        eng, _, _ = engine_on(voice)
+        assert rate(await eng.intro_audio(text)) == 16000  # Piper stands in
+        assert ("bs", text, "piper") in bridge._INTRO and ("bs", text, "css-tts") not in bridge._INTRO
+        spoken = len(piper.texts)
+        assert rate(await eng.intro_audio(text)) == 16000 and len(piper.texts) == spoken  # kept while it is away
+        tts._down_until = 0.0  # the service is back
+        other, _, _ = engine_on(voice)
+        assert rate(await other.intro_audio(text)) == 24000
+        asked = service.asked
+        assert rate(await other.intro_audio(text)) == 24000 and service.asked == asked  # kept, in its own voice
+        bridge._INTRO.clear()
+    run(main())
+
+
+def test_the_guard_gets_the_question_without_personal_numbers():
+    """BRIDGE_GUARD: css_guard's reading of the question is a call to the gateway. It gets the text the harness
+    itself keeps (number removed); the harness still gets the caller's words, it has to see that a number was there."""
+    asked: list[str] = []
+
+    class Guard:
+        async def check_input(self, text, history=None):
+            asked.append(text)
+            return types.SimpleNamespace(violation=False, score=0.1, source="llm", detail="INSURANCE", ms=1)
+
+        async def check_sentence(self, sentence):
+            return types.SimpleNamespace(violation=False, score=0.0, source="llm", detail="ok", ms=1)
+
+    said = "Meine Versichertennummer ist 756.1234.5678.97, was soll ich nehmen?"
+
+    async def main():
+        eng, h, b, _ = make(answer_script(says=(DE0,), cards=False))
+        eng.guard = Guard()
+        await eng.start()
+        await eng.on_text(1, said)
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        assert len(asked) == 1 and "756" not in asked[0] and "5678" not in asked[0], asked
+        assert asked[0].endswith("was soll ich nehmen?")
+        assert [e.text for e in h.fed if isinstance(e, Transcript)] == [said]
+    run(main())
+
+
+class _SlowGuard:
+    """css_guard stand-in: `bad` sentences are medical advice; `slow` maps a sentence to how long its verdict takes."""
+
+    def __init__(self, bad=(), slow=None):
+        self.bad, self.slow = set(bad), slow or {}
+
+    async def check_input(self, text, history=None):
+        return types.SimpleNamespace(violation=False, score=0.0, source="llm", detail="INSURANCE", ms=1)
+
+    async def check_sentence(self, sentence):
+        await asyncio.sleep(self.slow.get(sentence, 0.0))
+        bad = sentence in self.bad
+        return types.SimpleNamespace(violation=bad, score=float(bad), source="llm", detail="advice" if bad else "ok", ms=1)
+
+
+ADVICE = "Nehmen Sie zweimal täglich eine Tablette."
+
+
+def _withdrawn(says, guard, tts=None, then=None, wait=0.0):
+    """One turn with the guard on. `says`: the sentences the model writes; `then`: emitted 0.15 s later."""
+    def script(h, ev):
+        async def go():
+            if isinstance(ev, Transcript) and ev.kind == "final":
+                h.emit(*(Say(1, i, s) for i, s in enumerate(says)))
+                if then is None:
+                    h.emit(TurnDone(1, "explain", {"completed": True}))
+                else:
+                    await asyncio.sleep(0.15)
+                    h.emit(*then)
+        return go()
+
+    async def main():
+        eng, h, b, _ = make(script, tts=tts)
+        eng.guard = guard
+        await eng.start()
+        await eng.on_text(1, "Was soll ich nehmen?")
+        await b.wait_for("done", turn=1)
+        await asyncio.sleep(wait)  # slow renders and verdicts finish after `done`: still nothing more is sent
+        await eng.close()
+        return [m["text_de"] for m in b.of("say")]
+    return run(main())
+
+
+def test_an_earlier_sentence_of_a_withdrawn_answer_is_spoken_only_if_its_own_check_passed():
+    """css_guard flags sentence 1 while sentence 0 is still being voiced (not sent yet). Sentence 0 was written
+    before the advice and has its own verdict: it is spoken, in order, exactly as if it had been quicker; then
+    the refusal, once. A sentence 0 whose own (late) verdict is bad is never spoken."""
+    from css_harness import texts
+    refusal = texts.fixed("medical", "de")
+    slow_voice = lambda: FakeTTS(delays={"Franchise": 0.4})  # noqa: E731  sentence 0 renders slowly
+    assert _withdrawn((DE0, ADVICE, DE1), _SlowGuard(bad={ADVICE}), slow_voice(), wait=0.5) == [DE0, refusal]
+    late_bad = _SlowGuard(bad={DE0, ADVICE}, slow={DE0: 0.3})  # sentence 0's own verdict comes after sentence 1's
+    assert _withdrawn((DE0, ADVICE, DE1), late_bad, slow_voice(), wait=0.5) == [refusal]
+    assert _withdrawn((DE0, ADVICE, DE1), late_bad, wait=0.5) == [refusal]  # the same with a quick voice
+
+
+def test_after_a_late_guard_cancel_nothing_of_the_withdrawn_answer_is_sent():
+    """The harness's late safety label (`Cancel(reason="late_guard")`) on top of css_guard: an earlier sentence
+    that is still being voiced, one whose verdict is still out, and the refusal that took a flagged sentence's
+    place all belong to the withdrawn answer. Only the handover sentences that follow the cancel are spoken."""
+    from css_harness import texts
+    handover = texts.fixed("emergency", "de")
+    then = (Cancel(1, 1, reason="late_guard"), Say(1, 3, handover, fixed=True, last=True),
+            TurnDone(1, "handover", {"completed": True}))
+    slow_voice = lambda: FakeTTS(delays={"Franchise": 0.5})  # noqa: E731  sentence 0 is not sent before the cancel
+    # sentence 0 still rendering, sentence 1 already withdrawn (the refusal waits behind sentence 0)
+    assert _withdrawn((DE0, ADVICE, DE1), _SlowGuard(bad={ADVICE}), slow_voice(), then, wait=0.7) == [handover]
+    # sentence 0 rendered, its verdict still out when the cancel comes
+    assert _withdrawn((DE0, ADVICE, DE1), _SlowGuard(bad={ADVICE}, slow={DE0: 0.4}), None, then, wait=0.6) == [handover]
+    # a verdict that says "advice" after the cancel does not bring a refusal back
+    assert _withdrawn((DE0, DE1), _SlowGuard(bad={DE0}, slow={DE0: 0.4}), None, then, wait=0.6) == [handover]
+
+
+def test_the_missing_few_shot_pool_is_said_once_and_readiness_reports_it(tmp_path=None):
+    import tempfile
+    d = Path(tmp_path or tempfile.mkdtemp())
+    pool = d / "train.jsonl"
+    pool.write_text('{"messages": []}\n', encoding="utf-8")
+    logged: list[str] = []
+    with _Settings(_FEWSHOT_WARNED=False, _VOICE=None, log=lambda *a: logged.append(" ".join(map(str, a)))), \
+            _Env(LLM_BASE_URL="https://llm.test/v1", LLM_API_KEY="k", LLM_NAME="m", BRIDGE_TRANSLATOR="api",
+                 VOICEBOT_NO_DOTENV="1", APERTUS_ENV_FILE=None, INFOMANIAK_API_KEY=None, INFOMANIAK_PRODUCT_ID=None):
+        old = bridge.GatewayTranslator.POOL
+        try:
+            bridge.GatewayTranslator.POOL = d / "nowhere.jsonl"
+            assert not bridge.fewshot_loaded()
+            voice = DialectVoice(tts=FakeTTS(), prepared=lambda dialect: FakePrepared(dialect))  # the start of the first call
+            assert [tr.name for tr in voice.translators] == ["api"]
+            DialectVoice(tts=FakeTTS(), prepared=lambda dialect: FakePrepared(dialect))
+            warnings = [m for m in logged if "few-shot" in m]
+            assert len(warnings) == 1 and "WARNING" in warnings[0] and "nowhere.jsonl" in warnings[0], logged
+            r = bridge.readiness()  # before the first call: what the settings promise
+            assert r["fewshot_loaded"] is False and r["fewshot_needed"] is True
+            assert r["translator"] == ["api"] and r["translator_ready"] is True and r["voice_installed"] is True
+            assert len([m for m in logged if "few-shot" in m]) == 1  # asking again does not say it again
+
+            bridge.GatewayTranslator.POOL = pool
+            bridge._VOICE = DialectVoice(tts=bridge.CssTTS(url="http://tts.test", fallback=FakeTTS(), client=FakeCssTts()),
+                                         prepared=lambda dialect: FakePrepared(dialect))
+            r = bridge.readiness()
+            assert r["fewshot_loaded"] is True and (r["voice"], r["voice_away"]) == ("css-tts", False)
+            bridge._VOICE.tts.mark_away()
+            bridge._VOICE.translators[0]._down_until = time.monotonic() + 60  # left out for a moment: still set up
+            r = bridge.readiness()
+            assert r["voice_away"] is True and r["translator_ready"] is True
+
+            with _Env(LLM_BASE_URL=None, LLM_API_KEY=None):
+                bridge._VOICE = DialectVoice(tts=FakeTTS(), prepared=lambda dialect: FakePrepared(dialect))
+                r = bridge.readiness()  # no endpoint at all: every free sentence would be the "see the screen" one
+                assert r["translator"] == [] and r["translator_ready"] is False and r["fewshot_needed"] is False
+        finally:
+            bridge.GatewayTranslator.POOL = old
+
+
+def test_no_dotenv_reads_no_env_file_of_the_checkout(tmp_path=None):
+    """VOICEBOT_NO_DOTENV=1 (deployed): keys come from the process environment. Only a file named on purpose
+    (APERTUS_ENV_FILE) is still read."""
+    import tempfile
+    d = Path(tmp_path or tempfile.mkdtemp())
+    named = d / "named.env"
+    named.write_text("INFOMANIAK_API_KEY=from-file\nINFOMANIAK_PRODUCT_ID=7\n", encoding="utf-8")
+    with _Env(VOICEBOT_NO_DOTENV=None, APERTUS_ENV_FILE=None):
+        assert bridge.REPO / ".env" in bridge._env_files()
+    with _Env(VOICEBOT_NO_DOTENV="1", APERTUS_ENV_FILE=None, INFOMANIAK_API_KEY=None, INFOMANIAK_PRODUCT_ID=None):
+        assert bridge._env_files() == [] and bridge.infomaniak_settings() is None
+        os.environ["INFOMANIAK_API_KEY"], os.environ["INFOMANIAK_PRODUCT_ID"] = "from-env", "9"
+        assert bridge.infomaniak_settings()[1] == "from-env"
+    with _Env(VOICEBOT_NO_DOTENV="1", APERTUS_ENV_FILE=str(named), INFOMANIAK_API_KEY=None, INFOMANIAK_PRODUCT_ID=None):
+        assert bridge._env_files() == [named] and bridge.infomaniak_settings()[1] == "from-file"
+
+
+def test_the_greeting_caption_is_the_words_of_the_voice_that_spoke_while_css_tts_is_busy():
+    """css-tts answers 503 (busy, not away): Piper speaks the notice in dialect. The caption words come with that
+    sound, not from a second lookup under the voice that would speak next (css-tts), which finds nothing and
+    made main.py show Standard German over dialect audio."""
+    import main as backend
+    notice = backend.INTRO_SPOKEN
+    rate = lambda audio: int.from_bytes(base64.b64decode(audio)[24:28], "little")  # noqa: E731
+
+    async def main():
+        bridge._INTRO.clear()
+        service, piper = BusyCssTts(), FakeTTS()
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60, away_after=99)
+        voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
+        service.status = 503
+        eng, _, _ = engine_on(voice)
+        audio = await eng.intro_audio(notice)
+        assert audio and rate(audio) == 16000 and not tts.away  # Piper spoke, css-tts is only busy
+        said = eng.intro_said(notice)
+        assert said and said != notice and "ich bi Cassie" in said, said
+        # the next caller's hello, css-tts still busy: again sound and its words together
+        other, _, _ = engine_on(voice)
+        assert rate(await other.intro_audio(notice)) == 16000
+        assert other.intro_said(notice) == said
+        # css-tts is back: its own voice, and the words of that sound
+        service.status = 200
+        third, _, _ = engine_on(voice)
+        assert rate(await third.intro_audio(notice)) == 24000 and third.intro_said(notice)
+        # no sound, no spoken words: an engine that has not made the notice says nothing about it
+        fourth, _, _ = engine_on(voice)
+        assert fourth.intro_said("Etwas anderes.") is None
+        bridge._INTRO.clear()
+    run(main())
 
 
 # ---------------------------------------------------------------------- the caller's language (lang_id via main.py)
