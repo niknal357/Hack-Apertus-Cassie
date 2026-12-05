@@ -107,6 +107,7 @@ class FakePlayback {
 
 /** A session in `mode` ('speaker' = phone, 'call' = desktop) with one "Mhm" clip, as after `ready` + `fillers`. */
 function session(mode) {
+  // (see `speechStart` for the VAD's own start of a segment)
   now += 10_000;
   const playback = new FakePlayback();
   const injector = Injector.create({
@@ -134,7 +135,16 @@ function session(mode) {
     for (let t = 0; t < ms; t += FRAME_MS) frame(prob);
   };
   const of = (type) => sent.filter((m) => m.type === type);
-  return { svc, playback, sent, run, of, frameCount: () => n };
+  /** A message of the server, as it arrives on the socket. */
+  const server = (msg) => svc.handleServerRawMessage(JSON.stringify(msg));
+  /** The VAD's onSpeechStart of a new segment, as in ensureVad: suspect on a phone while Cassie is audible. */
+  const speechStart = () => {
+    svc.beginUtterance();
+    svc.cleanSpeechFrames = 0;
+    svc.framesSinceClean = null;
+    svc.segmentSuspect = mode === 'speaker' && playback.quietForMs() < svc.echoMarginMs();
+  };
+  return { svc, playback, sent, run, of, server, speechStart, frameCount: () => n };
 }
 
 /** How many 32 ms microphone frames a base64 WAV (16 bit, 44 byte header) holds. */
@@ -279,4 +289,146 @@ test('desktop (call mode): the caller goes on after the commit, as before: one u
   assert.equal(merged.turn, 2);
   assert.ok(wavFrames(merged.data) > firstFrames + 30);
   assert.ok(wavFrames(merged.data) <= s.frameCount(), 'no frame twice at the seam');
+});
+
+// ---- found in review of the first fix
+
+test('phone: a sound too short to be an utterance does not take the committed turn back', async () => {
+  const s = session('speaker');
+  firstHalf(s);
+  await timers(300);
+  s.playback.play(300, true); // the "Mhm"
+  s.run(1200, SILENCE);
+  s.svc.endUtterance(); // the VAD's onSpeechEnd
+  s.playback.play(200, true); // a filler the server asked for ("Momänt …") is audible when the caller makes a sound
+  s.speechStart();
+  assert.equal(s.svc.segmentSuspect, true);
+  s.run(200 + 340, SILENCE); // the filler and its echo margin pass
+  s.run(7 * FRAME_MS, SPEECH); // 7 frames of clear speech: accepted by the echo guard, but under ~280 ms
+  s.run(1200, SILENCE);
+  s.svc.endUtterance();
+  assert.deepEqual(s.of('interrupt'), [], 'turn 1 is not interrupted: nothing would replace it');
+  assert.equal(s.svc.activeTurn, 1, 'turn 1 still waits for its answer');
+  s.server({ type: 'say', turn: 1, seq: 0, text: 'Grüezi', audio: null });
+  assert.equal(s.playback.enqueued.at(-1).text, 'Grüezi', 'and its answer plays');
+});
+
+test('phone: the same sound, going on to ~280 ms and more, is merged then', async () => {
+  const s = session('speaker');
+  firstHalf(s);
+  const firstFrames = wavFrames(s.of('audio')[0].data);
+  await timers(300);
+  s.playback.play(300, true);
+  s.run(1200, SILENCE);
+  s.svc.endUtterance();
+  s.playback.play(200, true);
+  s.speechStart();
+  s.run(200 + 340, SILENCE);
+  s.run(7 * FRAME_MS, SPEECH);
+  assert.deepEqual(s.of('interrupt'), []);
+  s.run(3 * FRAME_MS, SPEECH);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  // the VAD may still call it a misfire: what was merged goes out all the same
+  s.svc.vadMisfire();
+  s.run(400, SILENCE);
+  const merged = s.of('audio').at(-1);
+  assert.equal(merged.turn, 2);
+  assert.ok(wavFrames(merged.data) > firstFrames, 'the first half is in it');
+});
+
+test('phone: an answer that arrives while the caller goes on under the "Mhm" waits; the question stays whole', async () => {
+  const s = session('speaker');
+  firstHalf(s);
+  const firstFrames = wavFrames(s.of('audio')[0].data);
+  await timers(300);
+  s.playback.play(500, true); // the "Mhm", 500 ms
+  s.run(100, SILENCE);
+  const resumedAt = s.frameCount();
+  s.run(300, SPEECH); // the caller goes on under the "Mhm"
+  const queued = s.playback.enqueued.length;
+  s.server({ type: 'say', turn: 1, seq: 0, text: 'Bi 300 Franke Franchise', audio: null });
+  s.server({ type: 'done', turn: 1 });
+  assert.equal(s.playback.enqueued.length, queued, 'the answer does not start');
+  s.run(1500, SPEECH);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.equal(s.playback.enqueued.length, queued, 'the answer to half the question is never played');
+  s.run(400, SILENCE);
+  const merged = s.of('audio').at(-1);
+  assert.equal(merged.turn, 2);
+  const secondHalf = s.frameCount() - resumedAt;
+  assert.ok(wavFrames(merged.data) >= firstFrames + secondHalf, 'both halves are sent');
+  await timers(50);
+  assert.equal(s.playback.enqueued.length, queued);
+});
+
+test('phone: an answer held for a sound that was not the caller going on plays after a short silence', async () => {
+  const s = session('speaker');
+  firstHalf(s);
+  await timers(300);
+  s.playback.play(400, true);
+  s.run(100, SILENCE);
+  s.run(200, SPEECH); // e.g. the echo of the "Mhm": a new, suspect utterance
+  const queued = s.playback.enqueued.length;
+  s.server({ type: 'say', turn: 1, seq: 0, text: 'Bi 300 Franke Franchise', audio: null });
+  assert.equal(s.playback.enqueued.length, queued, 'held at first');
+  s.run(400, SILENCE);
+  assert.equal(s.playback.enqueued.at(-1).text, 'Bi 300 Franke Franchise', 'then it plays');
+  assert.deepEqual(s.of('interrupt'), []);
+  assert.equal(s.svc.committedUtterance, null, 'and the answer has begun: no merge after it');
+});
+
+test('phone: two frames of speech at the moment the "Mhm" is due: no "Mhm", and the short rest is kept', async () => {
+  const s = session('speaker');
+  firstHalf(s);
+  const firstFrames = wavFrames(s.of('audio')[0].data);
+  await timers(200);
+  s.run(2 * FRAME_MS, SPEECH); // not yet the ~100 ms of a new utterance
+  await timers(80); // ACK_WAIT_MS is over
+  assert.equal(s.playback.enqueued.length, 0, 'no acknowledgement into the first syllable');
+  s.run(480 - 2 * FRAME_MS, SPEECH); // "… und d Rächnig"
+  await timers(150);
+  assert.equal(s.playback.enqueued.length, 0);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  s.run(400, SILENCE);
+  const merged = s.of('audio').at(-1);
+  assert.equal(merged.turn, 2);
+  assert.ok(wavFrames(merged.data) >= firstFrames + 15, 'both halves are sent');
+});
+
+test('phone: silence at the moment the "Mhm" is due after one stray frame: the "Mhm" still plays', async () => {
+  const s = session('speaker');
+  firstHalf(s);
+  await timers(200);
+  s.run(FRAME_MS, SPEECH);
+  await timers(80);
+  s.run(FRAME_MS, SILENCE);
+  await timers(120);
+  assert.equal(s.playback.enqueued.length, 1, 'the acknowledgement plays a little later');
+});
+
+test("phone: a merge does not bring back the echo of the answer before, which the first half's snapshot had cut", async () => {
+  const s = session('speaker');
+  // the first half begins while the answer before is still audible: 600 ms under it, then the caller alone
+  s.playback.play(600, false);
+  s.speechStart();
+  assert.equal(s.svc.segmentSuspect, true);
+  s.run(2500, SPEECH);
+  let guard = 0;
+  while (s.of('commit').length === 0 && guard++ < 40) s.run(FRAME_MS, SILENCE);
+  const first = s.of('audio').at(-1);
+  const firstFrames = wavFrames(first.data);
+  assert.ok(firstFrames < Math.round(2500 / FRAME_MS) - 3, `the part under the answer was cut off (${firstFrames})`);
+  const turn = first.turn;
+  const committedAt = s.frameCount();
+  s.run(160, SPEECH); // the caller goes on right after the commit
+  s.run(1000, SPEECH);
+  assert.deepEqual(s.of('interrupt').at(-1), { type: 'interrupt', turn, heard: '', spoken_ms: 0 });
+  s.run(400, SILENCE);
+  const merged = s.of('audio').at(-1);
+  assert.equal(merged.turn, turn + 1);
+  assert.ok(wavFrames(merged.data) > firstFrames + s.frameCount() - committedAt - 12, 'both halves');
+  assert.ok(
+    wavFrames(merged.data) <= s.frameCount() - 12,
+    `the old answer's echo (~19 frames) stays out: ${wavFrames(merged.data)} of ${s.frameCount()} frames`,
+  );
 });
