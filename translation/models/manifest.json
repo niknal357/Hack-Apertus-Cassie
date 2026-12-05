@@ -1,0 +1,31 @@
+{
+  "_about": "Model weights the voicebot runs that are too large for git. Each file is fetched by `python -m dialect_voice.models fetch` (run in translation/runtime) into CSS_MODELS_DIR (default ~/.cache/css-voicebot/models) and checked against its sha256. url: hf://<owner>/<repo>/<file>[@revision], https://..., file:///... or a plain path. A url or sha256 of null is filled in by `models upload` or `models pin`. See translation/models/README.md.",
+  "default_translator": "apertus-8b-gsw-v2",
+  "translators": {
+    "apertus-8b-gsw-v2": {
+      "about": "Apertus v1.5 8B (text weights, Q8_0) + LoRA v2: Standard German -> 8 Swiss German dialects. About 62 chrF++ on real Swiss German text; 0 changed numbers and 0 lost negations in 1,415 test sentences; first sentence in about 0.3 s on an RTX 5080 (8.8 GB VRAM). Trained in niknal357/apertus-local, swiss-german/ (branch t3/swiss-german-finetuning).",
+      "prompt": "apertus-8b-gsw",
+      "license": "base: Apache-2.0 (swiss-ai/Apertus); adapter: to be stated when it is published (it follows its training data, see apertus-local swiss-german/README.md)",
+      "files": {
+        "base": {
+          "name": "apertus-v1.5-8b-text-q8_0.gguf",
+          "url": null,
+          "sha256": null,
+          "bytes": null
+        },
+        "lora": {
+          "name": "v2-lora-f16.gguf",
+          "url": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "server": {
+        "port": 8091,
+        "ctx": 4096,
+        "parallel": 4,
+        "gpu_layers": 99
+      }
+    }
+  }
+}

@@ -23,6 +23,11 @@
 #   TTS_URL=http://127.0.0.1:8020   the css-tts service that speaks (Qwen3-TTS, NVIDIA GPU). Start it first, see
 #                               css-tts/README.md; Piper speaks while it does not answer
 #   TTS=piper                   Piper speaks, css-tts is not asked
+#   TRANSLATOR_SERVE=1          also start the team's dialect translator (Apertus 8B + LoRA) on this computer's GPU:
+#                               fetches its weights once (translation/models/README.md), then runs llama.cpp's
+#                               llama-server on 127.0.0.1:8091 (TRANSLATOR_PORT). Needs llama-server (LLAMA_SERVER=path)
+#   TRANSLATOR_URL=http://host:8091   use a translator server that already runs (here or on a teammate's computer);
+#                               without either, the 70B over the gateway translates
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
 
@@ -250,7 +255,7 @@ case "${1:-}" in
     if site_is_stale; then build_site; fi
     ;;
   *)
-    sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,31p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
@@ -268,6 +273,37 @@ fi
 if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml, importlib.util as u, sys; sys.exit(0 if (u.find_spec('piper') or u.find_spec('piper_tts')) else 1)" 2>/dev/null; then
   echo "Note: this Python lacks packages of the harness engine (the dialect voice). Add them with:" >&2
   echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-harness.txt\"" >&2
+fi
+
+# ---------------------------------------------------------------- the fine-tuned translator (optional)
+# llama-server loads for a while; the pipeline does not wait for it: the gateway translates until it answers.
+TRANSLATOR_PID=""
+stop_translator() {
+  [ -z "$TRANSLATOR_PID" ] || kill "$TRANSLATOR_PID" 2>/dev/null || true
+}
+if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; then
+  TRANSLATOR_PORT="$(setting TRANSLATOR_PORT)"
+  TRANSLATOR_PORT="${TRANSLATOR_PORT:-8091}"
+  say "Dialect translator: weights (translation/models/manifest.json), then llama-server on 127.0.0.1:$TRANSLATOR_PORT"
+  (cd "$ROOT/translation/runtime" && "$PY" -m dialect_voice.models fetch >/dev/null) || {
+    echo "The translator's weights are not here (see above). Without TRANSLATOR_SERVE=1 the gateway translates." >&2
+    exit 1
+  }
+  TRANSLATOR_CMD=()
+  while IFS= read -r arg; do
+    TRANSLATOR_CMD+=("$arg")
+  done < <(cd "$ROOT/translation/runtime" && TRANSLATOR_HOST=127.0.0.1 TRANSLATOR_PORT="$TRANSLATOR_PORT" \
+           "$PY" -m dialect_voice.models serve --no-fetch --argv | tr -d '\r')
+  [ "${#TRANSLATOR_CMD[@]}" -gt 0 ] || { echo "No llama-server command (see above)." >&2; exit 1; }
+  # Windows (Git Bash): Python names the program C:\...\llama-server.exe; bash runs it by its /c/... name
+  if command -v cygpath >/dev/null 2>&1; then TRANSLATOR_CMD[0]="$(cygpath -u "${TRANSLATOR_CMD[0]}")"; fi
+  "${TRANSLATOR_CMD[@]}" >"${TMPDIR:-/tmp}/css-translator-server.log" 2>&1 &
+  TRANSLATOR_PID=$!
+  trap stop_translator EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  export TRANSLATOR_URL="http://127.0.0.1:$TRANSLATOR_PORT"
+  echo "   llama-server log: ${TMPDIR:-/tmp}/css-translator-server.log"
 fi
 
 # The Java backend is what the browser talks to. Without a JDK the Python service serves the page itself.
@@ -334,7 +370,11 @@ cat <<EOF
 EOF
 cd "$BACKEND"
 if [ -z "$JAVA" ]; then
-  exec "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"
+  if [ -z "$TRANSLATOR_PID" ]; then
+    exec "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"
+  fi
+  "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"  # not exec: the translator server stops with it
+  exit $?
 fi
 
 # ---------------------------------------------------------------- pipeline (Python) behind the backend (Java)
@@ -367,6 +407,7 @@ stop_all() {
   trap - EXIT INT TERM
   [ -z "$API_PID" ] || kill "$API_PID" 2>/dev/null || true
   [ -z "$PIPELINE_PID" ] || kill "$PIPELINE_PID" 2>/dev/null || true
+  stop_translator
   wait 2>/dev/null || true
 }
 trap stop_all EXIT

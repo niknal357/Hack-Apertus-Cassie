@@ -918,6 +918,94 @@ def test_local_translator_uses_the_adapter_named_by_the_environment(tmp_path=Non
         assert bridge.LocalTranslator.adapter() == DEFAULT_ADAPTER
 
 
+class FakeLlamaClient:
+    """Stands in for `dialect_voice.server_translator.LlamaServerTranslator`: `up` False = the server is away."""
+
+    def __init__(self, up: bool = True, text: str = "Iri Franchise isch 300 Franke."):
+        self.up, self.text, self.calls = up, text, []
+
+    def health(self, timeout: float = 2.0) -> str:
+        return "ok" if self.up else "down"
+
+    def translate_ex(self, text, dialect, timeout=None):
+        from dialect_voice.server_translator import ServerUnavailable
+        from dialect_voice.translator import TranslationResult
+        self.calls.append((text, dialect, timeout))
+        if not self.up:
+            raise ServerUnavailable("translator server unreachable: URLError")
+        return TranslationResult(self.text, 0.01, 60, 8, True, "stop")
+
+
+def test_the_translator_server_is_asked_first_when_it_is_set():
+    with _Env(TRANSLATOR_URL="http://127.0.0.1:8091", BRIDGE_TRANSLATOR=None, LLM_BASE_URL="https://llm.test/v1",
+              LLM_API_KEY="k", LLM_NAME="m", VOICEBOT_NO_DOTENV="1", APERTUS_ENV_FILE=None,
+              INFOMANIAK_API_KEY=None, INFOMANIAK_PRODUCT_ID=None):
+        names = [t.name for t in DialectVoice._default_translators()]
+        assert names[0] == "server" and names[-1] == "api", names
+        with _Env(BRIDGE_TRANSLATOR="api"):
+            assert "server" not in [t.name for t in DialectVoice._default_translators()]
+        with _Env(BRIDGE_TRANSLATOR="server"):
+            assert [t.name for t in DialectVoice._default_translators()] == ["server"]
+    with _Env(TRANSLATOR_URL=None, BRIDGE_TRANSLATOR=None):
+        assert "server" not in [t.name for t in DialectVoice._default_translators()]  # nothing changes without it
+    with _Env(TRANSLATOR_URL=None, BRIDGE_TRANSLATOR="server"):
+        (only,) = DialectVoice._default_translators()
+        assert not only.configured and not only.ready  # asked for, not set: readiness says no translator
+
+
+def test_the_translator_server_translates_and_the_next_one_takes_over_while_it_is_away():
+    client = FakeLlamaClient()
+    server = bridge.ServerTranslator("http://127.0.0.1:8091", client=client)
+    backup = FakeTranslator()
+    voice = DialectVoice(translators=[server, backup], tts=FakeTTS(), prepared=lambda d: FakePrepared({}))
+    assert voice._translate(DE0, "zh") == ("Iri Franchise isch 300 Franke.", "server")
+    client.up = False
+    got = voice._translate(DE0, "zh")
+    assert got is not None and got[1] == backup.name  # the sentence is not lost
+    assert not server.ready  # left out for a moment, not asked for every sentence
+    calls = len(client.calls)
+    voice._translate(DE1, "zh")
+    assert len(client.calls) == calls
+    client.up = True
+    server.ping()  # the keep-alive finds it back at once
+    assert server.ready and voice._translate(DE0, "zh")[1] == "server"
+
+
+def test_the_translator_server_gets_the_sentences_time_left():
+    client = FakeLlamaClient()
+    server = bridge.ServerTranslator("http://127.0.0.1:8091", client=client)
+    voice = DialectVoice(translators=[server], tts=FakeTTS(), prepared=lambda d: FakePrepared({}))
+
+    async def main():
+        return await voice._translate_live(DE0, "be", budget_s=3.0)
+    assert run(main()) == ("Iri Franchise isch 300 Franke.", "server")
+    timeout = client.calls[-1][2]
+    assert timeout is not None and 0 < timeout <= 3.0
+
+
+def test_the_translator_server_warms_up_once_and_says_when_it_is_away():
+    client = FakeLlamaClient()
+    server = bridge.ServerTranslator("http://127.0.0.1:8091", client=client)
+    server.load("be")
+    server.load("zh")
+    assert [c[0] for c in client.calls] == [bridge.ServerTranslator.WARM_TEXT]
+    away = bridge.ServerTranslator("http://127.0.0.1:8091", client=FakeLlamaClient(up=False))
+    away.load("be")  # no exception: the next translator speaks
+    assert not away.ready
+    with _Settings(_VOICE=DialectVoice(translators=[away, FakeTranslator()], tts=FakeTTS(),
+                                       prepared=lambda d: FakePrepared({}))):
+        r = bridge.readiness()
+        assert r["translator"][0] == "server" and r["translator_server"] is False and r["translator_ready"]
+
+
+def test_an_untranslated_german_sentence_from_a_translator_is_not_spoken():
+    src = "Die Franchise ist der Betrag, den Sie jedes Jahr selbst an die Arztkosten bezahlen."
+    client = FakeLlamaClient(text="D Franchise isch dr Betrag, den Sie jedes Jahr selbst an die Arztkosten bezahlen.")
+    server = bridge.ServerTranslator("http://127.0.0.1:8091", client=client)
+    voice = DialectVoice(translators=[server], tts=FakeTTS(), prepared=lambda d: FakePrepared({}))
+    assert voice._translate(src, "zh") is None
+
+
 class FakeCssTts:
     """The css-tts service: records what it was asked to say; `down` makes every request fail."""
 

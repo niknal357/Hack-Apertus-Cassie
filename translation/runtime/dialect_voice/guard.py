@@ -211,6 +211,29 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s.strip().lower())
 
 
+def copied_run(source: str, output: str) -> int:
+    """Longest run of consecutive words the output copies unchanged from the source (numbers left out: they are
+    copied anyway)."""
+    d = [w.lower() for w in re.findall(r"\w+", source) if not w.isdigit()]
+    o = [w.lower() for w in re.findall(r"\w+", output) if not w.isdigit()]
+    grams = {tuple(d[i:i + k]) for k in range(1, min(len(d), 40) + 1) for i in range(len(d) - k + 1)}
+    best = 0
+    for i in range(len(o)):
+        k = best + 1
+        while i + k <= len(o) and tuple(o[i:i + k]) in grams:
+            best = k
+            k += 1
+    return best
+
+
+def untranslated(source: str, output: str) -> bool:
+    """Left in Standard German: 6+ words in a row copied and at least half the sentence (a translator that stops
+    translating halfway leaves a German tail). Names and places are copied legitimately but stay short. From the
+    8B adapter's evaluation (apertus-local swiss-german/pipeline/guards.py)."""
+    run = copied_run(source, output)
+    return run >= 6 and run >= 0.5 * len([w for w in re.findall(r"\w+", source) if not w.isdigit()])
+
+
 def degenerate(source: str, output: str, finish_reason: str | None = None) -> str:
     """'' if the output is usable, else the reason: empty | max_tokens | too_long."""
     if not output or not output.strip():
