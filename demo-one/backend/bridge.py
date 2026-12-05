@@ -68,6 +68,8 @@ Dialect voice per `Say` (`DialectVoice.render`)
    per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
    never produced.
 Non-German turns (French, English callers): no voice of ours yet, so the `say` carries the text and `audio: null`.
+An Italian caller gets the harness's German answer the same way, as a caption: a Swiss German voice would not help
+them. While the caller's language is not German the browser has no dialect fillers either (`on_language`).
 
 Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
 `BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
@@ -999,6 +1001,8 @@ class _Turn:
     turn: int
     text: str = ""
     lang: str = "de"
+    heard_lang: str = ""       # the language of the caller's audio (speech-to-text / lang_id); `lang` follows the harness
+    lang_prob: float = 0.8     # how sure the audio is of it (on_language); 0.8 when nobody said
     tseq: int = 0              # Transcript.seq
     final: bool = False
     t_final: float = 0.0
@@ -1067,6 +1071,7 @@ class HarnessEngine:
         self._playhead = 0.0      # estimated monotonic time when the browser's audio queue runs dry
         self._real_playback = False  # set when the browser reports playback itself (on_playback)
         self._closed = False
+        self._fillers_on = True   # False while the caller speaks another language than German: no dialect "mhm"
 
     # ------------------------------------------------------------------ helpers
     def _spawn(self, coro: Any) -> asyncio.Task:
@@ -1181,6 +1186,8 @@ class HarnessEngine:
 
     async def send_fillers(self) -> None:
         assert self.voice is not None
+        if not self._fillers_on:
+            return  # the caller does not speak German (on_language): nothing to render or send
         if getattr(self.voice, "own_voice", False):
             # another voice than Piper: its fillers take a moment the first time, so they follow on their own
             self._spawn(self._send_own_fillers(self.dialect))
@@ -1188,6 +1195,8 @@ class HarnessEngine:
         await self._send_pack(self.dialect, await asyncio.to_thread(self.voice.filler_pack, self.dialect))
 
     async def _send_pack(self, dialect: str, pack: dict[str, list[tuple[str, str, bytes]]]) -> None:
+        if not self._fillers_on:
+            return  # the caller does not speak German (on_language): no dialect fillers, also not a late pack
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
                         for i, txt, wav in items] for kind, items in pack.items()}
         await self._send(type="fillers", dialect=dialect, clips=clips)
@@ -1242,12 +1251,30 @@ class HarnessEngine:
         except Exception as e:
             log("gateway warm-up failed:", type(e).__name__)
 
+    async def on_language(self, turn: int, lang: str, prob: float, settled: bool) -> None:
+        """The language layer's word on this turn (main.py calls it before `on_transcript`): how sure the audio is
+        of the turn's language. The harness gets that instead of a fixed 0.8, so a settled French conversation
+        stays French on "Oui" (it trusts a short turn's label from 0.9 on) and an unsure label leaves the decision
+        to the words. Dialect fillers are for German only: for another language the browser gets an empty pack."""
+        t = self._turn(turn)
+        if t.final:
+            return
+        t.lang_prob = max(0.0, min(1.0, float(prob)))
+        german = lang == "de" or lang not in ("fr", "en", "it")
+        if german != self._fillers_on:
+            self._fillers_on = german
+            if german:
+                await self.send_fillers()
+            else:
+                await self._send(type="fillers", dialect=self.dialect, clips={})
+
     async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None:
         t = self._turn(turn)
         if t.final:
             return
         t.text = (text or "").strip()
         t.lang = lang if lang in ("de", "fr", "en", "it") else "de"
+        t.heard_lang = t.lang
         if not t.text:
             if final:
                 await self._finish_empty(t)
@@ -1363,6 +1390,10 @@ class HarnessEngine:
         self._new_session()
         await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                       dialect=self.dialect, profile_token=self.profile_token))
+        if not self._fillers_on:  # the new conversation starts in German again: the browser needs its fillers back
+            self._fillers_on = True
+            if self.voice is not None:
+                await self.send_fillers()
 
     async def close(self) -> None:
         if self._closed:
@@ -1409,7 +1440,7 @@ class HarnessEngine:
         t.filler_task = self._spawn(self._filler_after(t))
         if self.guard is not None:
             self._spawn(self._guard_question(t))  # beside the answer: it adds no wait
-        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
+        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=t.lang_prob))  # type: ignore[arg-type]
         t.tseq += 1
 
     async def _guard_question(self, t: _Turn) -> None:
@@ -1507,7 +1538,10 @@ class HarnessEngine:
                 return
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
-            o.task = self._spawn(self._render(t, o, ev.lang))
+            # An Italian caller: the harness answers in German (it has no Italian texts yet). That answer is shown,
+            # not spoken: the dialect voice is for callers who speak German.
+            voice_lang = "it" if t.heard_lang == "it" and ev.lang == "de" else ev.lang
+            o.task = self._spawn(self._render(t, o, voice_lang))
             t.outs.append(o)
             t.wake.set()
         elif isinstance(ev, Cancel):

@@ -42,6 +42,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
 import dialect
+import lang_id
 import stt_local
 from calc_speech import calc_sentences, compare_sentences, year_so_far
 from privacy import NOTICE, redact
@@ -542,6 +543,10 @@ whisper = None  # the loaded stt_local backend (local mode only), set at startup
 # One worker thread for every STT call: one transcription at a time (a cancelled turn's job cannot be stopped,
 # it checks `dropped` between steps), and MLX wants its arrays used on the thread that made them.
 STT_POOL = ThreadPoolExecutor(1, thread_name_prefix="stt")
+# The language detector (lang_id.py): a small model that only says German, French, Italian or English. It looks at
+# the same audio on its own thread while the speech-to-text model encodes it. None: not loaded (tests, LANG_ID=stt).
+LANG_DETECTOR = None
+LANG_POOL = ThreadPoolExecutor(1, thread_name_prefix="lang")
 
 
 def load_whisper():
@@ -594,9 +599,10 @@ def split_long(x: np.ndarray, max_s: float = 28.0, min_s: float = 18.0) -> list[
     return out
 
 
-def transcribe(x: np.ndarray, dropped: threading.Event, force_lang: str | None = None) -> tuple[str, str]:
+def transcribe(x: np.ndarray, dropped: threading.Event, force_lang=None) -> tuple[str, str]:
     """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL.
-    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed).
+    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed),
+    or a function that picks the language from Whisper's probabilities (the language layer's look, lang_id.py).
     Audio longer than 30 s is decoded in pieces (split_long), so no part of it is dropped."""
     if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x) or not stt_local.has_speech(x):
         return "", ""  # silence or noise: nothing to decode, and nothing for Whisper to invent
@@ -606,9 +612,9 @@ def transcribe(x: np.ndarray, dropped: threading.Event, force_lang: str | None =
             text, piece_lang = transcribe(piece, dropped, lang)
             if text:
                 texts.append(text)
-                lang = lang or piece_lang
-        return " ".join(texts), (lang or "")
-    pick = (lambda probs: force_lang) if force_lang else pick_lang
+                lang = piece_lang if callable(lang) or not lang else lang  # the first piece decides for the rest
+        return " ".join(texts), (lang if isinstance(lang, str) else "")
+    pick = force_lang if callable(force_lang) else (lambda probs: force_lang) if force_lang else pick_lang
     r = whisper.run(x, pick, HOTWORDS, dropped)  # at most 30 s here (longer audio is split above)
     if r is None:  # dropped while running
         return "", ""
@@ -636,6 +642,16 @@ async def stt(audio: bytes, mime: str) -> tuple[str, str]:
 _STT_DEFAULT = stt  # tests replace main.stt with a fake; the piecewise path below is used only with the real one
 
 
+class _Either:
+    """`dropped` for a transcription that two things can stop."""
+
+    def __init__(self, *events: threading.Event):
+        self.events = events
+
+    def is_set(self) -> bool:
+        return any(e.is_set() for e in self.events)
+
+
 class IncrementalSTT:
     """Transcribes one turn piece by piece, so that after the caller's last word only the last piece is left.
 
@@ -649,12 +665,17 @@ class IncrementalSTT:
     text is ready for the next piece; only a new turn, `reset` or the end of the connection drops it. A prefix is
     reused only if its samples are identical (a digest check): if the browser trimmed the start (echo guard), the
     whole utterance is decoded as before.
+
+    With a language layer (`language`, lang_id.Layer) every piece of audio is also a look at the caller's
+    language: the detector hears the whole utterance so far while the new piece is decoded. The newest look decides
+    the turn's language. If that is another language than the kept text was decoded in (the first pause came
+    after one second, the caller is French after all), the whole utterance is decoded again in the right one.
     """
 
     MIN_TAIL = 1600  # 0.1 s; a shorter rest is not decoded
 
-    def __init__(self, run: Callable[..., tuple[str, str]], pool: ThreadPoolExecutor):
-        self.run, self.pool = run, pool
+    def __init__(self, run: Callable[..., tuple[str, str]], pool: ThreadPoolExecutor, language=None):
+        self.run, self.pool, self.language = run, pool, language
         self.done: tuple[int, int, bytes, str, str] | None = None  # (turn, samples, digest, text, lang) of the last snapshot
         self.job: tuple[int, asyncio.Future, threading.Event] | None = None  # the transcription running now
         self.reused_s = 0.0  # seconds of audio not decoded again in the last call (for tests and the log)
@@ -688,18 +709,45 @@ class IncrementalSTT:
     async def _compute(self, turn: int, x: np.ndarray, snapshot: bool, dropped: threading.Event) -> tuple[str, str]:
         loop = asyncio.get_running_loop()
         d, self.reused_s = self.done, 0.0
-        if d and d[0] == turn and d[1] <= len(x) and self.digest(x[: d[1]]) == d[2]:
+        look = self.language.look(turn, x) if self.language is not None else None  # the detector starts now
+        if look is not None:
+            look.dropped = dropped
+        reuse = bool(d and d[0] == turn and d[1] <= len(x) and self.digest(x[: d[1]]) == d[2])
+        if reuse and look is not None and (look.full or not d[4]):
+            reuse = False  # a look by the speech-to-text model itself, or no words so far: it needs the whole utterance
+        if reuse:
             tail, (_, n, _, head, head_lang) = x[d[1]:], d
-            rest, rest_lang = ("", "")
-            if len(tail) >= self.MIN_TAIL:
+            rest, rest_lang, want = "", "", head_lang
+            if len(tail) >= self.MIN_TAIL and look is None:
                 rest, rest_lang = await loop.run_in_executor(self.pool, self.run, tail, dropped, head_lang or None)
-            text, lang = f"{head} {rest}".strip(), head_lang or rest_lang
-            self.reused_s = n / 16000
-            print(f"stt: reused {n / 16000:.1f}s already transcribed, decoded {len(tail) / 16000:.1f}s")
+            elif len(tail) >= self.MIN_TAIL:
+                # The look on the whole utterance decides the piece's language, after the encoder pass. If it is
+                # no longer the language of the kept text, the piece is not decoded at all (`changed`).
+                changed = threading.Event()
+                rest, rest_lang = await loop.run_in_executor(self.pool, self.run, tail, _Either(dropped, changed),
+                                                             look.tail(head_lang, changed))
+            if look is not None and not dropped.is_set():
+                want = await look.language()
+            if dropped.is_set():
+                if look is not None:
+                    look.cancel()
+                return "", ""
+            if want != head_lang:
+                # more audio, another language: the kept text was decoded in the wrong one. All of it again.
+                print(f"stt: the language changed from {head_lang} to {want}, decoding all {len(x) / 16000:.1f}s again")
+                text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, want)
+            else:
+                text, lang = f"{head} {rest}".strip(), head_lang or rest_lang
+                self.reused_s = n / 16000
+                print(f"stt: reused {n / 16000:.1f}s already transcribed, decoded {len(tail) / 16000:.1f}s")
         else:
-            text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, None)
+            text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, look.pick if look else None)
         if dropped.is_set():
+            if look is not None:
+                look.cancel()
             return "", ""
+        if look is not None and text.strip():
+            look.accept()  # words were found: the look counts. A look on noise never moves the language
         if snapshot:
             self.done = (turn, len(x), self.digest(x), text, lang)
         return text, lang
@@ -1280,9 +1328,12 @@ class Session:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global whisper
+    global whisper, LANG_DETECTOR
     if STT != "elevenlabs":  # at startup, not at import, so `import main` stays cheap
-        whisper = await asyncio.get_running_loop().run_in_executor(STT_POOL, load_whisper)  # loads and warms up
+        loop = asyncio.get_running_loop()
+        detector = loop.run_in_executor(LANG_POOL, lang_id.load)  # beside the speech-to-text model
+        whisper = await loop.run_in_executor(STT_POOL, load_whisper)  # loads and warms up
+        LANG_DETECTOR = await detector  # None: the speech-to-text model's own language scores are used
     yield
 
 
@@ -1351,7 +1402,9 @@ class Connection:
         self.engine: Engine | None = None
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
         self.stt_turn: int | None = None           # the turn stt_task belongs to
-        self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
+        # one connection is one caller: their language is decided from the audio and kept (lang_id.py)
+        self.language = lang_id.Layer(LANG_DETECTOR, LANG_POOL)
+        self.inc = IncrementalSTT(transcribe, STT_POOL, self.language)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
 
     async def send(self, **msg) -> None:
@@ -1378,6 +1431,7 @@ class Connection:
         # reaches the new engine
         await self.drop_stt()
         self.inc.drop()
+        self.language.reset()  # the new engine starts a new conversation, in German
         for job in list(self.jobs):
             job.cancel()
         if old:
@@ -1423,8 +1477,11 @@ class Connection:
             if final:
                 await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
             audio = base64.b64decode(data, validate=True)
+            heard = None  # the language layer's word on this turn (local speech-to-text only)
             if stt is _STT_DEFAULT and STT != "elevenlabs" and whisper is not None:
                 text, lang = await self.inc.transcribe(turn, decode_wav(audio), snapshot=not final)
+                if lang:
+                    heard = self.language.report()
             else:
                 text, lang = await stt(audio, mime)
         except asyncio.CancelledError:
@@ -1444,7 +1501,13 @@ class Connection:
         if not final and not getattr(self.engine, "sends_endpoint", False):
             await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
         # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
-        await asyncio.shield(self.engine.on_transcript(turn, text, lang, final))
+        await asyncio.shield(self.to_engine(turn, text, lang, final, heard))
+
+    async def to_engine(self, turn: int, text: str, lang: str, final: bool, heard: dict | None) -> None:
+        if heard and heard["lang"] == lang and hasattr(self.engine, "on_language"):
+            # how sure the audio is of this turn's language, and whether the conversation has settled on it
+            await self.engine.on_language(turn, lang, heard["prob"], heard["settled"])
+        await self.engine.on_transcript(turn, text, lang, final)
 
     async def commit(self, turn: int) -> None:
         pending = self.stt_task
@@ -1475,6 +1538,7 @@ class Connection:
                     # not be answered from the next one's profile.
                     await self.drop_stt()
                     self.inc.drop()
+                    self.language.reset()  # another customer: their conversation starts in German
                     for job in list(self.jobs):
                         job.cancel()
                     # the engine was created when the socket opened, before this message: tell it now
@@ -1505,6 +1569,7 @@ class Connection:
         elif kind == "reset":
             await self.drop_stt()
             self.inc.drop()
+            self.language.reset()  # a new conversation starts in German again
             await self.engine.reset()
         elif kind == "audio":
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running

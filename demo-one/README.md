@@ -72,7 +72,7 @@ On Windows with Git Bash, `bash backend/restart.sh` restarts the backend and wri
 
 ## Speech-to-text
 
-The backend runs an open Whisper model locally (`backend/stt_local.py`). It turns Swiss German speech into Standard German text and also accepts French, Italian and English. Each utterance costs one encoder pass: the language comes from one decoder step on the same encoder output (kept to de/fr/it/en), then a greedy decode (beam 1, no VAD filter). Silence and noise give no text (level gate plus Whisper's no-speech rule).
+The backend runs an open Whisper model locally (`backend/stt_local.py`). It turns Swiss German speech into Standard German text and also accepts French, Italian and English. Each utterance costs one encoder pass, then a greedy decode (beam 1, no VAD filter) in the caller's language (see [The caller's language](#the-callers-language)). Silence and noise give no text (level gate plus Whisper's no-speech rule).
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -84,6 +84,25 @@ Measured on the shared M4 (16 GB, other jobs running), 2 to 5 s Piper dialect qu
 - **First start:** downloads the model (3 GB for Flix). The server answers only after the model is loaded and warmed up.
 - **Cloud instead:** `STT=elevenlabs` sends the recorded audio to ElevenLabs (closed API, development only). It is never used unless you set it.
 - **Privacy:** either way the server writes no audio and no transcripts to disk or to the log. The routing line in the log (`plan {…}`) can contain amounts from the question.
+
+## The caller's language
+
+One caller, one conversation, one language: German (every Swiss German dialect and Standard German), French, Italian or English. `backend/lang_id.py` decides it from the audio, beside the transcription. German is where a conversation starts and what it falls back to.
+
+- **A look at every pause.** The browser sends the utterance so far at every pause. A small detector (a stock Whisper `base`, used only for its language token; it never transcribes) listens to all of it on its own thread while the speech-to-text model encodes the same audio, so it adds no wait. Dutch, Luxembourgish, Afrikaans and Yiddish scores count as German: Whisper has no Swiss German label and spreads Swiss German over them.
+- **How much a look may decide grows with what it heard.** Under 3 s only a very clear result counts (0.90). From 3 s the look may settle the language (0.85). From 10 s the bar is lowest (0.60). The look on the last audio of a turn is the look on the whole utterance.
+- **The newest look decides the turn.** If it gives another language than an earlier piece of the turn was decoded in (the first pause came after one second, the caller is French after all), the whole utterance is decoded again in the right one.
+- **A look counts only when words were found.** A cough or background noise that sounds French to the detector does not move the language: the look is kept only if speech-to-text found words in the same audio.
+- **The conversation keeps its language.** Once a look of 3 s or more has backed it, "Oui" or "Ja genau" keep it (the detector is not even asked), and only a clear utterance of 3 s or more in another language changes it. Going back to German needs less than leaving it.
+- **A one-word greeting is not enough.** "Bonjour." as the first thing a caller says is answered in German; the first full sentence moves the conversation.
+- **What follows from it.** The harness gets the turn's language with a real confidence (before: always 0.8). Dialect fillers and the dialect voice are for German callers; French, English and Italian callers read the answer. Italian is still answered in German: the harness has no Italian texts.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `LANG_ID` | `whisper-base` | The detector: `whisper-tiny`, `whisper-base`, `whisper-small` (faster-whisper on the CPU, MIT), or `stt` for none. Without one, or if it cannot be loaded, the speech-to-text model's own language scores are used with the same rules, and while the language is open the whole utterance is decoded again at 3 s (and at 10 s if the 3 s result was unclear) |
+| `LANG_ID_THREADS` | `4` | CPU threads for the detector |
+
+The server log shows every look: `language: turn 2, early look at 4.1s (whisper-base, 60 ms): de 0.03 fr 0.91 it 0.01 en 0.00 -> fr`. Measurements and the thresholds: [`experiments/lang-id/`](../experiments/lang-id/README.md).
 
 ## Engines
 
@@ -143,6 +162,7 @@ Harness engine (the prototype):
 | --- | --- |
 | Reading the question, writing, request check | Apertus v1.5 70B (and 8B for the fast request check where the endpoint has one) |
 | Speech-to-text | Flix-AI/flix-swissgerman-full (open weights, Apache-2.0, local) |
+| The caller's language (German, French, Italian, English) | Whisper base, stock, language token only (open weights, MIT, local on the CPU) |
 | Dialect translation | prepared sentences; Apertus v1.1 1.5B + LoRA locally when its weights are there, else Apertus v1.5 70B |
 | Text-to-speech | Qwen3-TTS 1.7B voice clone through css-tts (open weights, Apache-2.0); Piper SwissDial dialect voices (open weights, CC BY-NC 4.0) while it does not answer |
 | Speech detection in the browser | Silero VAD v5 (open weights) |
@@ -181,6 +201,8 @@ demo-one/
     replies.py              fixed replies: emergencies, changing the franchise, pregnancy
     calc_speech.py          the spoken sentences for a calculation or a franchise comparison
     test_stt.py             self-check of the speech-to-text
+    lang_id.py              the caller's language from the audio: German, French, Italian or English
+    test_lang_id.py         self-check of the language rules, no model needed
     dialect.py, dialects/   Standard German to Swiss German for the css-tts voice, one file per dialect
     test_tts.py             self-check of the css-tts voice path, no model needed
     try_dialects.py         sample clips of every dialect from the css-tts voice, written down by the speech-to-text
@@ -201,6 +223,7 @@ demo-one/
 The only automated test is the speech-to-text self-check. The other checks were used during the build:
 
 - **Speech-to-text:** `./.venv/Scripts/python test_stt.py` checks the language choice, number words, WAV decoding, and that silence and noise give no text.
+- **The caller's language:** `./.venv/Scripts/python test_lang_id.py` checks the rules with a scripted detector (no model). `experiments/lang-id/replay.py` and `e2e.py` run recorded clips through the real detector and the real speech-to-text.
 - **Backend alone, typed question** (no microphone, no browser):
   `./.venv/Scripts/python wstest.py apertus "Meine Franchise ist 300, die Rechnung 1000. Was zahle ich?"`
   It prints every message with its time. `--wav file.wav` in place of the question sends a recording (16 kHz mono 16-bit WAV, like the browser). `WSTEST_URL` selects another server.
@@ -227,7 +250,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 ## Known limits
 
 - Tested on one Android phone (Samsung S25 Ultra, Chrome) and in headless Chrome. Talking over the assistant in loudspeaker mode was tuned with a simulated echo and a few runs on that phone, not measured across devices.
-- The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); French and English answers have captions but no voice there, and the dialect texts are not reviewed by native speakers.
+- The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); French and English answers have captions but no voice there, Italian callers get the German answer as captions, and the dialect texts are not reviewed by native speakers.
 - The dialect is a setting (`DIALECT`, `?dialect=`), not heard from the caller's speech.
 - The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 99 source cards in `knowledge/` and checks every sentence.
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
