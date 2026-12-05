@@ -101,7 +101,7 @@ class Cancel:
 @dataclass(frozen=True)
 class Card:
     turn_id: int
-    kind: Literal["cost_split", "calc_steps", "sources", "deadline", "compare", "profile", "key_facts"]
+    kind: Literal["cost_split", "calc_steps", "sources", "deadline", "compare", "profile", "key_facts", "contact"]
     data: dict[str, Any] = field(default_factory=dict)
     type: Literal["card"] = "card"
 

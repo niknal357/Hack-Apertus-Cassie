@@ -69,7 +69,14 @@ async def check() -> None:
     service_lang = ""
     assert await main.tts("You pay 370 francs.", "en", "be") is None
 
-    # captions only in French and Italian
+    # Italian as written too: css-tts writes the numbers out in Italian and speaks in its Italian voice
+    service_lang = "it"
+    assert await main.tts("Lei paga 370 franchi.", "it", "be")
+    assert body() == {"text": "Lei paga 370 franchi.", "lang": "it", "stream": False}, body()
+    service_lang = ""
+    assert await main.tts("Lei paga 370 franchi.", "it", "be") is None
+
+    # captions only in French
     sent.clear()
     assert await main.tts("Vous payez 370 francs.", "fr", "be") is None and not sent
 

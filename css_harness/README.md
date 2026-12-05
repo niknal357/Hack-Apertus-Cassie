@@ -37,7 +37,7 @@ caller's words (final transcript)
    ├─ code: pick the language; "mhm" while Cassie speaks is no new question                    (guards.py)
    ├─ code: emergency words → the 144 sentence and a 144 card at once, no model                (guards.py)
    │        thoughts of suicide, also said indirectly → the helpline 143 first, then 144
-   ├─ code: "I want to talk to a person" → the handover and the CSS number, no model           (guards.py)
+   ├─ code: "I want to talk to a person" → the handover; the screen shows CSS's contacts, no model (guards.py)
    ├─ code: "which Franchise should I take?" → the prepared reply, word for word, no model     (guards.py)
    ├─ code: "show me all Franchise levels" → the same bill at every level as a table, no model (guards.py)
    ├─ code: look up the knowledge: 7 pinned rule cards + 3 found by search                     (knowledge.py)
@@ -55,7 +55,7 @@ each sentence, before it is spoken                                              
    ├─ every number must come from a source, the calculation, the caller or the profile
    ├─ no personal recommendation, no binding promise ("you will get CHF … back")
    ├─ a label never reaches the caller; a sentence said in the last turns is not said again
-   ├─ CSS's own phone numbers may be said; any other number needs a source
+   ├─ CSS's phone numbers are never said: the sentence points to the screen (Card `contact`)
    ├─ a near-copy of a fixed legal sentence is replaced by the exact wording
    └─ css_guard reads it: no medical advice
    │
@@ -92,7 +92,7 @@ The session keeps **one book per person and treatment year**: what was paid befo
 
 `css_guard` (Apertus 70B, PR #34) reads the question while the answer is already being written, and reads every sentence Apertus wrote. Nothing is spoken before the question check is back.
 
-The fixed sentences are «Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.» and «Wenn es ein Notfall sein könnte, rufen Sie 144 an.» Once per call the CSS medical advice line (058 277 77 77, from the card `css-kontakt`) is named too.
+The fixed sentences are «Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.» and «Wenn es ein Notfall sein könnte, rufen Sie 144 an.» Once per call the CSS medical advice line is named too, without its number: «… die Nummer sehen Sie jetzt auf dem Bildschirm.» With every handover except 144, and with a `contact` card, the voice agent opens CSS's own contact options (Customer Service Centre and 24/7 medical advice, the same as in the myCSS help panel), each a link that calls.
 
 - **A health question is flagged:** nothing Apertus wrote is spoken. Code says the fixed sentences, the 144 sentence first. The question's wording is not put into any later prompt.
 - **A cost question that also touches on health is flagged** ("ich hatte Rückenschmerzen, zahlt die Kasse das Röntgen?"): it is an insurance question. Apertus answers it, css_guard reads every sentence, and code adds the doctor sentences and the 144 sentence once per call. Whether a flagged question is about costs is decided by a word list (bill, pay, cover, Franchise, insurer …).

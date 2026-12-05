@@ -1,8 +1,8 @@
 # css-tts: Swiss German read-aloud service
 
-Reads the voicebot's answers aloud in Zurich German, and English answers in English with the same voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+Reads the voicebot's answers aloud in Zurich German, English answers in English with the same voice, and Italian answers in Italian with an Italian voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
 
-**Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording).
+**Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording). The Italian voice `voices/it-synth` is no person's: the model's VoiceDesign variant made it from a written description (`voices/it-synth/NOTE.txt`), so it is in git.
 Two voices are made from CSS's challenge data (Apache 2.0, speaker consent noted by CSS): `voices/css-lu` (Lucerne, the default) and `voices/css-be` (Bern; demo-one asks for it for the dialect `be`). `css-be` is the same voice as `css-lu`: a Bernese speaker's recording converted to it with Chatterbox (MIT). The model copies the accent of the reference, so each dialect needs a speaker of that dialect. `css-be/ref.txt` is an unchecked draft: a Bernese speaker must correct it by ear (see its `NOTE.txt`).
 **`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
 
@@ -32,6 +32,7 @@ Environment variables:
 | Variable | Effect |
 |---|---|
 | `CSS_TTS_VOICE` | Default voice. Without it: the first recorded voice, then `dev-*`. |
+| `CSS_TTS_VOICE_IT` | Voice for `lang: "it"` when the request names none. Default `it-synth`; if it is not installed, the default voice. |
 | `CSS_TTS_CORS` | Allowed browser origins, e.g. `http://localhost:4200`. Off by default. |
 | `CSS_TTS_HOST`, `CSS_TTS_PORT` | Address and port. Default `127.0.0.1:8020`. |
 | `CSS_TTS_WAIT` | Seconds a request waits for the GPU before it gets a 503. Default 8. |
@@ -56,7 +57,7 @@ Environment variables:
 The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "values": {"bill": 1000, ...}}`. Optional fields:
 
 - `voice`
-- `lang`: `"de"` (default) or `"en"`. English goes through `english_text.py`, which writes every number, amount and date as English words: the model garbles digits in English. `"text"` only, the fixed sentences are German
+- `lang`: `"de"` (default), `"en"` or `"it"`. English goes through `english_text.py`, Italian through `italian_text.py`; both write every number, amount and date as words, because the model garbles digits (in Italian, `CHF 1'234.50` and `1.1.2027` were misheard in 3 of 3 takes as digits, no number in 73 takes as words). Italian is spoken in the `CSS_TTS_VOICE_IT` voice unless `voice` names another: the German clone said "francigia" for *franchigia*. `"text"` only, the fixed sentences are German
 - `raw: true` skips `prepare()`
 - `dialect: false` (only for German) for Standard German text, so numbers and dates are spoken in Standard German instead of Zurich German
 - `seed` (int) gives the same audio for the same seed. Fixed sentences use seed 0 unless you send another; free text without a seed differs each time and is not cached
@@ -65,7 +66,7 @@ The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "
 Response headers:
 
 - `X-Spoken-Text`: the text that was actually spoken, percent-encoded
-- `Content-Language`: the `lang` the server used. A server from before `lang` ignores the field and sends no such header, so a client that asks for English must check it
+- `Content-Language`: the `lang` the server used. A server from before `lang` ignores the field and sends no such header, so a client that asks for English or Italian must check it (one from before Italian answers `"it"` with a 422)
 - `X-Display-Text`: the Standard German text for the screen (fixed sentences only)
 
 Errors are JSON `{"detail": "..."}` with status 400, 401, 403, 404, 409, 413 or 503. 503 means the model is still loading or busy, and comes with a `Retry-After` header (2 s when busy).

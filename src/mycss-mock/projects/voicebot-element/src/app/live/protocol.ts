@@ -244,6 +244,12 @@ export interface HandoverCard {
   [key: string]: unknown;
 }
 
+/** CSS's phone numbers are never said: the screen opens CSS's own contact options instead. */
+export interface ContactCard {
+  type: 'contact';
+  [key: string]: unknown;
+}
+
 export interface GenericCard {
   type: string;
   title?: string;
@@ -262,6 +268,7 @@ export type StageCard =
   | SourcesCard
   | LineChartCard
   | HandoverCard
+  | ContactCard
   | GenericCard;
 
 export interface UiMessage {

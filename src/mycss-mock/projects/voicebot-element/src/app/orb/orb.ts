@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { CAPTION_Y, type FigureLabel, type OrbFigure } from './figures';
+import { type FigureLabel, type OrbFigure } from './figures';
 import { Glide } from './glide';
 import { ORB_BUILD_SECONDS, ORB_STILL_TIME, OrbField } from './orb-field';
 
@@ -68,7 +68,9 @@ interface ShownLabel extends FigureLabel {
  * Give it a `figure` and the orb turns into it: the blobs fly to their places
  * and flow together into solid shapes. Set `figure` to `null` and they return
  * to the ball. A figure is larger than the orb: it reaches up to 1.7 times the
- * orb's radius in every direction, with one line of text below.
+ * orb's radius in every direction. Its one-line summary (`caption`) is not drawn: the
+ * screen shows the figure and the spoken words only; the summary stays in the orb's name
+ * for screen readers.
  */
 @Component({
   selector: 'voicebot-orb',
@@ -96,16 +98,6 @@ interface ShownLabel extends FigureLabel {
             animate.leave="text-out"
             >{{ item.text }}</span
           >
-        }
-        @if (figure()?.caption; as caption) {
-          <p
-            class="caption"
-            [style.top]="captionTop"
-            animate.enter="text-in"
-            animate.leave="text-out"
-          >
-            {{ caption }}
-          </p>
         }
       </div>
     </div>
@@ -141,14 +133,10 @@ interface ShownLabel extends FigureLabel {
       line-height: 1.25;
     }
 
-    .label,
-    .caption {
+    .label {
       position: absolute;
       margin: 0;
       white-space: pre-line;
-    }
-
-    .label {
       /* Its own width, not what is left of the box to the right of where it stands. */
       width: max-content;
       overflow-wrap: anywhere;
@@ -190,17 +178,6 @@ interface ShownLabel extends FigureLabel {
     /* Held back by its colour alone: any fainter and small text gets hard to read. */
     .label--faint {
       color: var(--_text-soft, #4d70a4);
-    }
-
-    .caption {
-      left: 50%;
-      width: max-content;
-      max-width: calc(var(--orb-unit, 100px) * 4.3);
-      translate: -50% 0;
-      color: var(--_text-soft, #4d70a4);
-      font-size: clamp(13px, calc(var(--orb-unit, 100px) * 0.14), 17px);
-      text-align: center;
-      text-wrap: balance;
     }
 
     /* A text arrives once the shape it belongs to has formed, and leaves quickly. */
@@ -257,7 +234,6 @@ export class VoicebotOrb {
   /** What the orb turns into (see figures/), or `null` for the orb itself. */
   readonly figure = input<OrbFigure | null>(null);
 
-  protected readonly captionTop = this.place(CAPTION_Y);
   /** The orb's name, followed by what the figure shows. */
   protected readonly name = computed(() => {
     const label = this.label();

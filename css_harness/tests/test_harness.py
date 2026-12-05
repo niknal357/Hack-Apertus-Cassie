@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from datetime import datetime
 from types import SimpleNamespace
 from typing import Any
@@ -200,9 +201,9 @@ async def test_no_source_label_hands_over_and_says_how_to_reach_css():
     ev = await turn(s, 1, "wie hoch ist meine prämie nächstes jahr")
     assert said(ev)[2:] == [CONTACT] and any(isinstance(e, Handover) and e.reason == "no_source" for e in ev)
     assert done(ev).behaviour == "handover"
-    card = KB.by_id["css-kontakt"]["text"]  # the numbers in the fixed sentences are the ones on the contact card
-    assert all("0844 277 277" in texts.fixed("contact", k) and "058 277 77 77" in texts.fixed("medical_line", k) for k in texts.LANGS)
-    assert "0844 277 277" in card and "058 277 77 77" in card
+    # CSS's numbers are on the screen (the contact options), never in a sentence Cassie says
+    assert not any(re.search(r"277|0844|058", x) for x in [*(texts.fixed(key, k) for key in ("contact", "medical_line") for k in texts.LANGS),
+                                                             *(t[k] for t in texts.HANDOVER_TITLE.values() for k in texts.LANGS)])
 
 
 async def test_a_question_about_something_else_is_no_handover():
@@ -811,7 +812,12 @@ def test_checker_second_round():
     assert checker.binding("Die CSS garantiert laut Abrechnung die Übernahme.")
     assert not checker.binding("Massgebend ist die definitive Abrechnung der CSS.")
     assert checker.has_label("@**RECHNEN** rechnung=5") and prompt.parse_label("@**RECHNEN** rechnung=1000 franchise=300").kind == prompt.CALC
-    assert checker.problem("Sie erreichen die CSS unter 0844 277 277 oder in myCSS.", set()) is None  # CSS's own number
+    assert checker.problem("Sie erreichen die CSS unter 0844 277 277 oder in myCSS.", set()) is None  # CSS's own number:
+    assert checker.css_phone("Sie erreichen die CSS unter 0844 277 277 oder in myCSS.")  # not a problem, but not said
+    assert checker.css_phone("Medizinische Beratung: +41 58 277 77 77.") and not checker.css_phone("Rufen Sie 144 an.")
+    assert all(checker.css_phone(x) for x in ("Call 0844-277-277.", "058.277.77.77", "0041 58 277 77 77",
+                                               "null acht vier vier zwei sieben sieben zwei sieben sieben"))
+    assert not checker.css_phone("Von 1000 Franken zahlen Sie 370 Franken, ab 2027 gilt 300.")
     assert checker.problem("Rufen Sie die Nummer 0844 111 222 an.", set()) is not None
 
 
@@ -1010,17 +1016,36 @@ async def test_a_few_words_in_another_language_do_not_change_the_language_of_the
     assert [e.lang for e in ev if isinstance(e, Say)][0] == "de"
 
 
-async def test_the_service_number_is_not_said_again_right_away():
+async def test_the_service_number_is_never_said_the_screen_shows_it():
     reply = "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1] Für Details erreichen Sie die CSS unter 0844 277 277."
     s, _ = make(FakeLLM(reply, reply.replace("zuerst selbst", "jedes Jahr neu"), "@ANTWORT\nDie Nummer der CSS ist 0844 277 277."))
+    contact = lambda ev: [e for e in ev if isinstance(e, Card) and e.kind == "contact"]  # noqa: E731
     ev = await turn(s, 1, "was ist die franchise")
-    assert any("0844" in x for x in said(ev))
+    assert said(ev) == ["Die Franchise zahlen Sie zuerst selbst.", CONTACT] and len(contact(ev)) == 1
     await heard(s, 1)
-    ev = await turn(s, 2, "und gilt die jedes jahr neu")
-    assert said(ev) == ["Die Franchise zahlen Sie jedes Jahr neu."]
+    ev = await turn(s, 2, "und gilt die jedes jahr neu")  # pointed to the screen a moment ago: not again
+    assert said(ev) == ["Die Franchise zahlen Sie jedes Jahr neu."] and not contact(ev)
     await heard(s, 2)
-    ev = await turn(s, 3, "wie war die telefonnummer nochmal")
-    assert any("0844" in x for x in said(ev))
+    ev = await turn(s, 3, "wie war die telefonnummer nochmal")  # asked for it: the screen once more, still no number
+    assert said(ev) == [CONTACT] and any(isinstance(e, Handover) and e.reason == "user_request" for e in ev)
+    assert not any(checker.css_phone(x) for x in said(ev))
+
+
+async def test_a_fixed_reply_that_sends_the_caller_to_css_opens_the_contact_options():
+    reply = "@ANTWORT\n" + texts.fixed("account", "de")
+    s, _ = make(FakeLLM(reply))
+    ev = await turn(s, 1, "können sie meine letzte abrechnung sehen")
+    assert said(ev)[-1].endswith("oder Sie fragen die CSS direkt.")
+    assert len([e for e in ev if isinstance(e, Card) and e.kind == "contact"]) == 1
+
+
+async def test_two_numbers_in_one_answer_point_to_the_screen_once():
+    reply = ("@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1] Die CSS erreichen Sie unter 0844 277 277. "
+             "Medizinischen Rat gibt es unter 058 277 77 77.")
+    s, _ = make(FakeLLM(reply))
+    ev = await turn(s, 1, "was ist die franchise")
+    assert said(ev) == ["Die Franchise zahlen Sie zuerst selbst.", CONTACT]
+    assert len([e for e in ev if isinstance(e, Card) and e.kind == "contact"]) == 1
 
 
 async def test_consent_withdrawn_while_the_profile_loads_still_deletes_and_loads_nothing():
