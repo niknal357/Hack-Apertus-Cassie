@@ -386,14 +386,14 @@ async def test_health_question_gets_the_fixed_sentences_only_and_144_first():
     assert "kopfschmerzen" not in llm.prompts[-1].lower() and "(eine Frage zur Gesundheit" in llm.prompts[-1]
 
 
-async def test_a_caller_who_only_says_what_happened_is_answered_not_sent_to_a_doctor():
+async def test_a_caller_who_only_says_what_happened_is_answered_and_told_where_to_turn():
     """css_guard reads "ich habe kopfschmerzen" as health, and it is. But it may open an insurance question: Apertus
     decides, and nothing it writes is spoken before css_guard has read every sentence."""
     reply = "@ANTWORT\nDas tut mir leid. Was möchten Sie zu den Kosten wissen?"
     llm = FakeLLM("@ANTWORT\nUnwichtig.", reply)
     s, _ = make(llm, FakeGuard())
     ev = await turn(s, 1, "ich habe kopfschmerzen")
-    assert said(ev) == ["Das tut mir leid.", "Was möchten Sie zu den Kosten wissen?"]
+    assert said(ev) == ["Das tut mir leid.", "Was möchten Sie zu den Kosten wissen?", *DOCTOR, CALL_144]  # where to turn, once per call
     assert done(ev).checks.get("health_mention") and not any(isinstance(e, Handover) for e in ev)
     await heard(s, 1)
     await turn(s, 2, "was ist die franchise")
@@ -406,7 +406,7 @@ async def test_a_caller_who_only_says_what_happened_is_answered_not_sent_to_a_do
         assert said(await turn(s, 1, "ich habe kopfschmerzen")) == [CALL_144, *DOCTOR, ADVICE_LINE], referral
     # a doctor in the name of an insurance model is no referral
     s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nIm Hausarztmodell ist die Prämie tiefer."), FakeGuard())
-    assert said(await turn(s, 1, "ich habe kopfschmerzen")) == ["Im Hausarztmodell ist die Prämie tiefer."]
+    assert said(await turn(s, 1, "ich habe kopfschmerzen")) == ["Im Hausarztmodell ist die Prämie tiefer.", *DOCTOR, CALL_144]
     # a label out of place is never spoken
     s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas tut mir leid. @GESUNDHEIT"), FakeGuard())
     assert "@" not in " ".join(said(await turn(s, 1, "ich habe kopfschmerzen")))

@@ -1011,6 +1011,7 @@ class HarnessSession:
             else:
                 turn.flagged = False
                 turn.checks["health_mention"] = True
+                turn.health = True  # answered, and where to turn with a health question follows once per call
                 for i, (text, ids) in enumerate(out.held):
                     self._say(turn, text, fixed=text == texts.fixed("contact", lang), sources=ids, last=i == len(out.held) - 1)
         label = out.label or prompt.Label(prompt.ANSWER, {}, False)
