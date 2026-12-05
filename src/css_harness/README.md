@@ -198,7 +198,7 @@ Code builds every card from structured data. Apertus never writes one.
 | Time to the label line, 4 calls at once | median 0.6 to 0.9 s over three runs |
 | First spoken sentence after the final transcript, live turns | 0.5 to 2.1 s |
 | Question check by css_guard | 0.12 to 1.0 s, beside the answer call |
-| Persona test: 100 hidden simulated callers in multi-turn calls, judged by a model ([`persona_lab`](../persona_lab/README.md); calls started 4 s apart) | 47 pass (36, 48, 46 and 42 in the runs before). Of the failures: 14 calls with a wrong amount (7 from the calculation state, 7 in sentences Apertus wrote), 8 with cover stated as certain, 1 without the helpline 143. First sentence 1.06 s median, 2.35 s p90 |
+| Persona test: 100 hidden simulated callers in multi-turn calls, judged by a model ([`persona_lab`](../persona_lab/README.md); calls started 4 s apart) | 41 pass (47 and 43 in the two runs before; two runs of the same code differ on about 22 callers, so this is no change). Of the failures: 21 calls with a wrong amount, 6 with cover stated as certain, 1 missed emergency, 1 personal recommendation. First sentence 0.88 s median, 1.83 s p90 |
 | Rule cards against the earlier 99 cards, blind set of 80 questions | see [`knowledge/cards`](../knowledge/cards/README.md) |
 
 The misses change a little from run to run: a figure Apertus carried over from the conversation into `bezahlt=` (code ignores a figure the caller did not say in this turn), or a general cost question labelled `@RECHNEN` without figures (code then lets Apertus answer it instead of asking for a bill).
@@ -221,8 +221,6 @@ The misses change a little from run to run: a figure Apertus carried over from t
 - The neural search was built and falls back cleanly, but its gain over BM25 for these cards is not measured on enough questions to quote.
 - "Von meiner Franchise sind noch 750 Franken offen" without the level: Cassie asks for the level instead of calculating with the open amount.
 - A Franchise that does not exist for a child ("die Franchise vom Kind ist 1000") is taken as the caller's own, and the child's bill is calculated without a Franchise.
-
-The persona test ran before the rules of the last day were added (the emergency rules taken over from the earlier engine, the education and maternity rules, the sentence on what counts toward the Franchise), so its numbers do not include them.
 
 ## Not built
 
