@@ -489,8 +489,9 @@ a:focus-visible {
 }
 
 /*
- * The source: one faint line that stays out of the way. Never more than one line; what does
- * not fit ends in three dots. The room above and below is for the finger and the focus ring.
+ * The source: one line in the bottom left corner, plain to see next to the microphone. Never
+ * more than one line; what does not fit ends in three dots. The room above and below is for
+ * the finger and the focus ring.
  */
 .source {
   /* The room at the sides keeps the focus ring of the first link whole. */
@@ -499,10 +500,10 @@ a:focus-visible {
   /* clip, not hidden: the line cannot be scrolled sideways, also not by the focus on a link. */
   overflow: hidden;
   overflow: clip;
-  color: var(--_text-faint);
-  /* Small, but large enough to be noticed at the bottom of a phone screen. */
-  font-size: 13px;
-  line-height: 18px;
+  color: var(--_text-soft);
+  /* Large and dark enough to be noticed at the bottom of a phone screen. */
+  font-size: 14px;
+  line-height: 20px;
   white-space: nowrap;
   text-overflow: ellipsis;
   animation: fade-in 0.4s var(--_ease) both;
