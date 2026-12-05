@@ -81,7 +81,7 @@ Figures (bill, franchise, amounts used, child, example or own bill), the open qu
 
 ### Profile mode
 
-With `profile_token`, franchise and amounts used come from the synthetic profile and are named as such. Without it, account questions get the prepared "no access" reply and `Handover(account)`. An insured number spoken aloud is removed before anything else sees it, logged in or not.
+With `profile_token`, franchise and amounts used come from the synthetic profile and are named as such. One decision (`plan._whose_bill`) says whose bill it is, and the calculation, the deductible levels and the check of a remaining amount all use it: no profile applies to a made-up example or to a child's bill when an adult is signed in (the child's deductible is asked for and checked against the child levels 0 to 600); a signed-in child's bill is a child's, unless the caller names another deductible that an adult can have too. Without it, account questions get the prepared "no access" reply and `Handover(account)`. An insured number spoken aloud is removed before anything else sees it, logged in or not.
 
 ## Options (`SessionConfig.options`)
 

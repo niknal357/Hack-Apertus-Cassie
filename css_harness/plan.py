@@ -12,6 +12,8 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Any
 
+from css_contract import Profile
+
 from . import calc, checker, guards, texts
 from .reader import Reading
 from .state import Figures, Sentence, State
@@ -238,14 +240,25 @@ def _as_example(r: Reading) -> Reading:
     return replace(r, example=True)
 
 
-def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
-    """Return the split arguments, missing figures and whether profile data was used."""
+def _whose_bill(f: Figures, st: State) -> tuple[Profile | None, bool]:
+    """The one decision on whose bill this is: the profile that applies to it, and whether it is a child's.
+    The calculation, the deductible levels and the check of a remaining amount all use it.
+    No profile applies to a made-up example, nor to a child's bill when an adult is signed in (the parent's
+    deductible and cap are not the child's). A signed-in child's bill is a child's, unless the caller names
+    another deductible that an adult can have too (then it is taken as stated, like anyone's bill)."""
     p = st.profile if not f.example else None
     if p is not None and f.child and not p.is_child:
-        p = None  # the logged-in parent's deductible and cap are not the child's
+        p = None
+    child = f.child or (p is not None and p.is_child and (
+        f.franchise is None or f.franchise == p.franchise or f.franchise not in calc.ADULT_FRANCHISES))
+    return p, child
+
+
+def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
+    """Return the split arguments, missing figures and whether profile data was used."""
+    p, child = _whose_bill(f, st)
     used_profile = False
     franchise, used, copay_used, cap = f.franchise, f.franchise_used, f.copay_used, None
-    child = f.child
     if p is not None:
         if franchise is None:
             franchise, used_profile = float(p.franchise), True
@@ -254,7 +267,7 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
                 used, used_profile = float(p.franchise_used), True
             if copay_used is None:
                 copay_used, used_profile = float(p.copay_used), True
-            cap, child = float(p.copay_cap), child or p.is_child
+            cap = float(p.copay_cap)
     missing: list[str] = []
     if f.bill is None:
         missing.append("bill")
@@ -285,8 +298,9 @@ def _left_conflict(f: Figures, st: State, levels: tuple[int, ...]) -> str | None
     if left is None or f.franchise_all_used:
         return None
     level = f.franchise
-    if level is None and st.profile is not None and not f.example:
-        level = float(st.profile.franchise)
+    own = _whose_bill(f, st)[0]
+    if level is None and own is not None:
+        level = float(own.franchise)
     if level is None:
         return "franchise" if left > max(levels) else None
     if left > level:
@@ -811,7 +825,7 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             return bad
         args, missing, used_profile = _calc_inputs(f, st)
         levels = calc.CHILD_FRANCHISES if args["child"] else calc.ADULT_FRANCHISES
-        own = st.profile if not f.example else None  # the logged-in customer's own deductible is what it is
+        own = _whose_bill(f, st)[0]  # the logged-in customer's own deductible is what it is, on their own bill
         if f.franchise is not None and f.franchise not in levels and not (own is not None and f.franchise == float(own.franchise)):
             return _correct_figure(f, ctx, "franchise", levels=levels)
         conflict = _left_conflict(f, st, levels)
