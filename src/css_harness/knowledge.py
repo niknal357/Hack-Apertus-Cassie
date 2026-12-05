@@ -94,7 +94,6 @@ class Source:
 class Sources:
     items: list[Source]
     pinned: int               # how many of them are the pinned prefix
-    nothing_fits: bool = False  # the retriever found nothing close; only reported by the neural retriever
 
     def block(self, start: int = 0, end: int | None = None) -> str:
         return "\n\n".join(s.text for s in self.items[start:end])
@@ -132,17 +131,16 @@ class Knowledge:
     def lookup(self, query: str, k: int = 3) -> Sources:
         cards = self.pinned + self.search(query, k)
         items = [card_source(c, n) for n, c in enumerate(cards, 1)]
-        nothing = False
         if self.rag is not None:
             try:
-                web, nothing = self.rag.passages(query)
+                web = self.rag.passages(query)
             except Exception:  # noqa: BLE001
                 web = []
             for p in web:
                 n = len(items) + 1
                 items.append(Source(n, f"web-{n}", p["title"], f"[{n}] {p['title']} (css.ch)\n{p['text']}", p["url"],
                                     None, numbers(p["text"])))
-        return Sources(items, len(self.pinned), nothing)
+        return Sources(items, len(self.pinned))
 
 
 # ---------------------------------------------------------------------------------------------- neural retriever
@@ -165,7 +163,9 @@ class Rag:
             out[i] = float(s) if s > 0.02 else 0.0
         return out
 
-    def passages(self, query: str) -> tuple[list[dict], bool]:
+    def passages(self, query: str) -> list[dict]:
+        """The website passages for a question; none when even the best one is far off. That says nothing about the
+        cards, so Apertus is not told: told "no source fits", it refused questions the cards answer."""
         r = self._rag.retrieve(query, budget_words=250, max_chunks=3)
         out = []
         for part in r["packet"].split("\n\n"):
@@ -173,7 +173,7 @@ class Rag:
             out.append({"title": re.sub(r"^\[\d+\]\s*", "", head), "text": body, "url": ""})
         for p, s in zip(out, r["sources"]):
             p["url"] = s["url"]
-        return ([] if r["nothing_fits"] else out), bool(r["nothing_fits"])
+        return [] if r["nothing_fits"] else out
 
 
 _rag: Any = None

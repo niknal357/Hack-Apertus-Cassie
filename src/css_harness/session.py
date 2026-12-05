@@ -1336,8 +1336,6 @@ class HarnessSession:
         return True
 
     def _messages(self, turn: Turn, src: Sources, task: str = "", facts: bool = True) -> list[dict[str, str]]:
-        if src.nothing_fits and not task:
-            task = "Hinweis des Systems: Die Suche hat zu dieser Frage keine passende Quelle gefunden."
         return prompt.build(src, question=_HEALTH if turn.flagged else turn.ask or turn.user, lang=turn.lang,
                             history=self._history(turn), profile=self.profile, prefs=self.prefs, today=self._today(),
                             task=task, own=self._own(), calc_facts=self.fig.facts if facts else "")
