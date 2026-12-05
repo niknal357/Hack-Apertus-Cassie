@@ -96,10 +96,11 @@
     </div>
     <!--
       Live: what is not Cassie's speech (no microphone, no connection, the press that starts
-      her, the first questions to press) sits lower, below the orb in its resting place, and
-      the orb stays there.
+      her) sits lower, below the orb in its resting place, and the orb stays there. The first
+      questions to press are the exception: they take the captions' place, below the orb in
+      its upper place.
     -->
-    <div class="notice" [attr.lang]="current()">
+    <div class="notice" [class.notice--up]="invites()" [attr.lang]="current()">
       <p class="notice__words" role="status">
         @if (notice(); as said) {
           <span class="notice__text">{{ said }}</span>

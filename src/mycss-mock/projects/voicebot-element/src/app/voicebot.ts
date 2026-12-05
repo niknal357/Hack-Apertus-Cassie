@@ -389,8 +389,14 @@ export class Voicebot implements OnInit {
    */
   private readonly greetingAhead = signal(true);
   private greetingWait?: ReturnType<typeof setTimeout>;
-  /** The orb is in its upper place: for an answer, and for the greeting that is about to come. */
-  protected readonly raised = computed(() => this.answering() || this.greetingAhead());
+  /**
+   * The orb is in its upper place: for an answer, for the greeting that is about to come, and
+   * while the first questions are offered, which take the captions' place below it. So the
+   * orb stays where it was for the greeting and does not come down in between.
+   */
+  protected readonly raised = computed(
+    () => this.answering() || this.greetingAhead() || this.invites(),
+  );
   /** The words being said right now, as a list of none or one so the template can swap them. */
   private readonly cue = signal<Cue | null>(null);
   /** The question that stays below the figure once it has been asked. */
@@ -553,7 +559,8 @@ export class Voicebot implements OnInit {
       // The orb rises to make room whenever Cassie's words or a figure are shown below it.
       // Before the greeting it rises first: the greeting is announced a moment before it is said.
       // For a word that is not hers (the press that starts her, no microphone, no connection)
-      // it stays in the middle: that word is shown lower down.
+      // it stays in the middle: that word is shown lower down. The first questions keep it
+      // up too (see `raised`).
       this.answering.set(
         state === 'speaking' ||
           this.session.introPhase() === 'centered' ||
