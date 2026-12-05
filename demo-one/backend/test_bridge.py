@@ -1225,13 +1225,12 @@ def test_css_tts_speaks_italian_text_in_italian():
     """An Italian sentence goes to css-tts as written with `lang: it` (its Italian voice and number words); a
     service from before Italian would say German numbers, so its answer is dropped."""
     async def main():
-        piper = FakeTTS()
         for service, voiced in ((FakeCssTts(), True), (FakeCssTts(english=False), False)):
-            tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+            tts = bridge.CssTTS(url="http://tts.test", client=service, retry_after_s=60)
             _, _, _, voice = make(tts=tts)
             r = await voice.render("Paga 45 franchi.", "it", "zh")
             assert service.bodies[-1] == {"text": "Paga 45 franchi.", "lang": "it", "stream": False}
-            assert bool(r.wav) == voiced and not piper.texts  # never a Swiss German voice
+            assert bool(r.wav) == voiced  # an old service's answer is dropped, not spoken
     run(main())
 
 
@@ -2521,7 +2520,12 @@ def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german()
                    TurnDone(ev.turn_id, "answer", {"completed": True}))
 
     async def main():
-        eng, h, b, _ = make(script, tts=FakeTTS())
+        class ItalianCssTts(FakeTTS):  # css-tts speaks Italian: a German answer must still not reach it
+            def ask(self, text, dialect, seed=None):
+                self.texts.append(text)
+                return silent_wav(0.3)
+
+        eng, h, b, _ = make(script, tts=ItalianCssTts())
         await eng.start()
         await eng.on_transcript(1, "Quanto devo pagare?", "it", final=True)
         await b.wait_for("done", turn=1)
