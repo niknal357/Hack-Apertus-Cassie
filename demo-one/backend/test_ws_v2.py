@@ -471,11 +471,11 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
             assert next(m for m in sent if m["type"] == "error")["code"] == "busy"
             await audio(4, "excess snapshot", False)
             assert not any(m.get("turn") == 4 for m in sent)
-            await conns[4].commit(4)
-            assert next(m for m in sent if m.get("turn") == 4)["code"] == "busy"
             release.set()
             await asyncio.gather(*(c.stt_task for c in conns))
-        assert decoded == ["running", "final", "admitted final"] and queue.depth == 0
+            await conns[4].commit(4)
+            assert ("transcript", 4, "excess snapshot", "de", True) in calls
+        assert decoded == ["running", "final", "admitted final", "excess snapshot"] and queue.depth == 0
     asyncio.run(asyncio.wait_for(run(), 3))
 
 
