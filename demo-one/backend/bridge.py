@@ -605,7 +605,7 @@ def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
 # ====================================================================== dialect voice
 
 # Spoken when every translator failed for a sentence (the Standard German sentence stays on screen as caption).
-# NEEDS NATIVE REVIEW, like dialect_voice/fillers.py.
+# Bernese checked by ear by a teammate (5 Dec); the others NEED NATIVE REVIEW, like dialect_voice/fillers.py.
 FALLBACK_SCREEN = {
     "ag": "Das zeig ich Ihne grad uf em Bildschirm.",
     "be": "Das zeigen i Ihne grad uf em Bildschirm.",

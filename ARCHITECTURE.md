@@ -84,7 +84,7 @@ These bench runs used the earlier harness (an 8B reader, a planner and a 70B wri
 | 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Benaja | done: the default engine, started with `./start.sh` |
 | 5 | Adaptive end of speech (400–900 ms) + early `stable` transcript | Sy101 | done, but the hint arrives after STT, so the commit is usually the 550 ms default |
 | 6 | Stream the 70B answer sentence by sentence | Samuel | done: each sentence is checked and handed on while the next one is written |
-| 7 | Prepared sentences translated per dialect in advance | Benaja, Samuel | done: 193 sentences × 8 dialects + filler texts, **native review pending**. css-tts voices them when they are said (the fillers once per dialect, in the background at the start of a call) |
+| 7 | Prepared sentences translated per dialect in advance | Benaja, Samuel | done: 193 sentences × 8 dialects + filler texts, **native review pending** (the Bernese fillers are checked by ear). css-tts voices them when they are said (the fillers once per dialect, in the background at the start of a call) |
 | 8 | Request check while the answer is being written | Samuel, niknal | done: emergency word lists in code first, then `css_guard` (70B) beside the answer call; nothing Apertus wrote is spoken before its verdict |
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |

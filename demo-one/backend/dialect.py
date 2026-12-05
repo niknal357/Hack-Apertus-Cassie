@@ -160,7 +160,8 @@ _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the tok
 # 105 as "äou", and in 103 with the l, as it is also said in the city (sälber). Any other "äu" (schnäu) is said as "äou".
 # "Ching" is said "tsching" in every spelling tried, so the voice says "Chind".
 # shortcut: say "Ching" when a voice can; the screen already shows it.
-_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"),
+# "Öich" stays as written: respelled "Öihх" the voice breaks the word in two (heard by a teammate, 5 Dec).
+_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"), (re.compile(r"\b([Öö]i)hх\b"), r"\1ch"),
                          (re.compile(r"(?<![bklrBKLR])([äÄ])u(?=[bdt]|f[et])"), r"\1l"), (re.compile(r"([äÄ])u"), r"\1ou")]}
 
 
@@ -200,5 +201,6 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
     assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
     assert for_voice("Für Ching, säuber mäude, schnäu, Chingerarzt.", "be") == "Für chind, sälber mälde, schnäou, chinderarzt."
     assert for_voice("Säuber.", "zh") == "Säuber."
+    assert for_voice("I verbinde Öich, öich und ich.", "be") == "I verbinde Öich, öich und ihх."
     assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäut, ihnen isch das alles gliich."
     print("dialect files: ok")

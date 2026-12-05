@@ -7,7 +7,8 @@ the 70B answer and the translator run. The texts only: the voicebot has css-tts 
 Protocol v2 groups the clips into kinds (``FILLER_KINDS``: ack / think / calc / handover; ack has one
 neutral clip, the others 3-4 ids). The five original ids and functions below keep working unchanged.
 
-NEEDS NATIVE REVIEW: every phrase below is a hand-written approximation of the dialect
+Bernese (``be``): every phrase was checked by ear by a teammate in the css-be voice (5 Dec).
+NEEDS NATIVE REVIEW for every other dialect: the phrases are hand-written approximations of the dialect
 (written in a SwissDial/Dieth-like spelling). Have a native speaker per dialect check spelling and
 listen to the voiced clip before the demo.
 """
@@ -18,7 +19,7 @@ import re
 
 FILLER_IDS = ("mhm", "luege", "guetfrog", "rechne", "verbinde")
 
-# id -> dialect -> text.  review status: all "needs native review".
+# id -> dialect -> text.  review status: "be" checked by ear, the others "needs native review".
 FILLERS: dict[str, dict[str, str]] = {
     "mhm": {d: "Mhm, jo." if d in ("bs", "be", "vs") else "Mhm, ja." for d in
             ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")},
