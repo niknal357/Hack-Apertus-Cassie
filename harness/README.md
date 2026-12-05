@@ -38,9 +38,53 @@ cd harness && uv venv -p 3.12 .venv && uv pip install -p .venv/bin/python -e ".[
 
 To add a corpus, point `--corpus` at a folder of `.md`, `.txt`, `.pdf` or `.jsonl` files (`{"id","title","url","text"}` per line). `--terms terms.json` adds DE/FR/IT/EN synonyms for cross-language search. `--task framing.txt` adds domain context to the system prompt.
 
-## Evaluation
+## Evals (5 December 2026)
 
-The commands above run the QA and extraction suites on the selected provider.
+Fresh runs on Keera `apertus-v1-5-70b`, temperature 0, completion seed 7, case-order seed 7 and 3 workers. QA uses prompted tool mode and BM25 with built-in DE/FR/IT/EN term expansion (`--embed none`).
+
+| Suite | Actual run time (Europe/Zurich, UTC+01:00) | Output |
+|---|---|---|
+| 15 QA cases, arms ABC | 07:01:36–07:02:46 | [Rows, summary and provenance](evals/results/20261205-070136/) |
+| 60 QA cases, arms ABC | 07:02:49–07:08:25 | [Rows, summary and provenance](evals/results/20261205-070249/) |
+| 15 extraction documents, arms AC | 07:08:28–07:09:37 | [Rows, summary and provenance](evals/results/extract-20261205-070828/) |
+
+Each `run.json` records actual start/end times, model, settings, dependency versions, source commit and input hashes. All 255 case/arm pairs are present exactly once. All 525 API attempts succeeded, without retries or empty responses; the 12 invalid-output rows are model-format failures in arm B.
+
+### QA results
+
+A = naive RAG; B = plain tool loop; C = full harness. Verified success requires a correct answer whose evidence checks pass, or a correct abstention.
+
+| Suite | Arm | Success | Verified success | Evidence checks failed / answers | Withheld | Invalid output |
+|---|---|---|---|---|---|---|
+| dev (15) | A | 12/15 | 11/15 | 1/11 | 0 | 0 |
+| dev (15) | B | 13/15 | 11/15 | 3/11 | 0 | 1 |
+| dev (15) | C | 11/15 | 11/15 | 1/9 | 1 | 0 |
+| dev2 (60) | A | 35/60 | 24/60 | 12/25 | 0 | 0 |
+| dev2 (60) | B | 34/60 | 25/60 | 17/40 | 0 | 11 |
+| dev2 (60) | C | 34/60 | 29/60 | 16/47 | 16 | 0 |
+
+On dev, all arms achieve 11/15 verified success. On dev2, C minus A is +8.3 percentage points (95% CI −7.0 to +23.1); C minus B is +6.7 points (−8.4 to +21.2). Both intervals include zero, so these small samples do not establish an advantage for C.
+
+### Extraction: 15 documents, 144 fields per arm
+
+| Arm | Fields correct | Confident errors | Precision of filled fields | Left null | Requests/document |
+|---|---|---|---|---|---|
+| A single call | 139/144 | 5 | 0.963 | 0 | 1.0 |
+| C verified extraction | 133/144 | 4 | 0.969 | 7 | 1.4 |
+
+Verification left more values null and produced one fewer confident error, at lower overall field accuracy. All 30 extraction runs completed without an operational failure.
+
+### Reproduce
+
+From `harness/`, with the dependencies installed and `KEERA_API_KEY` configured (or in the nearest `.env`):
+
+```sh
+TZ=Europe/Zurich .venv/bin/python evals/seeded.py eval --profile keera --model strong --mode prompted --embed none --cases evals/dev.jsonl --corpus corpus/dev --arms ABC --workers 3
+TZ=Europe/Zurich .venv/bin/python evals/seeded.py eval --profile keera --model strong --mode prompted --embed none --cases evals/dev2.jsonl --corpus corpus/dev2 --arms ABC --workers 3
+TZ=Europe/Zurich .venv/bin/python evals/seeded.py eval-extract --profile keera --model strong --cases evals/extract.jsonl --arms AC --workers 3
+```
+
+The recorded runs injected `seed=7` with a temporary wrapper. [`evals/seeded.py`](evals/seeded.py) preserves that behaviour; the unwrapped CLI does not send a completion seed. Provider-side determinism has not been tested. Per-request traces remain local and gitignored.
 
 ### Known limitations
 

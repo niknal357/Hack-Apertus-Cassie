@@ -1,0 +1,13 @@
+| Arm | Success | 95% CI | Verified success | 95% CI | Failed evidence checks / answers | Withheld (unverified) | Invalid/budget | Provider err | Req/task | s/task |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A naive RAG | 35/60 | 0.46–0.70 | 24/60 | 0.29–0.53 | 12/25 | 0 | 0 | 0 | 1.0 | 1.7 |
+| B plain tool loop | 34/60 | 0.44–0.68 | 25/60 | 0.30–0.54 | 17/40 | 0 | 11 | 0 | 2.65 | 6.5 |
+| C full harness | 34/60 | 0.44–0.68 | 29/60 | 0.36–0.61 | 16/47 | 16 | 0 | 0 | 2.97 | 8.4 |
+
+**C_vs_A**: Δ -1.7 pp (95% CI -13.9 to 10.7), n=60; flipped to pass: s-claim-deadline-de, s-claims-four-eyes-fr, s-muttenz-wastewater-2025-en, s-muttenz-water-2026-fr, s-pension-share-de, s-pricelist-minorder-fr, s-screw-torque-fr; flipped to fail: c-muttenz-basefee-year-de, c-ticino-young-collision-it, m-alpenlicht-10y-de, m-ks75-oilchange-kit-it, n-avb-2024-de, n-ks110-oil-fr, n-ticino-moto-fr, s-valmora-consumption-en
+
+**C_vs_B**: Δ 0.0 pp (95% CI -12.7 to 12.7), n=60; flipped to pass: n-alpenlicht-bonus-it, n-cyber-2025-it, n-mecaprecis-orbe-en, n-schraubwerk-a2-price-de, n-screw-m10-torque-it, n-valmora-wastewater-de, s-claim-deadline-de, s-probation-notice-it; flipped to fail: m-ks75-oilchange-kit-it, m-muttenz-reservoir-de, m-screw-0840-fr, s-holiday-50-en, s-telework-days-it, s-training-budget-de, s-valmora-consumption-en, s-zinc-flake-it
+
+**C_vs_A (verified)**: Δ 8.3 pp (95% CI -7.0 to 23.1), n=60; flipped to pass: c-belmont-macaron-year-fr, m-riehenbach-35l-oct-de, s-avb25-velo-de, s-avb26-deductible-en, s-claim-deadline-de, s-claims-four-eyes-fr, s-compressor-valve-de, s-muttenz-wastewater-2025-en, s-muttenz-water-2026-fr, s-pension-share-de, s-pricelist-minorder-fr, s-screw-torque-fr, s-silo-feedin-en, s-ticino-partial-casco-de; flipped to fail: n-alpenlicht-parking-lugano-fr, n-avb-2024-de, n-ks110-oil-fr, n-muttenz-electricity-en, n-riehenbach-tempo30-de, n-schraubwerk-a2-price-de, n-silo-gas-it, n-ticino-moto-fr, s-valmora-consumption-en
+
+**C_vs_B (verified)**: Δ 6.7 pp (95% CI -8.4 to 21.2), n=60; flipped to pass: c-belmont-macaron-year-fr, m-riehenbach-35l-oct-de, n-alpenlicht-bonus-it, n-cyber-2025-it, n-mecaprecis-orbe-en, n-screw-m10-torque-it, n-valmora-wastewater-de, s-avb25-velo-de, s-claim-deadline-de, s-compressor-valve-de, s-pension-share-de, s-probation-notice-it, s-silo-feedin-en; flipped to fail: m-ks75-oilchange-kit-it, m-screw-0840-fr, n-alpenlicht-parking-lugano-fr, n-muttenz-electricity-en, n-riehenbach-tempo30-de, n-silo-gas-it, s-holiday-50-en, s-training-budget-de, s-valmora-consumption-en

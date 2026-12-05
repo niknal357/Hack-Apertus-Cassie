@@ -1,0 +1,140 @@
+{
+ "label": "extract",
+ "started_at": "2026-12-05T07:08:28+01:00",
+ "ended_at": "2026-12-05T07:09:37+01:00",
+ "duration_s": 69.1,
+ "timezone": "CET (UTC+0100)",
+ "result_dir_name_note": "directory name is the harness's own local-time stamp (time.strftime) at start",
+ "command": [
+  "python",
+  "-m",
+  "apertus_harness",
+  "eval-extract",
+  "--profile",
+  "keera",
+  "--model",
+  "strong",
+  "--cases",
+  "evals/extract.jsonl",
+  "--arms",
+  "AC",
+  "--workers",
+  "3",
+  "--out",
+  "evals/results"
+ ],
+ "cli_exit_code": 0,
+ "cli_exception": null,
+ "provider": {
+  "profile": "keera",
+  "base_url": "https://gateway.keera.ch/api/v1",
+  "credentials": "KEERA_API_KEY from ~/.config/swissai/api_key_2 (not recorded)",
+  "model_role": "strong",
+  "model": "apertus-v1-5-70b",
+  "response_models_seen": [
+   "apertus-v1-5-70b"
+  ],
+  "client_rpm_limit": null
+ },
+ "parameters": {
+  "temperature": 0.0,
+  "seed": 7,
+  "seed_injection": "Client.chat wrapped at runtime to pass seed=7 on every chat completion; repo code unchanged",
+  "tool_mode": "n/a (extraction makes plain completions)",
+  "arms": "AC",
+  "workers": 3,
+  "case_order_shuffle_seed": 7
+ },
+ "inputs": {
+  "cases": {
+   "path": "evals/extract.jsonl",
+   "sha256": "745f46d2e446c0d5b4e0d446ac9f2edfe818fddc138978e184ad878089c771c8",
+   "lines": 15
+  },
+  "documents": {
+   "corpus/extract/de-lieferschein-schraubwerk-jura.md": "edada7f25c502dbbfec815b1c6bc40cf915aa4db5ce612f6b6deba52557696d5",
+   "corpus/extract/de-mietvertrag-gewerberaum.md": "37fa08801ebfcac3b2a3fa906309c2a42f9e8db20a4cfe92e023f081373d67b4",
+   "corpus/extract/de-rechnung-holzbau-thommen.md": "4c915ddd2a51834c9fd2f41b33d91cb67d006a9cfdbe86680b969a908081c5a6",
+   "corpus/extract/de-schadenmeldung-motorfahrzeug.md": "2614ca5e08c4eb8c77e9fbab5a78f7c1d42d88d583561f79aef458d36de5e412",
+   "corpus/extract/de-schlussrechnung-wasser-muttenz.md": "ed14193dcbeefe44726f57a0cc43745eab9ae067420d4f3d3c76bdccb027c16f",
+   "corpus/extract/en-damage-report-warehouse.md": "446df2187266e6cb2b70b62e3b1e853d5d8292df2afb70f74e8c9e38517ee51b",
+   "corpus/extract/en-invoice-consulting-partial-payment.md": "59ee1371595f68c9310dccdcb23f532f958c6bd065d941d8d083f06bd7336378",
+   "corpus/extract/en-purchase-order-alpenlicht.md": "635b5d4c3e5e9c69f541107e84bb7aaec9b80bce5b08d5584d582713a30849d0",
+   "corpus/extract/fr-bon-de-commande-mecaprecis.md": "cb5c0e88e81b4d650725af1534471000b64f95a2e11b47757fdee04752ecfbc6",
+   "corpus/extract/fr-contrat-location-nacelle.md": "5c5832eea54aaad2784fda2042a6415126c2e238be215440dd58dac662a5264b",
+   "corpus/extract/fr-declaration-sinistre-menage.md": "79c87f7efdfc2ad5e2be5c4ba2f54f63306e9cdff0d2629f1e96d14ed1cfd8c9",
+   "corpus/extract/fr-facture-garage-du-lac.md": "dc62a5c6c1123dfd8773cfe26a4d3804c45071e3e07419722faec3db140cd464",
+   "corpus/extract/it-contratto-locazione-abitazione.md": "517ae0f242f8e5318a33a583483aeb80667bc0c5b9b217953802891d7b341422",
+   "corpus/extract/it-fattura-tipografia-valcolla.md": "ff11ead0610e0a064a46749b5c6fcfb90435c24db3aceab76627a91a20712da0",
+   "corpus/extract/it-notifica-danno-acqua.md": "5759896a006c8f02d133937c191bb79cc2f9cdd8a1899f485a3a190731f71e3d"
+  }
+ },
+ "source": {
+  "repo": "Hack-Apertus-CSS-Voice-Bot",
+  "commit": "2b893da9901f380221b99d5742e5e43ea0c2d530",
+  "tracked_changes_at_start": "(none)",
+  "harness_package_sha256": {
+   "apertus_harness/__init__.py": "7f067e80b94d8b724d904dde85ef06c1cf892652dd590a1b3ee62d6e981c79f8",
+   "apertus_harness/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+   "apertus_harness/cli.py": "2eb29610ea819a8b4f5715c060086f33deac67ef9606276019c43a2678e1f700",
+   "apertus_harness/client.py": "005cef3626e92f930cc912206e2cf23bdfe6e4990b92e1500dc152bbf160f5cb",
+   "apertus_harness/corpus.py": "7f81ee866fb33a448a90ee5251d781958db07cc38dfefd864bb088415d88448f",
+   "apertus_harness/embed.py": "c5c3102e90b39f7808176506300242eaec381004541bb5e0ac17448e7f51075e",
+   "apertus_harness/evals.py": "63c3208787951daf06dec7d11d2e6996f9488ac6efe449a13679bd607f6d81a3",
+   "apertus_harness/evidence.py": "8c43a0c6295d00be3a1c5086febff730a01b868de75f28fc35bc0dd98c00ee5a",
+   "apertus_harness/extract.py": "cccc3fcadf829d45c4ec8e22dd556fb4dba5acd118cd066190ef9d11dee0b5f4",
+   "apertus_harness/lang.py": "3ef8eff20aca764562ad8aa896f8b8694b5a08b311a0fa8096966ba44e485efc",
+   "apertus_harness/loop.py": "2d2344424e9418d3e592045e1aa736185b8e9a8ec79a9cc580c6ba6bd47c3bc3",
+   "apertus_harness/normalize.py": "24a5358cae60f786f83b7de53a1791354a74141e6c1ef54238141a479d863322",
+   "apertus_harness/probe.py": "ce22fadc947bc045936b6d2810aa750ff03d7a605fafbd8713cd11a66df8a65f",
+   "apertus_harness/protocol.py": "fa4ae278a01ecdafb8e1a1534ed7794b60a16be3bf23164ff5bfc3f081f27dc2",
+   "apertus_harness/tools.py": "8257b80b5f27160ebcaf79cea3fa5ff65ffa4396c31a837c4bccc38ee7431a7a",
+   "apertus_harness/trace.py": "2dc823c33e60641034f0cc209bb6e9ac228dc2d07adcdc9defe06850dde1e3ef",
+   "apertus_harness/web.py": "ea0a049b39220db68280c01b3c660724adde5b1d25c30cca3fea99c0c26fa29d"
+  }
+ },
+ "environment": {
+  "host": "roomdecor",
+  "python": "3.12.13",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.44",
+  "dependencies": {
+   "annotated-types": "0.8.0",
+   "anyio": "4.16.0",
+   "apertus-harness": "0.1.0",
+   "h11": "0.16.0",
+   "httpcore2": "2.18.0",
+   "httpx2": "2.18.0",
+   "idna": "3.21",
+   "iniconfig": "2.3.1",
+   "jiter": "0.19.0",
+   "numpy": "2.5.5",
+   "openai": "3.65.0",
+   "packaging": "26.4",
+   "pluggy": "1.7.0",
+   "pydantic": "2.14.4",
+   "pydantic_core": "2.50.5",
+   "Pygments": "2.21.0",
+   "pypdf": "7.2.0",
+   "pytest": "9.2.0",
+   "python-dotenv": "1.2.4",
+   "rank-bm25": "0.2.2",
+   "sniffio": "1.3.1",
+   "truststore": "0.10.5",
+   "typing-inspection": "0.4.5",
+   "typing_extensions": "4.16.0"
+  }
+ },
+ "http_attempts": {
+  "total": 36,
+  "ok": 36,
+  "errors": {},
+  "empty_responses": 0,
+  "finish_reasons": {
+   "stop": 36
+  },
+  "seed_sent_on_all": true,
+  "temperature_0_on_all": true,
+  "prompt_tokens": 36004,
+  "completion_tokens": 11345
+ }
+}

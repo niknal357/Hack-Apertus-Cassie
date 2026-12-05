@@ -164,7 +164,7 @@ No real customer data and no confidential CSS data are used.
   - The persona lab: [`persona_lab/README.md`](persona_lab/README.md).
   - All read `LLM_*` from the shell environment or `~/.config/swissai/`, not from `demo-one/.env`.
   - The benchmark folders under `experiments/` have their own READMEs.
-- **Seeds:** all Apertus calls use temperature 0; gateway calls take no seed, so the outputs can still vary slightly.
+- **Seeds:** runtime Apertus calls use temperature 0 without a seed. The standalone [harness benchmark reruns](harness/README.md#evals-5-december-2026) send completion seed 7 and use case-order seed 7; provider-side determinism has not been tested.
 - **Exact commit:** `TODO: commit hash of the submission`.
 
 ## License

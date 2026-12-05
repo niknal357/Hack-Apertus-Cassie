@@ -1,0 +1,162 @@
+{
+ "label": "dev2",
+ "started_at": "2026-12-05T07:02:49+01:00",
+ "ended_at": "2026-12-05T07:08:25+01:00",
+ "duration_s": 336.6,
+ "timezone": "CET (UTC+0100)",
+ "result_dir_name_note": "directory name is the harness's own local-time stamp (time.strftime) at start",
+ "command": [
+  "python",
+  "-m",
+  "apertus_harness",
+  "eval",
+  "--profile",
+  "keera",
+  "--model",
+  "strong",
+  "--mode",
+  "prompted",
+  "--embed",
+  "none",
+  "--cases",
+  "evals/dev2.jsonl",
+  "--corpus",
+  "corpus/dev2",
+  "--arms",
+  "ABC",
+  "--workers",
+  "3",
+  "--out",
+  "evals/results"
+ ],
+ "cli_exit_code": 0,
+ "cli_exception": null,
+ "provider": {
+  "profile": "keera",
+  "base_url": "https://gateway.keera.ch/api/v1",
+  "credentials": "KEERA_API_KEY from ~/.config/swissai/api_key_2 (not recorded)",
+  "model_role": "strong",
+  "model": "apertus-v1-5-70b",
+  "response_models_seen": [
+   "apertus-v1-5-70b"
+  ],
+  "client_rpm_limit": null
+ },
+ "parameters": {
+  "temperature": 0.0,
+  "seed": 7,
+  "seed_injection": "Client.chat wrapped at runtime to pass seed=7 on every chat completion; repo code unchanged",
+  "tool_mode": "prompted",
+  "arms": "ABC",
+  "workers": 3,
+  "case_order_shuffle_seed": 7,
+  "retrieval": "BM25 + built-in DE/FR/IT/EN term expansion only (--embed none; no --terms file); Keera /models lists no embedding model, so no dense/hybrid fusion",
+  "corpus": "corpus/dev2"
+ },
+ "inputs": {
+  "cases": {
+   "path": "evals/dev2.jsonl",
+   "sha256": "1a2eae6c799f045e7f8f0f8e7d82f48f9cdaea241eb18295c706a67fb3165e1a",
+   "lines": 60
+  },
+  "corpus": {
+   "path": "corpus/dev2",
+   "files": {
+    "corpus/dev2/de-alpenlicht-ferienreglement.md": "ea8959038493022d28cfbc7b1eee222c68babd902bf245397b14dfcf2b365305",
+    "corpus/dev2/de-alpenlicht-spesenreglement.md": "7ee0cb33a7fbd882b5af5a313b678fdb6694f9372dc3ade0d3cb4a48dc6f2d1d",
+    "corpus/dev2/de-gemeinde-riehenbach-abfallreglement.md": "f820df69ba2bd3cffc57c9f26283256e64f339c4d0a25c6d48c838c278d32558",
+    "corpus/dev2/de-gemeinde-riehenbach-protokoll-gv-2026-06.md": "75e1db94ffb58f46b80dd228aeea77935e091920904ae1d181b037e9d2b8efdd",
+    "corpus/dev2/de-rheinbruecke-hausrat-avb-2025.md": "976527bfe08005a45f948bbb2af255c74055a7e99ffb8754805a9e19a849c650",
+    "corpus/dev2/de-rheinbruecke-hausrat-avb-2026.md": "30cdfd2cf52506ef2b43efba386c4522107b6e85f0372aaf26a80a39319a30a9",
+    "corpus/dev2/de-schraubwerk-jura-datenblatt-sechskantschraube-m8.md": "dbbb554c3404a7fc2c8d34ba51cead2c0bd51f617cae1fa0992bfc8c9bd2325e",
+    "corpus/dev2/de-schraubwerk-jura-preisliste-2026.md": "7eb78bd8c698cf2fb97299de4af14957d5a9cf1ecbf7525a3d56401cd05416f1",
+    "corpus/dev2/de-stadtwerke-muttenz-wassertarif-2025.md": "a5a86c6bf18dbfc2b26ff257fdd4af1cff10144157b30ba6b0adb3d2dc52c238",
+    "corpus/dev2/de-stadtwerke-muttenz-wassertarif-2026.md": "d547f9e116746f00d258fa6e88725958cea5173cb1c98d90855dde62726d86a7",
+    "corpus/dev2/en-alpenlicht-onboarding-handbook.md": "83e4f17dec2fc81a99fcae3caee6517b900836f3b26a144d4aaa5db8964f0313",
+    "corpus/dev2/en-rheinbruecke-claims-handling-guide.md": "2b133824640e1818fb03c5c6ac781120fea861c796498f81eb1b26701d939c7a",
+    "corpus/dev2/en-schraubwerk-jura-quality-manual-excerpt.md": "ef80b1d72e17755a27073e4c998731b8680c7eae9340b5c5f0e2a25419affe0e",
+    "corpus/dev2/en-stadtwerke-muttenz-board-minutes-2025-11.md": "c8db948941b753ddd2ab31d178cb817818252ce2f6c27471c5117486919ac4d6",
+    "corpus/dev2/fr-alpenlicht-directive-teletravail.md": "216ad23fbe715735f202e2a70c4a5b3d3b686eace49cb42b20012cfba415367a",
+    "corpus/dev2/fr-commune-belmont-sur-broye-reglement-stationnement.md": "a99d781dd640c1f4eb83cfa68372debd9c9eb0587d6ecfd3578c041cd446fa22",
+    "corpus/dev2/fr-mecaprecis-fiche-technique-vis-inox-a4.md": "291a367a3107b83c14c3e2946ec11ea6ab58a50aede69a418068a758746dffb1",
+    "corpus/dev2/fr-mecaprecis-pv-conseil-administration-2026-02.md": "bbf0ff242f8c2a8ad03aea85b485d0f7f30ea4ac1e0e4df0e630eb5cdfdcb3b9",
+    "corpus/dev2/fr-rheinbruecke-cga-menage-2026.md": "c759ed86fc99fad21a0e6c5fb0fb7a0f7ec5d44d4adb0efcb01f041326d2aadf",
+    "corpus/dev2/fr-si-lavaux-tarif-electricite-2026.md": "f52c5107f57aa5edc565a3274a5a8c7f617149778be594e8b0944f0d93cb3077",
+    "corpus/dev2/it-alpenlicht-regolamento-formazione.md": "3736e46b4b53dc55b0bb79853d7deb7c4e12902b54ed18db8542e8cd63268026",
+    "corpus/dev2/it-comune-valmora-regolamento-acqua.md": "f4ad798eac9729d332c1111f91157250d6b50c4e52c6e568b8ef9e927651e27c",
+    "corpus/dev2/it-officine-leventina-listino-ricambi-2026.md": "a6df33a525162c3cadeb46f58560767a9c3691d1a4113b81ac026585ee8e2cb2",
+    "corpus/dev2/it-officine-leventina-manuale-compressore-ks-75.md": "2c67b4dd2a65a0ef60ab9c232efc5013777ffab09ea151129e504c5ed0f7ab6e",
+    "corpus/dev2/it-ticino-sereno-cga-veicoli.md": "bb63b30749d44e38358fc95974f50bfef10365b001d10aa2b267ee36d5ad42e5"
+   },
+   "aggregate_sha256": "16e0de82773e39ea36be6f34c97cc7b2ef0205230906cd6f1f21c291485566f1"
+  }
+ },
+ "source": {
+  "repo": "Hack-Apertus-CSS-Voice-Bot",
+  "commit": "2b893da9901f380221b99d5742e5e43ea0c2d530",
+  "tracked_changes_at_start": "(none)",
+  "harness_package_sha256": {
+   "apertus_harness/__init__.py": "7f067e80b94d8b724d904dde85ef06c1cf892652dd590a1b3ee62d6e981c79f8",
+   "apertus_harness/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+   "apertus_harness/cli.py": "2eb29610ea819a8b4f5715c060086f33deac67ef9606276019c43a2678e1f700",
+   "apertus_harness/client.py": "005cef3626e92f930cc912206e2cf23bdfe6e4990b92e1500dc152bbf160f5cb",
+   "apertus_harness/corpus.py": "7f81ee866fb33a448a90ee5251d781958db07cc38dfefd864bb088415d88448f",
+   "apertus_harness/embed.py": "c5c3102e90b39f7808176506300242eaec381004541bb5e0ac17448e7f51075e",
+   "apertus_harness/evals.py": "63c3208787951daf06dec7d11d2e6996f9488ac6efe449a13679bd607f6d81a3",
+   "apertus_harness/evidence.py": "8c43a0c6295d00be3a1c5086febff730a01b868de75f28fc35bc0dd98c00ee5a",
+   "apertus_harness/extract.py": "cccc3fcadf829d45c4ec8e22dd556fb4dba5acd118cd066190ef9d11dee0b5f4",
+   "apertus_harness/lang.py": "3ef8eff20aca764562ad8aa896f8b8694b5a08b311a0fa8096966ba44e485efc",
+   "apertus_harness/loop.py": "2d2344424e9418d3e592045e1aa736185b8e9a8ec79a9cc580c6ba6bd47c3bc3",
+   "apertus_harness/normalize.py": "24a5358cae60f786f83b7de53a1791354a74141e6c1ef54238141a479d863322",
+   "apertus_harness/probe.py": "ce22fadc947bc045936b6d2810aa750ff03d7a605fafbd8713cd11a66df8a65f",
+   "apertus_harness/protocol.py": "fa4ae278a01ecdafb8e1a1534ed7794b60a16be3bf23164ff5bfc3f081f27dc2",
+   "apertus_harness/tools.py": "8257b80b5f27160ebcaf79cea3fa5ff65ffa4396c31a837c4bccc38ee7431a7a",
+   "apertus_harness/trace.py": "2dc823c33e60641034f0cc209bb6e9ac228dc2d07adcdc9defe06850dde1e3ef",
+   "apertus_harness/web.py": "ea0a049b39220db68280c01b3c660724adde5b1d25c30cca3fea99c0c26fa29d"
+  }
+ },
+ "environment": {
+  "host": "roomdecor",
+  "python": "3.12.13",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.44",
+  "dependencies": {
+   "annotated-types": "0.8.0",
+   "anyio": "4.16.0",
+   "apertus-harness": "0.1.0",
+   "h11": "0.16.0",
+   "httpcore2": "2.18.0",
+   "httpx2": "2.18.0",
+   "idna": "3.21",
+   "iniconfig": "2.3.1",
+   "jiter": "0.19.0",
+   "numpy": "2.5.5",
+   "openai": "3.65.0",
+   "packaging": "26.4",
+   "pluggy": "1.7.0",
+   "pydantic": "2.14.4",
+   "pydantic_core": "2.50.5",
+   "Pygments": "2.21.0",
+   "pypdf": "7.2.0",
+   "pytest": "9.2.0",
+   "python-dotenv": "1.2.4",
+   "rank-bm25": "0.2.2",
+   "sniffio": "1.3.1",
+   "truststore": "0.10.5",
+   "typing-inspection": "0.4.5",
+   "typing_extensions": "4.16.0"
+  }
+ },
+ "http_attempts": {
+  "total": 397,
+  "ok": 397,
+  "errors": {},
+  "empty_responses": 0,
+  "finish_reasons": {
+   "stop": 397
+  },
+  "seed_sent_on_all": true,
+  "temperature_0_on_all": true,
+  "prompt_tokens": 888208,
+  "completion_tokens": 36984
+ }
+}
