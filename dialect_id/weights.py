@@ -61,8 +61,12 @@ def _git_blob(url: str, dest: Path) -> None:
     rev = url[4:]
     part = dest.with_name(f"{dest.name}.{os.getpid()}.{uuid.uuid4().hex[:8]}.git.part")  # one per fetch: two starts never share it
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with part.open("wb") as f:
-        r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", rev], stdout=f, stderr=subprocess.PIPE)
+    try:
+        with part.open("wb") as f:
+            r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", rev], stdout=f, stderr=subprocess.PIPE)
+    except BaseException:  # no git, or stopped: no partial file left behind
+        part.unlink(missing_ok=True)
+        raise
     if r.returncode != 0:
         part.unlink(missing_ok=True)
         raise FileNotFoundError(f"{rev} is unavailable in this clone "

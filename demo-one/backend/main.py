@@ -688,14 +688,14 @@ def load_dialect_id():
     return dialect_id.load(device=os.environ.get("DIALECT_ID_DEVICE", "").strip() or None)
 
 
-def dialect_scores(data: str, stale=lambda: False):
+def dialect_scores(data: str, stale=lambda: False, model=None):
     """One turn's audio (the browser's base64 WAV) -> dialect_id.TurnScore, or None when its conversation ended
     meanwhile. Runs on DIALECT_POOL and frees its backlog slot only here, when the worker is done with the audio:
     the job is never cancelled (see `Connection.dialect_heard`), so queued audio stays within DIALECT_ID_BACKLOG."""
     try:
         if stale():
             return None
-        return DIALECT_MODEL.score(decode_wav(base64.b64decode(data, validate=True)))
+        return (model or DIALECT_MODEL).score(decode_wav(base64.b64decode(data, validate=True)))
     finally:
         DIALECT_BACKLOG.release()
 
@@ -704,6 +704,8 @@ async def warm_dialect_id() -> None:
     global DIALECT_MODEL, dialect_id_failed
     if stt_loading:
         await asyncio.gather(stt_loading, return_exceptions=True)  # never in the way of speech-to-text's start
+        if stt_loading is None or stt_loading.cancelled():
+            return  # shutting down: no 1.26 GB load that nothing can interrupt any more
     try:
         DIALECT_MODEL = await asyncio.get_running_loop().run_in_executor(DIALECT_POOL, load_dialect_id)
         print(f"dialect-id: {DIALECT_MODEL.name} loaded ({getattr(DIALECT_MODEL, 'device', '?')})", flush=True)
@@ -1534,7 +1536,7 @@ async def warm_stt():
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global http, claude, whisper, stt_loading, stt_load_failed, LANG_DETECTOR, dialect_id_loading
+    global http, claude, whisper, stt_loading, stt_load_failed, LANG_DETECTOR, dialect_id_loading, dialect_id_failed
     if http.is_closed:
         http = httpx.AsyncClient(timeout=HTTP_TIMEOUT)
     if claude and claude.is_closed():
@@ -1543,14 +1545,15 @@ async def lifespan(_app: FastAPI):
     if STT != "elevenlabs":
         stt_loading = asyncio.create_task(warm_stt())
     if DIALECT_ID and DIALECT_MODEL is None:
+        dialect_id_failed = False
         dialect_id_loading = asyncio.create_task(warm_dialect_id())
     try:
         yield
     finally:
-        for task in (stt_loading, dialect_id_loading):
-            if task:
-                task.cancel()
-                await asyncio.gather(task, return_exceptions=True)
+        tasks = [t for t in (dialect_id_loading, stt_loading) if t]
+        for task in tasks:  # all cancelled before any is awaited: the dialect load never starts on the way out
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
         stt_loading, whisper, LANG_DETECTOR, dialect_id_loading = None, None, None, None
         await close_shared()
         await http.aclose()
@@ -1862,6 +1865,7 @@ class Connection:
                 await self.stt_task
                 return
         if code:
+            self.dialect_audio = None  # the turn failed: its audio is not kept
             await self.audio_error(turn, code)
         else:
             if self.dialect_audio and self.dialect_audio[0] == turn:  # the committed snapshot is the whole turn
@@ -1897,7 +1901,8 @@ class Connection:
             return
         gen = self.dialect_gen
         try:
-            job = DIALECT_POOL.submit(dialect_scores, data, lambda: gen != self.dialect_gen or self.closed_dialect)
+            job = DIALECT_POOL.submit(dialect_scores, data, lambda: gen != self.dialect_gen or self.closed_dialect,
+                                      DIALECT_MODEL)
         except RuntimeError:  # the pool is shut down
             DIALECT_BACKLOG.release()
             return
@@ -2014,6 +2019,8 @@ class Connection:
             self.forget_dialect()
             await self.engine.reset()
         elif kind == "audio":
+            if self.dialect_audio and self.dialect_audio[0] != msg.get("turn"):
+                self.dialect_audio = None  # a held snapshot of an earlier turn that was never committed
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
             final = msg.get("final", True) is not False
             if self.stt_turn != msg["turn"]:
@@ -2033,11 +2040,13 @@ class Connection:
             self.snapshot_errors.pop(msg["turn"], None)
             await self.engine.on_resume(msg["turn"])
         elif kind == "text":
+            self.dialect_audio = None  # typed: a held snapshot is not this turn's
             await self.drop_stt()
             await self.engine.on_text(msg["turn"], msg["text"])
 
     async def close(self) -> None:
         self.closed_dialect = True  # its queued turns are skipped by the worker
+        self.dialect_audio = None
         await self.drop_stt()
         self.inc.drop()
         jobs = list(self.jobs)

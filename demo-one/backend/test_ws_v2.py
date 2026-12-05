@@ -794,6 +794,22 @@ def test_dialect_id_backlog_slot_is_freed_by_the_worker_not_by_cancelling():
     print("dialect-id: backlog slots are freed by the worker: ok")
 
 
+def test_dialect_id_does_not_load_when_the_start_is_cancelled():
+    async def run():
+        async def slow_stt():
+            await asyncio.sleep(10)
+        stt = asyncio.ensure_future(slow_stt())
+        loaded = []
+        with patch.object(main, "stt_loading", stt), patch.object(main, "load_dialect_id", lambda: loaded.append(1)):
+            warm = asyncio.ensure_future(main.warm_dialect_id())
+            await asyncio.sleep(0.01)
+            stt.cancel()  # shutdown while speech-to-text loads
+            await asyncio.gather(warm, return_exceptions=True)
+        assert loaded == [], "the dialect model must not start loading on the way out"
+    asyncio.run(run())
+    print("dialect-id: no load during shutdown: ok")
+
+
 def test_dialect_id_off_changes_nothing():
     calls.clear()
     bridge = types.SimpleNamespace(create_engine=lambda send, cfg: DialectStubEngine(send, dialect=cfg["dialect"], mode="apertus"))

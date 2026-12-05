@@ -81,7 +81,7 @@ class PhonemeRecognizer:
         offline = os.environ.get("HF_HUB_OFFLINE") == "1"
         self.fe = Wav2Vec2FeatureExtractor.from_pretrained(repo, revision=revision, local_files_only=offline)
         m = Wav2Vec2ForCTC.from_pretrained(repo, revision=revision, local_files_only=offline).eval()
-        self.model = (m.half() if self.dev == "cuda" else m).to(self.dev)
+        self.model = (m.half() if str(self.dev).startswith("cuda") else m).to(self.dev)
         vocab = m.config.id2label if m.config.id2label and len(m.config.id2label) > 2 else None
         if vocab is None:
             from huggingface_hub import hf_hub_download
@@ -97,7 +97,7 @@ class PhonemeRecognizer:
             if len(seg) < MIN_SAMPLES:
                 break
             x = self.fe(seg, sampling_rate=SAMPLE_RATE, return_tensors="pt").input_values.to(self.dev)
-            if self.dev == "cuda":
+            if str(self.dev).startswith("cuda"):
                 x = x.half()
             with self.torch.no_grad():
                 ids = self.model(x).logits.argmax(-1)[0].tolist()
