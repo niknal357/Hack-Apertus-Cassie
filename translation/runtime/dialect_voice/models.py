@@ -144,7 +144,10 @@ def checked_sha(path: Path) -> str:
     except (OSError, ValueError):
         pass
     sha = sha256_of(path)
-    side.write_text(f"{sha} {_stamp(path)}\n", encoding="utf-8")
+    try:
+        side.write_text(f"{sha} {_stamp(path)}\n", encoding="utf-8")
+    except OSError:  # a read-only cache: read again next time
+        pass
     return sha
 
 
@@ -177,11 +180,12 @@ def source_url(url: str) -> tuple[str, dict[str, str]]:
 
 
 class _NoAuthAcrossHosts(urllib.request.HTTPRedirectHandler):
-    """The Hub redirects to a storage host: the token stays with the Hub."""
+    """The Hub redirects to a storage host: the token stays with the Hub, and never goes over plain HTTP."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if new is not None and urllib.parse.urlsplit(newurl).netloc != urllib.parse.urlsplit(req.full_url).netloc:
+        old_u, new_u = urllib.parse.urlsplit(req.full_url), urllib.parse.urlsplit(newurl)
+        if new is not None and (new_u.scheme.lower() != "https" or new_u.netloc.lower() != old_u.netloc.lower()):
             new.remove_header("Authorization")
         return new
 
@@ -307,7 +311,7 @@ def server_argv(name: str | None = None, host: str | None = None, port: int | No
     if "lora" in by_role:
         argv += ["--lora", str(by_role["lora"].path)]
     host = host or os.environ.get("TRANSLATOR_HOST", "").strip() or "127.0.0.1"
-    port = port or int(os.environ.get("TRANSLATOR_PORT", "") or cfg.get("port", 8091))
+    port = port or int(os.environ.get("TRANSLATOR_PORT", "").strip() or cfg.get("port", 8091))
     argv += ["-ngl", str(cfg.get("gpu_layers", 99)), "-c", str(cfg.get("ctx", 4096)),
              "-np", str(cfg.get("parallel", 4)), "--host", host, "--port", str(port)]
     return argv

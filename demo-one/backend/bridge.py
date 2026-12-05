@@ -800,6 +800,11 @@ class ServerTranslator:
     def _down(self) -> None:
         self._down_until = time.monotonic() + self.RETRY_AFTER_S
 
+    def timed_out(self, step: float) -> None:
+        """`DialectVoice` gave up waiting (its thread may still be in the request): with time enough, it hangs."""
+        if step >= 2.0:
+            self._down()
+
     def ping(self) -> None:
         """Keep-alive (`DialectVoice.keepalive`): the server's health, which costs no tokens. A server that came
         up meanwhile is asked again at once."""
@@ -1409,6 +1414,8 @@ class DialectVoice:
                                                  step + 0.1)
                 except asyncio.TimeoutError:
                     log("translator", getattr(tr, "name", "?"), "took too long")
+                    if hasattr(tr, "timed_out"):
+                        tr.timed_out(step)
                     continue
                 if got is not None:
                     return got

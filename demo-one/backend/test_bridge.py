@@ -998,6 +998,14 @@ def test_the_translator_server_warms_up_once_and_says_when_it_is_away():
         assert r["translator"][0] == "server" and r["translator_server"] is False and r["translator_ready"]
 
 
+def test_a_translator_server_that_outlives_the_wait_is_left_out():
+    server = bridge.ServerTranslator("http://127.0.0.1:8091", client=FakeLlamaClient())
+    server.timed_out(0.5)  # a short step says nothing about the server
+    assert server.ready
+    server.timed_out(4.0)
+    assert not server.ready
+
+
 def test_an_untranslated_german_sentence_from_a_translator_is_not_spoken():
     src = "Die Franchise ist der Betrag, den Sie jedes Jahr selbst an die Arztkosten bezahlen."
     client = FakeLlamaClient(text="D Franchise isch dr Betrag, den Sie jedes Jahr selbst an die Arztkosten bezahlen.")

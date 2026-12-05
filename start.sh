@@ -284,6 +284,16 @@ stop_translator() {
 if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; then
   TRANSLATOR_PORT="$(setting TRANSLATOR_PORT)"
   TRANSLATOR_PORT="${TRANSLATOR_PORT:-8091}"
+  if ! "$PY" -c "import socket, sys; s = socket.socket(); s.bind(('127.0.0.1', int(sys.argv[1])))" "$TRANSLATOR_PORT" 2>/dev/null; then
+    echo "Port $TRANSLATOR_PORT (the translator server's) is in use. If a translator server already runs there:" >&2
+    echo "  TRANSLATOR_URL=http://127.0.0.1:$TRANSLATOR_PORT ./start.sh   (else choose another TRANSLATOR_PORT)" >&2
+    exit 1
+  fi
+  # the weights tool reads these from the environment: a demo-one/.env entry counts too
+  for name in LLAMA_SERVER HF_TOKEN CSS_MODELS_DIR CSS_MODELS_MIRROR CSS_MODELS_SOURCES; do
+    value="$(setting "$name")"
+    if [ -n "$value" ]; then export "$name=$value"; fi
+  done
   # the manifest entry the pipeline will use (its prompt format) is the one fetched and served; empty: the default
   TRANSLATOR_MODEL="$(setting TRANSLATOR_MODEL)"
   export TRANSLATOR_MODEL

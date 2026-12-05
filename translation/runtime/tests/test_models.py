@@ -241,3 +241,22 @@ def test_a_part_longer_than_the_file_starts_over(setup):
     finally:
         srv.shutdown()
     assert dest.read_bytes() == BASE
+
+
+def test_the_token_never_follows_a_redirect_to_plain_http_or_another_host():
+    import urllib.request
+    h = M._NoAuthAcrossHosts()
+    for target, keeps in (("https://huggingface.co/x", True), ("http://huggingface.co/x", False),
+                          ("https://cas-bridge.xethub.hf.co/x", False)):
+        req = urllib.request.Request("https://huggingface.co/a", headers={"Authorization": "Bearer t"})
+        new = h.redirect_request(req, None, 302, "Found", {}, target)
+        assert new.has_header("Authorization") is keeps, target
+
+
+def test_a_read_only_cache_still_checks(setup, monkeypatch):
+    p = setup / "f.bin"
+    p.write_bytes(b"x")
+    def refuse(*a, **k):
+        raise PermissionError("read-only")
+    monkeypatch.setattr(type(p), "write_text", refuse)
+    assert M.checked_sha(p) == sha(b"x")

@@ -51,6 +51,7 @@ Information sent to external services at runtime: the caller's question as clean
 | | Hugging Face Hub: `Flix-AI/flix-swissgerman-full` (about 3 GB); the Piper voice of each dialect, when that dialect is first used (also after start); on Apple Silicon optionally the Apertus v1.1 1.5B MLX base model; optionally the 8B translator's GGUF weights from where [`translation/models/manifest.json`](translation/models/manifest.json) says, checked by sha256; with `TTS=css-tts`, `Qwen/Qwen3-TTS-12Hz-1.7B-Base` on the css-tts machine | First use; cached after (`HF_HUB_OFFLINE=1` stops update checks) |
 | **Runtime** | Apertus v1.5 endpoint (`LLM_BASE_URL`; failover to Infomaniak, Keera, CSCS if their keys are configured): reader, request check, writer, translator, and with `BRIDGE_GUARD=1` the medical-advice guard; a keep-alive `GET /models` every 20 s per process | Every turn |
 | | Optional: the css-tts service at `TTS_URL` (default `http://127.0.0.1:8020`) | Every answer sentence, with `TTS=css-tts` |
+| | Optional: the translator server (llama.cpp) at `TRANSLATOR_URL` (with `TRANSLATOR_SERVE=1`: `http://127.0.0.1:8091`) | Every answer sentence that is not prepared |
 
 Not part of the submission, but still in the repository: an earlier engine (`ENGINE=legacy`, [`demo-one/`](demo-one/README.md)) that can use Claude and ElevenLabs when their keys are set. The server switches to it only when `ENGINE_FALLBACK=legacy` is set; otherwise a failed harness start ends the call with an error. `./start.sh --verify` fails unless the harness engine is running.
 
