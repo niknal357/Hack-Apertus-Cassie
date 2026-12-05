@@ -16,7 +16,7 @@ _LOWER = r'(?=\s*[a-zà-ÿ\d(,;])'  # the sentence goes on: the dot belongs to t
 _ABBREV = [(r'\b[Pp]\.\s?ex\.', 'par exemple'), (r"\b[Cc]\.?-à-d\.", "c'est-à-dire"), (rf'\betc\.{_LOWER}', 'et cetera'),
            (r'\betc\b', 'et cetera'), (r'\b[Ee]nv\.', 'environ'), (r'\by c\.', 'y compris'), (r'\b[Mm]ax\.', 'maximum'),
            (r'\b[Mm]in\.(?=\s*\d)', 'minimum'), (r'\b[Aa]rt\.(?=\s*\d)', 'article'), (r'\bal\.(?=\s*\d)', 'alinéa'),
-           (r'\blet\.(?=\s*[a-z]\b)', 'lettre'), (r'\b[Nn](?:°|º|o\.?)(?=\s*\d)', 'numéro '),
+           (r'\b(?:let|lit)\.(?=\s*[a-z]\b)', 'lettre'), (r'\b[Nn](?:°|º|o\.?)(?=\s*\d)', 'numéro '),
            (r'\bM\.(?=\s*[A-ZÀ-Ý])', 'Monsieur'), (r'\bMme\b', 'Madame'), (r'\bDr\.?(?=\s*[A-ZÀ-Ý])', 'Docteur')]
 RESPELL: dict[str, str] = {'quote-part': 'quote part'}  # with the hyphen more often heard as "quoi de part", "coût de part" (5 of 12 takes, now 2)
 

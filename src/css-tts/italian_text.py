@@ -17,7 +17,8 @@ _MONTH = '|'.join(_MONTHS)
 _NUM = r"(?<!\d)\d{1,3}(?:(?:['’  \xa0]|\.(?=\d{3}(?!\d)))\d{3})+(?!\d)|\d+"
 _DEC = r"(?:[.,]\d+(?!['’]?\d))?"
 _ABBREV = [(r'\becc\.', 'eccetera'), (r'\bca\.(?=\s*\d)', 'circa'), (r'\bart\.(?=\s*\d)', 'articolo'), (r'\bcpv\.(?=\s*\d)', 'capoverso'),
-           (r'\bn\.(?=\s*\d)', 'numero'), (r'\bp\.\s?es\.', 'per esempio'), (r'\bincl\.', 'incluso')]
+           (r'\bn\.(?=\s*\d)', 'numero'), (r'\bp\.\s?es\.', 'per esempio'), (r'\bincl\.', 'incluso'),
+           (r'\bmax\.', 'massimo'), (r'\b(?:lett|lit)\.(?=\s*[a-z]\b)', 'lettera')]
 _PER = {'anno': "all'anno", 'mese': 'al mese', 'settimana': 'alla settimana', 'giorno': 'al giorno', 'persona': 'a persona'}
 RESPELL: dict[str, str] = {'myCSS': 'my ci esse esse', 'CSS': 'ci esse esse', 'UFSP': 'u effe esse pi', 'LAMal': 'Lamal'}
 

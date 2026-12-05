@@ -27,7 +27,8 @@ for text, want in {
     '1000 - 300 = 700': 'one thousand minus three hundred equals seven hundred',
     'on 1 January, the 1st of January, November 30, 2026 and 30.11.2026':
         'on the first of January, the first of January, the thirtieth of November twenty twenty-six and the thirtieth of November twenty twenty-six',
-    'the 13th week, e.g. Art. 104a of the Kay Vee Gee': 'the thirteenth week, for example article one hundred four a of the Kay Vee Gee',
+    'max. CHF 500 under Art. 25 lit. a': 'maximum five hundred francs under article twenty-five letter a',
+    'the 13th week, e.g. Art. 104a of the Kay Vee Gee':'the thirteenth week, for example article one hundred four a of the Kay Vee Gee',
     '144 francs, 143.50 francs, 117 % and 1,144 people': 'one hundred forty-four francs, one hundred forty-three francs and fifty centimes, one hundred seventeen percent and one thousand one hundred forty-four people',
     '0844 277 277 (8am-6pm), +41 58 277 77 77, 24/7':
         'zero eight four four, two seven seven, two seven seven, eight AM to six PM, plus four one, five eight, two seven seven, seven seven, seven seven, twenty-four seven',

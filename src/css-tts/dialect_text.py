@@ -122,6 +122,8 @@ _ABBREV = [  # (pattern, Standard German, Zurich German)
     (r'\bArt\.(?=\s*\d)', 'Artikel', 'Artikel'),
     (r'\bAbs\.(?=\s*\d)', 'Absatz', 'Absatz'),
     (r'\bBst\.(?=\s*[a-z]\b)', 'Buchstabe', 'Buchstabe'),
+    (r'\blit\.(?=\s*[a-z]\b)', 'Buchstabe', 'Buchstabe'),  # litera: "Art. 4 lit. e"
+    (r'\bmax\.', 'maximal', 'maximal'),  # "max. CHF 500" was cut into two sentences after "max."
     (r'\bNr\.(?=\s*\d)', 'Nummer', 'Nummere'),
     (r'\bRp\.', 'Rappen', 'Rappe'),
     (r'\bDr\.(?=\s*[A-ZÄÖÜ])', 'Doktor', 'Dokter'),  # "Dr. Müller" was cut into two sentences after "Dr."

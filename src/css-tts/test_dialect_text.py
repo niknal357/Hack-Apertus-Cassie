@@ -89,6 +89,10 @@ eq(prepare("CHF 300.-/Jahr, 412.35 Franke / Monat"), 'drühundert Franke pro Jah
 eq(prepare('Siehe KVV Art. 103 Abs. 2, z.B. bei Spitex bzw. Spital.', dialect=False),
    'Siehe KVV Artikel hundertdrei Absatz zwei, zum Beispiel bei Spitex beziehungsweise Spital.')
 eq(prepare('z. B. KVG'), 'zum Biispiil KVG')
+from engine import split_sentences  # "max." and "lit." split the sentence and the voice paused there
+for d, want in ((True, 'Sie erhalten maximal füfhundert Franke pro Jahr, gemäss Artikel füfezwänzg Absatz zwöi Buchstabe a KVG.'),
+                (False, 'Sie erhalten maximal fünfhundert Franken pro Jahr, gemäss Artikel fünfundzwanzig Absatz zwei Buchstabe a KVG.')):
+    eq(split_sentences(prepare('Sie erhalten max. CHF 500 pro Jahr, gemäss Art. 25 Abs. 2 lit. a KVG.', dialect=d)), [want])
 eq(prepare('Das ist eine andere Art.', dialect=False), 'Das ist eine andere Art.')
 # markdown, sources, URLs, symbols
 eq(prepare('**Franchise** ist wichtig [1].'), 'Franchise ist wichtig.')

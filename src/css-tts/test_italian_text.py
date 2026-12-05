@@ -31,6 +31,7 @@ for text, want in {
     '1000 - 300 = 700': 'mille meno trecento uguale a settecento',
     'dal 1° gennaio 2027, il 2026-11-30, alle 17:30 o alle 08:00':
         'dal primo gennaio duemilaventisette, il trenta novembre duemilaventisei, alle diciassette e trenta o alle otto',
+    'max. CHF 500, art. 25 lett. a e lit. b': 'massimo cinquecento franchi, articolo venticinque lettera a e lettera b',
     'CHF 1.5 milioni, 23 persone, 81 anni, ca. 200 franchi/anno ecc.':
         "uno virgola cinque milioni di franchi, ventitré persone, ottantuno anni, circa duecento franchi all'anno eccetera",
     "+41 58 277 77 77, su priminfo.ch o in myCSS": 'più quattro uno, cinque otto, due sette sette, sette sette, sette sette, su priminfo punto ci acca o in my ci esse esse',

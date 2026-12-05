@@ -15,7 +15,7 @@ _MONTH = '|'.join(_MONTHS)
 _NUM = r"\d{1,3}(?:['’,\u202f\xa0]\d{3})+(?!\d)|(?<!\d)\d{1,3}(?: \d{3})+(?!\d)|\d+"  # 1200, 1'200, 1,200, 1 200
 _ABBREV = [(r'\be\.\s?g\.', 'for example'), (r'\bi\.\s?e\.', 'that is'), (r'\betc\.', 'et cetera'), (r'\bapprox\.', 'approximately'),
            (r'\bincl\.', 'including'), (r'\bvs\.', 'versus'), (r'\bArt\.(?=\s*\d)', 'article'), (r'\bpara\.(?=\s*\d)', 'paragraph'),
-           (r'\bNo\.(?=\s*\d)', 'number')]
+           (r'\bNo\.(?=\s*\d)', 'number'), (r'\bmax\.', 'maximum'), (r'\blit\.(?=\s*[a-z]\b)', 'letter')]
 RESPELL: dict[str, str] = {'myCSS': 'my CSS', 'KVG': 'Kay Vee Gee'}  # KVG as written: German letter names, or 'cavigi'
 
 
