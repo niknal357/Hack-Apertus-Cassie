@@ -4,6 +4,10 @@
 prompts), fast enough for voice? 460 new test questions, 30+ retrieval variants, end-to-end check with
 Apertus 70B answering.
 
+**Needs a local crawl of css.ch.** The pages and PDF texts are not in the repository (CSS copyright).
+Build them first: [`knowledge/css-website/README.md`](../../knowledge/css-website/README.md#rebuilding-the-crawl).
+Without them `corpus.load_docs` stops with `CrawlMissing`, and the harness keeps BM25.
+
 ## Result
 
 **Use `rag.py`:**
@@ -99,6 +103,7 @@ So calculations, years and the recommendation/personal-data cases still need che
 |---|---|
 | `rag.py` | the module to use: `RAG().retrieve(question)` → packet, sources, top score, nothing-fits flag, timings |
 | `corpus.py` | load and clean pages/PDFs, heading chunker, digest entries, advice filter |
+| `corpus_files.txt` | the 1,006 crawl files the bench indexed (German pages and PDF texts); `corpus.py` reads only these from a rebuilt crawl |
 | `retrievers.py` | BM25 (words / letter groups), dense embedders, rerankers |
 | `llm.py` | Keera gateway client, 8B rewrite and HyDE |
 | `bench.py`, `e2e.py`, `doc2query.py` | the experiments; `e2e.py` answers with the 70B and judges against the reference |

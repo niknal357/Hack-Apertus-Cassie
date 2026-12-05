@@ -7,6 +7,12 @@ This is an experiment, not part of the product. It tests step 9 of the pipeline 
 `mockups/context-pipeline/index.html` (walk the folder tree, search, let Apertus pick, confirm)
 against the crawled CSS website, because the XML knowledge files do not exist yet.
 
+**Needs a local crawl of css.ch for the page-reading scripts.** The pages and PDF texts are not in the
+repository (CSS copyright); build them first with
+[`knowledge/css-website/README.md`](../../knowledge/css-website/README.md#rebuilding-the-crawl).
+Without them `run_eval.py`, `check_knowledge.py`, `check_labels.py`, `write_questions.py` and
+`run_cards_eval.py --pages` stop and say so; `cards.py` and `pipeline.py` work from the digests alone.
+
 ## Round 2: the prepared knowledge (4 Dec 2026, evening)
 
 The context-gathering work delivered the knowledge (`knowledge/css-website/`): 14 German digests
@@ -159,8 +165,7 @@ PYTHONUTF8=1 .venv/Scripts/python pipeline.py --kb <css-website-knowledge> --env
 PYTHONUTF8=1 .venv/Scripts/python pipeline.py --kb <css-website-knowledge> --env <env file> "Zahlt die CSS meine Brille?"
 ```
 
-Round 1 (ran on all 1,842 German pages of the full crawl; the repo holds 652 of them, so a rerun
-from the repo copy gives other numbers):
+Round 1 (ran on all 1,842 German pages of the full crawl):
 
 ```
 python -m venv .venv && .venv/Scripts/pip install numpy

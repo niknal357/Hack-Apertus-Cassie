@@ -166,7 +166,7 @@ About 3,100 lines without tests. The previous harness had 3,700.
 The 53 rule cards in [`knowledge/cards`](../knowledge/cards/README.md) own every amount, date and fixed legal text. Seven core cards are in every prompt, in the same order, so the gateway caches that prefix (2,560 prompt tokens measured as cached). Three more come from search.
 
 - Default search: BM25 over words and character 4-grams. Standard library, under a millisecond.
-- With a CUDA GPU: bge-m3 and bge-reranker-v2-m3 from `experiments/rag-bench` (about 2–3 GB), which also add passages from the CSS website. Loaded once in the background; BM25 answers until it is ready and whenever it cannot load. `CASSIE_RAG=0` turns it off, `CASSIE_RAG=1` forces it.
+- Only with `CASSIE_RAG=1`: bge-m3 and bge-reranker-v2-m3 from `experiments/rag-bench` (about 2–3 GB, a CUDA GPU), which also add passages from a local css.ch crawl. The crawl is not in the repository; build it first ([`knowledge/css-website/README.md`](../knowledge/css-website/README.md#rebuilding-the-crawl)). Loaded once in the background; BM25 answers until it is ready and whenever it cannot load (one log line says why, for example no crawl).
 
 ## Pictures
 

@@ -30,6 +30,7 @@ import numpy as np
 import cards as C
 import selection as S
 from check_knowledge import norm_url
+from crawl import need_crawl
 
 HERE = Path(__file__).parent
 WORD = re.compile(r"[a-zäöüàâéèêçïôûß0-9]+")
@@ -98,6 +99,7 @@ def entries_of(cards: list, max_words: int = 200) -> list:
 
 def page_entries(kb: Path, wanted, max_words: int = 200) -> list:
     """Sections of the crawled German pages, cut at ## and ### headings."""
+    need_crawl(kb)
     entries = []
     for line in open(kb / "manifest.jsonl", encoding="utf-8"):
         try:

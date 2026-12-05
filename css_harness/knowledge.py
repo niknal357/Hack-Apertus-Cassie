@@ -9,9 +9,10 @@ every prompt, in the same order, so the gateway can cache that prefix. Up to `k`
 Search has two forms:
 - default: BM25 over words and character 4-grams of each card's search document (text, real questions, aliases in
   de/gsw/fr/it/en). Standard library only, under a millisecond.
-- with a CUDA GPU and sentence-transformers (or `CASSIE_RAG=1`): `experiments/rag-bench/rag.py`, bge-m3 and
-  bge-reranker-v2-m3, which also searches the CSS website index. Loaded once per process, in a thread; until it is
-  ready, and whenever it cannot load, BM25 answers. `CASSIE_RAG=0` turns it off.
+- only with `CASSIE_RAG=1`: `experiments/rag-bench/rag.py`, bge-m3 and bge-reranker-v2-m3, which also searches a
+  local crawl of css.ch. The crawl is not in the repository; build it first (knowledge/css-website/README.md).
+  Loaded once per process, in a thread; until it is ready, and whenever it cannot load (no crawl, no GPU packages),
+  BM25 answers.
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ from knowledge.cards.view import eligible, load, model_view, search_doc
 from .checker import numbers
 
 ROOT = Path(__file__).resolve().parent.parent
+CRAWL = ROOT / "knowledge" / "css-website"  # the optional local crawl of css.ch, see its README
 _WORD = re.compile(r"\w+")
 
 
@@ -181,20 +183,19 @@ _rag_lock = threading.Lock()
 def shared_rag() -> Any:
     """The process-wide neural retriever, or None when it is off or cannot load. Blocking: call it in a thread.
 
-    `CASSIE_RAG=0` turns it off, `CASSIE_RAG=1` always tries. Unset: it loads when a CUDA GPU is present."""
+    Off unless `CASSIE_RAG=1`. It needs the local css.ch crawl in knowledge/css-website/pages; without it, BM25."""
     global _rag
-    want = os.environ.get("CASSIE_RAG", "").strip().lower()
-    if want in ("0", "false", "off", "no"):
+    if os.environ.get("CASSIE_RAG", "").strip() != "1":
         return None
     with _rag_lock:
         if _rag is None:
             try:
-                if want not in ("1", "true", "on", "yes"):
-                    import torch  # noqa: PLC0415
-                    if not torch.cuda.is_available():
-                        raise RuntimeError("no CUDA GPU")
+                if next((CRAWL / "pages").rglob("*.md"), None) is None:
+                    raise FileNotFoundError(f"no local css.ch crawl in {CRAWL.relative_to(ROOT)}/pages; "
+                                            "to build one, see knowledge/css-website/README.md")
                 _rag = Rag()
-            except Exception as e:  # noqa: BLE001 - no GPU, no torch, no index: BM25 only
-                print(f"css_harness: neural retriever off, using BM25 ({type(e).__name__}: {e})", file=sys.stderr)
+            except Exception as e:  # noqa: BLE001 - no crawl, no torch, no model: BM25 only
+                print(f"css_harness: CASSIE_RAG=1 but the neural search is off, using BM25 ({type(e).__name__}: {e})",
+                      file=sys.stderr)
                 _rag = False
     return _rag or None

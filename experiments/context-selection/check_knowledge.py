@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import cards as C
+from crawl import need_crawl
 
 AMOUNT = re.compile(r"chf\s?([\d'’]+(?:\.\d+)?)|(\d+(?:[.,]\d+)?)\s?%", re.I)
 
@@ -58,6 +59,7 @@ def main():
     ap.add_argument("--examples", type=int, default=3)
     args = ap.parse_args()
     kb = Path(args.kb)
+    need_crawl(kb)
     cards = ([json.loads(l) for l in open(args.cards, encoding="utf-8")] if args.cards else C.build(kb))
 
     local = {}

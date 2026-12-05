@@ -37,7 +37,7 @@ Rules:
 - Apertus keys for the gateway: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_NAME` in the shell, or `~/.config/swissai/`. Never put keys in commits or chat.
 - The `claude` command line, signed in. The driver runs it as `claude -p`: Sonnet plays the callers and Opus judges, both at medium effort. To use other models, change `SIM_MODEL` and `JUDGE_MODEL` at the top of `driver.py`.
 - RAM: each `claude -p` process takes about 300 MB. Check free memory before a full run.
-- No GPU. Use `CASSIE_RAG=0` (BM25 search) so that runs are comparable.
+- Leave `CASSIE_RAG` unset (BM25 search, the default) so that runs are comparable.
 
 ## Run
 

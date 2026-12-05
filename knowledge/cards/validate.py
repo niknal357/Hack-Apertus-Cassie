@@ -3,7 +3,9 @@
     python knowledge/cards/validate.py            # offline checks (sources saved under sources/ or in the repo)
     python knowledge/cards/validate.py --online   # also check that every source URL answers (HTTP < 400)
 
-Checks: schema, unique ids, one owner per fact, every quote found word for word in its source file, every number in
+Checks: schema, unique ids, one owner per fact, every quote found word for word in its source file (quotes from
+css.ch pages only when the local crawl is there: it is not in the repository, see knowledge/css-website/README.md),
+every number in
 the model-visible text explained (CHF amount listed in `amounts`, or listed in `other_numbers`, or a percentage, date,
 year or phone number), every listed amount backed by a quote of the card or recomputed from `derived`, the same amount
 key has the same value on every card whose validity overlaps, fixed texts identical to legal-rules.md, length limits,
@@ -23,6 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 LEGAL_RULES = ROOT / "hackathon" / "partners" / "css" / "legal-rules.md"
+CRAWL = re.compile(r"css-website/(pages|pdfs)/")  # source files of the local css.ch crawl, not in the repository
 
 KINDS = {"rule", "reply", "boundary", "scope", "contact", "example"}
 REQUIRED = ["id", "kind", "pinned", "title", "text", "limits", "owns", "amounts", "valid", "sources", "fixed",
@@ -111,6 +114,8 @@ def main() -> int:
         errs.append(f"duplicate id {i}")
     owners: dict[str, str] = {}
     amount_keys: dict[str, list[tuple[str, int, dict]]] = {}
+    no_crawl = 0
+    has_crawl = next((ROOT / "knowledge" / "css-website" / "pages").rglob("*.md"), None) is not None
 
     for c in cards:
         cid = c.get("id", "?")
@@ -159,6 +164,10 @@ def main() -> int:
                 if not s.get(k):
                     errs.append(f"{cid}: source without {k}")
             src = load_source(s.get("file", ""))
+            if src is None and CRAWL.search(s.get("file", "")) and not has_crawl:
+                no_crawl += 1  # the quote's numbers still back the amounts; its wording is checked with the crawl
+                quoted |= quote_numbers(s["quote"])
+                continue
             if src is None:
                 errs.append(f"{cid}: source file not found: {s.get('file')}")
                 continue
@@ -261,6 +270,9 @@ def main() -> int:
     print(f"{len(cards)} cards ({', '.join(f'{k} {n}' for k, n in sorted(kinds.items()))}), "
           f"{sum(1 for c in cards if c.get('pinned'))} pinned, {pinned_words} pinned words, "
           f"{sum(len(c['sources']) for c in cards)} quotes")
+    if no_crawl:
+        print(f"{no_crawl} quote(s) from css.ch not checked word for word: no local crawl in knowledge/css-website/pages "
+              "(to build one, see knowledge/css-website/README.md)")
     for e in errs:
         print("FAIL", e)
     print("OK" if not errs else f"{len(errs)} problem(s)")
