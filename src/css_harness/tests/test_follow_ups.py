@@ -342,48 +342,33 @@ async def test_an_offer_and_the_reply_to_it_in_french():
     assert said(ev) == checker.split_sentences(texts.fixed("offer_declined", "fr"))
 
 
-async def test_the_question_back_is_followed_up_also_without_offers():
-    llm = FakeLLM("@RUECKFRAGE\nMeinen Sie die Franchise oder das Modell?", "@RUECKFRAGE\nWirklich das Modell?")
+async def test_a_question_apertus_wrote_is_answered_with_the_conversation_so_far():
+    llm = FakeLLM("@ANTWORT\nMeinen Sie die Franchise oder das Modell?", "@ANTWORT\nDas Modell können Sie auf Ende Jahr wechseln.")
     s = make(llm)[0]
     await ask(s, 1, "kann ich noch wechseln")
     ev = await ask(s, 2, "das modell")
-    assert "Die Person antwortet auf deine Rückfrage" in llm.prompts[1] and "Wirklich das Modell?" not in said(ev)
+    assert "Cassie: Meinen Sie die Franchise oder das Modell?" in llm.prompts[1]  # no note from code: the history says it
+    assert said(ev) == ["Das Modell können Sie auf Ende Jahr wechseln."]
 
 
-# ---------------------------------------------------------------------------------------------- the question back
+# ---------------------------------------------------------------------------------------------- no label for asking back
 
-async def test_an_unclear_request_gets_one_question_back_and_the_reply_is_read_with_it():
-    llm = FakeLLM("@RUECKFRAGE\nDas kann zweierlei heissen. Möchten Sie die Franchise, das Modell oder die Krankenkasse wechseln? Noch ein Satz.",
+async def test_an_ask_back_label_from_habit_is_an_ordinary_answer():
+    llm = FakeLLM("@RUECKFRAGE\nMöchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?",
                   "@ANTWORT\nDen Versicherer können Sie auf Ende Jahr wechseln.")
     s = on(llm)
     ev = await ask(s, 1, "kann ich noch wechseln")
-    assert said(ev) == ["Das kann zweierlei heissen.", "Möchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?"]
-    assert done(ev).behaviour == "clarify" and any(isinstance(e, Clarify) and e.missing == ("topic",) for e in ev)
+    assert said(ev) == ["Möchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?"]  # no menu, no offer after it
+    assert done(ev).behaviour == "answer" and not any(isinstance(e, Clarify) for e in ev)
     ev = await ask(s, 2, "die krankenkasse")
     assert "Krankenkasse wechseln?" in s._search_text(s.turns[2])  # the short reply is searched with the question
-    assert said(ev)[0] == "Den Versicherer können Sie auf Ende Jahr wechseln." and "offer_reply" in done(ev).checks
-
-
-async def test_the_question_back_is_open_for_the_reply_and_is_not_asked_twice_in_a_row():
-    llm = FakeLLM("@RUECKFRAGE\nMöchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?",
-                  "@RUECKFRAGE\nMeinen Sie wirklich die Krankenkasse?")
-    s = on(llm)
-    await ask(s, 1, "kann ich noch wechseln")
-    ev = await ask(s, 2, "die krankenkasse")
-    assert "Die Person antwortet auf deine Rückfrage «Möchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?»" in llm.prompts[1]
-    assert "Ihre Frage davor war: «kann ich noch wechseln»" in llm.prompts[1]
-    assert said(ev) == [*checker.split_sentences(texts.fixed("no_source", "de")), CONTACT]  # no second question: to CSS
-    assert any(isinstance(e, Handover) for e in ev)
-    llm.script += ["@RUECKFRAGE\nMöchten Sie die Franchise oder die Krankenkasse wechseln?", "@RUECKFRAGE"]
-    await ask(s, 3, "kann ich noch wechseln")
-    ev = await ask(s, 4, "den versicherer")  # the label alone, no sentence: still no second question
-    assert said(ev)[0] != checker.split_sentences(texts.fixed("ask_topic", "de"))[0] and any(isinstance(e, Handover) for e in ev)
+    assert said(ev)[0] == "Den Versicherer können Sie auf Ende Jahr wechseln."
 
 
 async def test_a_question_about_health_or_identity_is_never_asked():
-    s = on(FakeLLM("@RUECKFRAGE\nWelche Beschwerden haben Sie denn?"))
+    s = on(FakeLLM("@ANTWORT\nWelche Beschwerden haben Sie denn?"))
     ev = await ask(s, 1, "zahlt ihr das")
-    assert said(ev) == checker.split_sentences(texts.fixed("ask_topic", "de")) and done(ev).behaviour == "clarify"
+    assert "Beschwerden" not in " ".join(said(ev))
     assert checker.asks_personal("Wie heissen Sie?") and checker.asks_personal("Um welche Behandlung geht es?")
     assert checker.asks_personal("Quelle est votre date de naissance ?") and checker.asks_personal("What is your insurance number?")
     assert not checker.asks_personal("Möchten Sie die Franchise oder die Krankenkasse wechseln?")
@@ -402,8 +387,9 @@ async def test_a_question_about_health_or_identity_is_never_asked():
             assert checker.problem(text, set()) is None, (k, lang)
 
 
-def test_the_label_for_a_question_back_is_read_and_never_spoken():
-    assert prompt.parse_label("@RUECKFRAGE").kind == prompt.ASK and prompt.parse_label("@Rückfrage:").kind == prompt.ASK
+def test_an_ask_back_label_is_read_as_an_answer_and_never_spoken():
+    assert prompt.parse_label("@RUECKFRAGE").kind == prompt.ANSWER and prompt.parse_label("@Rückfrage:").kind == prompt.ANSWER
+    assert "@RUECKFRAGE" not in prompt.INSTRUCTIONS
     assert checker.has_label("Gern. @RUECKFRAGE Was meinen Sie?")
 
 
