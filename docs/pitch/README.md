@@ -1,10 +1,12 @@
 # Pitch deck
 
-`Cassie_PitchDeck.pdf` is the pitch deck for the submission ZIP (max. 10 slides; this one has 6). Edit `deck.html`, then run `./build.sh` (headless Chrome) to rebuild the PDF and `contact-sheet.png`.
+`Cassie_PitchDeck.pdf` is the pitch deck for the submission ZIP (max. 10 slides; this one has 8). Edit `deck.html`, then run `./build.sh` (headless Chrome) to rebuild the PDF and `contact-sheet.png`.
+
+`Cassie_PitchDeck.pptx` is the same deck for presenting in PowerPoint or Keynote: each slide is a picture of the HTML slide, and on the solution slide the phone is a video that starts by itself when the slide opens and stops on its last frame. Rebuild it after `./build.sh` with `uvx --with playwright --with python-pptx python make_pptx.py` (needs Google Chrome and ffmpeg).
 
 - Colours and type follow the CSS style guide (navy `#00327D`, logo cyan `#00A4E0`, Mulish as the free Museo Sans substitute, OFL). Hack Apertus red `#E30613` marks Apertus only.
 - `assets/orb.svg` is Cassie's real orb, drawn by the voicebot's own `OrbField`: `npx esbuild render-orb.ts --bundle --platform=node --format=esm --outfile=/tmp/r.mjs && node /tmp/r.mjs 12 0 assets/orb.svg`.
 - `assets/cassie.svg` is the Cassie wordmark from the demo video (`demo-video/src/cassie.js`); the end slide sets it beside the CSS wordmark as the video's lock-up does.
 - `assets/lia.svg` is the person figure from the orb's own figure library: the same command with `12 0 assets/lia.svg '{"kind":"icon","name":"person"}'` (then cropped to the figure).
 - The architecture slide follows [ARCHITECTURE.md](../ARCHITECTURE.md).
-- The solution slide shows Cassie opening in a phone: `assets/cassie-open.mp4` is a silent cut of the demo video's recording of the real app (`demo-video/captures/app-open`): half a second of the login page, the tap on the question mark, Cassie opening, "Grüezi, ich bin Cassie," and an ease-out to a stop. It plays in `deck.html` in a browser when the slide comes into view; the PDF shows its last frame (`assets/cassie-open-end.jpg`).
+- The solution slide shows Cassie opening in a phone: `assets/cassie-open.mp4` is a silent cut of the demo video's recording of the real app (`demo-video/captures/app-open`): half a second of the login page, the tap on the question mark, Cassie opening, "Grüezi, ich bin Cassie," and an ease-out to a stop. It plays in `deck.html` in a browser when the slide comes into view; the PDF shows its last frame (`assets/cassie-open-end.jpg`), and the PPTX plays it.
