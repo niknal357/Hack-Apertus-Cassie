@@ -1,6 +1,6 @@
 # css-tts: Swiss German read-aloud service
 
-Reads the voicebot's answers aloud in Zurich German, and English answers in English with the same voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+Reads the voicebot's answers aloud in Zurich German, and English and French answers in their own language with the same voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
 
 **Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording).
 **`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
@@ -50,7 +50,7 @@ Environment variables:
 The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "values": {"bill": 1000, ...}}`. Optional fields:
 
 - `voice`
-- `lang`: `"de"` (default) or `"en"`. English goes through `english_text.py`, which writes every number, amount and date as English words: the model garbles digits in English. `"text"` only, the fixed sentences are German
+- `lang`: `"de"` (default), `"en"` or `"fr"`. English goes through `english_text.py` and French through `french_text.py`, which write every number, amount and date as words: the model garbles digits in both. French numbers are Swiss (septante, quatre-vingts, nonante; "huitante" was misheard). For French the model gets only the sound of the voice, without the Swiss German sentence of the recording: more amounts were understood that way. `"text"` only, the fixed sentences are German
 - `raw: true` skips `prepare()`
 - `dialect: false` (only for German) for Standard German text, so numbers and dates are spoken in Standard German instead of Zurich German
 - `seed` (int) gives the same audio for the same seed. Fixed sentences use seed 0 unless you send another; free text without a seed differs each time and is not cached
@@ -59,7 +59,7 @@ The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "
 Response headers:
 
 - `X-Spoken-Text`: the text that was actually spoken, percent-encoded
-- `Content-Language`: the `lang` the server used. A server from before `lang` ignores the field and sends no such header, so a client that asks for English must check it
+- `Content-Language`: the `lang` the server used. A server from before `lang` ignores the field and sends no such header, so a client that asks for another language than German must check it. A server that knows `lang` but not the language answers 422
 - `X-Display-Text`: the Standard German text for the screen (fixed sentences only)
 
 Errors are JSON `{"detail": "..."}` with status 400, 404, 409, 413 or 503. 503 means the model is still loading or busy, and comes with a `Retry-After` header.
@@ -108,6 +108,8 @@ Use Jackson to build the JSON when the values come from the user.
 | Two requests at once | The second waits: first audio after 1.1 s instead of 0.36 s |
 | Cache hit | Under 10 ms |
 | Same seed | Same audio, byte for byte |
+
+French (`lang: "fr"`, 24 sentences, 3 takes each, css-lu voice): Whisper large-v3 and Parakeet both heard 84 of 84 amounts right, against 48 of 84 with the German setting. First audio after 0.37 s (median). The weakest word is "quote-part" (18 of 21). No French speaker has listened yet.
 
 A Swiss German Whisper model heard the 5-sentence test answer correctly, word for word (translated to Standard German), with no repeated parts.
 

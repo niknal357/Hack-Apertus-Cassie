@@ -4,6 +4,7 @@ speak() yields 16-bit mono PCM chunks so playback can start before the whole ans
 CSS_TTS_FAKE=1 replaces the model with a tone generator (tests without a GPU).
 """
 import hashlib, io, itertools, json, os, queue, re, shutil, struct, threading, time
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,7 +20,7 @@ PAUSE = 0.3          # seconds of silence between sentences
 CHUNK = 12           # codec steps per streamed chunk (12 = 1 s of audio)
 MAX_TOKENS = 400     # hard cap per sentence: 12 steps per second, so 33 s; stops a runaway generation
 MAX_REF_S, MIN_REF_S = 15.0, 3.0
-LANGUAGE = {'de': 'German', 'en': 'English'}  # Swiss German is 'German' too: the accent comes from the recording
+LANGUAGE = {'de': 'German', 'en': 'English', 'fr': 'French'}  # Swiss German is 'German' too: the accent comes from the recording
 SETTINGS = dict(temperature=0.9, top_k=50, repetition_penalty=1.05)
 
 
@@ -171,14 +172,17 @@ class Engine:
         if vs:
             for _ in self._generate('Grüezi.', vs[0], 0, threading.Event()): pass
 
-    def _prompt(self, name):
+    def _prompt(self, name, lang='de'):
         d, txt, fp = self._voice(name)
         if (name, fp) not in self.prompts:
             import soundfile as sf
             a, sr = sf.read(d / 'ref.wav', dtype='float32', always_2d=True)
             a = np.concatenate([a.mean(axis=1), np.zeros(sr // 2, np.float32)])  # 0.5 s silence so the last phoneme doesn't bleed in (library default)
             self.prompts[(name, fp)] = self.tts.model.create_voice_clone_prompt(ref_audio=(a, sr), ref_text=txt)
-        return self.prompts[(name, fp)], txt
+        prompt = self.prompts[(name, fp)]
+        if lang == 'fr':  # the voice alone, without the Swiss German sentence: amounts understood in 84 of 84 takes instead of 79
+            prompt = [replace(p, ref_code=None, ref_text=None, x_vector_only_mode=True, icl_mode=False) for p in prompt]
+        return prompt, txt
 
     def _generate(self, sentence, voice, seed, cancel, lang='de'):
         if FAKE:  # a tone as long as slow speech would be, delivered in 1 s chunks at ~3x real time
@@ -188,7 +192,7 @@ class Engine:
                 if cancel.is_set(): return
                 time.sleep(0.3); yield x[i:i + SR]
             return
-        prompt, txt = self._prompt(voice)
+        prompt, txt = self._prompt(voice, lang)
         if seed is not None: self.torch.manual_seed(seed)
         for chunk, _, _ in self.tts.generate_voice_clone_streaming(
                 text=sentence, ref_text=txt, voice_clone_prompt=prompt, max_new_tokens=token_cap(sentence), chunk_size=CHUNK,

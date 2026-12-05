@@ -67,8 +67,8 @@ Dialect voice per `Say` (`DialectVoice.render`)
 4. Every translator failed: a prepared dialect sentence ("das zeig ich Ihne uf em Bildschirm") is spoken once
    per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
    never produced.
-English turns: css-tts speaks the sentence as written, with English fillers. While it is away, and in French turns (no
-voice of ours yet), the `say` carries the text and `audio: null`.
+English and French turns: css-tts speaks the sentence as written, with fillers in that language. While it is away, the
+`say` carries the text and `audio: null`.
 
 Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
 `BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
@@ -425,12 +425,21 @@ FALLBACK_SCREEN = {
 # dialect_voice.fillers ids -> filler kinds of protocol v2 (used until D's PreparedVoice.filler_pack exists)
 FILLER_KINDS = {"mhm": "ack", "luege": "think", "guetfrog": "think", "rechne": "calc", "verbinde": "handover"}
 
-# The same kinds for a caller who is answered in English (own_filler_pack("en"))
-FILLERS_EN = {
-    "ack": [("en-okay", "Okay."), ("en-right", "All right.")],
-    "think": [("en-look", "One moment, please, I'm looking that up."), ("en-question", "Good question, let me think.")],
-    "calc": [("en-calc", "One moment, let me work that out.")],
-    "handover": [("en-handover", "I'm happy to put you through.")],
+# The same kinds for a caller who is answered in another language than German (own_filler_pack("en")). These are also
+# the languages css-tts speaks as written.
+FILLERS_FOREIGN = {
+    "en": {
+        "ack": [("en-okay", "Okay."), ("en-right", "All right.")],
+        "think": [("en-look", "One moment, please, I'm looking that up."), ("en-question", "Good question, let me think.")],
+        "calc": [("en-calc", "One moment, let me work that out.")],
+        "handover": [("en-handover", "I'm happy to put you through.")],
+    },
+    "fr": {
+        "ack": [("fr-okay", "Okay."), ("fr-accord", "D'accord.")],
+        "think": [("fr-look", "Un instant, s'il vous plaît, je regarde."), ("fr-question", "Bonne question, je réfléchis.")],
+        "calc": [("fr-calc", "Un instant, je calcule.")],
+        "handover": [("fr-handover", "Je vous mets volontiers en relation.")],
+    },
 }
 
 
@@ -440,7 +449,7 @@ class Rendered:
     text: str                 # dialect text (what is spoken)
     wav: bytes | None         # None: no audio (TTS failed, or a language we have no voice for)
     duration: float           # seconds of audio
-    source: str               # prepared:<id> | local | api | english | fallback | tts_error | no_voice
+    source: str               # prepared:<id> | local | api | en | fr | fallback | tts_error | no_voice
     numbers_ok: bool = True
 
 
@@ -678,8 +687,8 @@ class PiperTTS:
         return self._tts.synthesize(tts_normalize(text, dialect), dialect).wav_bytes()
 
 
-class NoEnglish(RuntimeError):
-    """This css-tts is older than its `lang` field: it answers, but reads English with German number words."""
+class NoLanguage(RuntimeError):
+    """This css-tts is too old for the language: it refuses it, or (older than its `lang` field) says German numbers."""
 
 
 class CssTTS:
@@ -691,7 +700,7 @@ class CssTTS:
     numbers as words of the dialect and the "ch" spellings the voice needs (`dialect.spell_numbers`,
     `dialect.for_voice`, as for the legacy engine; nobody sees that spelling). While the service does not
     answer, `fallback` (Piper) speaks, and the service is asked again after `retry_after_s`: a caller hears
-    another voice rather than nothing. English (`ask(text, "en")`) goes out as written; Piper has no English voice."""
+    another voice rather than nothing. English and French (`ask(text, "en")`) go out as written; Piper speaks neither."""
     name = "css-tts"
     own_voice = True  # the prepared recordings and fillers are Piper's voice: with this one they are voiced anew
 
@@ -735,16 +744,16 @@ class CssTTS:
     def ask(self, text: str, dialect: str, seed: int | None = None) -> bytes:
         """One request to the service; raises when it does not answer with audio. A `seed` makes the take
         repeatable, and the service then keeps it in its disk cache (used for the fillers)."""
-        english = dialect == "en"
-        body: dict[str, Any] = ({"text": text, "lang": "en", "stream": False} if english else
+        foreign = dialect in FILLERS_FOREIGN
+        body: dict[str, Any] = ({"text": text, "lang": dialect, "stream": False} if foreign else
                                 {"text": self.spoken(text, dialect), "dialect": True, "stream": False})
         if seed is not None:
             body["seed"] = seed
         r = self._http().post(self.url + "/speak", json=body)
+        if foreign and (r.status_code == 422 or (r.status_code == 200 and r.headers.get("content-language") != dialect)):
+            raise NoLanguage("update the css-tts service")
         if r.status_code != 200 or not r.content:
             raise RuntimeError(f"css-tts HTTP {r.status_code}")
-        if english and r.headers.get("content-language") != "en":
-            raise NoEnglish("update the css-tts service")
         return r.content
 
     @property
@@ -861,7 +870,7 @@ class DialectVoice:
             return {}
 
     def own_filler_pack(self, dialect: str) -> dict[str, list[tuple[str, str, bytes]]] | None:
-        """Blocking. The fillers in the voice's own voice (see `own_voice`), kept per dialect ("en": English); None when the
+        """Blocking. The fillers in the voice's own voice (see `own_voice`), kept per dialect (or "en", "fr"); None when the
         voice is away or any clip failed: the Piper pack is then the better one, all in one voice."""
         if dialect in self._own_fillers:
             return self._own_fillers[dialect]
@@ -875,9 +884,9 @@ class DialectVoice:
                 return None
             pack: dict[str, list[tuple[str, str, bytes]]] = {}
             try:
-                prepared = None if dialect == "en" else self.prepared(dialect)
+                prepared = None if dialect in FILLERS_FOREIGN else self.prepared(dialect)
                 if prepared is None:
-                    texts = FILLERS_EN
+                    texts = FILLERS_FOREIGN[dialect]
                 elif hasattr(prepared, "filler_texts"):  # the texts alone: no Piper recording has to exist for them
                     texts = prepared.filler_texts()
                 else:
@@ -887,7 +896,7 @@ class DialectVoice:
                     pack[kind] = [(i, text, tts.ask(text, dialect, seed=0)) for i, text in items]
             except Exception as e:
                 log("fillers in the css-tts voice failed:", type(e).__name__)
-                if hasattr(tts, "mark_away") and not isinstance(e, NoEnglish):
+                if hasattr(tts, "mark_away") and not isinstance(e, NoLanguage):
                     tts.mark_away()  # the answers do not wait on the same silence again
                 return None
             if not any(pack.values()):
@@ -956,31 +965,31 @@ class DialectVoice:
                 return Rendered(text, None, 0.0, "tts_error")
         return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback")
 
-    def _english_sync(self, text: str) -> Rendered:
+    def _foreign_sync(self, text: str, lang: str) -> Rendered:
         """Blocking. No translator, and only css-tts: Piper's voices are Swiss German."""
         tts = self._tts()
         if not hasattr(tts, "ask") or getattr(tts, "away", False):
             return Rendered(text, None, 0.0, "no_voice")
         try:
-            wav = tts.ask(text, "en")
+            wav = tts.ask(text, lang)
         except Exception as e:
-            log("English voice failed:", type(e).__name__, e if isinstance(e, NoEnglish) else "")
-            if hasattr(tts, "mark_away") and not isinstance(e, NoEnglish):
+            log(f"voice for {lang} failed:", type(e).__name__, e if isinstance(e, NoLanguage) else "")
+            if hasattr(tts, "mark_away") and not isinstance(e, NoLanguage):
                 tts.mark_away()
             return Rendered(text, None, 0.0, "tts_error")
-        return Rendered(text, wav, wav_duration(wav), "english")
+        return Rendered(text, wav, wav_duration(wav), lang)
 
     async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
         """Two stages. Translation runs one sentence at a time in arrival order (asyncio.Lock is FIFO), so
         sentence 1 never waits behind sentence 3 at the gateway; Piper for sentence N overlaps the
         translation of N+1."""
-        if lang not in ("de", "en"):
-            return Rendered(text_de, None, 0.0, "no_voice")  # no French voice of ours yet
+        if lang != "de" and lang not in FILLERS_FOREIGN:
+            return Rendered(text_de, None, 0.0, "no_voice")
         if self._order is None:
             self._order = asyncio.Lock()
         async with self._order:
-            if lang == "en":
-                return await asyncio.to_thread(self._english_sync, text_de)
+            if lang != "de":
+                return await asyncio.to_thread(self._foreign_sync, text_de, lang)
             words = await asyncio.to_thread(self._words_sync, text_de, lang, dialect, allow_fallback)
         return await asyncio.to_thread(self._voice_sync, *words, dialect)
 
@@ -1153,7 +1162,7 @@ class HarnessEngine:
         self._playhead = 0.0      # estimated monotonic time when the browser's audio queue runs dry
         self._real_playback = False  # set when the browser reports playback itself (on_playback)
         self._closed = False
-        self._english = False     # the answers are in English now: so are the browser's fillers
+        self._foreign = ""        # "en" or "fr" while the answers are in that language: so are the browser's fillers
 
     # ------------------------------------------------------------------ helpers
     def _spawn(self, coro: Any) -> asyncio.Task:
@@ -1283,24 +1292,26 @@ class HarnessEngine:
         await self._send_pack(self.dialect, await asyncio.to_thread(self.voice.filler_pack, self.dialect))
 
     async def _follow_language(self, lang: str) -> None:
-        """A caller answered in English hears no Swiss German "Mhm, jo" before it, and the other way round."""
-        if (lang == "en") == self._english:
+        """A caller answered in English or French hears no Swiss German "Mhm, jo" before it, and the other way round."""
+        foreign = lang if lang in FILLERS_FOREIGN else ""
+        if foreign == self._foreign:
             return
-        self._english = lang == "en"
-        if self._english:  # not voiced yet: no fillers, `_send_english_fillers` brings them when they are
-            await self._send_pack("en", getattr(self.voice, "_own_fillers", {}).get("en") or {})
+        self._foreign = foreign
+        if foreign:  # not voiced yet: no fillers, `_send_foreign_fillers` brings them when they are
+            await self._send_pack(foreign, getattr(self.voice, "_own_fillers", {}).get(foreign) or {})
         else:
             await self.send_fillers()
 
-    async def _send_english_fillers(self) -> None:
-        """Voiced once per process, after the dialect's, so that they are there when a caller speaks English."""
+    async def _send_foreign_fillers(self) -> None:
+        """Voiced once per process, after the dialect's, so that they are there when a caller speaks that language."""
         assert self.voice is not None
-        pack = await asyncio.to_thread(self.voice.own_filler_pack, "en")
-        if pack is not None and not self._closed:
-            await self._send_pack("en", pack)
+        for lang in FILLERS_FOREIGN:
+            pack = await asyncio.to_thread(self.voice.own_filler_pack, lang)
+            if pack is not None and not self._closed:
+                await self._send_pack(lang, pack)
 
     async def _send_pack(self, dialect: str, pack: dict[str, list[tuple[str, str, bytes]]]) -> None:
-        if (dialect == "en") != self._english:
+        if (dialect if dialect in FILLERS_FOREIGN else "") != self._foreign:
             return  # not the language of the answers now; `_follow_language` sends it when it is
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
                         for i, txt, wav in items] for kind, items in pack.items()}
@@ -1313,7 +1324,7 @@ class HarnessEngine:
         ready = getattr(self.voice, "_own_fillers", {}).get(dialect)
         if ready is not None:
             await self._send_pack(dialect, ready)
-            await self._send_english_fillers()
+            await self._send_foreign_fillers()
             return
         # Not rendered yet: Piper's go out at once, so the first question still gets its instant "mhm", and the
         # notice is voiced before the fillers, so the service (one sentence at a time) is free for it.
@@ -1330,7 +1341,7 @@ class HarnessEngine:
                 return
             if pack is not None:
                 await self._send_pack(dialect, pack)
-                await self._send_english_fillers()
+                await self._send_foreign_fillers()
                 return
             await asyncio.sleep(float(getattr(self.voice.tts, "retry_after_s", 30.0)) + 1.0)
 
@@ -1570,7 +1581,11 @@ class HarnessEngine:
         t.filler_task = self._spawn(self._filler_after(t))
         if self.guard is not None:
             self._spawn(self._guard_question(t))  # beside the answer: it adds no wait
-        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
+        # A call that opens with "Bonjour" is French (the harness needs 0.9 to believe the label of a short turn). Later
+        # on a short "Merci" does not change the language: Swiss Germans say it too.
+        first = not any(o.final and o.text for o in self._turns.values() if o is not t)
+        prob = 0.9 if first and t.lang != "de" else 0.8
+        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=prob))  # type: ignore[arg-type]
         t.tseq += 1
 
     async def _guard_question(self, t: _Turn) -> None:

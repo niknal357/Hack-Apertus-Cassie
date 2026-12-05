@@ -201,7 +201,7 @@ case "${1:-}" in
       suite "$BACKEND" "$PY" "$t.py"
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
-    suite "$ROOT/css-tts" "$PY" test_dialect_text.py
+    for t in test_dialect_text test_english_text test_french_text; do suite "$ROOT/css-tts" "$PY" "$t.py"; done
     say "Medical-advice guard (css_guard), offline"
     suite "$ROOT" "$PY" -m unittest discover -q -s css_guard/tests -t .
     say "Dialect voice runtime (translation/runtime)"

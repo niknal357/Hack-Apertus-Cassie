@@ -903,18 +903,20 @@ def test_local_translator_uses_the_adapter_named_by_the_environment(tmp_path=Non
 class FakeCssTts:
     """The css-tts service: records what it was asked to say; `down` makes every request fail."""
 
-    def __init__(self, english: bool = True):
+    def __init__(self, langs: tuple[str, ...] = ("de", "en", "fr")):
         self.bodies: list[dict] = []
         self.down = False
-        self.english = english  # False: a service from before the `lang` field
+        self.langs = langs  # (): a service from before the `lang` field
 
     def post(self, url, json=None):
         assert url == "http://tts.test/speak", url
         if self.down:
             raise ConnectionError("refused")
         self.bodies.append(json)
+        if self.langs and json.get("lang", "de") not in self.langs:
+            return _Reply(422, content=b"{}")
         return _Reply(200, content=pcm_to_wav(b"\x01\x00" * 2400, 24000),
-                      headers={"content-language": json.get("lang", "de")} if self.english else {})
+                      headers={"content-language": json.get("lang", "de")} if self.langs else {})
 
 
 def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
@@ -982,16 +984,22 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
 
 
 def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
-    en = "In total you pay 370 francs."
+    _foreign_voice("en", "In total you pay 370 francs.", "How much do I pay?", old=())
 
+
+def test_french_is_spoken_by_css_tts_only_and_with_french_fillers():
+    _foreign_voice("fr", "Au total, vous payez 370 francs.", "Combien est-ce que je paie ?", old=("de", "en"))
+
+
+def _foreign_voice(lang: str, answer: str, question: str, old: tuple[str, ...]):
     async def script(h, ev):
         if isinstance(ev, Transcript) and ev.kind == "final":
             h.emit(Trace(ev.turn_id, "read", {"route": "calculate", "lang": ev.lang}),
-                   Say(ev.turn_id, 0, en if ev.lang == "en" else DE1, lang=ev.lang, numbers=(), last=True),
+                   Say(ev.turn_id, 0, answer if ev.lang == lang else DE1, lang=ev.lang, numbers=(), last=True),
                    TurnDone(ev.turn_id, "calculate", {"completed": True}))
 
     def kinds(m):
-        return {clip["id"][:3] == "en-" for clips in m["clips"].values() for clip in clips}
+        return {clip["id"][:3] == f"{lang}-" for clips in m["clips"].values() for clip in clips}
 
     async def main():
         service, piper = FakeCssTts(), FakeTTS()
@@ -999,16 +1007,16 @@ def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
         eng, h, b, voice = make(script, tts=tts)
         await eng.start()
         for _ in range(300):
-            if "en" in voice._own_fillers:
+            if lang in voice._own_fillers:
                 break
             await asyncio.sleep(0.01)
         await asyncio.sleep(0.02)
-        assert b.of("fillers") and all(kinds(m) == {False} for m in b.of("fillers"))  # nobody spoke English yet
-        await eng.on_transcript(1, "How much do I pay?", "en", final=True)
+        assert b.of("fillers") and all(kinds(m) == {False} for m in b.of("fillers"))  # only German so far
+        await eng.on_transcript(1, question, lang, final=True)
         await b.wait_for("done", turn=1)
         assert kinds(b.of("fillers")[-1]) == {True}
-        assert b.of("say")[0]["text"] == en and b.of("say")[0]["audio"]
-        assert service.bodies[-1] == {"text": en, "lang": "en", "stream": False}  # no translator, no dialect spelling
+        assert b.of("say")[0]["text"] == answer and b.of("say")[0]["audio"]
+        assert service.bodies[-1] == {"text": answer, "lang": lang, "stream": False}  # no translator, no dialect spelling
         await eng.on_transcript(2, "Und auf Deutsch?", "de", final=True)
         await b.wait_for("done", turn=2)
         for _ in range(100):  # the dialect's fillers are back
@@ -1017,17 +1025,16 @@ def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
             await asyncio.sleep(0.01)
         assert kinds(b.of("fillers")[-1]) == {False}
         service.down = True
-        await eng.on_transcript(3, "And now?", "en", final=True)
+        await eng.on_transcript(3, question, lang, final=True)
         await b.wait_for("done", turn=3)
         assert b.of("say")[-1]["audio"] is None and tts.away and not piper.texts  # never a Swiss German voice
         await eng.close()
 
-        # a service from before the `lang` field reads German numbers: no English audio, and German goes on as before
-        old = FakeCssTts(english=False)
-        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=old, retry_after_s=60)
+        # a service too old for the language says German numbers or refuses: no audio, and German goes on as before
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=FakeCssTts(old), retry_after_s=60)
         eng, h, b, voice = make(script, tts=tts)
         await eng.start()
-        await eng.on_transcript(1, "How much do I pay?", "en", final=True)
+        await eng.on_transcript(1, question, lang, final=True)
         await b.wait_for("done", turn=1)
         assert b.of("say")[0]["audio"] is None and not tts.away
         assert not b.of("fillers")[-1]["clips"]  # and no "Mhm, jo" either
@@ -1314,6 +1321,25 @@ def test_real_harness_rules_only():
         await b.wait_for("done", turn=2, timeout=15)
         assert any(s["turn"] == 2 for s in b.of("say")), b.types()
         await eng.close()
+    run(main())
+
+
+def test_a_call_that_opens_with_bonjour_is_french_and_a_later_merci_changes_nothing():
+    from css_harness.dev import make_deps
+
+    async def main():
+        for turns, want in (((("Bonjour", "fr"), ("300 francs", "fr")), "fr"),
+                            ((("Was ist die Franchise?", "de"), ("Merci", "fr")), "de")):
+            b = Browser()
+            voice = DialectVoice(translators=[FakeTranslator()], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+            eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5)
+            await eng.start()
+            for n, (text, lang) in enumerate(turns, 1):
+                await eng.on_transcript(n, text, lang, final=True)
+                await b.wait_for("done", turn=n, timeout=15)
+                said = [s["text"] for s in b.of("say") if s["turn"] == n]
+                assert said and all(s.startswith("Dialäkt:") == (want == "de") for s in said), (text, said)
+            await eng.close()
     run(main())
 
 
