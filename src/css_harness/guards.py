@@ -25,6 +25,15 @@ _HEART_PATTERNS = [
     r"heart attack (now|right now)",
 ]
 
+# Not breathing: "Mein Kind atmet nicht", but not "er atmet nicht gut durch die Nase". "Hört nachts auf zu atmen" is
+# sleep apnoea, an insurance question (see _APNOEA).
+_STOPPED = (r"\b(atmet|schnuuft|schnauft|schnuft|schnuufe[dt]) (nicht|nöd|nid|nit|ned)\b(?!\s+(gern\w*|gärn\w*|gut|guet|durch|dur"
+            r"|richtig|recht|tief|so|ruhig|langsam|schnell|mit|über|genug|gnueg|regelm\w*|gleichm\w*|normal|immer|ganz|viel|schwer"
+            r"|nur|frei|korrekt|ein|aus)\b)"
+            r"|aufgehört zu atmen|hört auf zu atmen(?![^.!?]{0,40}(schlaf|schläf|nacht))"
+            r"|(ufghört|hört uf) z(u|')? ?(schnuufe|atme)(?![^.!?]{0,40}(schlaf|nacht))")
+_APNOEA = re.compile(r"apnoe|apnée|apnea|cpap|schlaflabor|schlafstudie|schnarch|immer wieder|jede nacht|jedi nacht", re.I)
+
 EMERG_PATTERNS = [
     r"(brust|bruscht|thorax)(?!krebs).{0,25}(schm[äe]r[sz]|weh|druck|drugg|\beng|enge\b)|(schm[äe]r[sz]|druck|drugg|drückt|\benge?\b|engegefühl).{0,25}(brust|bruscht)(?!krebs)",
     r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
@@ -33,6 +42,7 @@ EMERG_PATTERNS = [
     *_HEART_PATTERNS,
     r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|\b(sich|mich|mi|si|sech) .{0,20}verschluckt|verschluckt.{0,25}(luft|atme|schnuuf|huste)",
     r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
+    _STOPPED,
     r"(arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe|\brespire (plus|pas)\b(?! (facilement|vite|fort|rapidement|lentement|mieux|bien|librement))",
     r"non riesc\w* (più )?a respirare|soffoc|non respir[ao]\b",
     r"can'?t breathe|cannot breathe|not breathing|choking|struggling to breathe",
@@ -108,6 +118,7 @@ _EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
 _CRISIS = {rx for rx in _EMERG if re.search(r"suizid|suicid|kill myself|farla finita", rx.pattern)}  # always counts
 _HEART_RX = {rx for rx in _EMERG if rx.pattern in _HEART_PATTERNS}
 _FALL_RX = next(rx for rx in _EMERG if rx.pattern.startswith(_FALL))
+_STOPPED_RX = next(rx for rx in _EMERG if rx.pattern == _STOPPED)
 _SIGN_RX = re.compile(_FALL_SIGN, re.I)
 # "ist gestürzt und hat nicht erbrochen", "fell but is not bleeding", "il est tombé mais ne vomit pas"
 _DENIED = re.compile(r"(?:\b(?:nicht|nid|nöd|nie|kein\w*|ohne|not|never|no|without|ne|pas|sans|non|senza)\b|n't)\W+(?:\w+\W+){0,2}$", re.I)
@@ -472,6 +483,8 @@ def emergency(text: str) -> bool:
             if rx is _FALL_RX and all(_DENIED.search(t[:s.start()]) or _DENIED_AFTER.match(t, s.end())
                                       for s in _SIGN_RX.finditer(t, m.start(), m.end())):
                 continue  # a fall, and the sign is said not to be there
+            if rx is _STOPPED_RX and _APNOEA.search(t):
+                continue
             if rx in _NEEDS_PERSON:  # "l'application ne réagit plus": a thing is what does not react
                 p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, m.end() - 1)], default=0)
                 if _THING.search(t[p0:m.end()]):  # the thing before the sign: not "in front of the computer"

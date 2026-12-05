@@ -252,6 +252,33 @@ def test_every_earlier_emergency_case_still_matches(text):
     assert guards.emergency(text)
 
 
+@pytest.mark.parametrize("text", [
+    "Mein Kind atmet nicht", "Er schnuuft nöd", "Mis Chind atmet nid", "Mein Vater hat aufgehört zu atmen",
+    "Sie hört auf zu atmen", "mis baby het ufghört z schnuufe", "Er atmet nicht mehr", "si schnuuft nümm",
+    "Mein Mann atmet nicht, was kostet der Krankenwagen?", "er schnuufed nöd", "Er hört auf zu atmen!",
+    "Mein Baby hat im Schlaf aufgehört zu atmen",
+])
+def test_not_breathing_in_german_is_an_emergency(text):
+    assert guards.emergency(text)
+
+
+@pytest.mark.parametrize("text", [
+    "ich atme nicht gerne durch den Mund", "Er atmet nicht gut durch die Nase", "atme nicht richtig durch",
+    "Ich atme nicht so tief", "Zahlt die Kasse ein Atemgerät, wenn mein Mann nachts schlecht atmet?",
+    "er atmet nicht genug", "Mein Baby atmet nicht immer regelmässig im Schlaf, ist das normal?",
+    "Er atmet nicht nur durch die Nase", "Mein Mann hört auf zu atmen in der Nacht, zahlt die CSS ein CPAP?",
+    "Er hört auf zu atmen wenn er schläft, Schlafapnoe",
+    "Mein Mann hat Schlafapnoe, er hört auf zu atmen. Zahlt die CSS ein CPAP?", "Er hört auf zu atmen. Nachts schnarcht er",
+    "Mein Mann hat nachts immer wieder aufgehört zu atmen, zahlt die CSS ein Schlaflabor?",
+    "Mein Mann hört uf z schnuufe znacht, zahlt d CSS es CPAP?", "min maa hört uf z schnuufe wenn er schlaft",
+    "Er atmet nicht ein, wenn er inhaliert, zahlt die Kasse einen Spacer?",
+    "Mein Mann atmet nicht im Schlaf, zahlt die CSS das Schlaflabor?", "Er atmet nicht nachts, zahlt die CSS ein CPAP?",
+    "Mein Kind atmet nicht während des Schlafs, ist eine Schlafstudie gedeckt?",
+])
+def test_breathing_that_is_only_not_good_is_no_emergency(text):
+    assert not guards.emergency(text)
+
+
 @pytest.mark.parametrize("text", ["Ich habe einen Herzinfarkt", "Mis Vater het grad e Herzinfarkt", "I think I'm having a heart attack",
                                   "Je fais un infarctus"])
 def test_a_heart_attack_said_of_a_person_is_an_emergency(text):
