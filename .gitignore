@@ -1,29 +1,53 @@
-.venv/
-__pycache__/
-*.pyc
-.DS_Store
-*.safetensors
+# From the HackApertus/basel-css template
+# Secrets and local config
 .env
-harness/runs/
-harness/fixtures/
-harness/evals/results/*/traces/
+.env.*
+!.env.example
+
+# Model weights and checkpoints — do not commit these
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+build/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+
+# Ours
 *.egg-info/
 .pytest_cache/
-harness/.cache/
+src/harness/runs/
+src/harness/fixtures/
+src/harness/evals/results/*/traces/
+src/harness/.cache/
+# a source folder, not a build output
+!src/knowledge/cards/build/
 
 # harness_lab
 lab-runs/
-harness_lab/cache/local/
-.venv/
+src/harness_lab/cache/local/
 
-# model weights: hosted outside git, see translation/models/README.md
-*.gguf
+# model weights: hosted outside git, see src/translation/models/README.md
 *.gguf.*.part
 *.gguf.sha256
-translation/models/sources.local.json
+src/translation/models/sources.local.json
 
-# the local css.ch crawl: CSS's own texts, never committed (knowledge/css-website/README.md)
-knowledge/css-website/pages/
-knowledge/css-website/pdfs/
-knowledge/css-website/_raw/
-knowledge/css-website/viewer.html
+# the local css.ch crawl: CSS's own texts, never committed (src/knowledge/css-website/README.md)
+src/knowledge/css-website/pages/
+src/knowledge/css-website/pdfs/
+src/knowledge/css-website/_raw/
+src/knowledge/css-website/viewer.html
