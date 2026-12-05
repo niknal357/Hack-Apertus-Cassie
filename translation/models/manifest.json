@@ -3,21 +3,21 @@
   "default_translator": "apertus-8b-gsw-v2",
   "translators": {
     "apertus-8b-gsw-v2": {
-      "about": "Apertus v1.5 8B (text weights, Q8_0) + LoRA v2: Standard German -> 8 Swiss German dialects. About 62 chrF++ on real Swiss German text; 0 changed numbers and 0 lost negations in 1,415 test sentences; first sentence in about 0.3 s on an RTX 5080 (8.8 GB VRAM). Trained in niknal357/apertus-local, swiss-german/ (branch t3/swiss-german-finetuning).",
+      "about": "Apertus v1.5 8B (text weights, Q8_0) + LoRA v2: Standard German -> 8 Swiss German dialects. chrF++ on 1,415 test sentences, served exactly like this: 62.2 real Swiss German web text, 59.7 human Tatoeba pairs, 51.0 real speakers' transcripts (same as the bf16 model); 0 changed numbers; first sentence in about 0.3 s on an RTX 5080 (8.8 GB VRAM). Trained in niknal357/apertus-local, swiss-german/ (results/eval-v1.md).",
       "prompt": "apertus-8b-gsw",
-      "license": "base: Apache-2.0 (swiss-ai/Apertus); adapter: to be stated when it is published (it follows its training data, see apertus-local swiss-german/README.md)",
+      "license": "base: Apache-2.0 (swiss-ai/Apertus). Adapter: not yet licensed. Its training data: 197k synthetic pairs written by DeepSeek V4.1 Flash 1017, 10.8k Leipzig web sentences (CC BY 4.0) and 4.5k FineWeb-2 gsw sentences (ODC-By 1.0), German side by the same teacher; attribution needed, no share-alike data.",
       "files": {
         "base": {
           "name": "apertus-v1.5-8b-text-q8_0.gguf",
-          "url": null,
-          "sha256": null,
-          "bytes": null
+          "url": "https://storage.googleapis.com/sg-train-fcc5117a/gguf/apertus-v1.5-8b-text-q8_0.gguf",
+          "sha256": "5080780d520d2e2595b0955fa5b1ffaa227cd63a2652d9cb1da00ff3e739d147",
+          "bytes": 8565374080
         },
         "lora": {
           "name": "v2-lora-f16.gguf",
-          "url": null,
-          "sha256": null,
-          "bytes": null
+          "url": "https://storage.googleapis.com/sg-train-fcc5117a/gguf/v2-lora-f16.gguf",
+          "sha256": "cf98a7b46cebf860cbb25eaf449fdee5a973f3f3ea75c0a203df2aac4baff10c",
+          "bytes": 318793824
         }
       },
       "server": {

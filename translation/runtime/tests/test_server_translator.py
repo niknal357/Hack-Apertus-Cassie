@@ -56,9 +56,9 @@ def server():
 
 
 def test_prompt_is_the_training_format():
-    # byte for byte as apertus-local swiss-german/pipeline/translate_local.py builds it
+    # byte for byte as apertus-local swiss-german/pipeline/translate_local.py builds it; llama-server adds the one BOS
     assert apertus_8b_gsw("Guten Tag.", "zh") == (
-        "<s><|system_start|>Du übersetzt Hochdeutsch in gesprochenes Schweizerdeutsch.<|system_end|>"
+        "<|system_start|>Du übersetzt Hochdeutsch in gesprochenes Schweizerdeutsch.<|system_end|>"
         "<|developer_start|>Deliberation: disabled\nTool Capabilities: disabled<|developer_end|>"
         "<|user_start|>Übersetze ins Schweizerdeutsche (ZH, Züritüütsch):\nGuten Tag.<|user_end|><|assistant_start|>")
 
