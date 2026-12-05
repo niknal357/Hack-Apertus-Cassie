@@ -95,6 +95,7 @@ Apertus does not calculate. On `@RECHNEN` the stream is cut, and the calculator 
 | `gcoli/whisper-large-v3-swiss-german-mit`, `Systran/faster-whisper-large-v3` | MIT | Development: judges of the text-to-speech evaluations |
 | `Systran/faster-whisper-tiny`, `-small`, `-medium`, `speechbrain/lang-id-voxlingua107-ecapa` | MIT, Apache-2.0 (SpeechBrain) | Development: language detection benchmark ([`experiments/lang-id/`](experiments/lang-id/README.md)) |
 | Kyutai Pocket TTS (`german_24l`), `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice`, Chatterbox Multilingual (`chatterbox` package) | CC-BY-4.0, Apache-2.0, MIT | Development: text-to-speech benchmark |
+| `audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`; `microsoft/wavlm-base-plus-sv`, DNSMOS P.835 (`speechmos`) | CC BY-NC-SA 4.0 (non-commercial); not checked | Development only: scoring a voice-steering study ([`experiments/emotive-tts/`](experiments/emotive-tts/README.md)); nothing computed with them is in the submission |
 | `BAAI/bge-m3`, `BAAI/bge-reranker-v2-m3` | MIT, Apache-2.0 | Runtime, optional (`CASSIE_RAG=1`, CUDA GPU): neural search over the rule cards and the css.ch pages; not tested end to end, the default is BM25 without a model. Development: retrieval benchmarks |
 | `Qwen/Qwen3-Embedding-0.6B` and `-4B`, `Qwen/Qwen3-Reranker-0.6B` and `-4B`, `intfloat/multilingual-e5-large-instruct`, `paraphrase-multilingual-MiniLM-L12-v2`, `bge_multilingual_gemma2` | Apache-2.0, Apache-2.0, MIT, Apache-2.0, Gemma terms | Development: retrieval and guard benchmarks, standalone harness; not used at runtime |
 | Character n-gram dialect classifier (scikit-learn, trained by us) | — | Development: translator evaluation |
@@ -121,6 +122,7 @@ No closed model is called in the submitted runtime path.
 | Dialect-ID v5. FHNW All Swiss German Dialects Test Set, including 12 speakers from Basel-Landschaft, and Gemeinderat Zürich audio (1,208-hour corpus). Common Voice German and French supplied the “Other” class. | MIT (both FHNW corpora), CC0 (Common Voice) | Voices of real speakers | Only the trained head |
 | Test sets written by the team or by AI agents (harness lab scenarios, 100 test personas in [`persona_lab/`](persona_lab/README.md), arch-bench, guard, RAG and context-selection questions); synthetic myCSS profiles ([`css_deps/profiles.json`](css_deps/profiles.json)) | Ours | Synthetic | Yes |
 | ETH research voice sample `dev-eth-zh`, clone reference in the committed css-tts evaluation ([`results.txt`](css-tts/eval/results.txt)) | ETH, research use only, must not be published | Voice of a speaker | No |
+| EmoDB (Berlin Database of Emotional Speech), 535 acted clips; development only, voice-steering study | database.syntheticspeech.de states no licence (citation requested); Zenodo record of EmoDB 2.0: CC-BY-4.0 | Voices of 10 actors | No |
 | Teammate voice recordings for `css-tts` | Recorded with a consent text shown on the recording page ([`css-tts/server.py`](css-tts/server.py)) | Yes | No |
 
 No real customer data and no confidential CSS data are used.
