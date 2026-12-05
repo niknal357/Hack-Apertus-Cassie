@@ -68,6 +68,8 @@ assert len({words(n) for n in range(20000)}) == 20000  # no two numbers sound th
 for n in range(2, 12000, 7):  # an amount is never read as a date, a time or a decimal
     for form in (f'CHF {n}', f"CHF {n:,}".replace(',', "'"), f'{n} franchi', f"{n:,} franchi".replace(',', '.')):
         assert prepare(form) == f'{words(n)} franchi', form
+assert prepare('3. pilastro è facoltativo.') == 'Terzo pilastro è facoltativo.'  # a lone "3." is not a list marker
+assert prepare('1. Franchigia\n2. Aliquota') == 'Franchigia. Aliquota.'
 assert not re.search(r'\d', prepare('Tra il 1.1.2026 e il 31.12.2026 ha pagato CHF 3\'456.05 (il 12,5% di 27\'648.40).'))
 
 print('OK')

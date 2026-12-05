@@ -98,6 +98,11 @@ eq(prepare('Das ist eine andere Art.', dialect=False), 'Das ist eine andere Art.
 eq(prepare('**Franchise** ist wichtig [1].'), 'Franchise ist wichtig.')
 eq(prepare('## Titel\n- erster Punkt\n- zweiter Punkt\n* dritter'), 'Titel. erster Punkt. zweiter Punkt. dritter.')
 eq(prepare('1. Franchise\n2) Selbstbehalt'), 'Franchise. Selbstbehalt.')
+# a lone "3." is the 3rd pillar, not a list marker: the number used to vanish
+eq(prepare('3. Säule ist freiwillig.'), 'Dritte Säule ist freiwillig.')
+eq(prepare('1. Säule: Die AHV.', dialect=False), 'Erste Säule: Die AHV.')
+eq(prepare('Ja. 2. Säule ist Pflicht.'), 'Ja. Zweite Säule ist Pflicht.')
+eq(prepare('1. Januar 2027', dialect=False), 'ersten Januar zweitausendsiebenundzwanzig')
 eq(prepare('Quelle: https://www.fedlex.admin.ch/eli/cc/1995/3867 und [KVV](https://fedlex.ch/x) [2, 3]'), 'Quelle: und KVV')
 eq(prepare('Vergleichen Sie auf priminfo.ch.'), 'Vergleichen Sie auf priminfo Punkt Ze Ha.')
 eq(prepare('300 + 70 = 370 😀 → ✅'), 'drühundert plus sibezg gliich drühundertsibezg')

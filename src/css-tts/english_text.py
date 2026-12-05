@@ -4,7 +4,7 @@ The model garbles digits in English ("call 144" was understood in 0 of 3 takes),
 """
 import re
 
-from dialect_text import _plain, _tidy
+from dialect_text import _LEADING_ORDINAL, _plain, _tidy
 
 _ONES = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen '
          'eighteen nineteen').split()
@@ -85,6 +85,7 @@ def prepare(text: str) -> str:
     text = re.sub(rf'\b(?:the )?([12]?\d|3[01])(?:st|nd|rd|th)?\.? (?:of )?({_MONTH})\b(?:,? (\d{{4}})\b)?', lambda m: _date(m[1], m[2], m[3]) if int(m[1]) else m[0], text)
     text = re.sub(rf"\b({_MONTH}) ([12]?\d|3[01])(?:st|nd|rd|th)?\b(?!['’.]?\d)(?:,? (\d{{4}})\b)?", lambda m: _date(m[2], m[1], m[3]) if int(m[2]) else m[0], text)
     text = re.sub(r'\b(\d{1,3})(?:st|nd|rd|th)\b', lambda m: ordinal(int(m[1])), text)
+    text = re.sub(_LEADING_ORDINAL, lambda m: ordinal(int(m[1])).capitalize() + ' ', text)  # 3. pillar
 
     text = re.sub(r"(?<=\d)\s+[-–]\s+(?=[\d'’.,]+\s*=)", ' minus ', text)  # 1000 - 300 = 700
     text = re.sub(r'(?<=\d)(\s?%|\s?[ap]m)?\s*[-–]\s*(?=\d)', r'\1 to ', text)  # 300-2500, 10%-40%, 8am-6pm

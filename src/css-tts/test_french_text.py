@@ -49,5 +49,7 @@ assert len({words(n) for n in range(20000)}) == 20000  # no two numbers sound th
 for n in range(0, 12000, 7):  # every way to write an amount
     for form in (f'CHF {n}', f"CHF {n:,}".replace(',', "'"), f'{n} francs', f'{n:,} francs'.replace(',', ' '), f'{n:,} fr.'.replace(',', '.')):
         assert prepare(form).rstrip('.') == f"{words(n)} franc{'' if n < 2 else 's'}", form
+assert prepare('3. pilier est facultatif.') == 'Troisième pilier est facultatif.'  # a lone "3." is not a list marker
+assert prepare('1. Franchise\n2. Prime') == 'Franchise. Prime.'
 
 print('OK')

@@ -5,7 +5,7 @@ reads well (no number misheard in 73 clips). Swiss amounts (1'234.50) and Italia
 """
 import re
 
-from dialect_text import _plain, _tidy
+from dialect_text import _LEADING_ORDINAL, _plain, _tidy
 
 _ONES = ('zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici '
          'diciassette diciotto diciannove').split()
@@ -113,6 +113,7 @@ def prepare(text: str) -> str:
     # ordinals: 2° pilastro, 3ª fattura, 3a fattura (but "pilastro 3a" is the pillar's name, read as written)
     text = re.sub(r"(?<![\w.,'’])(?<!pilastro )([1-9]\d{0,3})(?:([°º])|(ª)|([oa])(?= [^\W\d_]))(?!\w)",
                   lambda m: _ordinal(int(m[1]), bool(m[3]) or m[4] == 'a'), text)
+    text = re.sub(_LEADING_ORDINAL, lambda m: _ordinal(int(m[1]), False).capitalize() + ' ', text)  # 3. pilastro
 
     text = re.sub(r"(?<=\d)\s+[-–]\s+(?=[\d'’.,]+\s*=)", ' meno ', text)  # 1000 - 300 = 700
     text = re.sub(r'(?<=\d)(\s?%)?\s*[-–]\s*(?=\d)', r'\1 a ', text)  # 300-2500, 10%-40%

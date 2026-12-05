@@ -107,6 +107,8 @@ def _spell(num: str, dialect) -> str:
 _NUM = r"\d{1,3}(?:['’]\d{3})+|(?<!\d)\d{1,3}(?:[  \xa0]\d{3})+(?!\d)|\d{1,3}(?:\.\d{3})+(?!\d)|\d+"
 # ordinals: "ab dem 18. Altersjahr", "die 3. Säule"; only after these words, so "Das kostet 50. Kinder ..." stays a number
 _BEFORE_ORDINAL = r'dem|den|der|die|das|des|im|am|vom|zum|zur|beim|ihre[mnrs]?|eine[mnrs]?|jede[mnrs]?'
+# "3. Säule ist freiwillig." at the start of a sentence: an ordinal in every language (the 3rd pillar), never dropped
+_LEADING_ORDINAL = r'(?:^|(?<=[.!?]\s))([1-9]\d?)\.\s+(?=[^\W\d_])'
 _DATIVE = {'dem', 'den', 'des', 'im', 'am', 'vom', 'zum', 'zur', 'beim', 'ihrem', 'ihren', 'einem', 'einen', 'einer', 'jedem', 'jeden'}
 _SENTENCE_START = (r'Danach|Dann|Das|Die|Der|Den|Dem|Sie|Dazu|Davon|Ab|Bei|Für|Wenn|Ihre?|Diese[rs]?|Es|Er|Mit|Ich|Wir|So|Aber|'
                    r'Und|Auch|Im|In|Am|Wie|Was|Bitte')
@@ -138,7 +140,10 @@ def _plain(text: str) -> str:
     text = re.sub(r'\bwww\.((?:[\w-]+\.)+ch)\b(?![/\w])', r'\1', text)
     text = re.sub(r'(?:https?://|www\.)\S+?(?=[.,;:!?)]*(?:\s|$))', ' ', text)
     text = re.sub(r'\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]', ' ', text)
-    lines = [re.sub(rf'^\s*(?:#+|>+|[-*•+▪◦]|\d{{1,2}}[.)](?!\s*(?:{_MONTH_RE})\b))\s+', '', l).strip() for l in text.splitlines()]
+    lines = text.splitlines()
+    # "1. " opens a list item only when several lines are numbered; a lone "3. Säule" keeps its number (_LEADING_ORDINAL)
+    marks = '.)' if sum(bool(re.match(r'\s*\d{1,2}[.)]\s', l)) for l in lines) > 1 else ')'
+    lines = [re.sub(rf'^\s*(?:#+|>+|[-*•+▪◦]|\d{{1,2}}[{marks}](?!\s*(?:{_MONTH_RE})\b))\s+', '', l).strip() for l in lines]
     lines = [l for l in lines if re.search(r'\w', l)]
     if len(lines) > 1:  # a bullet list becomes sentences with pauses
         lines = [l if l[-1] in '.!?:;,' else l + '.' for l in lines]
@@ -211,6 +216,8 @@ def prepare(text: str, dialect: bool = True, numbers: dict | None = None) -> str
         word = _ordinal(int(m[2]), dialect)
         return m[1] + (word if dialect or m[1].split()[-1].lower() in _DATIVE else word[:-1]) + ' '
     text = re.sub(rf'(\b(?i:{_BEFORE_ORDINAL})\s+)([1-9]\d?)\.\s+(?!(?:{_SENTENCE_START})\b)(?=\w)', ordinal, text)
+    text = re.sub(rf'{_LEADING_ORDINAL}(?!(?:{_SENTENCE_START})\b)',  # nominative: Dritte Säule, not Dritten
+                  lambda m: (_ordinal(int(m[1]), dialect) if dialect else _ordinal(int(m[1]), False)[:-1]).capitalize() + ' ', text)
     # years: seit 1996 -> sit nüünzähhundertsächsenüünzg, not tuusignüünhundert...; only after words that announce a year
     hundred = _table(dialect)[2]
     text = re.sub(r'(\b(?i:seit|Jahrgang|Jahr|Jahre|im|anno)\s+)(1[1-9]\d\d)\b(?!\s*(?:Franke|Franken|CHF|Fr\.|Rappe|%|Prozent))',

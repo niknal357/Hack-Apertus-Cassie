@@ -53,5 +53,7 @@ for n in range(0, 12000, 7):  # an amount is never read as a year, a short numbe
 assert prepare('The deductible is 1 500 francs.') == 'The deductible is fifteen hundred francs.'
 assert prepare('CHF 10 000 per year') == 'ten thousand francs per year'
 assert prepare('In 2026 300 people') == 'In twenty twenty-six three hundred people'
+assert prepare('3. pillar is voluntary.') == 'Third pillar is voluntary.'  # a lone "3." is not a list marker
+assert prepare('1. Deductible\n2. Excess') == 'Deductible. Excess.'
 
 print('OK')

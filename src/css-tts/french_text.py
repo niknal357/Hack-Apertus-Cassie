@@ -4,7 +4,7 @@ The model garbles digits in French ("CHF 1'000" came out as "CHF un blimp"), wor
 """
 import re
 
-from dialect_text import _plain, _tidy
+from dialect_text import _LEADING_ORDINAL, _plain, _tidy
 
 _ONES = 'zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize'.split()
 _TENS = 'vingt trente quarante cinquante soixante septante quatre-vingt nonante'.split()  # 80 as in Geneva and Neuchâtel: "huitante" was heard as 8
@@ -91,6 +91,7 @@ def prepare(text: str) -> str:
     text = re.sub(rf'\b(\d{{1,2}})(?:er|\.)? ({_MONTH})\b(?: (\d{{4}})\b)?', lambda m: _date(m[1], m[2], m[3], m[0]), text)
     text = re.sub(r'\b1(?:re|ère)\b', 'première', text)
     text = re.sub(r'\b(\d{1,3})(?:er|e|ème|ième)\b', lambda m: ordinal(int(m[1])), text)
+    text = re.sub(_LEADING_ORDINAL, lambda m: ordinal(int(m[1])).capitalize() + ' ', text)  # 3. pilier
 
     text = re.sub(r"(?<=\d)\s+[-–]\s+(?=[\d'.,]+\s*=)", ' moins ', text)  # 1000 - 300 = 700
     text = re.sub(r'(?<=\d)(\s?%|\s?h)?\s*[-–]\s*(?=\d)', r'\1 à ', text)  # 300-2500, 10%-40%, 8h-18h
