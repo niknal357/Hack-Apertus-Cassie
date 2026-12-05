@@ -13,7 +13,10 @@
  * figures/): `show` sends the blobs flying to the figure's dots, where they
  * flow together into solid shapes (see fluid.ts) that keep breathing like
  * water, and `show(null)` lets the shapes break up into blobs that return to
- * the ball. As long as blobs are separate drops they never touch.
+ * the ball. A blob stands for the same area all the way: what leaves a shape
+ * is as much as the drop that flies, and as much as what it adds where it
+ * lands, so a picture never thins out while it changes. Drops of the ball
+ * never touch; drops on their way between shapes may flow into one another.
  *
  * Plain drawing maths with no Angular imports. The orb itself is a pure function
  * of `time`, built from frequencies that share no common period, so the motion
@@ -64,10 +67,11 @@ export const ORB_ACCENT = '#00327D';
 export const MORPH_SECONDS = 1.3;
 /**
  * Share of that time one blob needs for its own flight; the rest is the spread of their
- * starts. Each flight starts and lands softly, and with this much of them overlapping the
- * blobs taken together already move much as `changeEase` asks.
+ * starts. Each flight starts and lands softly. With half of the time for a flight, a shape
+ * is poured from one place to the other: at any moment a part of it has not left yet, a
+ * part is on its way and a part has arrived.
  */
-const FLIGHT = 0.7;
+const FLIGHT = 0.5;
 /** How far a flight bends to the side, as a share of its length. All bend the same way: a slight swirl. */
 const CURL = 0.12;
 /**
@@ -98,18 +102,44 @@ const PACE_EVEN = 0.01;
  */
 const PACE_STEEPEST = 1.5;
 /**
- * A change that is cut short by the next one: the blobs in flight keep the speed they had
- * and lose it over this many seconds, while they set off for their new places.
+ * A change that is cut short by the next one: a blob in flight keeps the speed it has and
+ * turns toward its new place in one curve. This is the most of that speed that is kept, in
+ * body radii a second.
  */
-const CAUGHT_SECONDS = 0.25;
-/** The most of that speed that is kept, in body radii a second. */
-const CAUGHT_FASTEST = 3;
+const CAUGHT_FASTEST = 2.5;
+/**
+ * The pace of a change that takes over from one under way: it starts at this many times
+ * its even pace, not from a standstill, and ends slowly.
+ */
+const CAUGHT_PACE = 1;
 // What a blob does in a picture: flow with the orb, ride with the orb unseen, hold a
-// place in a figure, or (only as a starting point) wait wherever a change was cut short.
+// place in a figure, or (only as a starting point, where a change was cut short) be
+// wherever it was caught in flight, or ride with the orb at the size it was caught at.
 const ROLE_FLOW = 0,
   ROLE_REST = 1,
   ROLE_PLACE = 2,
-  ROLE_CAUGHT = 3;
+  ROLE_CAUGHT = 3,
+  ROLE_RIDING = 4;
+/**
+ * The radius of a drop that stands for an area, as a share of the root of that area. A drop
+ * on its own in the fluid shows this much of its area too (see LOOSE_SPREAD).
+ */
+const DROP_OF_INK = 0.53;
+/**
+ * How far the ink of a drop on its own spreads in the fluid, as a multiple of the root of
+ * its area: so little that drops side by side flow together into a solid shape at once, and
+ * so much that the fluid of a single drop stays inside the drop that is drawn. The least it
+ * can be is a cell and a half of the fluid's grid.
+ */
+const LOOSE_SPREAD = 1.6,
+  FINEST_LOOSE = 0.034;
+/** The shares of a flight in which a blob comes loose from its shape and settles into the new one. */
+const LIFT = 0.25,
+  LAND = 0.25;
+/** A blob that moves less than this from one shape to the next stays part of the fluid, the more the less it moves. */
+const STILL_REACH = 0.25;
+/** A blob of a shape keeps a place in the next shape if there is one this near, in body radii. */
+const KEEP_REACH = 0.09;
 /** Colours a figure can use: the brand colour, the accent, and the brand colour made pale. */
 const TONES = 3;
 /** Strength of the pale colour. */
@@ -252,10 +282,23 @@ export class OrbField {
   private changeSeconds = MORPH_SECONDS;
   private readonly fromRole: Uint8Array;
   private readonly toRole: Uint8Array;
-  private readonly fromSpot: Float32Array; // x, y, radius as a drop, mass, spread per blob
+  private readonly fromSpot: Float32Array; // x, y, how loose (caught blobs only), mass, spread per blob
   private readonly toSpot: Float32Array;
   private readonly fromTone: Uint8Array;
   private readonly toTone: Uint8Array;
+  /** Per blob caught in flight: the share of its ink that was in the fluid. */
+  private readonly fromWet: Float32Array;
+  // Per blob, while a change is under way: the area it stands for, how much it is a drop on
+  // its own (0 part of a shape .. 1 loose), the share of its ink in the fluid (which also
+  // frees it from keeping clear of its neighbours), and how far its ink spreads in a shape.
+  private readonly ink: Float32Array;
+  private readonly loose: Float32Array;
+  private readonly wet: Float32Array;
+  private readonly wide: Float32Array;
+  /** How far along its course the change under way is. */
+  private along = 1;
+  /** Seconds a blob caught at full pace would need for a flight as long as the whole change. */
+  private caughtScale = 0;
   private readonly fluid = new Fluid(FLUID_REACH, TONES);
   /** Per blob: when its flight starts within a change, 0..1. */
   private readonly start: Float32Array;
@@ -292,6 +335,11 @@ export class OrbField {
     this.toSpot = new Float32Array(count * 5);
     this.fromTone = new Uint8Array(count);
     this.toTone = new Uint8Array(count);
+    this.fromWet = new Float32Array(count);
+    this.ink = new Float32Array(count);
+    this.loose = new Float32Array(count);
+    this.wet = new Float32Array(count);
+    this.wide = new Float32Array(count);
     this.start = new Float32Array(count);
     this.flowing = new Float32Array(count * 3);
     this.before = new Float32Array(count * 2);
@@ -430,28 +478,46 @@ export class OrbField {
       this.lastTall,
       this.lastTaper,
     );
+    let caught = false;
     if (this.changing) {
-      // Called in mid-change: every blob sets off from where it happens to be, at the
-      // speed it has, so that none of them stops dead.
+      // Called in mid-change. A blob that has not set off yet is still what it was, and one
+      // that has landed is what it became. One in flight sets off from where it happens to
+      // be, at the speed it has, so that none of them stops dead.
       const step = this.lastTime - this.beforeTime;
       const told = step > 0 && step <= 0.1;
       for (let i = 0; i < count; i++) {
-        let vx = told ? (x[i] - this.before[i * 2]) / step : 0,
-          vy = told ? (y[i] - this.before[i * 2 + 1]) / step : 0;
-        const speed = Math.hypot(vx, vy);
-        if (speed > CAUGHT_FASTEST) {
-          vx *= CAUGHT_FASTEST / speed;
-          vy *= CAUGHT_FASTEST / speed;
+        const was = fromRole[i];
+        const settled = was === ROLE_FLOW || was === ROLE_REST;
+        if (settled && toRole[i] === was) continue; // it only rides along
+        const local = this.flightOf(i, this.along);
+        if (local >= 1) {
+          fromRole[i] = toRole[i];
+          fromSpot.set(toSpot.subarray(i * 5, i * 5 + 5), i * 5);
+          fromTone[i] = toTone[i];
+          continue;
         }
-        this.carried[i * 2] = vx;
-        this.carried[i * 2 + 1] = vy;
-        fromRole[i] = ROLE_CAUGHT;
-        fromSpot[i * 5] = x[i];
-        fromSpot[i * 5 + 1] = y[i];
-        fromSpot[i * 5 + 2] = radius[i];
-        fromSpot[i * 5 + 3] = mass[i];
-        fromSpot[i * 5 + 4] = this.spread[i];
-        fromTone[i] = tone[i];
+        if (local > 0) {
+          // With no shape behind it and none ahead it stays with the ball, at the size it has.
+          const rides = (settled || was === ROLE_RIDING) && toRole[i] !== ROLE_PLACE;
+          let vx = !rides && told ? (x[i] - this.before[i * 2]) / step : 0,
+            vy = !rides && told ? (y[i] - this.before[i * 2 + 1]) / step : 0;
+          const speed = Math.hypot(vx, vy);
+          if (speed > CAUGHT_FASTEST) {
+            vx *= CAUGHT_FASTEST / speed;
+            vy *= CAUGHT_FASTEST / speed;
+          }
+          this.carried[i * 2] = vx;
+          this.carried[i * 2 + 1] = vy;
+          fromRole[i] = rides ? ROLE_RIDING : ROLE_CAUGHT;
+          fromSpot[i * 5] = x[i];
+          fromSpot[i * 5 + 1] = y[i];
+          fromSpot[i * 5 + 2] = this.loose[i];
+          fromSpot[i * 5 + 3] = this.ink[i];
+          fromSpot[i * 5 + 4] = this.wide[i];
+          this.fromWet[i] = this.wet[i];
+          fromTone[i] = tone[i];
+        }
+        if (fromRole[i] === ROLE_CAUGHT || fromRole[i] === ROLE_RIDING) caught = true;
       }
     } else {
       fromRole.set(toRole);
@@ -470,7 +536,7 @@ export class OrbField {
       const used = dots.length;
       const dotOf = (n: number) => dots[n];
       // The blobs that are showing take the places: those already part of a shape
-      // first, then the largest drops. The others rest.
+      // first, then the largest drops. The others go along and add nothing.
       const showing = (i: number) => radius[i] + (mass[i] > 0 ? 1 : 0);
       const blobs = Array.from({ length: count }, (_, i) => i).sort(
         (a, b) => showing(b) - showing(a) || a - b,
@@ -492,9 +558,44 @@ export class OrbField {
         dotY[n] = dotOf(n).y;
       }
       const dotFor = new Int32Array(count).fill(-1);
+      // What is already where the new figure needs it stays there: a blob of a shape takes
+      // the nearest free dot close by, the nearest pairs first. Only the rest has to fly.
+      const taken = new Uint8Array(used);
+      const cells = new Map<number, number[]>();
+      const cellOf = (px: number, py: number) =>
+        Math.floor(px / KEEP_REACH) * 4096 + Math.floor(py / KEEP_REACH);
+      for (let n = 0; n < used; n++) {
+        const key = cellOf(dotX[n], dotY[n]);
+        const list = cells.get(key);
+        if (list) list.push(n);
+        else cells.set(key, [n]);
+      }
+      // A blob that adds something to its shape comes before one that only went along.
+      const near: [number, number, number, number][] = [];
+      for (let i = 0; i < count; i++) {
+        if (fromRole[i] !== ROLE_PLACE) continue;
+        const spare = fromSpot[i * 5 + 3] > 0 ? 0 : 1;
+        for (let cx = -1; cx <= 1; cx++)
+          for (let cy = -1; cy <= 1; cy++) {
+            const list = cells.get(cellOf(blobX[i] + cx * KEEP_REACH, blobY[i] + cy * KEEP_REACH));
+            if (!list) continue;
+            for (const n of list) {
+              const distance = Math.hypot(blobX[i] - dotX[n], blobY[i] - dotY[n]);
+              if (distance <= KEEP_REACH) near.push([spare, distance, i, n]);
+            }
+          }
+      }
+      near.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
+      let kept = 0;
+      for (const [, , i, n] of near) {
+        if (dotFor[i] >= 0 || taken[n]) continue;
+        dotFor[i] = n;
+        taken[n] = 1;
+        kept++;
+      }
       pair(
-        blobs.slice(0, used),
-        Array.from({ length: used }, (_, n) => n),
+        blobs.filter((i) => dotFor[i] < 0).slice(0, used - kept),
+        Array.from({ length: used }, (_, n) => n).filter((n) => !taken[n]),
         blobX,
         blobY,
         dotX,
@@ -503,11 +604,25 @@ export class OrbField {
         0,
       );
       for (let i = 0; i < count; i++) {
-        const n = dotFor[i];
+        let n = dotFor[i];
+        // A blob the figure has no dot for goes into the figure all the same: it joins the
+        // nearest dot and adds nothing there. So no drop is left behind or fades where it
+        // is, and when more blobs are needed again they come out of the shape.
+        const spare = n < 0;
+        if (spare) {
+          let nearest = Infinity;
+          for (let m = 0; m < used; m++) {
+            const distance = (blobX[i] - dotX[m]) ** 2 + (blobY[i] - dotY[m]) ** 2;
+            if (distance < nearest) {
+              nearest = distance;
+              n = m;
+            }
+          }
+        }
         if (n < 0) {
+          // A figure of nothing: the blob rides with the orb unseen.
           toRole[i] = ROLE_REST;
           toTone[i] = fromTone[i];
-          // Blobs without a place leave early.
           this.start[i] = 0.5 * this.chance[i];
           continue;
         }
@@ -515,8 +630,8 @@ export class OrbField {
         toRole[i] = ROLE_PLACE;
         toSpot[i * 5] = dot.x;
         toSpot[i * 5 + 1] = dot.y;
-        toSpot[i * 5 + 2] = Math.min(LARGEST, Math.max(0, dot.r));
-        toSpot[i * 5 + 3] = Math.max(0, dot.mass);
+        toSpot[i * 5 + 2] = 0;
+        toSpot[i * 5 + 3] = spare ? 0 : Math.max(0, dot.mass);
         toSpot[i * 5 + 4] = Math.max(0.02, dot.spread);
         toTone[i] = dot.tone === 1 || dot.tone === 2 ? dot.tone : 0;
         this.start[i] = Math.min(1, Math.max(0, dot.order));
@@ -529,8 +644,39 @@ export class OrbField {
     this.changeStart = time;
     this.changeSeconds = seconds;
     this.beforeTime = Number.NaN;
-    if (seconds > 0 && Number.isFinite(seconds)) this.measure();
-    else this.settle();
+    this.along = 0;
+    if (!(seconds > 0 && Number.isFinite(seconds))) this.settle();
+    else if (caught) this.carryOn();
+    else this.measure();
+  }
+
+  /**
+   * How far a blob is through its own flight when the change is `progress` of the way along
+   * its course: 0 and below before it sets off, 1 and above once it has landed. Blobs set
+   * off one after the other; one that was caught in flight is on its way from the start and
+   * still lands in its turn.
+   */
+  private flightOf(i: number, progress: number): number {
+    const lands = this.start[i] * (1 - FLIGHT) + FLIGHT;
+    const role = this.fromRole[i];
+    const sets = role === ROLE_CAUGHT || role === ROLE_RIDING ? 0 : lands - FLIGHT;
+    return (progress - sets) / (lands - sets);
+  }
+
+  /**
+   * The pace of a change that takes over from one cut short. The blobs are moving already,
+   * so it does not start from a standstill as `measure` would have it: it carries on at
+   * about the pace of the middle of a change and ends slowly.
+   */
+  private carryOn(): void {
+    const { pace } = this;
+    for (let n = 0; n <= PACE_STEPS; n++) {
+      const k = n / PACE_STEPS;
+      pace[n] = CAUGHT_PACE * k * (1 - k) * (1 - k) + k * k * (3 - 2 * k);
+    }
+    // A blob's speed is that of its flight times the pace: this turns the speed it was
+    // caught at into the bend of its new flight.
+    this.caughtScale = this.changeSeconds / CAUGHT_PACE;
   }
 
   /**
@@ -542,8 +688,6 @@ export class OrbField {
    */
   private shareOut(): void {
     const { count, start, fromRole, toRole, fromSpot, toSpot, fromTone, toTone } = this;
-    // Cut short: every blob is on its way already.
-    if (fromRole[0] === ROLE_CAUGHT) return;
     const busy: number[] = [];
     for (let i = 0; i < count; i++) {
       const from = fromRole[i];
@@ -640,11 +784,13 @@ export class OrbField {
       for (let t = 0; t < TONES; t++) {
         let sum = 0;
         for (let at = t * layer, end = at + layer; at < end; at++) {
-          // There is shape where the hills reach 1, with an edge about a cell wide; a cell
-          // full of shape cannot get any fuller. Drops never lie on one another, so their
-          // areas simply add up.
+          // There is shape where the hills reach 1, with an edge about a cell wide. A cell
+          // full of shape or of drops cannot get any fuller, and a drop on its way to a
+          // shape or from one lies in the fluid it adds to: what shows is the more of the two.
           const shape = (hills[at] - 1) * 2 + 0.5;
-          const a = now[at] + (shape > 1 ? 1 : shape > 0 ? shape : 0);
+          const filled = shape > 1 ? 1 : shape > 0 ? shape : 0;
+          const drops = now[at] < 1 ? now[at] : 1;
+          const a = drops > filled ? drops : filled;
           now[at] = a;
           const b = before[at];
           sum += a > b ? a - b : b - a;
@@ -719,11 +865,13 @@ export class OrbField {
   settle(): void {
     if (!this.changing) return;
     this.changing = false;
+    this.along = 1;
     this.plain = this.target === null;
     if (this.plain) {
       // Nothing is left of the figure: every blob is a drop of the orb's own colour again.
       this.tone.fill(0);
       this.mass.fill(0);
+      this.wet.fill(0);
     }
   }
 
@@ -747,25 +895,31 @@ export class OrbField {
         const step = (progress > 0 ? progress : 0) * PACE_STEPS;
         const n = Math.min(PACE_STEPS - 1, Math.floor(step));
         along = this.pace[n] + (this.pace[n + 1] - this.pace[n]) * (step - n);
+        this.along = along;
       }
     }
     if (this.plain) {
       this.tone.fill(0);
       this.mass.fill(0);
+      this.wet.fill(0);
       return;
     }
     this.fly(time, energy, along);
   }
 
-  /** The picture `progress` (0..1) of the way through a change, or the picture shown. */
+  /**
+   * The picture `progress` (0..1) of the way through a change, or the picture shown.
+   *
+   * A blob stands for an area, its ink, all the way. In a shape the ink is spread wide in
+   * the fluid and no drop is drawn. As the blob sets off, its ink is drawn together until it
+   * is a drop of that area; the drop flies, and where it lands its ink spreads out again.
+   * So a shape is as large while its blobs come and go as the blobs it is made of, and a
+   * blob that arrives next to others is solid with them at once.
+   */
   private fly(time: number, energy: number, progress: number): void {
-    const { count, x, y, radius, tone, mass, spread } = this;
-    const { fromRole, toRole, fromSpot, toSpot, fromTone, toTone } = this;
+    const { count, x, y, radius, tone, mass, spread, start, carried } = this;
+    const { fromRole, toRole, fromSpot, toSpot, fromTone, toTone, fromWet } = this;
     const changing = this.changing;
-    // How far a blob that was caught in flight has been carried on by the speed it had:
-    // the speed runs out as (1 − u)², this is its sum.
-    const u = Math.min(1, Math.max(0, (time - this.changeStart) / CAUGHT_SECONDS));
-    const carry = CAUGHT_SECONDS * (u - u * u + (u * u * u) / 3);
     // A figure breathes: it sways a little as one body and swells as a ripple passes, more so while speaking.
     const swayX = (px: number, py: number) => 0.011 * Math.sin(0.9 * time + 1.7 * py + 0.6 * px);
     const swayY = (px: number, py: number) => 0.011 * Math.sin(0.75 * time + 1.9 * px + 2);
@@ -775,98 +929,118 @@ export class OrbField {
       0.09 * energy * Math.sin(5.2 * time - 3.1 * px + 0.8 * py);
 
     for (let i = 0; i < count; i++) {
-      // Where the blob is in the new picture, how large it is as a drop, and what it adds to the shape.
+      // The blob as a drop of the flowing orb: the area such a drop stands for.
+      const flowing = (radius[i] / DROP_OF_INK) ** 2;
+      // The blob in the new picture: where it is, the area it stands for, how much of a
+      // drop on its own it is, the share of its ink in the fluid, and how far that spreads.
       const toPlace = toRole[i] === ROLE_PLACE;
       let bx = x[i],
         by = y[i],
-        bDrop = radius[i],
-        bMass = 0;
+        bInk = flowing,
+        bLoose = 1,
+        bWet = 0,
+        bWide = 0;
       if (toPlace) {
         const px = toSpot[i * 5],
           py = toSpot[i * 5 + 1];
         bx = px + swayX(px, py);
         by = py + swayY(px, py);
-        bDrop = toSpot[i * 5 + 2];
-        bMass = toSpot[i * 5 + 3] * swell(px, py);
+        bInk = toSpot[i * 5 + 3] * swell(px, py);
+        bLoose = 0;
+        bWet = 1;
+        bWide = toSpot[i * 5 + 4];
       } else if (toRole[i] === ROLE_REST) {
-        bDrop = 0;
+        bInk = 0;
       }
       if (!changing) {
         x[i] = bx;
         y[i] = by;
-        radius[i] = toPlace ? 0 : bDrop;
-        mass[i] = bMass;
+        if (toPlace || toRole[i] === ROLE_REST) radius[i] = 0;
+        mass[i] = toPlace ? bInk : 0;
         spread[i] = toSpot[i * 5 + 4];
         tone[i] = toTone[i];
+        this.wet[i] = 0;
         continue;
       }
       // The same for the old picture.
       const role = fromRole[i];
       let ax = x[i],
         ay = y[i],
-        aDrop = radius[i],
-        aMass = 0;
+        aInk = flowing,
+        aLoose = 1,
+        aWet = 0,
+        aWide = 0;
       if (role === ROLE_PLACE) {
         const px = fromSpot[i * 5],
           py = fromSpot[i * 5 + 1];
         ax = px + swayX(px, py);
         ay = py + swayY(px, py);
-        aDrop = fromSpot[i * 5 + 2];
-        aMass = fromSpot[i * 5 + 3] * swell(px, py);
-      } else if (role === ROLE_CAUGHT) {
-        ax = fromSpot[i * 5] + this.carried[i * 2] * carry;
-        ay = fromSpot[i * 5 + 1] + this.carried[i * 2 + 1] * carry;
-        aDrop = fromSpot[i * 5 + 2];
-        aMass = fromSpot[i * 5 + 3];
+        aInk = fromSpot[i * 5 + 3] * swell(px, py);
+        aLoose = 0;
+        aWet = 1;
+        aWide = fromSpot[i * 5 + 4];
       } else if (role === ROLE_REST) {
-        aDrop = 0;
+        aInk = 0;
+      } else if (role === ROLE_CAUGHT || role === ROLE_RIDING) {
+        if (role === ROLE_CAUGHT) {
+          ax = fromSpot[i * 5];
+          ay = fromSpot[i * 5 + 1];
+        }
+        aLoose = fromSpot[i * 5 + 2];
+        aInk = fromSpot[i * 5 + 3];
+        aWide = fromSpot[i * 5 + 4];
+        aWet = fromWet[i];
       }
       // Its own flight within the change: a soft start, a soft landing.
-      const local = Math.min(1, Math.max(0, (progress - this.start[i] * (1 - FLIGHT)) / FLIGHT));
+      const lands = start[i] * (1 - FLIGHT) + FLIGHT;
+      const sets = role === ROLE_CAUGHT || role === ROLE_RIDING ? 0 : lands - FLIGHT;
+      const local = Math.min(1, Math.max(0, (progress - sets) / (lands - sets)));
       const eased = local * local * (3 - 2 * local);
       const arc = Math.sin(Math.PI * eased);
       const bend = CURL * arc * (0.5 + this.chance[i]);
       const dx = bx - ax,
         dy = by - ay;
-      x[i] = ax + dx * eased - dy * bend;
-      y[i] = ay + dy * eased + dx * bend;
-
-      // Leaving a shape: its mass lets go early in the flight and the drop appears.
-      // Joining one: the drop lands, then melts into the shape.
-      const left = 1 - eased;
-      const aPart =
-        role === ROLE_PLACE
-          ? smooth(0.45, 1, left)
-          : role === ROLE_CAUGHT
-            ? 1 - smooth(0, 0.5, eased)
-            : 0;
-      const bPart = toPlace ? smooth(0.45, 1, eased) : 0;
-      if (role === ROLE_PLACE) aDrop *= 1 - smooth(0.6, 1, left);
-      if (toPlace) bDrop *= 1 - smooth(0.6, 1, eased);
-      // A drop in flight is a little smaller, like one that has let go.
-      let drop = (aDrop + (bDrop - aDrop) * eased) * (1 - 0.28 * arc);
-      let part = aMass * aPart + bMass * bPart;
-      let reach = bPart > 0 ? toSpot[i * 5 + 4] : fromSpot[i * 5 + 4];
-      if (fromTone[i] === toTone[i]) {
-        tone[i] = toTone[i];
-        if (role === ROLE_PLACE && toPlace) {
-          // From one shape to another in the same colour: a blob that hardly
-          // moves stays part of the fluid, so that what does not change stays calm.
-          const still = 1 - Math.min(1, Math.hypot(dx, dy) / 0.25);
-          if (still > 0) {
-            part += (aMass + (bMass - aMass) * eased - part) * still;
-            drop *= 1 - still;
-            reach = fromSpot[i * 5 + 4] + (toSpot[i * 5 + 4] - fromSpot[i * 5 + 4]) * eased;
-          }
-        }
-      } else {
-        // The colour changes in mid-flight, while the drop dips out of sight for a moment.
-        tone[i] = eased < 0.5 ? fromTone[i] : toTone[i];
-        drop *= Math.abs(1 - 2 * eased) ** 0.6;
+      let px = ax + dx * eased - dy * bend,
+        py = ay + dy * eased + dx * bend;
+      if (role === ROLE_CAUGHT) {
+        // Caught in flight: it sets off at the speed it had and turns toward its new place
+        // in one curve, without ever slowing to a stop.
+        const swing = local * (1 - local) * (1 - local) * (lands - sets) * this.caughtScale;
+        px += carried[i * 2] * swing;
+        py += carried[i * 2 + 1] * swing;
       }
-      radius[i] = drop;
-      mass[i] = part;
-      spread[i] = reach;
+      x[i] = px;
+      y[i] = py;
+
+      // From one shape to another: a blob that hardly moves stays part of the fluid, so
+      // that what does not change stays calm.
+      const still =
+        role === ROLE_PLACE && toPlace ? Math.max(0, 1 - Math.hypot(dx, dy) / STILL_REACH) : 0;
+      // It comes loose as it sets off and settles as it lands. Its ink is in the fluid
+      // wherever it has to do with a shape: all the way between two shapes, and between a
+      // shape and the ball for all but the stretch next to the ball.
+      const lift = smooth(0, LIFT, eased),
+        land = smooth(1 - LAND, 1, eased);
+      const loose = aLoose + (1 - still - aLoose) * lift;
+      const nowLoose = loose + (bLoose - loose) * land;
+      const nowWet =
+        aWet + (bWet - aWet) * (bWet > aWet ? smooth(0.1, 0.6, eased) : smooth(0.4, 0.9, eased));
+      const nowInk = aInk + (bInk - aInk) * eased;
+      const wideFrom = aWide > 0 ? aWide : bWide,
+        wideTo = bWide > 0 ? bWide : aWide;
+      const nowWide = wideFrom + (wideTo - wideFrom) * eased;
+      const drawn = Math.max(FINEST_LOOSE, LOOSE_SPREAD * Math.sqrt(nowInk));
+      this.ink[i] = nowInk;
+      this.loose[i] = nowLoose;
+      this.wet[i] = nowWet;
+      this.wide[i] = nowWide;
+      const drop = DROP_OF_INK * Math.sqrt(nowInk) * nowLoose;
+      radius[i] = drop < LARGEST ? drop : LARGEST;
+      mass[i] = nowInk * nowWet;
+      spread[i] = nowWide > 0 ? nowWide + (Math.min(nowWide, drawn) - nowWide) * nowLoose : drawn;
+      // The colour changes half-way. A blob that comes out of nothing has its new colour
+      // from the start, and one that ends as nothing keeps its old one.
+      tone[i] = aInk <= 0 ? toTone[i] : bInk <= 0 || eased < 0.5 ? fromTone[i] : toTone[i];
     }
   }
 
@@ -1057,9 +1231,12 @@ export class OrbField {
     }
   }
 
-  /** Shrinks blobs where needed so that every pair keeps at least `ORB_GAP` between them. */
+  /**
+   * Shrinks blobs where needed so that every pair of drops on their own keeps at least
+   * `ORB_GAP` between them.
+   */
   private separate(): void {
-    const { x, y, radius, cellStart, cellFill, cellItems, cellOf, shrink, count } = this;
+    const { x, y, radius, wet, cellStart, cellFill, cellItems, cellOf, shrink, count } = this;
     // Sort the shown blobs into grid cells: count per cell, then first slot per cell, then fill.
     cellStart.fill(0);
     for (let i = 0; i < count; i++) {
@@ -1097,7 +1274,12 @@ export class OrbField {
             const reach = radius[i] + radius[j];
             const room = Math.hypot(x[i] - x[j], y[i] - y[j]) - ORB_GAP;
             if (room >= reach) continue;
-            const factor = room > 0 ? room / reach : 0;
+            // A drop whose ink is in the fluid may flow into its neighbours: the more of
+            // it is, the less the two have to keep clear of each other.
+            const fluid = wet[i] > wet[j] ? wet[i] : wet[j];
+            if (fluid >= 1) continue;
+            const clear = room > 0 ? room / reach : 0;
+            const factor = clear + (1 - clear) * fluid;
             if (factor < shrink[i]) shrink[i] = factor;
             if (factor < shrink[j]) shrink[j] = factor;
           }

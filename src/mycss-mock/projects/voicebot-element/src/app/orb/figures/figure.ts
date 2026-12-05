@@ -58,7 +58,7 @@ export interface OrbFigure {
 
 /** How far a figure reaches from the orb's centre, in body radii. */
 export const FIGURE_REACH = 1.7;
-/** Dots a figure may use at most. The orb has a few more blobs, which then rest. */
+/** Dots a figure may use at most. The orb has a few more blobs, which then go along unseen. */
 export const FIGURE_BUDGET = 560;
 /**
  * The caption with no line break inside an amount: "CHF 1’000" and "10 %" stay on one

@@ -279,7 +279,7 @@ test('cues: a clean copy of what is valid, null for what is not', () => {
 function assertFigureFits(figure, context) {
   assert.ok(figure.dots.length > 0 && figure.dots.length <= FIGURE_BUDGET, context);
   for (const dot of figure.dots) {
-    for (const value of [dot.x, dot.y, dot.r, dot.mass, dot.spread, dot.order])
+    for (const value of [dot.x, dot.y, dot.mass, dot.spread, dot.order])
       assert.ok(Number.isFinite(value), context);
     assert.ok(Math.hypot(dot.x, dot.y) < FIGURE_REACH * Math.SQRT2, context);
     assert.ok(Math.abs(dot.x) <= 1.62 && Math.abs(dot.y) <= 1.62, `${context} ${dot.x} ${dot.y}`);
@@ -469,13 +469,17 @@ test('fluid: evenly spread mass gives a solid shape of that area', () => {
   assert.equal(fluid.has(0), false);
 });
 
-/** Smallest clear space between any two drops that are showing. */
+/**
+ * Smallest clear space between any two drops that are showing on their own. A drop whose
+ * ink is in the fluid, on its way to a shape or from one, may flow into its neighbours.
+ */
 function smallestGap(field) {
+  const alone = (i) => field.radius[i] > 0 && field.mass[i] === 0;
   let smallest = Infinity;
   for (let i = 0; i < field.count; i++) {
-    if (!(field.radius[i] > 0)) continue;
+    if (!alone(i)) continue;
     for (let j = i + 1; j < field.count; j++) {
-      if (!(field.radius[j] > 0)) continue;
+      if (!alone(j)) continue;
       const gap =
         Math.hypot(field.x[i] - field.x[j], field.y[i] - field.y[j]) -
         field.radius[i] -
@@ -486,7 +490,7 @@ function smallestGap(field) {
   return smallest;
 }
 
-test('orb: turns into a figure and back, and drops never touch on the way', () => {
+test('orb: turns into a figure and back, and drops on their own never touch on the way', () => {
   const field = new OrbField();
   const plain = new OrbField();
   const figure = figureFromCue(SAMPLE_CUES[1]);
@@ -868,8 +872,11 @@ test('orb: every change is slowest at its start and end and fastest in the middl
     assert.ok(fifths[0] < fifths[1] && fifths[1] < fifths[2], `${name}: speeds up to the middle`);
     assert.ok(fifths[2] > fifths[3] && fifths[3] > fifths[4], `${name}: slows down from it`);
     // Fluid: in between, the change never falls to half of what it is before and after.
+    // (Where next to nothing changes any more, a ripple in the last of it is no second wave.)
+    const most = Math.max(...rate);
     for (let n = Math.round(rate.length * 0.2); n < rate.length * 0.8; n++) {
       const around = Math.min(Math.max(...rate.slice(0, n)), Math.max(...rate.slice(n + 1)));
+      if (around < 0.15 * most) continue;
       assert.ok(rate[n] > 0.5 * around, `${name}: a lull after ${n / rate.length} of the time`);
     }
   }
@@ -915,30 +922,132 @@ test('orb: no single blob races, also where only a part of a figure changes', ()
         const step = (pace[n] - pace[n - 1]) * (pace.length - 1);
         assert.ok(step >= 0 && step <= 1.5 + 1e-4, `${title}: the course at ${n}`);
       }
-      // The fastest blob that is to be seen, in every tenth of the time.
-      const fastest = new Array(10).fill(0);
+      // Blobs set off one after the other, so a shape is poured from one place to the next:
+      // how much moves in all, in every tenth of the time, and how long each blob that is
+      // to be seen takes for the middle nine tenths of its way.
+      const moved = new Array(10).fill(0);
+      const way = new Float32Array(field.count);
+      const course = [];
       let x = Float32Array.from(field.x),
         y = Float32Array.from(field.y);
       for (let n = 1; n <= frames; n++) {
         field.update(10 + (n / frames) * MORPH_SECONDS * 0.99999);
         const tenth = Math.min(9, Math.floor(((n - 0.5) / frames) * 10));
+        const seen = new Uint8Array(field.count);
         for (let i = 0; i < field.count; i++) {
+          const step = Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
+          way[i] += step;
           if (!(field.radius[i] > 0.004 || field.mass[i] > 0)) continue;
-          const speed = Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
-          if (speed > fastest[tenth]) fastest[tenth] = speed;
+          seen[i] = 1;
+          moved[tenth] += step;
         }
+        course.push({ way: Float32Array.from(way), seen });
         x = Float32Array.from(field.x);
         y = Float32Array.from(field.y);
       }
-      const middle = Math.max(...fastest.slice(3, 7));
-      if (middle * frames < 0.1) continue; // nothing moves: only colours change
+      const middle = Math.max(...moved.slice(3, 7));
+      if (middle < 3) continue; // nothing moves but the figure's own sway: only colours change
       steps++;
-      const shown = fastest.map((speed) => (speed / middle).toFixed(2)).join(' ');
-      assert.ok(Math.max(fastest[0], fastest[9]) < 0.8 * middle, `${title}: ends ${shown}`);
-      assert.ok(Math.max(fastest[1], fastest[8]) < middle, `${title}: near the ends ${shown}`);
+      const shown = moved.map((sum) => (sum / middle).toFixed(2)).join(' ');
+      assert.ok(Math.max(moved[0], moved[9]) < 0.35 * middle, `${title}: ends ${shown}`);
+      assert.ok(Math.max(moved[1], moved[8]) < 0.9 * middle, `${title}: near the ends ${shown}`);
+      // Each on its own starts slowly, is fastest half-way and lands slowly, and none is in
+      // a hurry: a flight of any length takes at least a quarter of the time of the change.
+      for (let i = 0; i < field.count; i++) {
+        if (way[i] < 0.3) continue;
+        const sets = course.findIndex((at) => at.way[i] > 0.05 * way[i]);
+        const lands = course.findIndex((at) => at.way[i] > 0.95 * way[i]);
+        if (!course.slice(sets, lands + 1).some((at) => at.seen[i])) continue;
+        assert.ok(
+          lands - sets >= 0.25 * frames,
+          `${title}: blob ${i} flies ${lands - sets} frames`,
+        );
+      }
     }
   }
   assert.ok(steps >= 15);
+});
+
+/** How much of the picture is filled, in body radii squared (see pictureOf). */
+function inkOf(field, time) {
+  const { grid, layer } = pictureOf(field, time);
+  const cell = (2 * field.fluid.reach) / (Math.round(Math.sqrt(layer)) - 1);
+  let filled = 0;
+  for (let p = 0; p < layer; p++) {
+    filled += Math.max(grid[p], grid[layer + p], grid[2 * layer + p]);
+  }
+  return filled * cell * cell;
+}
+
+test('orb: a picture never thins out while it changes', () => {
+  const [, health, thousand, , , , bars, line, ring, split, meter] = SAMPLE_CUES.map((cue) =>
+    figureFromCue(cue),
+  );
+  const changes = {
+    'orb to bars': [null, bars],
+    'orb to an icon with an amount': [null, health],
+    'bars to a split bar': [bars, split],
+    'split bar to a meter': [split, meter],
+    'ring to bars': [ring, bars],
+    'line to an amount': [line, thousand],
+    'bars to the orb': [bars, null],
+    'amount to the orb': [thousand, null],
+  };
+  for (const [name, [from, to]] of Object.entries(changes)) {
+    const field = new OrbField();
+    const place = field.place.bind(field);
+    field.place = (time, ...rest) => place(10, ...rest);
+    field.update(10);
+    if (from) {
+      field.show(from, 10, 0);
+      field.update(10);
+    }
+    const before = inkOf(field, 10);
+    field.show(to, 10);
+    const inks = [];
+    for (let n = 1; n <= 40; n++) inks.push(inkOf(field, 10 + (n / 40) * MORPH_SECONDS * 0.99999));
+    field.update(10 + MORPH_SECONDS + 0.1);
+    const after = inkOf(field, 10 + MORPH_SECONDS + 0.1);
+    // As much as the smaller of the two pictures all the way, give or take a little where
+    // drops lie on one another or stand apart; never the cloud of specks it once was.
+    const least = Math.min(...inks);
+    assert.ok(
+      least > 0.72 * Math.min(before, after),
+      `${name}: ${least.toFixed(2)} of ${before.toFixed(2)} and ${after.toFixed(2)}`,
+    );
+    assert.ok(Math.max(...inks) < 1.25 * Math.max(before, after), `${name}: never swollen`);
+  }
+});
+
+test('orb: what is already where the next figure needs it stays there', () => {
+  const values = [300, 500, 1000, 1500, 2000, 2500];
+  const first = buildFigure({ kind: 'bars', bars: values.map((value) => ({ value })) });
+  // One bar in the middle changes; the largest stays, and so does the scale.
+  const second = buildFigure({
+    kind: 'bars',
+    bars: values.map((value, n) => ({ value: n === 3 ? 700 : value })),
+  });
+  const field = new OrbField();
+  field.update(5);
+  field.show(first, 5, 0);
+  field.update(5);
+  const before = { x: Array.from(field.x), y: Array.from(field.y), mass: Array.from(field.mass) };
+  field.show(second, 5, 0);
+  field.update(5);
+  let placed = 0,
+    stayed = 0;
+  for (let i = 0; i < field.count; i++) {
+    if (!(before.mass[i] > 0)) continue;
+    placed++;
+    if (Math.hypot(field.x[i] - before.x[i], field.y[i] - before.y[i]) < 1e-6) stayed++;
+  }
+  // Only the blobs of the bar that got shorter have anywhere to go.
+  assert.ok(stayed > 0.8 * placed, `${stayed} of ${placed} stayed`);
+  // A blob the new figure has no dot for goes into it all the same and adds nothing there.
+  const mass = field.mass.reduce((sum, value) => sum + value, 0);
+  const figureMass = second.dots.reduce((sum, dot) => sum + dot.mass, 0);
+  assert.ok(Math.abs(mass - figureMass) < figureMass * 0.06);
+  assert.ok(field.radius.every((value) => value === 0));
 });
 
 test('orb: a change cut short carries on without a stop and ends as the new picture', () => {
@@ -989,6 +1098,56 @@ test('orb: a change cut short carries on without a stop and ends as the new pict
     assert.deepEqual(Array.from(field.y), Array.from(still.y));
     assert.deepEqual(Array.from(field.radius), Array.from(still.radius));
     assert.ok(field.mass.every((value) => value === 0) && field.tone.every((value) => value === 0));
+  }
+});
+
+test('orb: cut short by another figure, the blobs do not halt before they are on their new way', () => {
+  const frame = 1 / 60;
+  const [, health, thousand, , , , bars] = SAMPLE_CUES.map((cue) => figureFromCue(cue));
+  for (const [first, second] of [
+    [health, thousand],
+    [bars, health],
+    [thousand, bars],
+  ]) {
+    for (const cut of [0.4, 0.6, 0.8]) {
+      const field = new OrbField();
+      field.update(10);
+      field.show(first, 10);
+      let x = Float32Array.from(field.x),
+        y = Float32Array.from(field.y);
+      // How far the blobs that are to be seen move in a frame on average, and how many of them stand still.
+      const moved = () => {
+        let sum = 0,
+          blobs = 0,
+          halted = 0;
+        for (let i = 0; i < field.count; i++) {
+          if (!(field.radius[i] > 0.004 || field.mass[i] > 0)) continue;
+          const step = Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
+          sum += step;
+          blobs++;
+          if (step < 0.05 * frame) halted++;
+        }
+        x = Float32Array.from(field.x);
+        y = Float32Array.from(field.y);
+        return { mean: sum / blobs, halted: halted / blobs };
+      };
+      let time = 10;
+      let before = moved();
+      while (time < 10 + cut - 1e-9) {
+        field.update((time += frame));
+        before = moved();
+      }
+      field.show(second, time);
+      // Turning costs a blob some of its speed, but for the next half second the blobs as
+      // a whole keep well under way, and none that was moving waits where it was caught.
+      for (let n = 1; n <= 30; n++) {
+        field.update((time += frame));
+        const now = moved();
+        const at = `cut at ${cut}, ${n} frames on`;
+        assert.ok(now.mean > 0.4 * before.mean, `${at}: ${now.mean} of ${before.mean}`);
+        assert.ok(now.halted < before.halted + 0.05, `${at}: ${now.halted} halted`);
+      }
+    }
   }
 });
 

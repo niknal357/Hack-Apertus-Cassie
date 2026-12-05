@@ -3,7 +3,8 @@
  *
  * A figure (a pictogram, a bar, a number) is a list of dots: the places the
  * orb's blobs fly to. Once there, the blobs flow together into solid shapes
- * (see fluid.ts). Each dot therefore carries a `mass`: the area it stands for.
+ * (see fluid.ts). Each dot therefore carries a `mass`: the area it stands for,
+ * which is also how large the blob is as a drop on its way there.
  * Dots spread evenly over a region melt into exactly that region; dots along
  * a line melt into a stroke of the line's thickness.
  *
@@ -19,8 +20,6 @@ export type Tone = 0 | 1 | 2;
 export interface FigureDot {
   x: number;
   y: number;
-  /** Radius of the blob while it is still a separate drop, on its way to the dot. */
-  r: number;
   /** Area the dot stands for in the solid shape. */
   mass: number;
   /** How far that mass spreads when the blobs flow together: small for fine strokes, larger for areas. */
@@ -30,10 +29,6 @@ export interface FigureDot {
   order: number;
 }
 
-/** Size of a blob in flight as a share of the dot spacing. */
-const DROP = 0.34;
-/** No blob is larger than the largest blob of the orb. */
-const LARGEST = 0.07;
 /** How far the mass of a dot in a filled area spreads, as a multiple of the dot spacing. Decides how round corners get. */
 export const SPREAD = 1.45;
 /** The same for a dot of a stroke, as a multiple of the stroke's thickness, and the least it can be. */
@@ -95,8 +90,7 @@ export class Ink {
    */
   dot(x: number, y: number, mass: number, along = 0, spread = this.spread): void {
     const order = this.sweep ? this.sweep(x, y) : this.beatStart + this.beatLength * along;
-    const r = Math.min(LARGEST, DROP * this.step);
-    this.dots.push({ x, y, r, mass, spread, tone: this.tone, order });
+    this.dots.push({ x, y, mass, spread, tone: this.tone, order });
   }
 
   /**
