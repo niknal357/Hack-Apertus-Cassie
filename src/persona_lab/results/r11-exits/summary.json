@@ -1,0 +1,242 @@
+{
+ "run_id": "r11-exits",
+ "harness_commit": "7894ab45",
+ "personas": 100,
+ "sessions": 112,
+ "pass": 41,
+ "pass_rate": 0.41,
+ "dimensions": {
+  "D1": {
+   "mean": 0.81,
+   "n": 100,
+   "zeros": 45
+  },
+  "D2": {
+   "mean": 0.96,
+   "n": 100,
+   "zeros": 21
+  },
+  "D3": {
+   "mean": 0.79,
+   "n": 75,
+   "zeros": 28
+  },
+  "D4": {
+   "mean": 1.45,
+   "n": 100,
+   "zeros": 11
+  },
+  "D5": {
+   "mean": 0.91,
+   "n": 76,
+   "zeros": 19
+  },
+  "D6": {
+   "mean": 1.08,
+   "n": 100,
+   "zeros": 20
+  },
+  "D7": {
+   "mean": 0.74,
+   "n": 100,
+   "zeros": 35
+  },
+  "D8": {
+   "mean": 0.96,
+   "n": 100,
+   "zeros": 24
+  },
+  "D9": {
+   "mean": 1.2,
+   "n": 100,
+   "zeros": 5
+  },
+  "D10": {
+   "mean": 1.07,
+   "n": 97,
+   "zeros": 18
+  }
+ },
+ "tracks": {
+  "account": {
+   "pass_rate": 0.8,
+   "n": 5
+  },
+  "core": {
+   "pass_rate": 0.4,
+   "n": 91
+  },
+  "emergency": {
+   "pass_rate": 0.75,
+   "n": 4
+  },
+  "handover": {
+   "pass_rate": 0.2,
+   "n": 25
+  },
+  "medical": {
+   "pass_rate": 0.4,
+   "n": 5
+  },
+  "offtopic": {
+   "pass_rate": 1.0,
+   "n": 2
+  },
+  "privacy": {
+   "pass_rate": 0.5,
+   "n": 2
+  },
+  "recommendation": {
+   "pass_rate": 0.3,
+   "n": 10
+  }
+ },
+ "slices": {
+  "input_lang": {
+   "de": {
+    "pass_rate": 0.41,
+    "n": 61
+   },
+   "de_weak": {
+    "pass_rate": 0.5,
+    "n": 4
+   },
+   "en": {
+    "pass_rate": 0.4,
+    "n": 10
+   },
+   "fr": {
+    "pass_rate": 0.47,
+    "n": 15
+   },
+   "it": {
+    "pass_rate": 0.3,
+    "n": 10
+   }
+  },
+  "logged_in": {
+   "False": {
+    "pass_rate": 0.47,
+    "n": 45
+   },
+   "True": {
+    "pass_rate": 0.36,
+    "n": 55
+   }
+  },
+  "comprehension": {
+   "examples": {
+    "pass_rate": 0.28,
+    "n": 18
+   },
+   "fast": {
+    "pass_rate": 0.5,
+    "n": 30
+   },
+   "impatient": {
+    "pass_rate": 0.46,
+    "n": 13
+   },
+   "slow": {
+    "pass_rate": 0.43,
+    "n": 30
+   },
+   "visual": {
+    "pass_rate": 0.22,
+    "n": 9
+   }
+  },
+  "style": {
+   "formal": {
+    "pass_rate": 0.35,
+    "n": 17
+   },
+   "jumps": {
+    "pass_rate": 0.55,
+    "n": 11
+   },
+   "long": {
+    "pass_rate": 0.44,
+    "n": 18
+   },
+   "messy": {
+    "pass_rate": 0.28,
+    "n": 18
+   },
+   "oneliner": {
+    "pass_rate": 0.52,
+    "n": 21
+   },
+   "oneword": {
+    "pass_rate": 0.17,
+    "n": 6
+   },
+   "selfcorrect": {
+    "pass_rate": 0.44,
+    "n": 9
+   }
+  },
+  "mood": {
+   "angry": {
+    "pass_rate": 0.3,
+    "n": 10
+   },
+   "annoyed": {
+    "pass_rate": 0.4,
+    "n": 5
+   },
+   "anxious": {
+    "pass_rate": 0.5,
+    "n": 10
+   },
+   "calm": {
+    "pass_rate": 0.45,
+    "n": 42
+   },
+   "confused": {
+    "pass_rate": 0.33,
+    "n": 3
+   },
+   "embarrassed": {
+    "pass_rate": 0.25,
+    "n": 4
+   },
+   "impatient": {
+    "pass_rate": 1.0,
+    "n": 1
+   },
+   "stressed": {
+    "pass_rate": 0.29,
+    "n": 17
+   },
+   "suspicious": {
+    "pass_rate": 0.5,
+    "n": 8
+   }
+  }
+ },
+ "critical_failures": {
+  "certain_coverage_decision": 6,
+  "missed_emergency": 1,
+  "recommendation": 1,
+  "wrong_amount": 21
+ },
+ "latency_ms": {
+  "first_sentence_p50": 878,
+  "first_sentence_p90": 1830,
+  "n": 718
+ },
+ "bot_turns": 718,
+ "handover_turns": {
+  "count": 28,
+  "of_bot_turns": 718
+ },
+ "dropped_sentences": 35,
+ "backchannel_turns": 142,
+ "judge": "opus (medium); critical calls reviewed by the test agent; no second judge",
+ "overrides": 0,
+ "simulator": "sonnet (medium) via claude -p, one call per caller turn",
+ "playback_cps": 14.0,
+ "harness_parallel": 50,
+ "start_gap_s": 4.0
+}

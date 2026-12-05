@@ -18,7 +18,7 @@ from css_deps import GatewayLLM
 from .. import checker, prompt, sanitize
 from ..knowledge import Knowledge
 
-R, A, K, O, Q = prompt.CALC, prompt.ANSWER, prompt.NO_SOURCE, prompt.OTHER, prompt.ASK
+R, A, K, O = prompt.CALC, prompt.ANSWER, prompt.NO_SOURCE, prompt.OTHER
 AFTER_FRANCHISE = ("Person: was ist die franchise\nCassie: Die Franchise ist der Betrag, den Sie pro Jahr zuerst selbst bezahlen.")
 ASKED_BOTH = "Person: was muss ich zahlen\nCassie: Wie hoch ist die Rechnung, und wie hoch ist Ihre Franchise?"
 ASKED_FR = "Person: ich habe eine rechnung von 900 franken\nCassie: Wie hoch ist Ihre Franchise?"
@@ -49,7 +49,7 @@ CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None, str]] = [
     ("und wenn dann noch eine rechnung von 500 kommt", (R,), {"rechnung": "500"}, AFTER_CALC),
     ("ich möchte wissen wie viel ich selber zahlen muss wenn der arzt 130 franken verlangt", (R,), {"rechnung": "130"}, ""),
     ("rechnung 1800 franken franchise 300 die habe ich ganz bezahlt und selbstbehalt hab ich dieses jahr schon 650 bezahlt", (R,), {"rechnung": "1800", "franchise": "300", "bezahlt": "alles", "selbstbehalt": "650"}, ""),
-    ("wie viel muss ich bezahlen", (R,), {}, ""),
+    ("wie viel muss ich bezahlen", (A, R), {}, ""),
     ("von 2000 franken rechnung wie viel zahlt die css bei franchise 1000", (R,), {"rechnung": "2000", "franchise": "1000"}, ""),
     ("ich habe 1500 franchise und dieses jahr noch nichts gebraucht jetzt kommt eine rechnung über 2600", (R,), {"rechnung": "2600", "franchise": "1500"}, ""),
     ("was bedeutet selbstbehalt", (A,), None, ""),
@@ -82,11 +82,14 @@ CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None, str]] = [
     ("und wie viel zahlt dann die versicherung", (A,), None, AFTER_CALC),
     ("was bleibt nach dieser rechnung von meiner franchise noch offen", (A, R), None, AFTER_CALC),
     # a request that could mean two things gets a question back; a short question with a clear topic does not
-    ("ich möchte etwas ändern", (Q,), None, ""),
-    ("wie ist das eigentlich bei mir", (Q,), None, ""),
-    ("geht das auch rückwirkend", (Q,), None, ""),
-    ("ich habe da ein problem mit der css", (Q, K), None, ""),
-    ("was ist denn jetzt besser", (Q,), None, ""),
+    ("und wenn die rechnung 2400 wäre", (R,), {"rechnung": "2400"}, AFTER_CALC),
+    ("und mit der franchise 1500", (R,), {"franchise": "1500"}, AFTER_CALC),
+    ("was kostet mich eigentlich ein arztbesuch", (A,), None, ""),
+    ("ich möchte etwas ändern", (A,), None, ""),
+    ("wie ist das eigentlich bei mir", (A,), None, ""),
+    ("geht das auch rückwirkend", (A,), None, ""),
+    ("ich habe da ein problem mit der css", (A, K), None, ""),
+    ("was ist denn jetzt besser", (A,), None, ""),
     ("und im spital", (A,), None, AFTER_FRANCHISE),
     ("und für kinder wie ist das", (A,), None, AFTER_FRANCHISE),
     ("selbstbehalt was ist das", (A,), None, ""),

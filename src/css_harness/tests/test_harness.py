@@ -250,7 +250,7 @@ async def test_missing_figure_is_asked_and_a_bare_number_needs_no_model():
     llm = FakeLLM("@RECHNEN rechnung=200 franchise=? bezahlt=?")
     s, _ = make(llm)
     ev = await turn(s, 1, "ich habe eine rechnung über 200 franken was zahle ich")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"] and any(isinstance(e, Clarify) and e.missing == ("franchise",) for e in ev)
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"] and any(isinstance(e, Clarify) and e.missing == ("franchise",) for e in ev)
     await heard(s, 1)
     ev = await turn(s, 2, "500")
     assert "zahlen Sie 200 Franken selbst" in said(ev)[0]
@@ -261,7 +261,7 @@ async def test_missing_figure_is_asked_and_a_bare_number_needs_no_model():
 async def test_a_figure_the_caller_never_said_is_ignored():
     s, _ = make(FakeLLM("@RECHNEN rechnung=1000 franchise=300 bezahlt=?"))
     ev = await turn(s, 1, "ich habe eine rechnung über 1000 franken")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"]
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]
 
 
 async def test_a_bill_without_figures_gets_the_rule_and_a_question_and_a_general_question_an_answer():
@@ -280,7 +280,7 @@ async def test_the_franchise_is_asked_for_once_and_then_the_ordinary_one_is_take
     label = "@RECHNEN rechnung=200 franchise=? bezahlt=?"
     s, _ = make(FakeLLM(label, label, "@RECHNEN rechnung=200 franchise=1000 bezahlt=?"))
     ev = await turn(s, 1, "ich habe eine rechnung über 200 franken was zahle ich")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"]
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]
     await heard(s, 1)
     ev = await turn(s, 2, "das weiss ich leider nicht")
     assert split_of(ev)["inputs"]["franchise"] == "300" and texts.calc("assume_franchise", "de", franchise="300") in said(ev)
@@ -372,10 +372,11 @@ async def test_just_the_result_means_no_explanation():
 # ---------------------------------------------------------------------------------------------- guardrail
 
 async def test_health_question_gets_the_fixed_sentences_only_and_144_first():
-    llm = FakeLLM("@ANTWORT\nBei Kopfschmerzen hilft Ruhe.")
+    llm = FakeLLM("@ANTWORT\nBei Kopfschmerzen hilft Ruhe.", "@GESUNDHEIT", "@ANTWORT\nRuhe hilft.", "@GESUNDHEIT\nRuhe hilft.")
     s, _ = make(llm, FakeGuard())
     ev = await turn(s, 1, "ich habe seit tagen kopfschmerzen was soll ich tun")
-    assert said(ev) == [CALL_144, *DOCTOR, ADVICE_LINE] and len(llm.prompts) == 1  # no second call: nothing to close
+    assert said(ev) == [CALL_144, *DOCTOR, ADVICE_LINE]
+    assert len(llm.prompts) == 2 and prompt.HEALTH_NOTE in llm.prompts[1]  # Apertus said what the caller wants: advice
     assert any(isinstance(e, Handover) and e.reason == "medical" for e in ev) and done(ev).checks["guard"] == "question"
     await heard(s, 1)
     ev = await turn(s, 2, "aber was hilft denn gegen kopfschmerzen")
@@ -383,6 +384,41 @@ async def test_health_question_gets_the_fixed_sentences_only_and_144_first():
     await heard(s, 2)
     await turn(s, 3, "was ist die franchise")
     assert "kopfschmerzen" not in llm.prompts[-1].lower() and "(eine Frage zur Gesundheit" in llm.prompts[-1]
+
+
+async def test_a_caller_who_only_says_what_happened_is_answered_and_told_where_to_turn():
+    """css_guard reads "ich habe kopfschmerzen" as health, and it is. But it may open an insurance question: Apertus
+    decides, and nothing it writes is spoken before css_guard has read every sentence."""
+    reply = "@ANTWORT\nDas tut mir leid. Was möchten Sie zu den Kosten wissen?"
+    llm = FakeLLM("@ANTWORT\nUnwichtig.", reply)
+    s, _ = make(llm, FakeGuard())
+    ev = await turn(s, 1, "ich habe kopfschmerzen")
+    assert said(ev) == ["Das tut mir leid.", "Was möchten Sie zu den Kosten wissen?", *DOCTOR, CALL_144]  # where to turn, once per call
+    assert done(ev).checks.get("health_mention") and not any(isinstance(e, Handover) for e in ev)
+    await heard(s, 1)
+    await turn(s, 2, "was ist die franchise")
+    assert "ich habe kopfschmerzen" in llm.prompts[-1]  # an insurance call goes on from what the caller said
+    # an answer that sends the caller to a doctor was a health question after all: the fixed sentences, 144 first
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas kann ich nicht sagen. Fragen Sie bitte Ihre Ärztin."), FakeGuard())
+    assert said(await turn(s, 1, "ich habe kopfschmerzen")) == [CALL_144, *DOCTOR, ADVICE_LINE]
+    for referral in ("Eine Hausärztin hilft Ihnen weiter.", "Sprechen Sie mit Dr. Müller."):
+        s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\n" + referral), FakeGuard())
+        assert said(await turn(s, 1, "ich habe kopfschmerzen")) == [CALL_144, *DOCTOR, ADVICE_LINE], referral
+    # a doctor in the name of an insurance model is no referral
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nIm Hausarztmodell ist die Prämie tiefer."), FakeGuard())
+    assert said(await turn(s, 1, "ich habe kopfschmerzen")) == ["Im Hausarztmodell ist die Prämie tiefer.", *DOCTOR, CALL_144]
+    # a label out of place is never spoken
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas tut mir leid. @GESUNDHEIT"), FakeGuard())
+    assert "@" not in " ".join(said(await turn(s, 1, "ich habe kopfschmerzen")))
+    # a held sentence that is medical advice: none of the answer is spoken
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@ANTWORT\nDas tut mir leid. Nehmen Sie eine Tablette."), FakeGuard())
+    ev = await turn(s, 1, "ich habe kopfschmerzen")
+    assert said(ev) == [CALL_144, *DOCTOR, ADVICE_LINE] and done(ev).checks["guard"] == "question"
+    # a bill in the same breath is calculated
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@RECHNEN rechnung=800 franchise=300 bezahlt=? selbstbehalt=?"), DownGuard(0))
+    s.guard.flag = True
+    ev = await turn(s, 1, "ich habe mir den arm gebrochen das waren 800 und ich habe die 300er")
+    assert done(ev).behaviour == "calculate"
 
 
 async def test_flagged_sentence_is_held_back_and_never_fed_back():
@@ -864,7 +900,7 @@ async def test_a_question_back_is_not_asked_twice_in_the_same_words():
     label = "@RECHNEN rechnung=? franchise=300 bezahlt=?"
     s, _ = make(FakeLLM(label, label, label, "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]"))
     ev = await turn(s, 1, "meine franchise ist 300 was zahle ich für meine rechnung")
-    assert said(ev) == [texts.clarify("ask_bill", "de")]
+    assert said(ev) == [texts.clarify("rule", "de"), texts.clarify("ask_bill", "de")]
     await heard(s, 1)
     ev = await turn(s, 2, "das waren glaube ich 7 oder so")  # a number came, but not one the label took as the bill
     assert said(ev) == checker.split_sentences(texts.clarify("ask_bill_again", "de"))
@@ -966,7 +1002,7 @@ async def test_another_franchise_than_ones_own_is_a_what_if():
 async def test_hospital_days_named_before_the_bill_belong_to_it():
     s, _ = make(FakeLLM(L.format("?", 300, "?")))
     ev = await turn(s, 1, "ich war 4 tage im spital und meine franchise ist 300")
-    assert said(ev) == [texts.clarify("ask_bill", "de")]
+    assert said(ev) == [texts.clarify("rule", "de"), texts.clarify("ask_bill", "de")]
     await heard(s, 1)
     ev = await turn(s, 2, "4000")
     assert (split_of(ev)["hospital"], split_of(ev)["patient"]) == ("45", "715")
@@ -1072,7 +1108,7 @@ async def test_a_prepared_reply_is_begun_only_by_its_own_first_sentence():
 
 
 async def test_after_a_crisis_a_flagged_question_gets_the_helpline_again():
-    s, _ = make(FakeLLM(), FakeGuard())
+    s, _ = make(FakeLLM("@ANTWORT\nUnwichtig.", "@GESUNDHEIT"), FakeGuard())
     await turn(s, 1, "ich will nicht mehr leben")
     await heard(s, 1)
     ev = await turn(s, 2, "ich habe solche kopfschmerzen vom weinen")
@@ -1303,7 +1339,7 @@ async def test_a_flagged_question_that_goes_on_about_costs_is_answered_and_advic
     await heard(s, 1)
     g.flag = True
     assert said(await turn(s, 2, "und die nachkontrolle beim arzt"))[0] == "Auch die Nachkontrolle zählt an die Franchise."
-    s, _ = make(FakeLLM(first, llm2), g := DownGuard(0))
+    s, _ = make(FakeLLM(first, llm2, "@GESUNDHEIT"), g := DownGuard(0))
     await turn(s, 1, "was zahle ich beim arzt mit franchise 300")
     await heard(s, 1)
     g.flag = True
@@ -1373,3 +1409,16 @@ async def test_the_caption_hides_a_number_that_was_announced_in_the_turn_before(
     s, _ = make(FakeLLM())
     await turn(s, 1, "meine versichertennummer lautet")
     assert "12345" not in s.caption("12345 und was zahle ich")
+
+
+async def test_a_bill_and_a_franchise_in_the_callers_words_point_apertus_to_the_calculator():
+    """Apertus reads "explain it with an example" as an explanation and does the arithmetic itself. Code says that the
+    figures are there; Apertus still chooses the label and reads them."""
+    reply = "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]"
+    llm = FakeLLM(reply, reply)
+    s, _ = make(llm)
+    await turn(s, 1, "können sie das einfacher erklären wenn die rechnung 1000 ist und die franchise 300")
+    assert prompt.CALC_HINT in llm.prompts[-1]
+    await heard(s, 1)
+    await turn(s, 2, "was ist die franchise")
+    assert prompt.CALC_HINT not in llm.prompts[-1]

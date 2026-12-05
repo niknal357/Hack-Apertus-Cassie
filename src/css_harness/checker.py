@@ -35,7 +35,7 @@ _NOT_AMOUNT = re.compile(
     r"anni|giorni|mesi|ore)\b", re.I)
 # CSS's own numbers (rule card `css-kontakt`): no amounts, and never said. The screen shows them (see session `_point_to_screen`).
 _PHONES = re.compile(r"(?:\+41\s?\(?0?\)?\s?|\b0)(?:844\s?277\s?277|58\s?277\s?77\s?77)\b")
-_LABEL = re.compile(r"@[\s*`_]{0,4}(?:RECHNEN|ANTWORT|KEINE_QUELLE|ANDERES_THEMA|R(?:UE|Ü)CKFRAGE)|\b(?:rechnung|franchise|bezahlt|selbstbehalt)\s*=\s*\S", re.I)
+_LABEL = re.compile(r"@[\s*`_]{0,4}(?:RECHNEN|ANTWORT|KEINE_QUELLE|ANDERES_THEMA|R(?:UE|Ü)CKFRAGE|GESUNDHEIT)|\b(?:rechnung|franchise|bezahlt|selbstbehalt)\s*=\s*\S", re.I)
 
 _REC = re.compile(
     r"\b(ich w[üu]rde[^.?!]{0,60}(nehmen|w[äa]hlen|empfehlen|raten|bleiben|wechseln|vorschlagen)|ich (empfehle|rate)|"

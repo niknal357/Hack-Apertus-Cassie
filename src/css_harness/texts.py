@@ -140,12 +140,6 @@ FIXED: dict[str, dict[str, str]] = {
         "it": "Volentieri. Che cosa desidera sapere?",
         "en": "Gladly. What would you like to know?",
     },
-    "ask_topic": {  # Apertus wanted to ask back what is meant, and its question could not be spoken
-        "de": "Das habe ich noch nicht genau verstanden. Geht es um die Franchise, den Selbstbehalt oder um eine Rechnung?",
-        "fr": "Je n'ai pas encore bien compris. S'agit-il de la franchise, de la quote-part ou d'une facture ?",
-        "it": "Non ho ancora capito bene. Si tratta della franchigia, dell'aliquota percentuale o di una fattura?",
-        "en": "I haven't quite understood yet. Is it about the deductible, the co-payment or a bill?",
-    },
 }
 
 # The question Cassie ends a turn with, when one fits: the next useful step, in fixed words. Code picks it (session

@@ -8,10 +8,13 @@ A turn, after the caller's final transcript:
    `@RECHNEN ...`   the stream is cut. Code merges the figures with what is known, calculates (calc.py), speaks the
                     result and shows the cost cards at once. A second Apertus call explains the result.
    `@KEINE_QUELLE`  it says so and names the next step; code adds the handover.
+   `@ANDERES_THEMA` not about health insurance: one friendly sentence.
+   There is no label for asking back, and code adds no follow-up question of its own (option `follow_ups`).
 3. Code builds the screen cards (visuals.py).
 
 Beside the answer call, css_guard reads the question. If it is about someone's health, nothing Apertus wrote is
-spoken: code says the fixed sentences, 144 first. If a written sentence is medical advice, the answer stops there:
+spoken and Apertus is asked once more, with a safety note: a caller who wants advice gets the fixed sentences, 144
+first; one who only said what happened is answered. If a written sentence is medical advice, the answer stops there:
 Apertus gets only the reason and closes in one or two sentences, then code adds the fixed sentences (doctor, 144).
 
 What was calculated in a call is kept: a later bill builds on the one before, and later answers get the finished
@@ -54,9 +57,10 @@ DEFAULTS: dict[str, Any] = {
     "guard": True,             # css_guard on the question and on every written sentence (False = off, or a guard object)
     "max_tokens": 230,         # one answer: label line + at most ~3 spoken sentences
     "max_sentences": 3,        # sentences Apertus writes per answer; a follow-up question of code's own may follow
-    # Cassie ends a turn with a follow-up question when a next step fits, takes the caller's reply to it, and
-    # answers a thank-you or a goodbye in fixed words
-    "follow_ups": True,
+    # True: code ends a turn with a fixed follow-up question when a next step fits, takes a "ja" / "nein" to it without
+    # a model call, and answers a thank-you or a goodbye in fixed words. Off by default: in the persona lab 108 of 338
+    # such questions were off-topic or repeated, and every reply to one had to be read by word lists
+    "follow_ups": False,
     "cards_k": 3,              # rule cards added by search, after the pinned ones
     "history_turns": 6,
     "chars_per_second": 14.0,  # playback estimate when the host sends no Playback events
@@ -191,7 +195,10 @@ def _times(q: str, v: float) -> int:
 
 
 _BILL_WORD = re.compile(r"rechnung|rächnig|kostet|gekostet|behandlung|facture|coûte|\bbill\b|invoice|costs?\b|fattura|costa", re.I)
-_REFERRAL = re.compile(r"\b(ärzt|arzt|médecin|medico|doctor|144)", re.I)  # code says where to turn, in fixed words
+# A doctor named as someone to go to ("Hausärztin", "Dr. Müller"), not a bill or a model ("Arztrechnung", "Hausarztmodell"):
+# code says where to turn, in fixed words
+_FRANCHISE_WORD = re.compile(r"franchise|franchigia|deductible", re.I)
+_REFERRAL = re.compile(r"(?:ärzt(?:in|innen|e|en)|arzt(?:es|s)?)\b|\bdr\.\s|médecin|medico|\bdoctor|\b144\b", re.I)
 _LONG = re.compile(r"[^\W\d_]{6,}")
 # Fixed legal replies that send the caller to CSS: spoken, they open CSS's contact options on the screen
 _REFERS_TO_CSS = {"reply-account", "reply-no-source", "reply-covered", "reply-other-person", "reply-supplementary"}
@@ -427,7 +434,7 @@ class Open:
     """The question Cassie's last turn ended with. It is open for the caller's next turn, if they heard it."""
     turn: int
     seq: int
-    kind: str  # a key of texts.FOLLOW_UP (an offer), "ask" (Apertus asked back what is meant) or "free" (another question it wrote)
+    kind: str  # a key of texts.FOLLOW_UP (an offer) or "free" (a question Apertus wrote)
     text: str
 
 
@@ -437,7 +444,7 @@ class Turn:
     user: str = ""          # cleaned text; the only form of the caller's words that is kept
     ask: str = ""           # the caller said yes to an offer: the question they asked for with it, in code's words
     context: str = ""       # the question of Cassie's this turn answers; a short reply is searched together with it
-    hint: str = ""          # what Apertus is told about that question (prompt.ACCEPTED / REPLIED)
+    hint: str = ""          # what Apertus is told about that question (prompt.ACCEPTED)
     offer: str = ""         # the follow-up question this turn ended with (a key of texts.FOLLOW_UP)
     open_before: Any = None  # the open question and the offers made before this turn, to take back a turn nobody heard
     lang: str = "de"
@@ -986,10 +993,30 @@ class HarnessSession:
         # ... and neither is a plain yes to an offer of Cassie's own
         gate = self._spawn(self._question_check(turn)) if self.guard is not None and not guards.meta(q) and not turn.ask else None
         limit = 2 if self.prefs.get("short") else 3 if self.prefs.get("simple") else None
-        task = " ".join(x for x in (_ID_NOTE if turn.had_id else "", turn.hint) if x)
+        both = len(checker.amounts(q)) >= 2 and _BILL_WORD.search(q) and _FRANCHISE_WORD.search(q)
+        task = " ".join(x for x in (_ID_NOTE if turn.had_id else "", turn.hint, prompt.CALC_HINT if both else "") if x)
         out = await self._speak(turn, self._messages(turn, src, task), src, gate=gate,
                                 skip=_ACCOUNT if turn.had_id else None, limit=limit, fresh=True)
+        if out.flagged == "question":
+            # css_guard: this is about someone's health. That alone ends nothing: "ich bin schwanger" opens an insurance
+            # question. Apertus says which it is. What it writes is held back until css_guard has read every sentence,
+            # and an answer that sends the caller to a doctor is a health question after all.
+            again = self._messages(turn, src, " ".join(x for x in (task, prompt.HEALTH_NOTE) if x))
+            turn.flagged = True  # until Apertus has said which it is: a call cut short leaves the wording out of later prompts
+            out = await self._speak(turn, again, src, skip=_ACCOUNT if turn.had_id else None, limit=limit, hold=True)
+            kind = out.label.kind if out.label is not None else prompt.HEALTH
+            advice = kind == prompt.HEALTH or any(_REFERRAL.search(text) for text, _ in out.held)
+            if out.flagged or advice or not (out.held or kind == prompt.CALC):
+                out.flagged = "question"  # also when a held sentence was medical advice: nothing of it is spoken
+            else:
+                turn.flagged = False
+                turn.checks["health_mention"] = True
+                turn.health = True  # answered, and where to turn with a health question follows once per call
+                for i, (text, ids) in enumerate(out.held):
+                    self._say(turn, text, fixed=text == texts.fixed("contact", lang), sources=ids, last=i == len(out.held) - 1)
         label = out.label or prompt.Label(prompt.ANSWER, {}, False)
+        if label.kind == prompt.HEALTH:
+            out.flagged = "question"
         if label.kind == prompt.CALC and not out.flagged and not out.said:
             turn.checks.update(label=label.kind, label_given=label.given)
             task = prompt.NO_CALC  # a rule, not our formula
@@ -1013,14 +1040,6 @@ class HarnessSession:
         if out.dropped:
             turn.checks["dropped"] = len(out.dropped)
             self._trace(turn.id, "dropped", reasons=out.dropped)
-        if label.kind == prompt.ASK and "asked_twice" not in out.dropped and turn.checks.get("offer_reply") != "ask":
-            # Apertus cannot tell what the caller wants to know: its one question back, or ours if it could not be spoken
-            turn.behaviour, turn.checks["asked_back"] = "clarify", True
-            if not any(x.rstrip().endswith("?") for x in out.said):
-                self._fixed(turn, texts.fixed("ask_topic", lang), kind="clarify")
-            self._doctor_too(turn)  # the question also touched on health: where to turn is said in any case
-            self._emit(Clarify(turn.id, ("topic",)))
-            return
         if label.kind == prompt.OTHER:  # not about health insurance: a friendly sentence, no handover
             turn.behaviour, turn.checks["off_topic"] = "fixed", True
             if not out.said:
@@ -1073,9 +1092,7 @@ class HarnessSession:
         A plain yes or no to an offer needs no model, because code made the offer and knows what it means. Anything
         more than that is a question of its own, and is searched together with what Cassie asked."""
         q, lang = turn.user, turn.lang
-        if not self.opt["follow_ups"]:  # no offers and no fixed goodbye: only Apertus's own question back is followed up
-            if o is not None and o.kind == "ask":
-                turn.context, turn.hint, turn.checks["offer_reply"] = o.text, self._replied(o), "ask"
+        if not self.opt["follow_ups"]:  # no offers and no fixed goodbye: Apertus reads the reply with the conversation so far
             return False
         offer = o is not None and o.kind in texts.FOLLOW_UP
         yes = offer and guards.affirms(q)  # "ja, danke" to an offer is a yes, not a thank-you
@@ -1097,8 +1114,6 @@ class HarnessSession:
         if o is None:
             return False
         turn.context = o.text
-        if o.kind == "ask":
-            turn.hint, turn.checks["offer_reply"] = self._replied(o), "ask"
         if not yes:
             return False
         turn.checks["offer_reply"] = "yes"
@@ -1117,11 +1132,6 @@ class HarnessSession:
             turn.behaviour = "fixed"
             self._fixed(turn, texts.fixed("ask_what", lang))
         return True
-
-    def _replied(self, o: Open) -> str:
-        """What Apertus is told when the caller answers its question back: the question that was unclear, and its own."""
-        t = self.turns.get(o.turn)
-        return prompt.REPLIED.format(offer=o.text, question=(t.ask or t.user) if t is not None and not t.flagged else "")
 
     def _ask_bill(self, turn: Turn) -> None:
         """The caller wants a bill calculated and has not named one: ask for it, and for the Franchise unless it is known."""
@@ -1188,7 +1198,7 @@ class HarnessSession:
                 return self._say(turn, line, fixed=True, kind="source", sources=(s.id,), last=True)
 
     async def _question_check(self, turn: Turn) -> Any:
-        """css_guard reads the question. A health question ends the turn with the fixed sentences. A question about
+        """css_guard reads the question. A flag sends the turn to the second call with the safety note. A question about
         costs that also touches on health ("ich habe Fieber, was kostet der Arzt?", "ist ein Röntgen gedeckt?") is an
         insurance question: Apertus answers it, css_guard still reads every sentence, and code adds where to turn."""
         verdict = await self.guard.check_input(turn.user, self._pairs(turn))
@@ -1305,10 +1315,13 @@ class HarnessSession:
             self._say(turn, line, fixed=True, kind="handover", last=True)
 
     def _contact_card(self, turn: Turn) -> None:
-        """The card that opens CSS's own contact options on the screen, once per turn."""
+        """The card that opens CSS's own contact options on the screen, once per turn. It carries what the contact
+        rule card says (the number, the hours, myCSS): the voice never says the number, the screen shows it."""
         if not turn.checks.get("contact_card"):
             turn.checks["contact_card"] = True
-            self._emit(Card(turn.id, "contact", {}))  # type: ignore[arg-type]
+            c = self.kb.by_id.get("css-kontakt") or {}
+            data = {"title": c["title"], "text": c["text"], "to": list((c.get("handover") or {}).get("to") or [])} if c else {}
+            self._emit(Card(turn.id, "contact", data))  # type: ignore[arg-type]
 
     def _point_to_screen(self, turn: Turn, said: list[str]) -> bool:
         """Apertus wrote one of CSS's phone numbers. It is not said: in its place the sentence that points to the
@@ -1394,7 +1407,7 @@ class HarnessSession:
                         line, _, delta = text.partition("\n")
                         head["label"] = prompt.parse_label(line)
                         turn.marks.setdefault("label_ms", _ms(turn.t0))
-                        if head["label"].kind == prompt.CALC:
+                        if head["label"].kind in (prompt.CALC, prompt.HEALTH):
                             return
                     elif (m := re.match(r"(@ANTWORT|@KEINE_QUELLE|@ANDERES_THEMA|@R(?:UE|Ü)CKFRAGE)[ \t]*:?[ \t]+(\S.*)", text, re.S | re.I)):
                         head["label"], delta = prompt.parse_label(m.group(1)), m.group(2)  # answer on the label line
@@ -1410,7 +1423,7 @@ class HarnessSession:
                     pending = None
         if not started:  # the stream ended inside the label line
             head["label"] = prompt.parse_label(buf)
-            if head["label"].kind == prompt.CALC or buf.lstrip().startswith("@"):
+            if head["label"].kind in (prompt.CALC, prompt.HEALTH) or buf.lstrip().startswith("@"):
                 return
             sents.feed(buf)
         for s in sents.flush():
@@ -1460,10 +1473,6 @@ class HarnessSession:
             n = 0
             async with contextlib.aclosing(self._model(turn, messages, head)) as written:
                 async for raw, is_last in written:
-                    asking = head.get("label") is not None and head["label"].kind == prompt.ASK
-                    if asking and turn.checks.get("offer_reply") == "ask":
-                        out.dropped.append("asked_twice")  # the caller just answered a question back: no second one
-                        break
                     if checker.has_label(raw):  # a control line inside the answer is never spoken; the answer ends there
                         late = prompt.parse_label(raw[checker.label_at(raw):])
                         if n == 0 and late.kind == prompt.CALC:
@@ -1497,8 +1506,7 @@ class HarnessSession:
                                 queue.put_nowait((s, True, cites, None, s is rest[-1]))
                             return
                     n += 1
-                    # a question back is one question, with at most a sentence before it: the turn ends on it
-                    end = n >= (min(limit, 2) if asking else limit) or (asking and text.rstrip().endswith("?"))
+                    end = n >= limit
                     queue.put_nowait((exact or text, exact is not None, cites, task, is_last or end))
                     if end:
                         return
@@ -1814,8 +1822,10 @@ class HarnessSession:
         if missing:
             self._asked, self._asks = missing, asks + 1
             turn.behaviour = "clarify"
-            if len(missing) == 2:
-                self._say(turn, texts.clarify("rule", lang), fixed=True, kind="clarify", sources=("core-reihenfolge",))
+            # the caller asked something: the rule first, once per call, then the figure that is missing
+            rule = texts.clarify("rule", lang)
+            if len(missing) == 2 or not (answering or any(x.text == rule for t in self.order for x in t.says)):
+                self._say(turn, rule, fixed=True, kind="clarify", sources=("core-reihenfolge",))
             ask = texts.clarify("ask_bill_franchise" if len(missing) == 2 else f"ask_{missing[0]}", lang)
             if missing == ("franchise",) and (answering or turn.checks.get("franchise_not_offered")):
                 which = calc.CHILD_FRANCHISES if child else calc.ADULT_FRANCHISES  # asked before, or not one that exists
@@ -2052,12 +2062,11 @@ class HarnessSession:
             self._handover(turn, "user_request")
         turn.done = True
         last = turn.says[-1] if turn.says else None
-        if ((self.opt["follow_ups"] or turn.checks.get("asked_back")) and completed and not turn.cancelled
-                and last is not None and not self._asked
+        if (self.opt["follow_ups"] and completed and not turn.cancelled and last is not None and not self._asked
                 and any(t is turn for t in self.order) and last.text.rstrip().endswith("?") and turn.behaviour != "handover"
-                and (turn.offer or turn.checks.get("asked_back") or not last.fixed)):
-            # an offer, Apertus's question back, or another question it wrote; a question for a figure is `_asked`
-            self._open = Open(turn.id, last.seq, turn.offer or ("ask" if turn.checks.get("asked_back") else "free"), last.text)
+                and (turn.offer or not last.fixed)):
+            # an offer, or a question Apertus wrote; a question for a figure is `_asked`
+            self._open = Open(turn.id, last.seq, turn.offer or "free", last.text)
         now = time.monotonic()
         t: dict[str, float] = {"llm_calls": float(turn.llm_calls), **turn.marks}
         if turn.t0:
