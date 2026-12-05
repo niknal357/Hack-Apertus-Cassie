@@ -1091,9 +1091,24 @@ class HarnessSession:
             self._say(turn, x, fixed=True, kind=kind, sources=sources, last=last and i == len(sents) - 1)
 
     def _contact(self, turn: Turn) -> None:
-        """With a handover: how to reach CSS, unless the caller heard the number a moment ago."""
-        if "0844" not in " ".join(x.text for t in self.order[-3:] for x in t.says):
-            self._say(turn, texts.fixed("contact", turn.lang), fixed=True, kind="handover", last=True)
+        """With a handover: where to find CSS's contact options (on the screen, never a number), unless the caller
+        was pointed there a moment ago."""
+        line = texts.fixed("contact", turn.lang)
+        if line not in (x.text for t in self.order[-3:] for x in t.says):
+            self._say(turn, line, fixed=True, kind="handover", last=True)
+
+    def _point_to_screen(self, turn: Turn) -> bool:
+        """Apertus wrote one of CSS's phone numbers. It is not said: in its place the sentence that points to the
+        screen, where a `contact` card opens CSS's own contact options. False when the caller heard that sentence
+        in this turn, or in the last turns without asking how to reach CSS."""
+        line = texts.fixed("contact", turn.lang)
+        if any(x.text == line for x in turn.says):
+            return False
+        asked = re.search(r"nummer|number|numéro|numero|telefon|phone|erreich|anruf|appel|chiam|\bcall|kontakt|contact", turn.user, re.I)
+        if not asked and any(x.text == line for t in self.order[-4:] if t is not turn for x in t.says):
+            return False
+        self._emit(Card(turn.id, "contact", {}))  # type: ignore[arg-type]
+        return True
 
     def _messages(self, turn: Turn, src: Sources, task: str = "", facts: bool = True) -> list[dict[str, str]]:
         if src.nothing_fits and not task:
@@ -1205,9 +1220,6 @@ class HarnessSession:
                 fixed.update({s: ([], x.n) for s in rest if s not in fixed})
                 fixed[first] = (rest, x.n)
         heard = [x.text for t in self.order[-4:] if t is not turn for x in t.says if not x.fixed] if fresh else []
-        # CSS's number is not said again while the caller still has it in the ear, unless they ask for it
-        number_said = ("0844" in " ".join(x.text for t in self.order[-4:] if t is not turn for x in t.says)
-                       and not re.search(r"nummer|number|numéro|numero|telefon|phone|erreich|anruf|appel|chiam|\bcall", turn.user, re.I))
         queue: asyncio.Queue[Any] = asyncio.Queue()
         checks: list[asyncio.Task] = []
         limit = limit or self.opt["max_sentences"]
@@ -1242,7 +1254,7 @@ class HarnessSession:
                     if (why := checker.problem(text, allowed)) is not None:
                         out.dropped.append(why)
                         continue
-                    if (skip is not None and skip.search(text)) or (number_said and "0844" in text) or any(
+                    if (skip is not None and skip.search(text)) or any(
                             checker.same(text, a, 0.8) for a in (*avoid, *(x.text for x in turn.says))):
                         continue  # said already
                     exact = checker.snap(text, fixed)
@@ -1298,6 +1310,10 @@ class HarnessSession:
                         continue
                     out.flagged = "sentence"
                     return out
+                if checker.css_phone(text):  # CSS's number is never said: the screen shows how to reach CSS
+                    if not self._point_to_screen(turn):
+                        continue  # the caller was pointed there a moment ago
+                    text, is_fixed = texts.fixed("contact", turn.lang), True
                 ids = tuple(s.id for n in cites if (s := src.get(n)) is not None)
                 if not ids and (nums := checker.amounts(text)):  # no mark: the sources that hold the sentence's amounts
                     ids = tuple(s.id for s in src.items if nums & s.amounts)[:2]

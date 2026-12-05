@@ -2361,7 +2361,7 @@ class HarnessEngine:
             if ev.kind == "sources":
                 # what the answer rests on: its pictures follow with the sentences (see _topic_pictures)
                 t.topic_ids = [s.get("id") for s in (ev.data or {}).get("sources") or [] if isinstance(s, dict)]
-            if any(c.get("type") not in ("sources", "handover") for c in cards):
+            if any(c.get("type") not in ("sources", "handover", "contact") for c in cards):
                 t.pictured = True
             await self._ui(t, cards)
             if ev.kind in ("cost_split", "calc_steps", "compare") and t.filler_kind == "think":
