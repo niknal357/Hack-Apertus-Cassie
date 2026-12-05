@@ -12,7 +12,15 @@
 
 import { SIGN_HEIGHT, textLines } from './glyphs';
 import { ICON_SHAPES } from './icons.data';
-import { type FigureDot, Ink, type Tone, drawDots } from './ink';
+import {
+  type FigureDot,
+  type FigureForm,
+  Ink,
+  type Tone,
+  boxOutline,
+  drawDots,
+  ringOutlines,
+} from './ink';
 import { type Polygon, pathOutlines } from './path';
 import type {
   AmountSpec,
@@ -49,6 +57,8 @@ export interface OrbFigure {
   readonly kind: OrbFigureSpec['kind'];
   /** Where the orb's blobs go. */
   readonly dots: readonly FigureDot[];
+  /** The exact shapes the dots stand for. A dot that names none is shaped by the blobs alone. */
+  readonly forms?: readonly FigureForm[];
   readonly labels: readonly FigureLabel[];
   /** One short line shown under the figure, or ''. */
   readonly caption: string;
@@ -58,7 +68,7 @@ export interface OrbFigure {
 
 /** How far a figure reaches from the orb's centre, in body radii. */
 export const FIGURE_REACH = 1.7;
-/** Dots a figure may use at most. The orb has a few more blobs, which then rest. */
+/** Dots a figure may use at most. The orb has a few more blobs, which then go along unseen. */
 export const FIGURE_BUDGET = 560;
 /**
  * The caption with no line break inside an amount: "CHF 1’000" and "10 %" stay on one
@@ -476,7 +486,10 @@ function line(spec: LineSpec, labels: Labels) {
       ink.sweep = (x) => x;
       ink.stroke(points, 0.11);
       ink.tone = 1;
-      ink.dot(points[count * 2 - 2], points[count * 2 - 1], Math.PI * 0.16 * 0.16, 1, 0.21);
+      const endX = points[count * 2 - 2],
+        endY = points[count * 2 - 1];
+      ink.part(ink.form({ kind: 'line', points: [endX, endY], thickness: 0.32 }));
+      ink.dot(endX, endY, Math.PI * 0.16 * 0.16, 1, 0.21);
     },
   };
 }
@@ -580,6 +593,11 @@ function split(spec: SplitSpec, labels: Labels) {
       let column = 0;
       spec.parts.forEach((part, i) => {
         ink.tone = toneOf(emphasisOf(part.emphasis, i, spec.highlight));
+        const left = -HALF + column * dx,
+          right = left + taken[i] * dx;
+        ink.part(
+          ink.form({ kind: 'area', polygons: [boxOutline(left, -half, right - left, 2 * half)] }),
+        );
         for (let n = 0; n < taken[i]; n++, column++)
           for (let r = 0; r < rows; r++)
             ink.dot(-HALF + (column + 0.5) * dx, -half + (r + 0.5) * dy, dx * dy, column / columns);
@@ -602,12 +620,27 @@ function meter(spec: MeterSpec, labels: Labels) {
         outer = 1.3;
       const rows = Math.max(1, Math.round((outer - inner) / ink.step));
       const thickness = (outer - inner) / rows;
+      // As exact shapes: the part up to the value, and under its round ends the part held
+      // back, which reaches a little below it on both sides.
+      const reached = Math.min(1, Math.max(0, share)) * TAU;
+      const under = 0.07 / inner;
+      const partOf = (tone: Tone, from: number, to: number) => {
+        ink.tone = tone;
+        return ink.form({
+          kind: 'area',
+          polygons: ringOutlines(0, centreY, inner, outer, from, Math.min(to, from + TAU)),
+        });
+      };
+      const heldBack =
+          reached >= TAU ? -1 : partOf(2, reached > 2 * under ? reached - under : 0, TAU + under),
+        pointedOut = reached > 0 ? partOf(1, 0, reached) : -1;
       for (let r = 0; r < rows; r++) {
         const radius = inner + (r + 0.5) * thickness;
         const n = Math.max(8, Math.round((TAU * radius) / ink.step));
         for (let i = 0; i < n; i++) {
           const along = (i + 0.5) / n;
           ink.tone = along <= share ? 1 : 2;
+          ink.part(along <= share ? pointedOut : heldBack);
           ink.dot(
             radius * Math.sin(along * TAU),
             centreY - radius * Math.cos(along * TAU),
@@ -720,10 +753,11 @@ function figurePlan(spec: OrbFigureSpec, labels: Labels) {
 export function buildFigure(spec: OrbFigureSpec, budget = FIGURE_BUDGET): OrbFigure {
   const labels: Labels = [];
   const plan = figurePlan(spec, labels);
-  const dots = drawDots(plan.draw, Math.max(1, Math.floor(budget)), plan.step);
+  const { dots, forms } = drawDots(plan.draw, Math.max(1, Math.floor(budget)), plan.step);
   return {
     kind: spec.kind,
     dots,
+    forms,
     labels,
     caption: keepTogether(spec.caption ?? ''),
     alt: spec.alt ?? describe(spec),
