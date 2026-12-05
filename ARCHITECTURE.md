@@ -27,7 +27,7 @@ The Java backend passes the conversation on unchanged; the boxes below are all i
 4. **The Standard German answer goes three ways:**
    - **Animations / visuals:** orb, live captions, cost cards on screen. The Standard German text is the authoritative version.
    - The **response checker** clears each sentence before it is spoken.
-   - The **translator** turns each sentence into the caller's dialect.
+   - The **translator** turns each sentence into the caller's dialect: the fine-tuned Apertus 8B + LoRA behind llama.cpp's `llama-server` on a team GPU (`TRANSLATOR_URL`; weights outside git, see [`translation/models/README.md`](translation/models/README.md)), else the 70B over the gateway.
 5. **TTS** speaks the dialect sentences one by one, in a voice for that dialect. The caller hears only dialect: the Standard German voice was dropped.
 
 The dialect probabilities feed both the translator (which dialect to write) and the TTS (which voice to use), so the two always agree.
@@ -104,6 +104,7 @@ Single steps:
 | Request check, few-shot 8B, in parallel | 0.14 s median / 0.26 s p90 |
 | Response check per sentence, few-shot 8B | 0.12 s / 0.21 s |
 | Translator 1.5B per sentence (M4, MLX INT4) | ≈ 0.25 s (4B ≈ 0.75-0.9 s) |
+| Translator 8B + LoRA, first sentence (RTX 5080, llama.cpp Q8_0) | ≈ 0.3 s (measured in apertus-local) |
 | Piper, one sentence | ≈ 0.17-0.19 s |
 | 70B time to first token, warm / cold connection | 0.39 s / 1.53 s |
 
@@ -123,7 +124,7 @@ flowchart TD
   req -.->|ok / hand over| llm
   llm -->|text| vis[Animations / visuals]
   llm -->|text| resp[Response checker]:::check
-  llm -->|Standard German| tr[Translator<br/>Apertus 1.5B / 4B + LoRA]
+  llm -->|Standard German| tr[Translator<br/>Apertus 8B + LoRA, llama.cpp]
   resp -.->|ok per sentence| tr
   did -.->|dialect probabilities| tr
   did -.->|dialect probabilities| tts

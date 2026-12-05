@@ -59,11 +59,16 @@ Dialect voice per `Say` (`DialectVoice.render`)
 ----------------------------------------------
 1. `PreparedVoice(dialect).lookup(text_de)` (worker D, `dialect_voice/prepared.py`): reviewed dialect text and a
    pre-rendered WAV. A stub returns None until D's module exists.
-2. Miss: local translator (Apertus 1.5B + LoRA `~/apertus-data/adapters/1.5b-mix`, mlx, Mac only), else the
-   70B over the Infomaniak gateway with 3 few-shot pairs from the training data (same prompt as
-   `translation/eval/run_eval.py --api --fewshot 3`; a missing pool file is said once, loudly, in the log).
-   Both run through `dialect_voice.guard.guarded_translate` (number guard). A guard fallback (it returns the
-   Standard German source), an echo, or no answer within the sentence's time counts as a failure.
+2. Miss: the translators in this order, each one only where it is set up:
+   - `ServerTranslator`: the team's fine-tuned translator (Apertus 8B + LoRA) behind llama.cpp's llama-server at
+     `TRANSLATOR_URL` (weights and prompt format: translation/models/manifest.json; `TRANSLATOR_SERVE=1 ./start.sh`
+     fetches the weights and starts the server);
+   - `LocalTranslator`: Apertus 1.5B + LoRA `~/apertus-data/adapters/1.5b-mix` on mlx, Mac only;
+   - `GatewayTranslator`: the 70B over the gateway with 3 few-shot pairs from the training data (same prompt as
+     `translation/eval/run_eval.py --api --fewshot 3`; a missing pool file is said once, loudly, in the log).
+   All run through `dialect_voice.guard.guarded_translate` (number and negation guard, untranslated German). A
+   guard fallback (it returns the Standard German source), an echo, or no answer within the sentence's time counts
+   as a failure, and the next translator is asked.
 3. `tts_normalize` + Piper `DialectTTS` -> WAV.
 4. Every translator failed: a prepared dialect sentence ("das zeig ich Ihne uf em Bildschirm") is spoken once
    per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
@@ -72,7 +77,9 @@ English turns: css-tts speaks the sentence as written, with English fillers. Whi
 voice of ours yet), the `say` carries the text and `audio: null`. An Italian caller gets the harness's German answer
 the same way, as a caption: a Swiss German voice would not help them. French and Italian callers get no fillers.
 
-Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
+Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | server | local | api (default auto: every one
+that is set up, in the order above; the others: that one alone), `TRANSLATOR_URL` and `TRANSLATOR_MODEL` (see
+`ServerTranslator`),
 `BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
 `APERTUS_ENV_FILE` (.env with INFOMANIAK_API_KEY / INFOMANIAK_PRODUCT_ID). Keys are never printed or logged.
 `BRIDGE_GATEWAY` = env | infomaniak (default env): which gateway answers first, for the harness and for the
@@ -160,6 +167,8 @@ _TRANSLATE_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-translate")  # 
 _VOICE_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_VOICE_CONC", 16, 1)), "bridge-voice")  # css-tts requests
 _CPU_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_CPU_CONC", min(4, os.cpu_count() or 2), 1)), "bridge-cpu")  # Piper
 _LOCAL_POOL = ThreadPoolExecutor(1, "bridge-local")        # the local translator (MLX): one sentence at a time
+# the translator server (`ServerTranslator`) has its own threads: a hanging server never takes the gateway's
+_SERVER_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-server")
 _PREPARED_POOL = ThreadPoolExecutor(2, "bridge-prepared")  # prepared tables and recordings: nothing slow runs here
 _WARM_POOL = ThreadPoolExecutor(2, "bridge-warm")          # loading models at a call's start; may take long
 
@@ -739,6 +748,110 @@ class LocalTranslator:
         return self._tr.translate_ex(text, dialect)
 
 
+def translator_url() -> str:
+    """`TRANSLATOR_URL`: the llama-server with the team's fine-tuned translator (translation/models/manifest.json;
+    `./start.sh` starts one with `TRANSLATOR_SERVE=1`). Empty: no such translator."""
+    return os.environ.get("TRANSLATOR_URL", "").strip()
+
+
+class ServerTranslator:
+    """The fine-tuned dialect translator (Apertus 8B + LoRA) behind llama.cpp's llama-server at `TRANSLATOR_URL`,
+    on this computer's GPU or a teammate's. Asked first; while it is loading or does not answer, it is left out for
+    `RETRY_AFTER_S` and the next translator speaks. `TRANSLATOR_MODEL` names its manifest entry (the prompt format
+    the adapter was trained with); default: the manifest's `default_translator`."""
+    name = "server"
+    local = False  # the server answers several requests at once (its slots): its own pool, `_SERVER_POOL`
+    RETRY_AFTER_S = 5.0
+    WARM_TEXT = "Guten Tag."
+
+    def __init__(self, url: str | None = None, client: Any = None) -> None:
+        self.url = (url if url is not None else translator_url()).rstrip("/")
+        self._client = client
+        self._lock = threading.Lock()
+        self._down_until = 0.0
+        self._warmed = False
+
+    def _tr(self) -> Any:
+        with self._lock:
+            if self._client is None:
+                from dialect_voice.server_translator import LlamaServerTranslator
+                self._client = LlamaServerTranslator(self.url, prompt=self.prompt_format())
+            return self._client
+
+    @staticmethod
+    def prompt_format() -> str:
+        """The prompt format of the model `TRANSLATOR_MODEL` (manifest), else the default model's."""
+        try:
+            from dialect_voice.models import translator_entry
+            _, entry = translator_entry(os.environ.get("TRANSLATOR_MODEL", "").strip() or None)
+            return entry.get("prompt") or "apertus-8b-gsw"
+        except (Exception, SystemExit) as e:  # a missing or broken manifest must not stop the voice
+            log("translator manifest unreadable:", type(e).__name__, "- using the 8B prompt")
+            return "apertus-8b-gsw"
+
+    @property
+    def configured(self) -> bool:
+        return bool(self.url)
+
+    @property
+    def ready(self) -> bool:
+        return self.configured and time.monotonic() >= self._down_until
+
+    def _down(self) -> None:
+        self._down_until = time.monotonic() + self.RETRY_AFTER_S
+
+    def timed_out(self, step: float) -> None:
+        """`DialectVoice` gave up waiting (its thread may still be in the request): with time enough, it hangs."""
+        if step >= 2.0:
+            self._down()
+
+    def ping(self) -> None:
+        """Keep-alive (`DialectVoice.keepalive`): the server's health, which costs no tokens. A server that came
+        up meanwhile is asked again at once."""
+        if not self.configured:
+            return
+        if self._tr().health() == "ok":
+            self._down_until = 0.0
+        else:
+            self._down()
+
+    def load(self, dialect: str) -> None:
+        """At a call's start: health, then one short translation in this dialect, which fills the server's prompt
+        cache with the fixed part of the prompt."""
+        if not self.configured:
+            return
+        try:
+            self.ping()
+            if self.ready and not self._warmed:
+                self(self.WARM_TEXT, dialect)
+                self._warmed = True
+                log("translator server ready:", self.url)
+        except Exception as e:
+            log("translator server warm-up failed:", type(e).__name__)
+
+    def __call__(self, text: str, dialect: str) -> Any:
+        if not self.configured:
+            raise RuntimeError("no translator server set (TRANSLATOR_URL)")
+        left = _time_left()  # the sentence's budget (`DialectVoice._translate_live`); None: the client's 20 s
+        if left is not None and left <= 0.05:
+            raise TimeoutError("no time left for this sentence")
+        from dialect_voice.guard import untranslated
+        from dialect_voice.server_translator import ServerUnavailable
+        try:
+            got = self._tr().translate_ex(text, dialect, timeout=None if left is None else min(left, 20.0))
+        except ServerUnavailable:
+            self._down()
+            raise
+        except TimeoutError:
+            if left is None or left >= 2.0:  # a timeout with time enough: the server hangs
+                self._down()
+            raise
+        # the 8B sometimes stops translating halfway and copies the German rest: the next translator, not German audio
+        if untranslated(text, got.text):
+            raise RuntimeError("translator server left the sentence in Standard German")
+        return got
+
+
 class GatewayTranslator:
     """70B few-shot translation over one gateway endpoint (prompt as in translation/eval/run_eval.py --api).
     `DialectVoice` makes one per endpoint, in the order of the harness's gateways (`translator_settings`), and
@@ -1108,8 +1221,10 @@ class DialectVoice:
 
     @staticmethod
     def _default_translators() -> list[Any]:
-        mode = os.environ.get("BRIDGE_TRANSLATOR", "auto")
+        mode = os.environ.get("BRIDGE_TRANSLATOR", "auto").strip().lower()
         out: list[Any] = []
+        if mode in ("auto", "server") and (translator_url() or mode == "server"):
+            out.append(ServerTranslator())  # "server" without TRANSLATOR_URL: listed, not configured, says so in ready
         if mode in ("auto", "local") and LocalTranslator.available():
             out.append(LocalTranslator())
         if mode in ("auto", "api"):
@@ -1291,13 +1406,16 @@ class DialectVoice:
                 # not the last one: it leaves time for the next, so one hanging endpoint does not cost the sentence
                 more = any(getattr(x, "ready", True) is not False for x in self.translators[i + 1:])
                 step = left * self.STEP_SHARE if more else left
-                pool = _LOCAL_POOL if getattr(tr, "local", False) else _TRANSLATE_POOL
+                pool = (_LOCAL_POOL if getattr(tr, "local", False)
+                        else _SERVER_POOL if isinstance(tr, ServerTranslator) else _TRANSLATE_POOL)
                 try:
                     # the thread gives up at the same moment (`_translate_one`); the short grace lets it say why
                     got = await asyncio.wait_for(_in(pool, self._translate_one, tr, src, dialect, time.monotonic() + step),
                                                  step + 0.1)
                 except asyncio.TimeoutError:
                     log("translator", getattr(tr, "name", "?"), "took too long")
+                    if hasattr(tr, "timed_out"):
+                        tr.timed_out(step)
                     continue
                 if got is not None:
                     return got
@@ -1487,6 +1605,8 @@ def readiness() -> dict[str, Any]:
         "voice_away": bool(getattr(tts, "away", False)),          # css-tts does not answer: Piper speaks meanwhile
         "translator": [getattr(t, "name", "?") for t in usable],  # the ones that are set up, in the order they are asked
         "translator_ready": bool(usable),
+        # the fine-tuned translator's server: None = not set up; False = not answering at the moment (retried)
+        "translator_server": next((bool(t.ready) for t in usable if isinstance(t, ServerTranslator)), None),
         "fewshot_needed": bool(gateway),                          # only the gateway translator uses the pool
         "fewshot_loaded": check_fewshot() if gateway else fewshot_loaded(),
     }
