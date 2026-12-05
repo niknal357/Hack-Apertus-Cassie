@@ -38,18 +38,30 @@
   .lia { position: absolute; right: 170px; top: 50%; height: 270px; width: auto; transform: translateY(-50%); }
 
   /* 3 — solution */
-  /* a phone showing Cassie's start screen, flat and straight on: black glass, a thin metal rim, the side buttons */
-  .stage { position: absolute; left: 130px; top: 50%; width: 290px; height: 602px; margin-top: -301px; }
-  .phone { position: absolute; inset: 0; }
-  .phone .btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #8e949d, #c9ced6); }
-  .phone .btn.l { left: -7px; } .phone .btn.r { right: -7px; background: linear-gradient(90deg, #c9ced6, #8e949d); }
-  .phone .face { position: absolute; inset: 0; border-radius: 50px; background: #0b0d10;
-                 box-shadow: 0 0 0 3px #a7adb6, 0 0 0 4px #7d838c, 0 30px 60px -22px rgba(0, 50, 125, 0.35), 0 14px 26px -14px rgba(0, 0, 0, 0.30); }
+  /* a phone showing Cassie's start screen, in 3D: a body built from thin stacked layers (its metal side),
+     a black front glass and the screen, turned towards the text */
+  .stage { position: absolute; left: 118px; top: 50%; width: 296px; height: 615px; margin-top: -307px; perspective: 1500px; }
+  .stage .floor { position: absolute; left: 6%; right: 2%; bottom: -26px; height: 46px; border-radius: 50%;
+                  background: radial-gradient(closest-side, rgba(0, 50, 125, 0.30), rgba(0, 50, 125, 0)); filter: blur(6px); }
+  .phone { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(26deg) rotateX(7deg) rotateZ(-3deg); }
+  .phone .layer { position: absolute; inset: 0; border-radius: 50px; background: linear-gradient(90deg, #c9ced6 0%, #8e949d 6%, #5c626b 50%, #8e949d 94%, #c9ced6 100%); }
+  .phone .layer.back { background: linear-gradient(160deg, #3b4048, #1d2026); }
+  .phone .btn { position: absolute; left: -3px; width: 5px; border-radius: 3px; background: linear-gradient(90deg, #6d737c, #a9afb8); transform: translateZ(-14px); }
+  .phone .face { position: absolute; inset: 0; border-radius: 50px; background: #0b0d10; transform: translateZ(1px);
+                 box-shadow: 0 0 0 1.5px #a7adb6, inset 0 0 0 1px #2a2e35; }
   .screen { position: absolute; inset: 11px; border-radius: 42px; overflow: hidden; background: #fff; }
   .screen .island { position: absolute; left: 50%; top: 9px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0d0f12; }
   .screen .glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0) 55%, rgba(255,255,255,0.22) 70%, rgba(255,255,255,0) 82%); pointer-events: none; }
-  .app, .app-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateY(6px); }   /* room for the camera island */
+  .app, .app-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateY(10px); }   /* room for the camera island */
   .app-still { display: none; }
+  /* Chrome prints 3D-turned content at low resolution, so the PDF uses a sharp picture of the phone that
+     build.sh takes from this page (deck.html#phone-still) */
+  .phone-print { display: none; position: absolute; left: 40px; top: 0; width: 480px; height: 720px; }
+  @media print { .stage { display: none; } .phone-print { display: block; } }
+  html.phone-still body > :not(.sol) { display: none !important; }
+  html.phone-still .sol > :not(.stage) { visibility: hidden; }
+  html.phone-still, html.phone-still body, html.phone-still .sol { background: transparent !important; }
+  html.phone-still .app { display: none; } html.phone-still .app-still { display: block; }
   @media print { .app { display: none; } .app-still { display: block; } }   /* the PDF shows where the clip stops */
   .solution { position: absolute; left: 560px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
   .solution h2 { white-space: nowrap; font-size: 44px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
@@ -112,9 +124,11 @@
 </section>
 
 <!-- 3 · solution -->
-<section class="slide">
-  <div class="stage"><div class="phone">
-    <div class="btn l" style="top:112px;height:28px"></div><div class="btn l" style="top:168px;height:56px"></div><div class="btn l" style="top:236px;height:56px"></div><div class="btn r" style="top:190px;height:88px"></div>
+<section class="slide sol">
+  <img class="phone-print" src="assets/phone-still.png" alt="">
+  <div class="stage"><div class="floor"></div><div class="phone">
+    <div class="layer back" style="transform:translateZ(-28px)"></div><div class="layer" style="transform:translateZ(-27px)"></div><div class="layer" style="transform:translateZ(-26px)"></div><div class="layer" style="transform:translateZ(-25px)"></div><div class="layer" style="transform:translateZ(-24px)"></div><div class="layer" style="transform:translateZ(-23px)"></div><div class="layer" style="transform:translateZ(-22px)"></div><div class="layer" style="transform:translateZ(-21px)"></div><div class="layer" style="transform:translateZ(-20px)"></div><div class="layer" style="transform:translateZ(-19px)"></div><div class="layer" style="transform:translateZ(-18px)"></div><div class="layer" style="transform:translateZ(-17px)"></div><div class="layer" style="transform:translateZ(-16px)"></div><div class="layer" style="transform:translateZ(-15px)"></div><div class="layer" style="transform:translateZ(-14px)"></div><div class="layer" style="transform:translateZ(-13px)"></div><div class="layer" style="transform:translateZ(-12px)"></div><div class="layer" style="transform:translateZ(-11px)"></div><div class="layer" style="transform:translateZ(-10px)"></div><div class="layer" style="transform:translateZ(-9px)"></div><div class="layer" style="transform:translateZ(-8px)"></div><div class="layer" style="transform:translateZ(-7px)"></div><div class="layer" style="transform:translateZ(-6px)"></div><div class="layer" style="transform:translateZ(-5px)"></div><div class="layer" style="transform:translateZ(-4px)"></div><div class="layer" style="transform:translateZ(-3px)"></div><div class="layer" style="transform:translateZ(-2px)"></div><div class="layer" style="transform:translateZ(-1px)"></div>
+    <div class="btn" style="top:118px;height:30px"></div><div class="btn" style="top:176px;height:58px"></div><div class="btn" style="top:246px;height:58px"></div>
     <div class="face"><div class="screen">
     <video class="app" src="assets/cassie-open.mp4" poster="assets/cassie-open-start.jpg" muted playsinline preload="auto"></video>
     <img class="app-still" src="assets/cassie-open-end.jpg" alt="Cassie's start screen: the orb and the caption 'ich bin Cassie,'">
@@ -221,6 +235,7 @@
 </section>
 
 <script>
+  if (location.hash === '#phone-still') document.documentElement.classList.add('phone-still');
   // The opening of Cassie in the phone (a silent recording of the real app) plays when its slide is in view.
   document.querySelectorAll('video.app').forEach(v => {
     new IntersectionObserver(es => es.forEach(e => {
