@@ -31,7 +31,8 @@
   .story { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 6px; }
   .story .big { font-size: 84px; line-height: 1.1; }
   .story .line { font-size: 44px; line-height: 1.35; color: var(--soft); }
-  .story .line u { text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .story .line .wig { position: relative; display: inline-block; }
+  .story .line .wig svg { position: absolute; left: -2px; right: -2px; bottom: -5px; width: calc(100% + 4px); height: 12px; overflow: visible; }
   .story .line em { font-style: normal; color: var(--navy); font-weight: 500; }
 
   .lia { position: absolute; right: 170px; top: 50%; height: 270px; width: auto; transform: translateY(-50%); }
@@ -40,7 +41,7 @@
   .orb { position: absolute; left: 72px; top: 50%; width: 400px; height: 400px; margin-top: -200px; }
   .solution { position: absolute; left: 512px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
   .solution h2 { white-space: nowrap; font-size: 44px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
-  .cassie-inline { height: 0.96em; width: auto; vertical-align: -0.02em; margin-left: 0.12em; }
+  .cassie-title { height: 84px; width: auto; display: block; }
   .solution sup { font-size: 0.6em; color: var(--muted); margin-left: 2px; }
   .note { position: absolute; right: 40px; bottom: 28px; font-size: 13px; color: var(--muted); }
   .solution ul { list-style: none; display: grid; gap: 22px; }
@@ -70,13 +71,13 @@
   .stack .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
 
   /* 6 — end */
-  .end { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+  .end { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 92px; height: 100%; text-align: center; }
   .end .orb-s { width: 210px; height: 210px; }
   .end .lockup { display: flex; align-items: flex-start; gap: 58px; margin-top: 44px; }   /* as in the demo video: gap = 15 logo units */
   .end .lockup img { height: 101px; width: auto; display: block; }
   .end .brand { display: flex; flex-direction: column; align-items: flex-start; }   /* slogan under the lock-up, left-aligned, as in the demo video */
   .end .slogan { font-size: 34px; color: var(--navy); margin-top: 34px; }
-  .end .built { position: absolute; bottom: 62px; right: 112px; font-size: 16px; color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .end .built { margin-top: 18px; font-size: 16px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
 </style>
 </head>
 <body>
@@ -91,7 +92,7 @@
       <div class="big">This is Lia.</div>
       <div class="line">She just turned 18.</div>
       <div class="line">She doesn’t speak <em>insurance</em>.</div>
-      <div class="line">She <u>does</u> speak <em class="cyan">Swiss German</em>.</div>
+      <div class="line">She <span class="wig">does<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1,6.5 C7,4.8 12,5.2 19,6.4 C27,7.9 31,4.1 40,4.6 C47,5 50,7.6 58,7.2 C66,6.8 69,3.9 77,4.3 C84,4.7 88,7.4 94,6.6 C96.5,6.2 98,5.6 99,5.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span> speak <em class="cyan">Swiss German</em>.</div>
     </div>
   </div>
   <img class="lia" src="assets/lia.svg" alt="">
@@ -102,9 +103,9 @@
   <img class="orb" src="assets/orb.svg" alt="">
   <div class="note">* off by default</div>
   <div class="solution">
-    <h2>But what she can do is<br>have a conversation with <img class="cassie-inline" src="assets/cassie.svg" alt="Cassie"></h2>
+    <h2><img class="cassie-title" src="assets/cassie.svg" alt="Cassie"></h2>
     <ul>
-      <li><i class="dot"></i><b>24/7</b></li>
+      <li><i class="dot"></i><b>24/7 online</b></li>
       <li><i class="dot"></i><b>In her preferred language and dialect</b></li>
       <li><i class="dot"></i><b>Remembers her<sup>*</sup></b></li>
       <li><i class="dot"></i><b>Shows the source</b></li>
@@ -150,9 +151,9 @@
 
     <!-- voice in / out -->
     <g>
-      <circle cx="118" cy="340" r="30" fill="#F2F5F9"/>
+      <circle cx="118" cy="340" r="30" fill="#F2F5F9" stroke="#3C3C3C" stroke-width="1.5"/>
       <text x="118" y="346" text-anchor="middle" font-size="15" font-weight="500" fill="#00327D">Lia</text>
-      <circle cx="1196" cy="380" r="30" fill="#F2F5F9"/>
+      <circle cx="1196" cy="380" r="30" fill="#F2F5F9" stroke="#3C3C3C" stroke-width="1.5"/>
       <text x="1196" y="386" text-anchor="middle" font-size="15" font-weight="500" fill="#00327D">Lia</text>
     </g>
 
@@ -238,10 +239,10 @@
     <div class="brand">
       <div class="lockup"><img src="assets/css-logo.svg" alt="CSS"><img src="assets/cassie.svg" alt="Cassie"></div>
       <div class="slogan">Heard. Understood. Supported.</div>
-    </div>
-    <div class="built">
-      <svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M43,0 H57 L100,100 H82 L50,26 L18,100 H0 Z" fill="#E30613"/></svg>
-      Built on Apertus · Hack Apertus Basel 2026
+      <div class="built">
+        <svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M43,0 H57 L100,100 H82 L50,26 L18,100 H0 Z" fill="#E30613"/></svg>
+        Built on Apertus · Hack Apertus Basel 2026
+      </div>
     </div>
   </div>
 </section>
