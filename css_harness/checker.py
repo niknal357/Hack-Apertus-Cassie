@@ -207,6 +207,10 @@ _PERSONAL = re.compile(
     r"salute|sintom|dolor|malattia|terapia|farmac|incinta|\bnome\b|cognome|data di nascita|quanti anni|numero d'assicurato|"
     r"health|symptom|\bpain\b|illness|disease|treatment|medication|pregnan|your name|date of birth|how old|insurance number|"
     r"phone number|address", re.I)
+# words of the insurance itself that contain one of them: "health insurer", "assurance-maladie", "Behandlungsjahr"
+_NOT_PERSONAL = re.compile(r"health[- ](?:insur\w*|costs?|care)|treatment (?:year|costs?)|(?:assurance|caisse)s?[- ]maladie|"
+                           r"frais de (?:santé|traitement)|(?:assicurazione|cassa)\s+malatti[ae]|cassa malati|costi (?:della salute|sanitari)|"
+                           r"behandlungs(?:jahr|kosten|datum)\w*|gesundheitskosten|krankheitskosten|arztrechnung\w*", re.I)
 # asked for without a question mark: "Bitte nennen Sie mir Ihren Namen."
 _TELL_ME = re.compile(r"\b(?:nennen|verraten|buchstabieren) sie\b|\b(?:sagen|geben|teilen|schildern|beschreiben) sie mir\b|"
                       r"\bich (?:brauche|benötige) (?:noch |zuerst |dafür )*ihr|\b(?:dites|donnez|indiquez)-moi\b|"
@@ -215,7 +219,7 @@ _TELL_ME = re.compile(r"\b(?:nennen|verraten|buchstabieren) sie\b|\b(?:sagen|geb
 
 def asks_personal(sentence: str) -> bool:
     """A question to the caller about their health or about who they are: never asked."""
-    s = sentence.replace("ß", "ss")
+    s = _NOT_PERSONAL.sub(" ", sentence.replace("ß", "ss"))
     return (s.rstrip(" »\"”").endswith("?") or bool(_TELL_ME.search(s))) and bool(_PERSONAL.search(s))
 
 

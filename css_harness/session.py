@@ -960,7 +960,7 @@ class HarnessSession:
                 if again:
                     self._contact(turn)
                 return self._handover(turn, "account")
-        if self.opt["follow_ups"] and await self._reply(turn, open_):
+        if await self._reply(turn, open_):
             return
         before = next((t.user for t in reversed(self.order) if t is not turn and t.user and not t.backchannel and not t.flagged), "")
         if guards.recommendation(q, before):  # the prepared reply, word for word, and every level side by side
@@ -1073,9 +1073,17 @@ class HarnessSession:
         A plain yes or no to an offer needs no model, because code made the offer and knows what it means. Anything
         more than that is a question of its own, and is searched together with what Cassie asked."""
         q, lang = turn.user, turn.lang
+        if not self.opt["follow_ups"]:  # no offers and no fixed goodbye: only Apertus's own question back is followed up
+            if o is not None and o.kind == "ask":
+                turn.context, turn.hint, turn.checks["offer_reply"] = o.text, self._replied(o), "ask"
+            return False
         offer = o is not None and o.kind in texts.FOLLOW_UP
         yes = offer and guards.affirms(q)  # "ja, danke" to an offer is a yes, not a thank-you
-        end = "" if yes else guards.closing(q)
+        if yes and ((re.search(r"rechne", q, re.I) and o.kind not in ("calc", "calc_status"))
+                    or (re.search(r"zeig", q, re.I) and o.kind not in ("compare", "levels"))):
+            yes = False  # "rechnen Sie mir das aus" to another offer is a request of its own
+        # a "ciao" or "danke" that opens the call is a greeting, not its end
+        end = "" if yes or not any(t is not turn and t.says for t in self.order) else guards.closing(q)
         if offer and guards.declines(q) and end != "goodbye":  # a "nein" to a question Apertus wrote is its answer
             self._declined, self._quiet = self._declined + 1, True
             turn.behaviour, turn.checks["offer_reply"] = "fixed", "no"
@@ -1090,7 +1098,7 @@ class HarnessSession:
             return False
         turn.context = o.text
         if o.kind == "ask":
-            turn.hint, turn.checks["offer_reply"] = prompt.REPLIED.format(offer=o.text), "ask"
+            turn.hint, turn.checks["offer_reply"] = self._replied(o), "ask"
         if not yes:
             return False
         turn.checks["offer_reply"] = "yes"
@@ -1109,6 +1117,11 @@ class HarnessSession:
             turn.behaviour = "fixed"
             self._fixed(turn, texts.fixed("ask_what", lang))
         return True
+
+    def _replied(self, o: Open) -> str:
+        """What Apertus is told when the caller answers its question back: the question that was unclear, and its own."""
+        t = self.turns.get(o.turn)
+        return prompt.REPLIED.format(offer=o.text, question=(t.ask or t.user) if t is not None and not t.flagged else "")
 
     def _ask_bill(self, turn: Turn) -> None:
         """The caller wants a bill calculated and has not named one: ask for it, and for the Franchise unless it is known."""
@@ -1320,8 +1333,10 @@ class HarnessSession:
         q = turn.ask or turn.user
         if len(q.split()) >= 5:
             return q
-        prev = next((t.user for t in reversed(self.order)
-                     if t is not turn and t.user and not t.backchannel and not t.flagged), "")
+        # the question a turn was about: for a "ja" to an offer the question it stood for; a "nein" or a thank-you has none
+        prev = next((t.ask or t.user for t in reversed(self.order)
+                     if t is not turn and t.user and not t.backchannel and not t.flagged
+                     and t.checks.get("offer_reply") != "no" and "closing" not in t.checks), "")
         # a short follow-up ("und im Spital?") keeps its topic, and a short reply ("das zweite") the question it answers
         return " ".join(x for x in (prev, turn.context, q) if x)
 
@@ -2037,7 +2052,8 @@ class HarnessSession:
             self._handover(turn, "user_request")
         turn.done = True
         last = turn.says[-1] if turn.says else None
-        if (self.opt["follow_ups"] and completed and not turn.cancelled and last is not None and not self._asked
+        if ((self.opt["follow_ups"] or turn.checks.get("asked_back")) and completed and not turn.cancelled
+                and last is not None and not self._asked
                 and any(t is turn for t in self.order) and last.text.rstrip().endswith("?") and turn.behaviour != "handover"
                 and (turn.offer or turn.checks.get("asked_back") or not last.fixed)):
             # an offer, Apertus's question back, or another question it wrote; a question for a figure is `_asked`

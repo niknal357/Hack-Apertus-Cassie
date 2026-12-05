@@ -241,7 +241,7 @@ _AFFIRM_CORE = re.compile(rf"\b(?:{_YES})\b", re.I)
 _NO = (r"nein|nei|nee|nö|ne|no|non|nope|nicht n[öo]tig|brauch\w* ich nicht|muss nicht sein|lieber nicht|im moment nicht|"
        r"jetzt nicht|kein bedarf|das reicht(?: mir)?(?: schon)?|das genügt(?: mir)?|schon gut|passt(?: so| schon)?|"
        r"pas besoin|ça va|c'est bon|non serve|va bene così|not now|no need|i'm good")
-_NO_FILL = r"danke|merci|vielen dank|thanks|thank you|grazie|ok|okay|gut|guet|das|so|aber|schon|mal"
+_NO_FILL = r"danke|merci|vielen dank|thanks|thank you|grazie|ok|okay|gut|guet|das|so|schon|mal"
 _DECLINE = re.compile(rf"^(?:(?:{_NO}|{_NO_FILL})[\s.,!]*)+$", re.I)
 _DECLINE_CORE = re.compile(rf"\b(?:{_NO})(?!\w)", re.I)
 _BYE = (r"tsch[üu]ss\w*|ade|adieu|uf wiederluege|auf wieder(?:hören|sehen|luege)|wiederhören|wiedersehen|"

@@ -149,7 +149,7 @@ FIXED: dict[str, dict[str, str]] = {
 }
 
 # The question Cassie ends a turn with, when one fits: the next useful step, in fixed words. Code picks it (session
-# `_offer`) and knows what a "yes" to each one means (session `_take`); Apertus never writes one.
+# `_offer`) and knows what a "yes" to each one means (session `_reply`); Apertus never writes one.
 FOLLOW_UP: dict[str, dict[str, str]] = {
     "selbstbehalt": {
         "de": "Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht?",

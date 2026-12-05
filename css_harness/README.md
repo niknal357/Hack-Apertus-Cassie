@@ -22,7 +22,7 @@ async for out in session.events(): ...
 uv run python -m css_harness.lab "Was ist eine Franchise?" "Rechnung 1000, Franchise 300, was zahle ich?"
 uv run python -m css_harness.lab --profile lea "Wie viel von meiner Franchise ist noch offen?"
 
-uv run --group dev pytest css_harness -q          # 385 tests, no model, a few seconds
+uv run --group dev pytest css_harness -q          # 391 tests, no model, a few seconds
 uv run python -m css_harness.evals.labels         # 63 live turns: does Apertus pick the right label and figures?
 ```
 
@@ -189,7 +189,7 @@ Code builds every card from structured data. Apertus never writes one.
 | `route` | `deep` | `deps.llm` route of Apertus 70B |
 | `guard` | `True` | css_guard on the question and on every written sentence |
 | `max_sentences` | 3 | sentences Apertus writes per answer; a follow-up question may follow |
-| `follow_ups` | `True` | end a turn with a follow-up question when one fits, take the reply to it, and answer a thank-you or goodbye in fixed words |
+| `follow_ups` | `True` | end a turn with a follow-up question when one fits, take the reply to it, and answer a thank-you or goodbye in fixed words. Apertus's own question back (`@RUECKFRAGE`) works without it |
 | `max_tokens` | 230 | per Apertus call |
 | `cards_k` | 3 | rule cards added by search |
 | `history_turns` | 6 | earlier turns in the prompt |
@@ -218,7 +218,7 @@ The misses change a little from run to run: a figure Apertus carried over from t
 ## Known limits
 
 - A follow-up question exists for the core topics only (Franchise, Selbstbehalt, bills, changing the Franchise). After any other answer Cassie asks whether anything is still open, twice per call at most, and after that her answers end without a question.
-- A "ja" or "nein" to a follow-up question is read by word lists. A reply they do not know ("von mir aus") goes to Apertus with the conversation so far, which then answers without knowing what code had offered.
+- A "ja" or "nein" to a follow-up question is read by word lists. A reply they do not know ("von mir aus") goes to Apertus with the conversation so far, Cassie's question included, and Apertus decides what it means.
 - In the browser, a "ja" shorter than 0.6 s said while Cassie is still speaking the question counts as a "mhm" and is not sent (`voice-session.service.ts`). The caller has to say it again after the question.
 - Apertus asks back only when it is sure the request is unclear: of 5 unclear requests in the label test it asked back on 3 and answered the other 2.
 - Four questions are decided by word lists instead of Apertus: emergencies and thoughts of suicide, "which Franchise should I take?", "show me all levels" and "a person, please". A phrasing the lists miss goes to Apertus, where css_guard and the sentence checks still apply. An emergency worded in a way the list does not know gets the doctor sentences, and 144 only as their last sentence.

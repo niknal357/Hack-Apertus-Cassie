@@ -308,6 +308,48 @@ async def test_no_offer_when_the_caller_asked_for_a_person_while_the_answer_was_
     assert next(e for e in ev if isinstance(e, TurnDone) and e.turn_id == 1).behaviour == "handover" and s._open is None
 
 
+async def test_a_request_for_another_step_is_not_a_yes_to_the_open_offer():
+    llm = FakeLLM(FRANCHISE, "@RECHNEN rechnung=? franchise=? bezahlt=? selbstbehalt=?")
+    s = on(llm)
+    assert said(await ask(s, 1, "was ist die franchise"))[-1] == Q["selbstbehalt"]
+    ev = await ask(s, 2, "rechnen sie mir das aus")
+    assert not s.turns[2].ask and len(llm.prompts) >= 2 and done(ev).checks.get("offer_reply") != "yes"  # Apertus reads it
+    assert guards.affirms("rechnen sie mir das aus")  # to the offer of a calculation it is a yes
+
+
+async def test_a_ciao_that_opens_the_call_is_a_greeting_not_a_goodbye():
+    llm = FakeLLM("@ANDERES_THEMA\nGuten Tag, ich helfe Ihnen bei Fragen zur Krankenversicherung.")
+    s = on(llm)
+    ev = await ask(s, 1, "ciao")
+    assert len(llm.prompts) == 1 and "closing" not in done(ev).checks
+
+
+async def test_a_short_question_after_a_yes_is_searched_with_what_the_yes_stood_for():
+    llm = FakeLLM(FRANCHISE, "@ANTWORT\nNach der Franchise zahlen Sie 10 Prozent Selbstbehalt. [2]", MODEL)
+    s = on(llm)
+    await ask(s, 1, "was ist die franchise")
+    await ask(s, 2, "ja gern")
+    await turn(s, 3, "und bei kindern")
+    assert texts.FOLLOW_UP_ASKS["selbstbehalt"] in s._search_text(s.turns[3])
+
+
+async def test_an_offer_and_the_reply_to_it_in_french():
+    llm = FakeLLM("@ANTWORT\nVous payez d'abord la franchise vous-même. [1]")
+    s = on(llm)
+    ev = await ask(s, 1, "qu'est-ce que la franchise dans l'assurance de base, s'il vous plaît")
+    assert said(ev)[-1] == texts.FOLLOW_UP["selbstbehalt"]["fr"]
+    ev = await ask(s, 2, "non merci")
+    assert said(ev) == checker.split_sentences(texts.fixed("offer_declined", "fr"))
+
+
+async def test_the_question_back_is_followed_up_also_without_offers():
+    llm = FakeLLM("@RUECKFRAGE\nMeinen Sie die Franchise oder das Modell?", "@RUECKFRAGE\nWirklich das Modell?")
+    s = make(llm)[0]
+    await ask(s, 1, "kann ich noch wechseln")
+    ev = await ask(s, 2, "das modell")
+    assert "Die Person antwortet auf deine Rückfrage" in llm.prompts[1] and "Wirklich das Modell?" not in said(ev)
+
+
 # ---------------------------------------------------------------------------------------------- the question back
 
 async def test_an_unclear_request_gets_one_question_back_and_the_reply_is_read_with_it():
@@ -329,6 +371,7 @@ async def test_the_question_back_is_open_for_the_reply_and_is_not_asked_twice_in
     await ask(s, 1, "kann ich noch wechseln")
     ev = await ask(s, 2, "die krankenkasse")
     assert "Die Person antwortet auf deine Rückfrage «Möchten Sie die Franchise, das Modell oder die Krankenkasse wechseln?»" in llm.prompts[1]
+    assert "Ihre Frage davor war: «kann ich noch wechseln»" in llm.prompts[1]
     assert said(ev) == [*checker.split_sentences(texts.fixed("no_source", "de")), CONTACT]  # no second question: to CSS
     assert any(isinstance(e, Handover) for e in ev)
     llm.script += ["@RUECKFRAGE\nMöchten Sie die Franchise oder die Krankenkasse wechseln?", "@RUECKFRAGE"]
@@ -347,6 +390,10 @@ async def test_a_question_about_health_or_identity_is_never_asked():
     assert not checker.asks_personal("Die Behandlung zahlen Sie zuerst selbst.")
     assert checker.asks_personal("Wie heißen Sie?") and checker.asks_personal("Bitte nennen Sie mir Ihren vollständigen Namen.")
     assert not checker.asks_personal("Bitte reichen Sie Ihre Rechnung über das Kundenportal ein.")
+    for ok in ("Do you want to switch your deductible or your health insurer?", "Geht es um das Behandlungsjahr oder um eine Rechnung?",
+               "Souhaitez-vous changer de franchise ou d'assurance-maladie ?"):
+        assert not checker.asks_personal(ok), ok
+    assert checker.asks_personal("How is your health?") and checker.asks_personal("De quelle maladie souffrez-vous ?")
     s = on(FakeLLM("@ANTWORT\nBitte nennen Sie mir Ihren vollständigen Namen. Die Franchise zahlen Sie zuerst selbst. [1]"))
     assert said(await ask(s, 2, "was ist die franchise"))[0] == "Die Franchise zahlen Sie zuerst selbst."
     for k, v in texts.FOLLOW_UP.items():
@@ -384,7 +431,7 @@ def test_a_plain_no(text):
     assert guards.declines(text) and not guards.affirms(text)
 
 
-@pytest.mark.parametrize("text", ["ja aber wie ist das im spital", "nein ich meinte die franchise", "ja 1200 franken", "gut", "danke",
+@pytest.mark.parametrize("text", ["ja aber wie ist das im spital", "nein ich meinte die franchise", "ja 1200 franken", "gut", "danke", "nein, aber",
                                   "ja ich habe kopfschmerzen", "nein, 1200", "was heisst das", "genau", "ja und für kinder"])
 def test_not_a_plain_yes_or_no(text):
     assert not guards.affirms(text) and not guards.declines(text)

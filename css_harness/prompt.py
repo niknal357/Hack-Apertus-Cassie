@@ -108,8 +108,9 @@ Erkläre jetzt in höchstens zwei kurzen Sätzen, wie sich das zusammensetzt. Ve
 # asked for with it. `REPLIED`: the caller answers Cassie's question back about what they meant.
 ACCEPTED = ("Hinweis des Systems: Du hast gefragt: «{offer}» Die Person hat Ja gesagt. Ihre Frage ist jetzt: «{request}» "
             "Beantworte sie aus den Quellen. Beginne mit der Steuerzeile @ANTWORT.")
-REPLIED = ("Hinweis des Systems: Die Person antwortet auf deine Rückfrage «{offer}». Beantworte jetzt ihre Frage in diesem Sinn, "
-           "so gut es die Quellen erlauben. Stelle keine weitere Rückfrage: @RUECKFRAGE ist jetzt nicht erlaubt.")
+REPLIED = ("Hinweis des Systems: Die Person antwortet auf deine Rückfrage «{offer}». Ihre Frage davor war: «{question}» "
+           "Beantworte jetzt genau diese Frage, so wie die Person sie gemeint hat, so gut es die Quellen erlauben. "
+           "Stelle keine weitere Rückfrage: @RUECKFRAGE ist jetzt nicht erlaubt.")
 
 FOLLOW_UP = """Die Person fragt zur letzten Berechnung des Systems nach. Beantworte nur ihre Frage, in höchstens zwei kurzen Sätzen, mit den Zahlen dieser Berechnung. Rechne nicht neu und wiederhole nicht die ganze Berechnung. Beginne mit der Steuerzeile @ANTWORT."""
 
