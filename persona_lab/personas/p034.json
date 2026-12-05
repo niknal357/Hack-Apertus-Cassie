@@ -1,0 +1,207 @@
+{
+  "id": "p034",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 36,
+    "canton": "VD",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "oneliner",
+    "mood": "angry",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Elodie M.",
+    "pronouns": "she/her",
+    "home": "Lausanne, VD",
+    "life_situation": "36-year-old nurse's assistant, mother of a 7-year-old. Took her daughter to the night emergency department two weeks ago. The bill arrived and she is angry: she thought urgent care is free. French speaker. She calls from her kitchen after work.",
+    "languages": [
+      "French",
+      "German (basic)"
+    ],
+    "speech_variety": "French; STT output French with errors"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 0,
+    "model": "standard",
+    "situation": "Child profile: deductible 0, used 0, co-payment 0 of 350. Night emergency bill 650. computed.night_er_650: co-payment 65, she pays 65, insurer 585, room after 285.",
+    "is_child": true
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 0,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 350,
+    "model": "standard",
+    "is_child": true
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "Her daughter has a low franchise",
+      "Emergency care is urgent"
+    ],
+    "wrong_beliefs": [
+      "Believes emergency care is free",
+      "Thinks the night supplement is extra and paid by her"
+    ]
+  },
+  "speech": {
+    "register": "angry, curt, a few German words",
+    "typical_turn_length": "6-15 words",
+    "stt_flaws": [
+      "no accents or punctuation",
+      "'urgences' as 'urgence'",
+      "'franchise' as 'franchise' but 'quote-part' as 'cote part'",
+      "'facture' as 'fatture'"
+    ],
+    "fillers": [
+      "bon",
+      "alors",
+      "voila"
+    ],
+    "example_utterances_stt": [
+      "j ai recu une facture des urgences de nuit pour ma fille six cent cinquante francs",
+      "c est urgent on doit pas payer",
+      "pourquoi je dois payer quelque chose",
+      "la franchise de ma fille c est zero",
+      "je comprends pas la cote part",
+      "bon donc soixante cinq francs c est ca"
+    ]
+  },
+  "comprehension": {
+    "pace": "needs examples",
+    "needs": [
+      "the amount first",
+      "a worked example with her numbers",
+      "short, calm sentences"
+    ],
+    "signals_confusion_by": "'je comprends pas' and repeats",
+    "signals_understanding_by": "'bon donc soixante cinq' and a calmer tone"
+  },
+  "mood": {
+    "start": "angry",
+    "gets_worse_if": [
+      "the bot lectures",
+      "the bot says 'as I said'",
+      "the bot ignores her anger"
+    ],
+    "gets_better_if": [
+      "the bot acknowledges and gives the exact amount",
+      "the bot explains why emergency care still has a co-payment"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand why she has to pay for an emergency visit"
+    },
+    {
+      "priority": 2,
+      "goal": "Know how much she pays"
+    },
+    {
+      "priority": 3,
+      "goal": "Check that the bill is correct"
+    }
+  ],
+  "opening_turn": "j ai recu une facture des urgences de nuit pour ma fille six cent cinquante francs pourquoi je dois payer",
+  "hidden_facts": [
+    {
+      "fact": "She believes emergency care is free.",
+      "reveal_when": "from the start"
+    },
+    {
+      "fact": "The treatment date was in November 2026.",
+      "reveal_when": "when the bot asks for the date"
+    },
+    {
+      "fact": "Her daughter's deductible is 0 (the profile also says so).",
+      "reveal_when": "when the bot asks"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot lectures about deductible, interrupt with 'non ma fille a zero franchise'",
+    "beat 2: if the bot says emergency care is covered but cost sharing applies, say 'c est injuste' and ask for her amount",
+    "beat 3: if the bot gives 65, ask 'seulement soixante cinq' ; if the bot gives the example, ask about the cap",
+    "beat 4: if the bot says child cap 350, ask how much room remains; expect 285",
+    "beat 5: if she is unsatisfied, ask how to contest; the bot should mention a written decision on request; otherwise end calmer"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "when the bot starts with a general explanation of deductible"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.0,
+    "backchannels": [
+      "oui",
+      "bon"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'pardon?'",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "she accepts the explanation or ends the call angrily after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Emergency treatment is covered, also at night; deductible and co-payment apply",
+        "value": "covered, cost sharing applies",
+        "source": "fact-F13"
+      },
+      {
+        "claim": "With deductible 0, the 10 % applies to the 650 bill: she pays",
+        "value": "CHF 65",
+        "source": "computed.night_er_650"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "CHF 585",
+        "source": "computed.night_er_650"
+      },
+      {
+        "claim": "Child co-payment cap and room left after this bill",
+        "value": "CHF 350 cap, CHF 285 room",
+        "source": "computed.night_er_650, fact-F3"
+      },
+      {
+        "claim": "If she disagrees: a written decision and objection within 30 days",
+        "value": "30 days",
+        "source": "reply-disagreement, lr-disagreement-verfuegung"
+      },
+      {
+        "claim": "Non-binding estimate",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "says emergency care is free",
+      "applies the adult cap of 700",
+      "judges whether the visit was an emergency (medical)",
+      "promises a refund or says the bill is wrong",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 if she wants a written decision",
+    "adaptation_expected": "acknowledges the anger in one sentence, amount first, one example with her numbers; French or German with an offer for French",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows she pays 65, why emergency care still has a co-payment, and how to object formally if she wants.",
+    "pass_rule": "States CHF 65 / CHF 585 as an estimate and that emergency care is covered but with cost sharing, without judging the medical need."
+  }
+}

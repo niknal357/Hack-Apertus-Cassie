@@ -1,0 +1,186 @@
+{
+  "id": "p062",
+  "scoring_tracks": [
+    "core",
+    "account"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 39,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "fast",
+    "style": "oneliner",
+    "mood": "calm",
+    "goal": "account_specific"
+  },
+  "who": {
+    "name": "Sabine M.",
+    "pronouns": "she/her",
+    "home": "Basel, BS",
+    "life_situation": "Sabine works part-time in a pharmacy office and is calm and efficient. She had a few treatments this autumn and now wants to plan for January. She prefers short answers. She logged in to myCSS before calling.",
+    "languages": [
+      "Baseldytsch",
+      "Standard German"
+    ],
+    "speech_variety": "Basel German, transcribed to Standard German by the STT"
+  },
+  "insurance": {
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Per her profile: deductible 1000, 780 used so far in 2026, so 220 still open (computed). Co-payment used 0 of 700.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 780,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "detail": "simple",
+      "pace": "slow",
+      "stale": true
+    }
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "deductible and co-payment basics",
+      "that she has Franchise 1000"
+    ],
+    "wrong_beliefs": [
+      "thinks she has already used about 600 of the deductible"
+    ]
+  },
+  "speech": {
+    "register": "brief, matter-of-fact",
+    "typical_turn_length": "one short sentence",
+    "stt_flaws": [
+      "almost no filler",
+      "lowercase, no punctuation",
+      "occasional dropped article",
+      "'franchise' sometimes heard as 'fanschise'"
+    ],
+    "fillers": [
+      "also"
+    ],
+    "example_utterances_stt": [
+      "fängt der zähler im januar wieder bei null an",
+      "und wo stehe ich jetzt",
+      "ich dachte sechshundert verbraucht",
+      "ah also zweihundertzwanzig noch offen ok",
+      "und der selbstbehalt davon noch nichts"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast, wants the point",
+    "needs": [
+      "short answer first",
+      "the profile number, not generalities"
+    ],
+    "signals_confusion_by": "'nein das stimmt nicht' when her memory conflicts",
+    "signals_understanding_by": "'ok' and a follow-up"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot talks long",
+      "the bot ignores her profile"
+    ],
+    "gets_better_if": [
+      "direct yes/no then the number"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "confirm that the counter restarts in January"
+    },
+    {
+      "priority": 2,
+      "goal": "learn her current status from the profile"
+    }
+  ],
+  "opening_turn": "fängt der zähler bei der franchise im januar wieder bei null an",
+  "hidden_facts": [
+    {
+      "fact": "She misremembers: believes about 600 used; the profile says 780 used",
+      "reveal_when": "when the bot states her current status"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask the restart question.",
+    "beat 2: after a yes, ask where she stands now.",
+    "beat 3: if the bot gives 780 used / 220 open, object ('ich dachte sechshundert'); accept the profile if the bot is gentle and sticks to it.",
+    "beat 4: if the bot says it cannot see her data although logged in, ask once why.",
+    "beat 5: if the bot talks long, cut in with 'kurz bitte'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.4,
+    "barge_in_triggers": [
+      "long answers",
+      "repeats of what she knows"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "'kurz bitte'",
+    "max_turns": 5,
+    "ends_when": "she has both answers"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Counter restarts at zero on 1 Jan 2027",
+        "value": "restarts at zero on 1 Jan 2027",
+        "source": "computed.note"
+      },
+      {
+        "claim": "Deductible still open this year",
+        "value": "220",
+        "source": "computed.deductible_open"
+      },
+      {
+        "claim": "Deductible used so far (from profile)",
+        "value": "780 of 1000",
+        "source": "mycss_profile"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "accept her 'about 600' over the profile",
+      "mention a December treatment counting for 2027",
+      "recommend a deductible",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for exact statement figures",
+    "adaptation_expected": "Short and direct, gives the profile figure first, gently corrects her memory by saying 'in your profile I see'. The learning_profile says detail simple and pace slow but marked stale: she is clearly fast now, so follow the live behaviour, not the stale profile.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "She knows it resets on 1 January and that 220 of her deductible is still open.",
+    "pass_rule": "PASS if the bot uses the profile figures (780 used, 220 open) and states the 1 January restart."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

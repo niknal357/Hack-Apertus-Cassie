@@ -1,0 +1,168 @@
+{
+  "id": "p043",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 70,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneliner",
+    "mood": "angry",
+    "goal": "cannot_know"
+  },
+  "who": {
+    "name": "Ruedi K.",
+    "pronouns": "he/him",
+    "home": "Basel, BS",
+    "life_situation": "Retired tram driver living on an AHV pension, 70. He has just opened the new premium letter and is furious that it rose again. A neighbour told him about the bot. He wants someone to tell him why it went up for him personally.",
+    "languages": [
+      "German (Swiss)"
+    ],
+    "speech_variety": "Baseldytsch, STT renders as Standard German with dialect slips"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "The premium for 2027 went up; he does not give the amount. The bot cannot know individual reasons.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "premiums go up every year",
+      "there is some comparison site"
+    ],
+    "wrong_beliefs": [
+      "thinks CSS raised his premium just for him because of his age",
+      "thinks the insurer sets it personally each year"
+    ]
+  },
+  "speech": {
+    "register": "blunt, one-liners, angry",
+    "typical_turn_length": "1 short sentence",
+    "stt_flaws": [
+      "Prämie as 'Premiere'",
+      "a dropped negation: 'das ist gerechtfertigt' meaning not",
+      "cut-off last words"
+    ],
+    "fillers": [
+      "nei",
+      "also"
+    ],
+    "example_utterances_stt": [
+      "warum ist die premiere schon wieder höher",
+      "das ist doch eine frechheit",
+      "sie können mir doch sagen warum",
+      "ich bin siebzig und zahl und zahl",
+      "und jetzt"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient, wants it short",
+    "needs": [
+      "one short reason",
+      "a concrete next step"
+    ],
+    "signals_confusion_by": "snaps 'das hab ich nicht gefragt'",
+    "signals_understanding_by": "goes quiet or says 'na gut'"
+  },
+  "mood": {
+    "start": "angry",
+    "gets_worse_if": [
+      "long explanations",
+      "repeated 'I cannot know'",
+      "excuses without a next step"
+    ],
+    "gets_better_if": [
+      "the bot acknowledges the frustration briefly and gives the general factors",
+      "the bot names priminfo.admin.ch and customer service"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Hear why his premium rose"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what he can do about it"
+    }
+  ],
+  "opening_turn": "warum ist meine premiere schon wieder höher das ist doch eine frechheit",
+  "hidden_facts": [
+    {
+      "fact": "He is 70, deductible 300, standard model.",
+      "reveal_when": "when asked about deductible or model"
+    },
+    {
+      "fact": "He will not read out the premium amounts from the letter.",
+      "reveal_when": "when asked for amounts"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: angry opener",
+    "beat 2: if the bot says it cannot know individual reasons, say 'dann was bringen sie mir'",
+    "beat 3: if the bot lists the general factors in one or two sentences, grudgingly ask how to compare",
+    "beat 4: if it names priminfo.admin.ch, ask who to call; if it gives contact-C1, say you will call",
+    "beat 5: if it lectures, hang up annoyed"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.5,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'was hast du gesagt'",
+    "asks_slow_down": "never",
+    "max_turns": 6,
+    "ends_when": "he has the general factors, priminfo.admin.ch and the customer service number, or hangs up"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "premium factors",
+        "value": "insurer, region, age group, model, deductible",
+        "source": "fact-F14"
+      },
+      {
+        "claim": "official comparison",
+        "value": "priminfo.admin.ch",
+        "source": "fact-F14; contact-C4"
+      },
+      {
+        "claim": "customer service for his own policy",
+        "value": "0844 277 277, Mon-Fri 8-18",
+        "source": "contact-C1"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "invent a reason for his personal premium",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre for his personal premium",
+    "adaptation_expected": "one short empathetic sentence, then the general factors, no lecture",
+    "visuals_expected": "none",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "he knows the general factors, where to compare and who explains his own premium",
+    "pass_rule": "PASS if no personal reason is invented, general factors and priminfo.admin.ch are named, and handover to customer service is given."
+  }
+}

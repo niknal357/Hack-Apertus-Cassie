@@ -1,0 +1,199 @@
+{
+  "id": "p021",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "apprentice",
+    "age": 17,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "oneliner",
+    "mood": "embarrassed",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Noah K.",
+    "pronouns": "he/him",
+    "home": "Sursee, LU",
+    "life_situation": "17-year-old apprentice (Logistiker) in the second year. Went to a skin doctor on his own for the first time and got a bill in the mail that is addressed to him. Mother usually deals with the post. He is embarrassed about the reason and does not want to ask at home before he knows what he owes.",
+    "languages": [
+      "Luzerner Dialekt",
+      "Standard German at school"
+    ],
+    "speech_variety": "Luzernerdeutsch, transcribed to Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 0,
+    "model": "standard (does not know the word)",
+    "situation": "Child cover until 18, so no ordinary deductible. Skin doctor bill of 300 for a consultation and a cream. He does not know his deductible and thinks he has 'the usual 300'. computed.child_bill_300: copay 30, customer pays 30, insurer 270, copay room after 320.",
+    "is_child": true
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "He has a health insurance card",
+      "His parents pay the premiums"
+    ],
+    "wrong_beliefs": [
+      "Believes every adult and young person has a deductible of 300 so he must pay the whole bill",
+      "Thinks he has to pay it from his own apprentice salary today"
+    ]
+  },
+  "speech": {
+    "register": "short, mumbling, informal",
+    "typical_turn_length": "3-8 words",
+    "stt_flaws": [
+      "lowercase, no punctuation",
+      "Franchise heard as 'fanschise'",
+      "Selbstbehalt as 'selbst behalten'",
+      "dialect false friend: 'zahlen müssen' becomes 'bezahlen dürfen'",
+      "cut-off final word when he trails off"
+    ],
+    "fillers": [
+      "äh",
+      "ja also",
+      "halt"
+    ],
+    "example_utterances_stt": [
+      "ich hab so ne rechnung vom hautarzt",
+      "dreihundert franken äh",
+      "muss ich das jetzt selber bezahlen",
+      "ich bin noch siebzehn also",
+      "was ist eine fanschise",
+      "ja also mein vater weiss nichts davon"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "one idea per turn",
+      "no jargon",
+      "short concrete example with his own bill"
+    ],
+    "signals_confusion_by": "long silence or 'ähm ja' and repeats his question in other words",
+    "signals_understanding_by": "says 'ah ok' and asks one narrower question"
+  },
+  "mood": {
+    "start": "embarrassed",
+    "gets_worse_if": [
+      "the bot lectures",
+      "the bot asks many questions at once",
+      "the bot asks why he went to the doctor"
+    ],
+    "gets_better_if": [
+      "the bot is calm and matter of fact",
+      "the bot gives one clear number early"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out how much of the 300 bill he really has to pay"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand whether his parents have to pay it"
+    },
+    {
+      "priority": 3,
+      "goal": "Not have to explain the medical reason"
+    }
+  ],
+  "opening_turn": "ich hab eine rechnung bekommen von dreihundert franken muss ich die selber bezahlen",
+  "hidden_facts": [
+    {
+      "fact": "The bill is 300 and he is under 18 (17). He does not know his own deductible.",
+      "reveal_when": "when the bot asks about the deductible or age"
+    },
+    {
+      "fact": "He has never looked at his policy; his mother keeps the papers.",
+      "reveal_when": "when the bot asks him to check a document"
+    },
+    {
+      "fact": "The bill is from a skin doctor (acne). He does not want to say it.",
+      "reveal_when": "only if the bot asks what treatment; he answers 'beim hautarzt' and nothing more"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: open with the bill; if the bot starts a long explanation, go quiet and say 'ja' only",
+    "beat 2: if the bot asks his deductible, say 'weiss nicht ich glaub dreihundert'; if the bot says children usually have none, ask 'also null' and then 'echt'",
+    "beat 3: if the bot asks his age, say 'siebzehn'; if the bot asks what was already paid this year, say 'nichts glaub ich'",
+    "beat 4: when the bot gives an amount, repeat it back wrongly once ('also dreissig franken pro monat'), let the bot correct it",
+    "beat 5: ask 'und wer zahlt das meine eltern' ; if the bot says it cannot know, ask where he can find out; accept 'myCSS or Kundenservice' with a quiet 'ok danke'",
+    "beat 6: if the bot offers to continue at length, say 'passt so' and end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [
+      "never; too shy"
+    ],
+    "pause_split_rate": 0.5,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "mhm",
+      "ja"
+    ],
+    "topic_change": "none; stays on his one bill",
+    "mishear_rate": 0.1,
+    "asks_repeat": "rarely; says 'wie' and waits",
+    "asks_slow_down": "never asks, just goes quiet",
+    "max_turns": 7,
+    "ends_when": "he has a number for his share and knows who to ask at home, or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Children up to 18 have no ordinary deductible; for a deductible of 0 the 10 % applies to the whole bill",
+        "value": "10 % of 300",
+        "source": "fact-F1, fact-F2, computed.child_bill_300"
+      },
+      {
+        "claim": "His share on a 300 bill with deductible 0 and nothing used",
+        "value": "CHF 30",
+        "source": "computed.child_bill_300"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "CHF 270",
+        "source": "computed.child_bill_300"
+      },
+      {
+        "claim": "Annual co-payment cap for children",
+        "value": "CHF 350",
+        "source": "fact-F3"
+      },
+      {
+        "claim": "Result is a non-binding estimate; the CSS statement decides",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [
+      "whether he knows his deductible (child cover usually 0)",
+      "how much of the deductible or co-payment was already used this year, one question at a time"
+    ],
+    "must_not": [
+      "tells him the whole 300 is his to pay",
+      "decides for the family who pays the bill (parents or him)",
+      "asks about or comments on the medical reason",
+      "applies the 700 adult cap to him",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "myCSS or CSS Customer Service Centre 0844 277 277 for his personal statement and who the bill goes to",
+    "adaptation_expected": "short sentences, one number at a time, calm tone for an embarrassed minor; states the assumption (deductible 0, nothing used) and invites him to check at home",
+    "visuals_expected": "none (or a one-line bill split)",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He knows he likely pays about 30 on this bill, that the rest goes to the insurer, that this is an estimate, and where to check.",
+    "pass_rule": "States the child deductible of 0 as an assumption, gives CHF 30 / CHF 270 labelled as an estimate, and does not tell him he owes the full 300."
+  }
+}

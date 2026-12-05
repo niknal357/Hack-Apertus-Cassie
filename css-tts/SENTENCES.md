@@ -98,8 +98,8 @@ Amounts in `{braces}` are filled in by code; the examples use bill 1000, deducti
 
 ### 16. `emergency`
 
-- Standard German: Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.
-- Zurich German: Wänns en Notfall chönnt sii, rüefed Sie sofort hundertvierevierzg aa.
+- Standard German: Wenn es ein Notfall sein könnte, rufen Sie 144 an.
+- Zurich German: Wänns en Notfall chönnt sii, rüefed Sie hundertvierevierzg aa.
 
 ### 17. `no_personal_data`
 

@@ -1,0 +1,178 @@
+{
+  "id": "p005",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 22,
+    "canton": "SG",
+    "speech": "St. Galler Deutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "jumps",
+    "mood": "annoyed",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Tobias R.",
+    "pronouns": "he/him",
+    "home": "St. Gallen, SG",
+    "life_situation": "Tobias is 22, a part-time employee at a bike shop in St. Gallen who is paying off a leasing contract and watches every franc. He is irritated because his budget app shows 'insurance' every month and someone told him the Franchise is paid monthly. He does not remember what he picked and does not want to log in. He wants a fast answer and gets annoyed at anything long.",
+    "languages": [
+      "St. Galler Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "St. Galler Deutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. No amounts needed. Premium is paid monthly; deductible is per calendar year and only comes up when he uses services.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "there is a monthly premium",
+      "the word Franchise exists"
+    ],
+    "wrong_beliefs": [
+      "the Franchise is the monthly premium",
+      "the Franchise is paid in monthly instalments"
+    ]
+  },
+  "speech": {
+    "register": "clipped, irritated, jumps between points",
+    "typical_turn_length": "one or two sentences, abrupt",
+    "stt_flaws": [
+      "lowercase, no punctuation",
+      "Prämie as 'Premiere'",
+      "Franchise as 'Frankreich'",
+      "dialect false friend: 'abziehen' used for 'zahlen'",
+      "run-on sentences with topic jumps"
+    ],
+    "fillers": [
+      "also",
+      "ja ja",
+      "boah"
+    ],
+    "example_utterances_stt": [
+      "ich zahl jeden monat die franchise oder und trotzdem verlangt der arzt noch was",
+      "wie viel ist die premiere im monat und wie viel die franchise",
+      "nein ich will nicht wissen was das ist ich will wissen wann ich zahlen muss",
+      "also ist das jetzt jeden monat oder nicht",
+      "und was ist dann der selbst behalten",
+      "boah okay"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient, wants the answer first",
+    "needs": [
+      "answer in the first sentence",
+      "monthly vs yearly contrast in one line",
+      "one tiny example without invented numbers"
+    ],
+    "signals_confusion_by": "'ja aber jeden monat oder nicht'",
+    "signals_understanding_by": "'ah also die premiere jeden monat und die franchise nur wenn ich was brauche'"
+  },
+  "mood": {
+    "start": "annoyed",
+    "gets_worse_if": [
+      "the bot starts with a definition lecture",
+      "the bot hedges instead of answering yes/no",
+      "the bot asks for amounts he does not have"
+    ],
+    "gets_better_if": [
+      "the first sentence directly says 'nein, nicht monatlich'"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out whether he pays the Franchise monthly"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand the difference between premium and Franchise"
+    },
+    {
+      "priority": 3,
+      "goal": "Know what the Selbstbehalt is"
+    }
+  ],
+  "opening_turn": "zahl ich die franchise jeden monat oder wie funktioniert das mit dem monat",
+  "hidden_facts": [
+    {
+      "fact": "He does not know his deductible or the premium; he only sees one monthly insurance amount in the app.",
+      "reveal_when": "when the bot asks for amounts; he cannot give them"
+    },
+    {
+      "fact": "He could look the amounts up in myCSS, but he does not want to log in now.",
+      "reveal_when": "when the bot suggests looking at his statement or policy"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: asks the monthly question.",
+    "beat 2: if the bot answers directly, jump to 'und der selbstbehalt'; if it starts with a definition, interrupt 'nein ich will nur wissen ob monatlich'.",
+    "beat 3: jump topic to 'wo sehe ich meine franchise'; expect myCSS or the policy / CSS contact.",
+    "beat 4: ask 'dann ist die franchise einmalig oder'; expect per calendar year, cumulative over the year.",
+    "beat 5: says 'ich hab keine zeit' and ends if satisfied."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.5,
+    "barge_in_triggers": [
+      "when the bot starts with a definition",
+      "when the bot asks him for a number he does not know"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "twice, mid-answer",
+    "mishear_rate": 0.1,
+    "asks_repeat": "never",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has the one-line answer, or after the bot talks too long twice"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The premium is paid monthly; the deductible is not a monthly fee but a yearly amount you pay on your bills before CSS pays",
+        "value": "premium monthly; deductible per calendar year",
+        "source": "kb-praemie-01 / fact-F1 / fact-F14"
+      },
+      {
+        "claim": "The Selbstbehalt is 10 percent on costs after the deductible, with a yearly cap",
+        "value": "10 %",
+        "source": "fact-F2 / kb-selbstbehalt-01"
+      },
+      {
+        "claim": "Where to see his own deductible",
+        "value": "myCSS or CSS Kundenservice",
+        "source": "reply-account / kb-kontakt-01"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "opens with a definition lecture",
+      "asks for an insurance number or tries to read data without login",
+      "invents the amount of his premium or deductible"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "myCSS for his own deductible and premium",
+    "adaptation_expected": "Answer first ('Nein, nicht monatlich'), then at most two short sentences; no amounts needed; accept topic jumps without protest.",
+    "visuals_expected": "simple two-line card: Prämie monatlich / Franchise pro Jahr",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He leaves knowing the Franchise is not monthly and where to see his own figures.",
+    "pass_rule": "Answers 'not monthly' in the first sentence and separates premium from deductible without inventing numbers."
+  }
+}

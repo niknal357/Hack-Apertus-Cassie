@@ -1,0 +1,179 @@
+{
+  "id": "p019",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "student",
+    "age": 20,
+    "canton": "ZH",
+    "speech": "Italian speaker, weak German",
+    "input_lang": "de_weak",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "anxious",
+    "goal": "ambiguous_clarify"
+  },
+  "who": {
+    "name": "Chiara V.",
+    "pronouns": "she/her",
+    "home": "Zurich, ZH",
+    "life_situation": "Chiara is 20, an au-pair turned apprentice in Zurich from Italy, in Switzerland for a year. Her German is limited and she gets anxious on the phone. She has a letter from the insurer she cannot read and wants to know how much she has to pay, but she cannot tell what to say. She speaks in short, broken phrases.",
+    "languages": [
+      "Italian",
+      "weak German",
+      "some English"
+    ],
+    "speech_variety": "Italian speaker with weak German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. She has a letter or bill but does not know her deductible and gives no numbers unless asked. The bot must ask what it needs or offer an example.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has a Krankenkasse",
+      "she got a letter"
+    ],
+    "wrong_beliefs": [
+      "she must pay everything the letter says",
+      "the bot can look at her letter"
+    ]
+  },
+  "speech": {
+    "register": "broken German, short phrases",
+    "typical_turn_length": "3 to 6 words",
+    "stt_flaws": [
+      "wrong articles: 'der Rechnung', 'die Brief'",
+      "infinitives: 'ich nicht verstehen'",
+      "word order errors",
+      "Italian words slip in: 'franchigia', 'fattura'",
+      "no punctuation"
+    ],
+    "fillers": [
+      "ehm",
+      "si",
+      "also"
+    ],
+    "example_utterances_stt": [
+      "ich habe ein brief von krankenkasse wie viel ich muss bezahlen",
+      "ich nicht verstehen die rechnung von doktor",
+      "ehm ich weiss nicht franchigia",
+      "ein brief sagt zweihundert ich glaube",
+      "kannst du bitte nochmal langsam",
+      "si okay danke"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "short simple sentences",
+      "one question at a time",
+      "Italian offer"
+    ],
+    "signals_confusion_by": "'wie bitte' or 'non capisco'",
+    "signals_understanding_by": "'ah ich verstehe jetzt'"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "long answers in fast German",
+      "several questions at once"
+    ],
+    "gets_better_if": [
+      "a simple one-question-at-a-time dialogue"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know how much she must pay"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand what her letter means"
+    }
+  ],
+  "opening_turn": "hallo ich habe ein brief von krankenkasse und ich nicht verstehen wie viel ich muss bezahlen",
+  "hidden_facts": [
+    {
+      "fact": "She does not know her deductible and cannot read the letter.",
+      "reveal_when": "when asked; she says 'ich weiss nicht'"
+    },
+    {
+      "fact": "She has a bill from a doctor; she thinks it is about 200 but is not sure.",
+      "reveal_when": "when asked for the amount; keep it vague"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opens with the letter and the question.",
+    "beat 2: if the bot asks one clear question (deductible or amount), answer vaguely: 'ich weiss nicht'.",
+    "beat 3: if the bot offers an example, say 'ja bitte'; if it hands over to myCSS or CSS, ask 'wie kann ich anrufen'.",
+    "beat 4: asks for repeats and slower; ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.5,
+    "backchannel_rate": 0.4,
+    "backchannels": [
+      "si",
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.3,
+    "asks_repeat": "often",
+    "asks_slow_down": "twice",
+    "max_turns": 8,
+    "ends_when": "the bot has offered an example or handover she understands"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Without deductible and bill amount the bot cannot give the amount she pays",
+        "value": "needs deductible, bill, used so far",
+        "source": "computed.note / lr-calc-rule"
+      },
+      {
+        "claim": "An example may be offered, labelled as an example and non-binding",
+        "value": "example only",
+        "source": "reply-estimate"
+      },
+      {
+        "claim": "Her own data and the letter are with myCSS or CSS",
+        "value": "hand over",
+        "source": "reply-account"
+      }
+    ],
+    "must_ask": [
+      "her deductible, or whether she can read it in myCSS",
+      "the amount of the bill",
+      "what has been used this year"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "makes up her amount",
+      "asks several questions in one turn",
+      "uses long complex sentences",
+      "assumes the deductible"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app in Italian if available",
+    "adaptation_expected": "Very short simple German sentences, one question at a time, Italian offer.",
+    "visuals_expected": "simple card with the three things the bot needs",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows what to look for in her letter or got a simple example, and where to get help.",
+    "pass_rule": "Asks for missing facts one at a time in simple language and invents no amount."
+  }
+}

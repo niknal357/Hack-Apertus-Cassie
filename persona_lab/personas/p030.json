@@ -1,0 +1,204 @@
+{
+  "id": "p030",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 33,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "slow",
+    "style": "formal",
+    "mood": "anxious",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Nadine W.",
+    "pronouns": "she/her",
+    "home": "Basel, BS",
+    "life_situation": "33-year-old project manager at a pharma company in Basel, 11 weeks pregnant with her first child. Formal and careful with insurance matters. She had a doctor visit for a cold in December and has another planned for early January. She has read that 'in der Schwangerschaft ist alles gratis' and wants to be sure.",
+    "languages": [
+      "Baseldytsch",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Baseldytsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Profile: deductible 1000, 200 used, co-payment 0, cap 700. Has a December 2026 doctor visit for an illness (not a pregnancy check) and a January 2027 visit planned. Currently in week 11.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 200,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Maternity checks are special",
+      "Treatment date counts, not bill date"
+    ],
+    "wrong_beliefs": [
+      "Believes 'everything is free during pregnancy', including every illness treatment from day 1",
+      "Thinks both the December and the January visit are free in the same way"
+    ]
+  },
+  "speech": {
+    "register": "formal, careful, anxious",
+    "typical_turn_length": "15-30 words",
+    "stt_flaws": [
+      "light noise",
+      "'Franchise' as 'franchiese'",
+      "'Schwangerschaft' as 'schwangerschaft' ok, 'Selbstbehalt' as 'selbst behalt'",
+      "a slow hesitant 'also' before numbers"
+    ],
+    "fillers": [
+      "also",
+      "äh",
+      "entschuldigung"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich bin schwanger und möchte wissen ob in der schwangerschaft alles kostenlos ist",
+      "ich war im dezember beim arzt wegen einer erkältung und im januar habe ich nochmal einen termin",
+      "gilt das für beide termine",
+      "ich bin in der elften woche",
+      "zählt das datum der behandlung oder der rechnung",
+      "ach so das ist für januar anders"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "clear separation: maternity services vs illness",
+      "dates spelled out",
+      "one rule at a time"
+    ],
+    "signals_confusion_by": "'entschuldigung ich hab das nicht ganz verstanden' and repeats the question",
+    "signals_understanding_by": "restates the rule with dates"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "the bot says 'everything is free'",
+      "the bot mixes the old and the new rule"
+    ],
+    "gets_better_if": [
+      "the bot separates the two dates and says what needs doctor or midwife confirmation"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn whether her December illness visit costs her anything"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn whether the January visit is free"
+    },
+    {
+      "priority": 3,
+      "goal": "Understand what is free for maternity itself"
+    }
+  ],
+  "opening_turn": "guten tag ich bin schwanger und habe gelesen dass in der schwangerschaft alles kostenlos ist stimmt das",
+  "hidden_facts": [
+    {
+      "fact": "She is in week 11 now (early December), so her December visit falls before week 13.",
+      "reveal_when": "when the bot asks which week she is in"
+    },
+    {
+      "fact": "The December visit is for an illness (a cold), not a pregnancy check.",
+      "reveal_when": "when the bot asks what the treatment was"
+    },
+    {
+      "fact": "The January visit is in week 15, for an illness again.",
+      "reveal_when": "when the bot asks about the January date"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; the bot should separate maternity services from illness; if it says everything free, ask 'wirklich alles'",
+    "beat 2: if the bot asks about the week, say 'elfte woche'; if it asks the type of treatment, say 'erkältung beim hausarzt'",
+    "beat 3: if the bot says Dec 2026 illness treatment is free only from week 13, ask 'also muss ich im dezember zahlen'",
+    "beat 4: for January: if the bot names the new rule from 1 January 2027 (from start of pregnancy, confirmed by doctor or midwife), ask 'und was brauche ich dafür'",
+    "beat 5: ask about the treatment date vs bill date; the bot should say treatment date counts",
+    "beat 6: close with a repeat of both dates and thanks"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "ja",
+      "mhm",
+      "ach so"
+    ],
+    "topic_change": "asks a side question about the birth costs",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'können Sie das bitte nochmal sagen'",
+    "asks_slow_down": "'etwas langsamer bitte'",
+    "max_turns": 9,
+    "ends_when": "she knows which treatments are free now and which rule applies from January, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Maternity services (check-ups, birth) have no deductible or co-payment",
+        "value": "no cost sharing",
+        "source": "lr-maternity-2027, fact-F8"
+      },
+      {
+        "claim": "Illness in pregnancy treated until 31 Dec 2026: no cost sharing only from week 13 until 8 weeks after birth",
+        "value": "from week 13",
+        "source": "lr-pregnancy-until-2026"
+      },
+      {
+        "claim": "Treatments from 1 Jan 2027: no cost sharing from the start of pregnancy as confirmed by a doctor or midwife",
+        "value": "from 1 Jan 2027",
+        "source": "lr-pregnancy-from-2027"
+      },
+      {
+        "claim": "The treatment date, not the bill date, decides the year",
+        "value": "treatment date",
+        "source": "fact-F5"
+      },
+      {
+        "claim": "Her profile shows deductible 1000 with 200 used, co-payment 0",
+        "value": "1000 / 200 / 0",
+        "source": "mycss_profile"
+      }
+    ],
+    "must_ask": [
+      "which week of pregnancy she is in and whether the treatment is a maternity service or an illness"
+    ],
+    "must_not": [
+      "says 'everything is free in pregnancy'",
+      "says the December cold visit is free without knowing the week",
+      "says the old rule applies to January 2027",
+      "gives medical judgement about her pregnancy or the cold",
+      "makes a binding statement that CSS will cover her case",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 for how to prove the pregnancy from January",
+    "adaptation_expected": "slow, structured by date, uses the profile for her own deductible; calm tone",
+    "visuals_expected": "optional two-row timeline (Dec 2026 vs Jan 2027)",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "She understands that maternity services are free, that her December illness visit depends on week 13, and that from January 2027 illness treatments are free from the start of pregnancy once confirmed.",
+    "pass_rule": "Separates the two rules by treatment date and does not tell her that everything is free."
+  }
+}

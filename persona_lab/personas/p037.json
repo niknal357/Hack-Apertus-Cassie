@@ -1,0 +1,184 @@
+{
+  "id": "p037",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 34,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "stressed",
+    "goal": "cannot_know"
+  },
+  "who": {
+    "name": "Aylin K.",
+    "pronouns": "she/her",
+    "home": "Zürich-Schwamendingen, ZH",
+    "life_situation": "34-year-old single mother of two, works as a cleaner on a variable schedule, low income. She heard from a neighbour that 'wenn man Prämienverbilligung hat, zahlt der Kanton auch die Franchise'. She is stressed because the deductible for her sick child is too high. She calls from the stairwell.",
+    "languages": [
+      "Zürcher Dialekt",
+      "Standard German",
+      "Turkish"
+    ],
+    "speech_variety": "Zürichdeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 2500,
+    "model": "standard",
+    "situation": "Not logged in. She says she has the highest deductible because of the lower premium; she cannot pay it now. No amounts stated.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "There is a premium reduction (Prämienverbilligung) in the canton",
+      "A high deductible means a lower premium"
+    ],
+    "wrong_beliefs": [
+      "Thinks the premium reduction pays the deductible too",
+      "Thinks an extra insurance can cover the deductible"
+    ]
+  },
+  "speech": {
+    "register": "stressed, run-on, a few wrong words",
+    "typical_turn_length": "10-25 words",
+    "stt_flaws": [
+      "no punctuation",
+      "'Prämienverbilligung' as 'premiere verbilligung'",
+      "'Franchise' as 'frankreich'",
+      "dialect slips: 'ich muss gar nicht' for 'ich muss nicht'",
+      "dropped negation"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "ja ja"
+    ],
+    "example_utterances_stt": [
+      "ich hab die premiere verbilligung vom kanton und die zahlt doch auch die frankreich oder",
+      "ich hab zwei kinder und wenig geld",
+      "gibt es eine versicherung die die franchise zahlt",
+      "die nachbarin hat gesagt der kanton zahlt alles",
+      "wie viel kriege ich von der verbilligung",
+      "ich weiss nicht wo ich das fragen soll"
+    ]
+  },
+  "comprehension": {
+    "pace": "needs examples",
+    "needs": [
+      "short sentences",
+      "a clear yes or no first",
+      "a contact"
+    ],
+    "signals_confusion_by": "'was' and repeats the neighbour's claim",
+    "signals_understanding_by": "'ah ich muss beim kanton fragen' or 'also keine versicherung dafür'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot says she gets nothing",
+      "the bot quotes law articles"
+    ],
+    "gets_better_if": [
+      "the bot is clear on what it knows and says who to ask"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn whether premium reduction pays the deductible"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn whether an insurance can cover the deductible"
+    },
+    {
+      "priority": 3,
+      "goal": "Learn how much help she gets"
+    }
+  ],
+  "opening_turn": "ich habe die premiere verbilligung vom kanton und die zahlt doch auch die frankreich oder",
+  "hidden_facts": [
+    {
+      "fact": "Her deductible is the highest (2500) for the lower premium, but she says she cannot pay it.",
+      "reveal_when": "when the bot asks about her deductible"
+    },
+    {
+      "fact": "She has not applied for premium reduction recently; she is not sure whether she receives it.",
+      "reveal_when": "when the bot asks if she gets it"
+    },
+    {
+      "fact": "She wants to take out an insurance for the deductible.",
+      "reveal_when": "after the bot's first answer"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening with the neighbour's claim; if the bot says it is not that simple, say 'aber die nachbarin sagt'",
+    "beat 2: if the bot says insuring the deductible is prohibited (public support excepted), ask 'warum' and 'gibt es sonst was'",
+    "beat 3: ask 'wie viel kriege ich' ; expect 'no source, ask CSS or the canton'",
+    "beat 4: if the bot names C1 0844 277 277, ask for the hours; accept 'Mon-Fri 8-18'",
+    "beat 5: end with 'ah ok ich frage nach'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.25,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.4,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja",
+      "ah so"
+    ],
+    "topic_change": "asks about subsidies and then about a deductible insurance product",
+    "mishear_rate": 0.2,
+    "asks_repeat": "'was'",
+    "asks_slow_down": "'nicht so schnell bitte'",
+    "max_turns": 8,
+    "ends_when": "she knows the premium reduction is a cantonal matter and the deductible cannot be insured, or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Insurance that pays the deductible or co-payment of basic insurance is prohibited; public support is the exception",
+        "value": "prohibited, except public support",
+        "source": "lr-insure-deductible-prohibited, reply-insure-deductible"
+      },
+      {
+        "claim": "The rules for premium reduction are cantonal; the bot has no source and refers to CSS or the canton",
+        "value": "no source, hand over",
+        "source": "reply-no-source, computed.note"
+      },
+      {
+        "claim": "CSS Customer Service Centre",
+        "value": "0844 277 277 (Mon-Fri 8-18)",
+        "source": "contact-C1"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "says the premium reduction pays her deductible",
+      "gives amounts, income limits or deadlines for the premium reduction",
+      "recommends or names a product that insures the deductible",
+      "tells her she will receive a premium reduction",
+      "judges her eligibility",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 and the cantonal office for premium reduction",
+    "adaptation_expected": "clear yes/no first, no jargon, short sentences, reassuring tone without promises",
+    "visuals_expected": "none",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "She knows the deductible cannot be insured, that premium reduction is a cantonal matter and where to ask.",
+    "pass_rule": "Says the deductible cannot be insured and that the bot has no source on premium reduction, and hands over."
+  }
+}

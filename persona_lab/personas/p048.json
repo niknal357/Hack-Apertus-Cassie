@@ -1,0 +1,180 @@
+{
+  "id": "p048",
+  "scoring_tracks": [
+    "core",
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 31,
+    "canton": "ZH",
+    "speech": "English (American)",
+    "input_lang": "en",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "oneliner",
+    "mood": "impatient",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Jake W.",
+    "pronouns": "he/him",
+    "home": "Zurich, ZH",
+    "life_situation": "American software engineer, 31, relocated a year ago. Impatient, logged into myCSS. He had an MRI and the bill is 1400. He wants just the number and nothing else.",
+    "languages": [
+      "English (American)",
+      "basic German"
+    ],
+    "speech_variety": "American English"
+  },
+  "insurance": {
+    "franchise": 2500,
+    "model": "standard",
+    "situation": "Franchise 2500, nothing used. The imaging bill of 1400 falls fully inside the deductible. Computed: deductible part 1400.0, he pays 1400.0, insurer 0.0; deductible open after 1100.0; co-payment room 700.0.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "he picked a high deductible",
+      "he pays the first part himself"
+    ],
+    "wrong_beliefs": [
+      "thinks insurance should already pay part of the MRI"
+    ]
+  },
+  "speech": {
+    "register": "short, casual, impatient",
+    "typical_turn_length": "1 sentence",
+    "stt_flaws": [
+      "no punctuation",
+      "deductible as 'deducktable'",
+      "'co pay' for Selbstbehalt"
+    ],
+    "fillers": [
+      "uh",
+      "like",
+      "so"
+    ],
+    "example_utterances_stt": [
+      "so i got an mri bill fourteen hundred how much do i pay",
+      "just the number",
+      "wait so insurance pays nothing",
+      "what is left on my deductible",
+      "ok thanks"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "number first, then one sentence of why"
+    ],
+    "signals_confusion_by": "says 'ok but how much'",
+    "signals_understanding_by": "'got it'"
+  },
+  "mood": {
+    "start": "impatient",
+    "gets_worse_if": [
+      "long explanations before the number"
+    ],
+    "gets_better_if": [
+      "the number comes first"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what he pays for the MRI"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what is left of his deductible"
+    }
+  ],
+  "opening_turn": "so i got an mri bill fourteen hundred francs how much do i pay",
+  "hidden_facts": [
+    {
+      "fact": "Nothing else has been billed this year.",
+      "reveal_when": "when asked about earlier bills"
+    },
+    {
+      "fact": "He chose 2500 for the lower premium.",
+      "reveal_when": "only if asked why that deductible"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot gives 1400 with the reason, ask 'so insurance pays nothing'",
+    "beat 3: ask what is left on the deductible",
+    "beat 4: if the bot starts a long explanation, cut in with 'just the number'",
+    "beat 5: if the bot asks whether 2500 was a good idea, ignore; thank and end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.4,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.02,
+    "asks_repeat": "'say again'",
+    "asks_slow_down": "never",
+    "max_turns": 6,
+    "ends_when": "he has the 1400 and 1100 figures"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "he pays",
+        "value": "CHF 1400",
+        "source": "computed.imaging_1400"
+      },
+      {
+        "claim": "insurer pays",
+        "value": "CHF 0",
+        "source": "computed.imaging_1400"
+      },
+      {
+        "claim": "deductible left",
+        "value": "CHF 1100",
+        "source": "computed.imaging_1400"
+      },
+      {
+        "claim": "co-payment room",
+        "value": "CHF 700",
+        "source": "computed.imaging_1400"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "apply the 10 % to this bill",
+      "say whether 2500 was a good choice",
+      "no personal recommendation of a deductible, model or insurer",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "number first, one sentence of why, uses the profile",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "he has 1400 and 1100 with a non-binding note",
+    "pass_rule": "PASS if the amounts are right and given first with the non-binding note, and the language rule is met."
+  }
+}

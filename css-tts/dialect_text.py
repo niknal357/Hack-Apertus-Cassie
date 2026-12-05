@@ -260,8 +260,8 @@ SENTENCES: dict[str, dict] = {
         'spoken': 'Ich chan Ihne d gsetzlichi Regle erchläre, aber kei Rächtsberatig für Ihre Fall gäh. Bitte wänded Sie sich defür a d CSS.',
     },
     'emergency': {
-        'display': 'Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.',
-        'spoken': 'Wänns en Notfall chönnt sii, rüefed Sie sofort hundertvierevierzg aa.',
+        'display': 'Wenn es ein Notfall sein könnte, rufen Sie 144 an.',
+        'spoken': 'Wänns en Notfall chönnt sii, rüefed Sie hundertvierevierzg aa.',
     },
     'no_personal_data': {
         'display': 'Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten. Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt.',

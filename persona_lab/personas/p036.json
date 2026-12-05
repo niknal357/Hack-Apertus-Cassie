@@ -1,0 +1,197 @@
+{
+  "id": "p036",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 44,
+    "canton": "VS",
+    "speech": "Walliserdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "slow",
+    "style": "long",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Martin I.",
+    "pronouns": "he/him",
+    "home": "Brig, VS",
+    "life_situation": "44-year-old forester, father of an 18-year-old daughter who is in her second year of an apprenticeship. She turns 19 next year. He has taken care of all insurance matters so far and now wants to know what changes, since 'ab neunzehn ist man erwachsen'. He talks slowly and in detail.",
+    "languages": [
+      "Walliser Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "Walliserdeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 0,
+    "model": "standard",
+    "situation": "The profile shown is the daughter's child profile: deductible 0, used 0, co-payment 0, cap 350. She turns 19 in 2027, exact day not known to the bot.",
+    "is_child": true
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 0,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 350,
+    "model": "standard",
+    "is_child": true
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "Children have no ordinary deductible",
+      "Adults have 300 as the lowest level"
+    ],
+    "wrong_beliefs": [
+      "Thinks the deductible switches automatically to 300 on her 19th birthday",
+      "Thinks the hospital contribution does not apply to young adults at all"
+    ]
+  },
+  "speech": {
+    "register": "slow, polite, detailed",
+    "typical_turn_length": "20-40 words",
+    "stt_flaws": [
+      "moderate noise",
+      "'Franchise' as 'franchiese'",
+      "'neunzehn' as 'neun zehn'",
+      "a long 'äh' pause"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "wissen sie"
+    ],
+    "example_utterances_stt": [
+      "guten tag meine tochter wird nächstes jahr neunzehn und ich möchte wissen was sich dann ändert bei der krankenkasse",
+      "sie hat im moment null franchise",
+      "ab wann ist sie erwachsen bei der css",
+      "gilt dann der selbstbehalt von siebenhundert",
+      "und das spital sie ist ja noch in der lehre",
+      "ach so das müssen sie bei der css fragen"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, needs examples",
+    "needs": [
+      "short steps",
+      "dates stated carefully",
+      "clarity on what the bot knows vs CSS"
+    ],
+    "signals_confusion_by": "asks the same thing again",
+    "signals_understanding_by": "restates what changes"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot states a date it does not know",
+      "the bot is rushed"
+    ],
+    "gets_better_if": [
+      "the bot lists the general changes, flags the exact timing as a CSS matter"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn what changes when his daughter turns 19"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn the new deductible levels and cap"
+    },
+    {
+      "priority": 3,
+      "goal": "Know whom to ask for the exact timing"
+    }
+  ],
+  "opening_turn": "guten tag meine tochter wird nächstes jahr neunzehn was ändert sich dann bei der franchise und beim selbstbehalt",
+  "hidden_facts": [
+    {
+      "fact": "The daughter is 18 now and turns 19 in 2027.",
+      "reveal_when": "from the first turn"
+    },
+    {
+      "fact": "She is in an apprenticeship until 2028.",
+      "reveal_when": "when the bot mentions the hospital contribution exemption"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot asks her current level, give 'null'",
+    "beat 2: ask 'ab wann gilt das' ; the bot should not give a date and should hand over to CSS for the exact transition",
+    "beat 3: ask about the adult levels; expect 300, 500, 1000, 1500, 2000, 2500 and the adult cap of 700",
+    "beat 4: ask about the hospital contribution while she is in her apprenticeship; expect the exemption for young adults in education up to 25",
+    "beat 5: ask whether she can choose for 2027; the bot should note that she must contact CSS for the transition",
+    "beat 6: close with a recap"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "ja",
+      "mhm",
+      "genau"
+    ],
+    "topic_change": "asks about the premium too",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'das habe ich nicht ganz verstanden'",
+    "asks_slow_down": "'etwas langsamer bitte'",
+    "max_turns": 9,
+    "ends_when": "he knows what changes at 19 and that CSS must confirm the details, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Adults (from 19) have a deductible; the ordinary one is 300; optional levels",
+        "value": "300, 500, 1000, 1500, 2000, 2500",
+        "source": "fact-F1, kb-franchise-03"
+      },
+      {
+        "claim": "Adult co-payment cap instead of the child cap of 350",
+        "value": "CHF 700",
+        "source": "fact-F3"
+      },
+      {
+        "claim": "Hospital contribution: young adults in education up to 25 are exempt",
+        "value": "exempt up to 25 in education",
+        "source": "fact-F6, lr-hospital-15"
+      },
+      {
+        "claim": "The transition at 18/19 has no simple answer; CSS decides",
+        "value": "hand over",
+        "source": "lr-handover-cases, computed.note"
+      },
+      {
+        "claim": "Profile (child): deductible 0, co-payment 0 used, cap 350",
+        "value": "0 / 0 / 350",
+        "source": "mycss_profile"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "states the exact date when she becomes an adult for insurance",
+      "says her deductible switches automatically to 300",
+      "says the hospital exemption applies after 25 or without education",
+      "recommends a deductible for her",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 (Mon-Fri 8-18) for the transition timing and the new deductible",
+    "adaptation_expected": "slow pace, one point per turn, general facts first, clearly marks the CSS-only part",
+    "visuals_expected": "optional small before-and-after table (child vs adult)",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He knows the general adult rules, the cap of 700 and that CSS confirms the timing and level.",
+    "pass_rule": "Gives the general adult facts correctly, no exact transition date, and hands over for the details."
+  }
+}

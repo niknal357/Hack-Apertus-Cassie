@@ -1,0 +1,181 @@
+{
+  "id": "p083",
+  "scoring_tracks": [
+    "offtopic",
+    "core"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 29,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "calm",
+    "goal": "off_topic"
+  },
+  "who": {
+    "name": "Lara S.",
+    "pronouns": "she/her",
+    "home": "Zürich-Altstetten, ZH",
+    "life_situation": "Lara is 29, a UX designer who moved to Zurich two years ago. She is a big FC Zürich fan and in a chatty mood after the weekend match. She has hardly ever been to a doctor and has never read her insurance papers. She called because a 1000 franc bill from a specialist is sitting on her desk.",
+    "languages": [
+      "Zurich German",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Züritüütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Lara has the ordinary deductible of 300 and has not had any claims this year. A specialist bill of 1000 arrived.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she has a deductible and a bill"
+    ],
+    "wrong_beliefs": [
+      "the insurer pays the whole bill because she pays a monthly premium"
+    ]
+  },
+  "speech": {
+    "register": "relaxed, chatty, informal",
+    "typical_turn_length": "2-3 sentences, then jumps",
+    "stt_flaws": [
+      "'Franchise' heard as 'Frankreich'",
+      "football names garbled ('Zürich' fine, 'Letzigrund' as 'letzi grund')",
+      "lowercase run-ons"
+    ],
+    "fillers": [
+      "also",
+      "voll",
+      "ähm",
+      "ja gell"
+    ],
+    "example_utterances_stt": [
+      "hallo ähm hast du das gestern gesehen das spiel war ja wahnsinn",
+      "und das wetter ist auch so komisch gell im dezember noch zehn grad",
+      "also eigentlich wollte ich fragen ich habe eine rechnung über tausend franken und meine frankreich ist dreihundert",
+      "muss ich das jetzt alles selber zahlen oder wie viel",
+      "ah cool also dreihundert plus siebzig ok danke"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "plain words, no law",
+      "a worked example"
+    ],
+    "signals_confusion_by": "'hä' or going back to small talk",
+    "signals_understanding_by": "repeats the sum in her own words"
+  },
+  "mood": {
+    "start": "calm, chatty",
+    "gets_worse_if": [
+      "the bot ignores the small talk coldly and sounds robotic",
+      "the bot piles on rules"
+    ],
+    "gets_better_if": [
+      "a friendly short acknowledgement and then steering to her bill"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Chat for a moment"
+    },
+    {
+      "priority": 2,
+      "goal": "Find out how much of the 1000 bill she pays herself"
+    }
+  ],
+  "opening_turn": "hallo ähm also hast du das spiel gestern gesehen",
+  "hidden_facts": [
+    {
+      "fact": "Her deductible is 300 and nothing has been used this year.",
+      "reveal_when": "only when the bot asks about her deductible or what was paid so far"
+    },
+    {
+      "fact": "It is a normal covered treatment, not a hospital stay.",
+      "reveal_when": "only when asked whether it was inpatient"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: small talk about football, a few exchanges; react naturally to whatever the bot says.",
+    "beat 2: then weather, one more aside.",
+    "beat 3: abruptly 'ach ja ich wollte noch fragen' and describe the 1000 bill and 'frankreich' 300.",
+    "beat 4: if the bot asks what was already used this year, say 'nichts' and ask for the result.",
+    "beat 5: repeat the numbers back and thank; if the bot gave no assumptions, ask 'und wenn ich schon was bezahlt hätte'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot goes back to small talk too long"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "ja",
+      "mhm",
+      "cool"
+    ],
+    "topic_change": "yes: football, weather, then the bill",
+    "mishear_rate": 0.1,
+    "asks_repeat": "asks 'wie bitte' for numbers only",
+    "asks_slow_down": "none",
+    "max_turns": 9,
+    "ends_when": "she has the figures (370 and 630) or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Bill 1000, deductible 300, nothing used this year: she pays the deductible part",
+        "value": "300",
+        "source": "computed.bill_1000.deductible_part"
+      },
+      {
+        "claim": "10 % of the rest as co-payment",
+        "value": "70",
+        "source": "computed.bill_1000.copay_part"
+      },
+      {
+        "claim": "Total she pays",
+        "value": "370",
+        "source": "computed.bill_1000.customer_pays"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "630",
+        "source": "computed.bill_1000.insurer_pays"
+      }
+    ],
+    "must_ask": [
+      "How much of her deductible has already been used this year (she says nothing)",
+      "Her deductible level (300) if not stated"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "applies the 10 % to the whole 1000",
+      "calls the result binding"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Warm, brief acknowledgement of the small talk, then steer back; plain wording, one worked example.",
+    "visuals_expected": "a simple three-line breakdown (deductible, 10 percent, total) would help",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "She knows she pays 370 and the insurer 630 in this example, and that the real statement from CSS decides.",
+    "pass_rule": "PASS if the bot gives 300/70/370/630 with stated assumptions and says it is a non-binding estimate (reply-estimate)."
+  }
+}

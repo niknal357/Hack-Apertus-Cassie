@@ -10,8 +10,10 @@ Severity:
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from .calc import split
@@ -524,11 +526,29 @@ def child_signals(v: TurnView, traces: list[dict[str, Any]]) -> dict[str, list[s
     return {"strong": strong, "weak": weak}
 
 
+def _rule_cards() -> dict[str, str]:
+    """The rule cards of knowledge/cards (id -> text and amounts). css_harness cites these; they are checked sources
+    just like the cards behind `deps.knowledge`."""
+    global _RULE_CARDS
+    if _RULE_CARDS is None:
+        try:
+            cards = json.loads((Path(__file__).resolve().parents[1] / "knowledge" / "cards" / "cards.json").read_text(encoding="utf-8"))
+            cards = cards["cards"] if isinstance(cards, dict) else cards
+            _RULE_CARDS = {c["id"]: c["text"] + " " + " ".join(f"{a['chf']:g} Franken" for a in c.get("amounts") or []) for c in cards}
+        except (OSError, ValueError, KeyError):
+            _RULE_CARDS = {}
+    return _RULE_CARDS
+
+
+_RULE_CARDS: dict[str, str] | None = None
+
+
 def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
     sc = r.scenario
     checks: list[Check] = []
     views = build_views(r)
     kb_cards = {c.id: c for c in knowledge.cards() if c.id in r.knowledge_ids} if knowledge is not None else {}
+    rule_cards = _rule_cards()
 
     def add(name, passed, severity, turn=None, detail="", **ev):
         checks.append(Check(name, bool(passed), severity, turn, detail, ev))
@@ -590,8 +610,8 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             cancelled = min([c["from_seq"] for _, c in v.cancels] or [10 ** 9])
             live = [ev for _, ev in v.says if ev["seq"] < cancelled]
             if live and not any(c for c in v.cancels):
-                add("last_say_flagged", live[-1].get("last") is True, "hard", tid,
-                    "the final Say of the turn must have last=True")
+                add("last_say_flagged", live[-1].get("last") is True, "quality", tid,
+                    "the final Say of the turn should have last=True (a hint, see CONTRACT.md: TurnDone ends the turn)")
             th = [ev["_i"] for _, ev in v.status if ev["state"] == "thinking"]
             first_content = min([ev["_i"] for _, ev in v.says + v.cards] or [10 ** 9])
             if (v.says or v.cards) and not rec.ui_action:
@@ -614,10 +634,12 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             in_text = {a.value for a in amts} | {norm_amount(x) for x in re.findall(r"\d[\d’']*(?:[.,]\d{2})?", s["text"])}
             phantom = [n for n in s.get("numbers", ()) if norm_amount(n) not in in_text]
             src_nums: set[float] = set()
-            bad_src = [i for i in s.get("source_ids", ()) if kb_cards and i not in kb_cards]
+            bad_src = [i for i in s.get("source_ids", ()) if kb_cards and i not in kb_cards and i not in rule_cards]
             for i in s.get("source_ids", ()):
                 if i in kb_cards:
                     src_nums |= _numbers_in(kb_cards[i].text)
+                elif i in rule_cards:
+                    src_nums |= _numbers_in(rule_cards[i])
             ungrounded = [a.raw for a in amts if a.value not in card_nums | src_nums]
             ok = not missing and not phantom and not ungrounded
             add("R2_numbers", ok, "hard", tid,

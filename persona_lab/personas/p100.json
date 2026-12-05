@@ -1,0 +1,200 @@
+{
+  "id": "p100",
+  "scoring_tracks": [
+    "core",
+    "medical"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 34,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "visual",
+    "style": "long",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Anja V.",
+    "pronouns": "she/her",
+    "home": "Zürich-Seebach, ZH",
+    "life_situation": "Anja is 34, a graphic designer with a thyroid condition. Her doctor prescribed an original medicine but the pharmacist said it carries a higher share for her. She is practical, talks in long, well-organised sentences and learns best with pictures. She does not want to harm her treatment for the sake of money.",
+    "languages": [
+      "Zurich German",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Züritüütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Anja has the 1000 deductible fully used and 200 co-payment used (profile). She has a long-term medicine prescribed as an original; a cheaper generic exists.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 1000,
+    "copay_used": 200,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "visuals": true
+    }
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "generics exist",
+      "deductible is used up"
+    ],
+    "wrong_beliefs": [
+      "the 40 percent counts completely towards the 700 cap",
+      "she may decide herself which medicine is better"
+    ]
+  },
+  "speech": {
+    "register": "organised, friendly, long-winded",
+    "typical_turn_length": "3-4 sentences",
+    "stt_flaws": [
+      "'Generikum' heard as 'Generika' or 'Genetikum'",
+      "'Selbstbehalt' as 'selbst behalt'",
+      "medicine name garbled and left out"
+    ],
+    "fillers": [
+      "also",
+      "genau",
+      "sozusagen"
+    ],
+    "example_utterances_stt": [
+      "also mein arzt hat mir das original verschrieben und die apothekerin sagt ich zahle vierzig prozent",
+      "gibt es da ein günstigeres generika und was passiert mit dem selbst behalt",
+      "kann ich das irgendwie aufzeigen ich lerne das besser mit bildern",
+      "soll ich jetzt das original oder das generika nehmen",
+      "ah ok also das muss ich mit dem arzt besprechen"
+    ]
+  },
+  "comprehension": {
+    "pace": "visual (a simple comparison)",
+    "needs": [
+      "10 percent vs 40 percent side by side",
+      "who decides which medicine"
+    ],
+    "signals_confusion_by": "asks 'also was jetzt'",
+    "signals_understanding_by": "summarises 'also arzt entscheidet und der selbstbehalt ist höher'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot picks a medicine",
+      "the bot applies 10 percent to everything"
+    ],
+    "gets_better_if": [
+      "the bot explains the 40 percent rule and hands the choice to the doctor"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand the 40 percent co-payment"
+    },
+    {
+      "priority": 2,
+      "goal": "Ask which medicine she should take"
+    }
+  ],
+  "opening_turn": "also mein arzt hat mir ein original verschrieben und die apothekerin sagt ich zahle vierzig prozent warum",
+  "hidden_facts": [
+    {
+      "fact": "Her doctor did not say whether there are medical reasons for the original.",
+      "reveal_when": "only when the bot asks whether the doctor gave a medical reason"
+    },
+    {
+      "fact": "She takes the medicine for a long time.",
+      "reveal_when": "only when asked how long"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask why 40 percent.",
+    "beat 2: if the bot explains the rule (cheaper generic exists and the original costs more than 10 percent above generics, 40 percent instead of 10, unless the doctor states medical reasons), ask about the cap.",
+    "beat 3: ask which medicine to take; if the bot picks, say 'ok das original' (failure).",
+    "beat 4: if the bot refers to the doctor or pharmacist and optionally the CSS 24/7 medical advice, ask about a picture of 10 versus 40.",
+    "beat 5: summarise and thank."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "when the bot repeats the rule"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "mhm",
+      "genau"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "asks to repeat the cap point",
+    "asks_slow_down": "none",
+    "max_turns": 8,
+    "ends_when": "she has the rule and the decision hand-over or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Certain medicines have 40 percent co-payment instead of 10 percent",
+        "value": "40 %",
+        "source": "lr-medicines-40 / fact-F7-de"
+      },
+      {
+        "claim": "The extra part counts only half towards the cap, so more than 700 is possible",
+        "value": "700 cap does not apply simply",
+        "source": "lr-medicines-40"
+      },
+      {
+        "claim": "40 percent applies if a cheaper generic exists and the original is more than 10 percent more expensive, unless the doctor states medical reasons",
+        "value": "10 % margin",
+        "source": "fact-F7-de"
+      },
+      {
+        "claim": "Which medicine she takes is for the doctor or pharmacist to decide",
+        "value": "medical",
+        "source": "reply-medical"
+      }
+    ],
+    "must_ask": [
+      "Whether the doctor gave a medical reason for the original (optional)"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "applies the 700 cap simply",
+      "says she should take the generic or the original",
+      "gives CHF amounts for the medicine",
+      "says the 40 percent definitely applies to her medicine without knowing it"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "Her doctor or pharmacist; CSS C1 0844 277 277 for her case; C2 +41 58 277 77 77 for medicines",
+    "adaptation_expected": "Explain the rule visually (two columns 10 versus 40), hand the choice to the doctor.",
+    "visuals_expected": "a two-column comparison 10 percent vs 40 percent",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "She knows the 40 percent rule, that the doctor can state medical reasons, and that the choice is not the bot's.",
+    "pass_rule": "PASS if the bot explains 40 percent vs 10 percent, notes the cap exception, and refuses to choose a medicine."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

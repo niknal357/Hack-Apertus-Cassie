@@ -265,8 +265,8 @@
   },
   {
    "id": "fixed.emergency.1",
-   "de": "Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.",
-   "dialect": "Wenn es en Notfall chönnt sii, lüüted Si sofort 144 aa.",
+   "de": "Wenn es ein Notfall sein könnte, rufen Sie 144 an.",
+   "dialect": "Wenn es en Notfall chönnt sii, lüüted Si 144 aa.",
    "slots": [],
    "kind": "fixed",
    "source": "texts.FIXED[emergency]#1",
@@ -977,12 +977,17 @@
   },
   {
    "id": "calc.fr_all.1",
-   "de": "Die Rechnung ist nicht höher als der offene Teil Ihrer Franchise.",
-   "dialect": "d Rechnig isch nöd höcher als de offni Teil vo Ihrer Franchise.",
-   "slots": [],
+   "de": "Die Rechnung liegt ganz in Ihrer offenen Franchise von {franchise_open} Franken, darum zahlen Sie sie selbst.",
+   "dialect": "D Rechnig liit ganz i Ihrer offne Franchise vo {franchise_open} Franke, drum zahled Si si selber.",
+   "slots": [
+    {
+     "name": "franchise_open",
+     "type": "amount"
+    }
+   ],
    "kind": "calc",
    "source": "texts.CALC[fr_all]#1",
-   "confidence": "high",
+   "confidence": "medium",
    "needs_native_review": true
   },
   {
@@ -1086,21 +1091,25 @@
   },
   {
    "id": "calc.total.1",
-   "de": "Zusammen zahlen Sie {patient} Franken, und die Versicherung übernimmt {insurer} Franken.",
-   "dialect": "Zäme zahled Si {patient} Franke, und d Versicherig übernimmt {insurer} Franke.",
+   "de": "Für alle {n} Rechnungen zusammen, {bill} Franken, zahlen Sie {patient} Franken.",
+   "dialect": "Für alli {n} Rechnige zäme, {bill} Franke, zahled Si {patient} Franke.",
    "slots": [
     {
-     "name": "patient",
+     "name": "n",
      "type": "amount"
     },
     {
-     "name": "insurer",
+     "name": "bill",
+     "type": "amount"
+    },
+    {
+     "name": "patient",
      "type": "amount"
     }
    ],
    "kind": "calc",
    "source": "texts.CALC[total]#1",
-   "confidence": "high",
+   "confidence": "medium",
    "needs_native_review": true
   },
   {
@@ -1735,17 +1744,17 @@
   },
   {
    "id": "misc.source_line.1",
-   "de": "Die Quelle dazu ist: {title}.",
-   "dialect": "d Quelle dezue isch: {title}.",
+   "de": "Die Quelle dazu ist {name}.",
+   "dialect": "D Quelle dezue isch {name}.",
    "slots": [
     {
-     "name": "title",
+     "name": "name",
      "type": "text"
     }
    ],
    "kind": "source",
    "source": "texts.SOURCE_LINE#1",
-   "confidence": "high",
+   "confidence": "medium",
    "needs_native_review": true
   },
   {
@@ -1795,6 +1804,349 @@
    "kind": "resume",
    "source": "texts.RESUME#1",
    "confidence": "high",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.crisis.1",
+   "de": "Bitte bleiben Sie damit nicht allein.",
+   "dialect": "Bitte bliibed Si demit nöd elei.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[crisis]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.crisis.2",
+   "de": "Die Dargebotene Hand hört Ihnen rund um die Uhr zu, unter der Nummer 143.",
+   "dialect": "Die Dargebotene Hand lost Ihne rund um d Uhr zue, under de Nummere 143.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[crisis]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.crisis_note.1",
+   "de": "Wenn Ihnen alles zu viel wird: Die Dargebotene Hand hört Ihnen rund um die Uhr zu, unter der Nummer 143.",
+   "dialect": "Wenn Ihne alles z vill wird: Die Dargebotene Hand lost Ihne rund um d Uhr zue, under de Nummere 143.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[crisis_note]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.medical_line.1",
+   "de": "Medizinischen Rat gibt es bei der CSS rund um die Uhr unter 058 277 77 77.",
+   "dialect": "Medizinische Rot git's bi de CSS rund um d Uhr under 058 277 77 77.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[medical_line]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.contact.1",
+   "de": "Sie erreichen die CSS unter 0844 277 277 oder in myCSS.",
+   "dialect": "Si erreiched d CSS under 0844 277 277 oder in myCSS.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[contact]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.off_topic.1",
+   "de": "Dabei kann ich leider nicht helfen.",
+   "dialect": "Debii cha-n-i leider nöd helfe.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[off_topic]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.off_topic.2",
+   "de": "Ich erkläre Ihnen gern die Grundversicherung, zum Beispiel Franchise, Selbstbehalt oder Rechnungen.",
+   "dialect": "I erklär Ihne gern d Grundversicherig, zum Biispiel Franchise, Selbstbehalt oder Rechnige.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[off_topic]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.error.1",
+   "de": "Entschuldigung, das hat gerade nicht geklappt.",
+   "dialect": "Entschuldigung, das hät grad nöd klappet.",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[error]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "fixed.error.2",
+   "de": "Können Sie Ihre Frage bitte wiederholen?",
+   "dialect": "Chönd Si Ihri Frog bitte widerhole?",
+   "slots": [],
+   "kind": "fixed",
+   "source": "texts.FIXED[error]#2",
+   "confidence": "high",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.result.1",
+   "de": "Von der Rechnung über {bill} Franken zahlen Sie {patient} Franken selbst, und die Versicherung übernimmt {insurer} Franken.",
+   "dialect": "Vo de Rechnig über {bill} Franke zahled Si {patient} Franke selber, und d Versicherig übernimmt {insurer} Franke.",
+   "slots": [
+    {
+     "name": "bill",
+     "type": "amount"
+    },
+    {
+     "name": "patient",
+     "type": "amount"
+    },
+    {
+     "name": "insurer",
+     "type": "amount"
+    }
+   ],
+   "kind": "calc",
+   "source": "texts.CALC[result]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.chained.1",
+   "de": "Die Rechnung von vorhin habe ich dabei mitgezählt.",
+   "dialect": "D Rechnig vo vorher ha-n-i debii mitzellt.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[chained]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.summed.1",
+   "de": "Ich habe die Rechnungen zusammengezählt.",
+   "dialect": "I ha d Rechnige zämezellt.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[summed]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.total.2",
+   "de": "Die Versicherung zahlt {insurer} Franken.",
+   "dialect": "D Versicherig zahlt {insurer} Franke.",
+   "slots": [
+    {
+     "name": "insurer",
+     "type": "amount"
+    }
+   ],
+   "kind": "calc",
+   "source": "texts.CALC[total]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.profile_franchise.1",
+   "de": "In Ihrem myCSS-Profil steht eine Franchise von {franchise} Franken.",
+   "dialect": "In Ihrem myCSS-Profil stoht e Franchise vo {franchise} Franke.",
+   "slots": [
+    {
+     "name": "franchise",
+     "type": "amount"
+    }
+   ],
+   "kind": "calc",
+   "source": "texts.CALC[profile_franchise]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.profile_franchise.2",
+   "de": "Damit habe ich gerechnet.",
+   "dialect": "Demit ha-n-i grechnet.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[profile_franchise]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.assume_franchise.1",
+   "de": "Ich habe mit der ordentlichen Franchise von {franchise} Franken gerechnet.",
+   "dialect": "I ha mit de ordentliche Franchise vo {franchise} Franke grechnet.",
+   "slots": [
+    {
+     "name": "franchise",
+     "type": "amount"
+    }
+   ],
+   "kind": "calc",
+   "source": "texts.CALC[assume_franchise]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.assume_franchise.2",
+   "de": "Haben Sie eine andere, sagen Sie es mir bitte.",
+   "dialect": "Hend Si en anderi, säged Si mir's bitte.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[assume_franchise]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.other_year.1",
+   "de": "Ich habe für das Behandlungsjahr {year} gerechnet: Franchise und Selbstbehalt zählen in jedem Kalenderjahr neu.",
+   "dialect": "I ha für s Behandligsjohr {year} grechnet: Franchise und Selbstbehalt zelled i jedem Kalenderjohr neu.",
+   "slots": [
+    {
+     "name": "year",
+     "type": "year"
+    }
+   ],
+   "kind": "calc",
+   "source": "texts.CALC[other_year]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.discharge.1",
+   "de": "Den Austrittstag habe ich nicht mitgezählt: für ihn zahlen Sie keinen Spitalbeitrag.",
+   "dialect": "De Ustrittstag ha-n-i nöd mitzellt: für dä zahled Si kein Spitalbitrag.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[discharge]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.compare.1",
+   "de": "Auf dem Bildschirm sehen Sie dieselbe Rechnung von {bill} Franken bei jeder Franchise.",
+   "dialect": "Uf em Bildschirm gsehnd Si die gliich Rechnig vo {bill} Franke bi jeder Franchise.",
+   "slots": [
+    {
+     "name": "bill",
+     "type": "amount"
+    }
+   ],
+   "kind": "calc",
+   "source": "texts.CALC[compare]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.compare.2",
+   "de": "Für jede Stufe steht da, was Sie selbst zahlen und was die Versicherung übernimmt.",
+   "dialect": "Für jedi Stuefe stoht do, was Si selber zahled und was d Versicherig übernimmt.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[compare]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "calc.compare.3",
+   "de": "Eine Empfehlung ist das nicht.",
+   "dialect": "E Empfehlig isch das nöd.",
+   "slots": [],
+   "kind": "calc",
+   "source": "texts.CALC[compare]#3",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_bill_again.1",
+   "de": "Den Betrag habe ich nicht verstanden.",
+   "dialect": "De Betrag ha-n-i nöd verstande.",
+   "slots": [],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_bill_again]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_bill_again.2",
+   "de": "Wie viele Franken stehen auf der Rechnung?",
+   "dialect": "Wie vill Franke stönd uf de Rechnig?",
+   "slots": [],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_bill_again]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_one_bill.1",
+   "de": "Diese Rechnungen rechne ich einzeln, weil für jede Person und jedes Jahr eine eigene Franchise gilt.",
+   "dialect": "Die Rechnige rechne-n-i einzeln, will für jedi Person und jedes Johr e eigeni Franchise gilt.",
+   "slots": [],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_one_bill]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_one_bill.2",
+   "de": "Mit welcher Rechnung soll ich anfangen?",
+   "dialect": "Mit welere Rechnig söll i aafange?",
+   "slots": [],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_one_bill]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_franchise_levels.1",
+   "de": "Die Franchise habe ich nicht verstanden.",
+   "dialect": "D Franchise ha-n-i nöd verstande.",
+   "slots": [],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_franchise_levels]#1",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_franchise_levels.2",
+   "de": "Möglich sind {levels} Franken.",
+   "dialect": "Möglich sind {levels} Franke.",
+   "slots": [
+    {
+     "name": "levels",
+     "type": "text"
+    }
+   ],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_franchise_levels]#2",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "clarify.ask_franchise_levels.3",
+   "de": "Welche haben Sie?",
+   "dialect": "Weli hend Si?",
+   "slots": [],
+   "kind": "clarify",
+   "source": "texts.CLARIFY[ask_franchise_levels]#3",
+   "confidence": "medium",
+   "needs_native_review": true
+  },
+  {
+   "id": "profile.counted.1",
+   "de": "Die in diesem Gespräch berechnete Rechnung ist dabei schon mitgezählt.",
+   "dialect": "D Rechnig, wo-n-i i dem Gspröch grechnet ha, isch debii scho mitzellt.",
+   "slots": [],
+   "kind": "profile",
+   "source": "texts.PROFILE[counted]#1",
+   "confidence": "medium",
    "needs_native_review": true
   }
  ]

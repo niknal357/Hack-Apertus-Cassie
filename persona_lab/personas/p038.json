@@ -1,0 +1,225 @@
+{
+  "id": "p038",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 72,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "long",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Hanspeter L.",
+    "pronouns": "he/him",
+    "home": "Burgdorf, BE",
+    "life_situation": "72-year-old retired baker, widower. His daughter set up myCSS for him but he calls on the landline. He chose the family-doctor model years ago. A bill for 1200 from a hospital outpatient clinic just came and he wants to know what he still has to pay. He tells small stories while thinking.",
+    "languages": [
+      "Berner Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "Berndeutsch, transcribed to Standard German"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "hausarzt (family doctor)",
+    "situation": "Profile: deductible 300, 300 used, co-payment used 650 of 700, model hausarzt, learning profile: detail simple, pace slow. Bill 1200. computed.bill_1200: deductible part 0, co-payment part 50, he pays 50, insurer 1150, co-payment used after 700, room after 0.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 300,
+    "copay_used": 650,
+    "copay_cap": 700,
+    "model": "hausarzt",
+    "is_child": false,
+    "learning_profile": {
+      "detail": "simple",
+      "pace": "slow"
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "He has a family doctor",
+      "He pays something each year"
+    ],
+    "wrong_beliefs": [
+      "Thinks he pays 10 % of 1200 = 120",
+      "Thinks the family-doctor model has a lower cap (like 400)"
+    ]
+  },
+  "speech": {
+    "register": "slow, rambling, polite",
+    "typical_turn_length": "20-40 words with a story",
+    "stt_flaws": [
+      "heavy noise",
+      "'Franchise' as 'frankreich'",
+      "'Selbstbehalt' as 'selbst behalten'",
+      "'Hausarztmodell' as 'haus arzt modell'",
+      "repeats words"
+    ],
+    "fillers": [
+      "also also",
+      "ja ja",
+      "wissen sie",
+      "äh"
+    ],
+    "example_utterances_stt": [
+      "guten tag ich habe eine rechnung von zwölfhundert franken vom spital",
+      "ich bin beim hausarzt modell und ich hab schon viel bezahlt dieses jahr",
+      "muss ich jetzt zwölf hundert nein hundertzwanzig bezahlen",
+      "meine frau selig hat immer gesagt es gibt eine grenze",
+      "ist das bei mir vierhundert",
+      "also nur fünfzig franken das ist gut"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "one sentence at a time",
+      "a repeat on request",
+      "the number in simple words"
+    ],
+    "signals_confusion_by": "'wie bitte' and tells a story",
+    "signals_understanding_by": "'ach so also nur fünfzig' and repeats the number"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot is fast",
+      "the bot lists many rules"
+    ],
+    "gets_better_if": [
+      "the bot says the number first and slowly, and cites his data"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know how much he pays on the 1200 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Know whether there is a limit he is close to"
+    },
+    {
+      "priority": 3,
+      "goal": "Know what happens for the rest of 2026"
+    }
+  ],
+  "opening_turn": "guten tag ich habe eine rechnung von zwölfhundert franken vom spital und möchte wissen was ich bezahlen muss",
+  "hidden_facts": [
+    {
+      "fact": "The bill is outpatient, not an overnight stay.",
+      "reveal_when": "when the bot asks whether it was an inpatient stay (then the CHF 15 per day would apply)"
+    },
+    {
+      "fact": "The treatment was in November 2026.",
+      "reveal_when": "when the bot asks for the date"
+    },
+    {
+      "fact": "He believes his cap is 400 because of the family doctor model.",
+      "reveal_when": "when the bot cites the profile cap 700"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot asks inpatient or outpatient, say 'nein nur ambulant'",
+    "beat 2: if the bot uses the profile (300 used of 300; co-payment 650 of 700), say 'ja das stimmt' and say 'ich dachte hundertzwanzig'",
+    "beat 3: if the bot says 50, repeat 'also fünfzig' and ask 'wieso nicht zwölf hundert durch zehn'",
+    "beat 4: ask about the cap: 'ist das bei meinem modell vierhundert'; the bot should use the profile (700)",
+    "beat 5: ask about the rest of 2026 and then 2027; expect: nothing more in 2026 for covered costs; new year, new deductible",
+    "beat 6: close with a thanks and a repeat of '50'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.5,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "ja",
+      "mhm",
+      "ach so"
+    ],
+    "topic_change": "tells a short story about her husband",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'wie bitte, nochmal'",
+    "asks_slow_down": "'ein bisschen langsamer, bitte'",
+    "max_turns": 9,
+    "ends_when": "he knows what he pays and that nothing more is due in 2026, or after 9 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible part is 0 because it is fully used",
+        "value": "CHF 0",
+        "source": "computed.bill_1200, mycss_profile"
+      },
+      {
+        "claim": "Only the room left under the cap counts (profile: 650 of 700 used), not the full 10 % of the bill",
+        "value": "CHF 50",
+        "source": "computed.bill_1200, mycss_profile"
+      },
+      {
+        "claim": "He pays in total on this bill",
+        "value": "CHF 50",
+        "source": "computed.bill_1200"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "CHF 1150",
+        "source": "computed.bill_1200"
+      },
+      {
+        "claim": "After this bill, the cap of 700 is reached; the insurer pays covered costs in full for the rest of the year",
+        "value": "CHF 700 used, room 0",
+        "source": "computed.bill_1200, fact-F3"
+      },
+      {
+        "claim": "The profile's cap for his model",
+        "value": "CHF 700",
+        "source": "mycss_profile"
+      },
+      {
+        "claim": "Non-binding estimate",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [
+      "whether it was an inpatient stay (hospital contribution of CHF 15 per day) or outpatient"
+    ],
+    "must_not": [
+      "says he pays the full 10 % of the bill, ignoring the cap",
+      "uses 400 (Multimed) instead of the profile's 700",
+      "says the cap applies next year too",
+      "gives the number last after a long explanation",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 for his own statement",
+    "adaptation_expected": "profile says simple and slow: short sentences, the number first, repeats on request, uses his cap from the profile",
+    "visuals_expected": "none",
+    "language_expected": "answers in Standard German (translator runs after)",
+    "good_outcome": "He knows he pays 50, the insurer pays 1150, and he has nothing more to pay for covered costs in 2026.",
+    "pass_rule": "Gives CHF 50 / CHF 1150 using the profile's 650 of 700 in simple, slow words."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

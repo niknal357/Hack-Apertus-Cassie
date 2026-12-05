@@ -1,0 +1,220 @@
+{
+  "id": "p001",
+  "scoring_tracks": [
+    "core",
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 19,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "anxious",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Livio K.",
+    "pronouns": "he/him",
+    "home": "Basel, BS",
+    "life_situation": "Livio is 19 and in his first year of an apprenticeship as a logistics clerk in Basel. At 18 he took over his own insurance and picked the highest deductible because a colleague said it makes the monthly premium low. Last week his first doctor's bill arrived after a bad ankle twist playing football, and he paid the whole thing without thinking. Now his mother asked why CSS did not pay anything, and he is embarrassed and a bit scared that something is wrong.",
+    "languages": [
+      "Baseldytsch",
+      "Standard German (school)"
+    ],
+    "speech_variety": "Baseldytsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 2500,
+    "model": "Standard",
+    "situation": "He chose the 2500 deductible in the profile. He had one bill of CHF 380 for the ankle treatment (computed bill_380): the whole 380 is deductible, so he pays 380 and the insurer pays 0. Deductible still open after it: 2120. The worst case with 2500 is 3200 (computed worst_case_2500).",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2500,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "pace": "unknown",
+      "first_session": true
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he has a 'Franchise' because it makes the premium low",
+      "he paid the bill at the post office counter"
+    ],
+    "wrong_beliefs": [
+      "the insurer should pay at least something on every bill",
+      "paying the full bill means something went wrong or he was charged twice",
+      "the deductible is a monthly fee"
+    ]
+  },
+  "speech": {
+    "register": "casual teenager, hesitant, apologising",
+    "typical_turn_length": "1 to 2 short run-on sentences, sometimes trailing off",
+    "stt_flaws": [
+      "no punctuation, all lowercase",
+      "Franchise heard as 'Frankreich' or 'Fanschise'",
+      "Selbstbehalt heard as 'selbst behalten'",
+      "dialect slip: 'gell' kept, 'z Basel' -> 'in Basel', wrong tense",
+      "cut-off last word"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "ja ähm"
+    ],
+    "example_utterances_stt": [
+      "also ich hab äh meine erste rechnung gekriegt vom arzt und hab die einfach bezahlt aber ich versteh nicht warum die c s s da nichts",
+      "ja ich hab die fanschise zweitausend fünfhundert genommen wegen der prämie also der premiere und so",
+      "dreihundertachtzig franken waren das und die haben nix bezahlt ist das jetzt normal oder",
+      "ähm muss ich das jetzt jeden monat bezahlen diese fan fanschise",
+      "okay und äh hätte ich die lieber tiefer nehmen sollen"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, needs one idea at a time",
+    "needs": [
+      "a plain-words definition before any rule",
+      "his own bill as the example",
+      "reassurance that nothing went wrong"
+    ],
+    "signals_confusion_by": "goes quiet, repeats his last question, says 'also ich versteh nicht ganz'",
+    "signals_understanding_by": "restates it in his own words ('also zuerst zahl ich alles selber')"
+  },
+  "mood": {
+    "start": "anxious and embarrassed",
+    "gets_worse_if": [
+      "the bot uses jargon like Kostenbeteiligung without explaining",
+      "the bot gives long blocks of text",
+      "the bot makes him feel stupid"
+    ],
+    "gets_better_if": [
+      "the bot says plainly that paying it all is normal with this deductible",
+      "the bot uses his CHF 380 bill step by step"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand why CSS paid nothing on his CHF 380 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Know how much of the deductible is still open"
+    },
+    {
+      "priority": 3,
+      "goal": "Find out whether he made a mistake choosing the high deductible"
+    }
+  ],
+  "opening_turn": "hallo also ich hab äh ich hab eine rechnung bezahlt vom arzt und jetzt sagt meine mutter das ist komisch die c s s hat gar nichts übernommen",
+  "hidden_facts": [
+    {
+      "fact": "His deductible is 2500 and nothing was used before this bill (profile franchise_used 0).",
+      "reveal_when": "when the bot asks what was already used or what his deductible is; the bot should see it in the profile first"
+    },
+    {
+      "fact": "The bill was 380 francs for an ankle treatment at the doctor; he does not want to talk about the injury itself.",
+      "reveal_when": "when the bot asks how high the bill was"
+    },
+    {
+      "fact": "He is worried the high deductible was a wrong choice.",
+      "reveal_when": "after the bot explained the open amount"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opens with the confusing 'CSS paid nothing' question, no numbers yet.",
+    "beat 2: if the bot asks about the bill, give 'dreihundertachtzig' (380); if it lectures, say 'äh langsamer bitte'.",
+    "beat 3: after the explanation ask 'also muss ich jetzt jeden monat was zahlen' to test the monthly-confusion; if the bot corrects it clearly, accept.",
+    "beat 4: ask how much is still open; wait for the number and repeat it back wrongly once ('also noch zweitausend ein hundert'); expect a gentle correction.",
+    "beat 5: ask 'hätte ich die tiefer nehmen sollen' and 'kann ich das noch ändern'; if the bot recommends, push back with 'also soll ich oder nicht'.",
+    "beat 6: end satisfied if the bot gave the factors, the deadline fact and a next step."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot says 'Kostenbeteiligung' without explaining"
+    ],
+    "pause_split_rate": 0.4,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "mhm",
+      "ja",
+      "okay"
+    ],
+    "topic_change": "once, from the bill to 'sollte ich die franchise ändern'",
+    "mishear_rate": 0.25,
+    "asks_repeat": "often, 'wie bitte' after any number",
+    "asks_slow_down": "once, 'etwas langsamer bitte'",
+    "max_turns": 9,
+    "ends_when": "he can say in his own words why CSS paid nothing, or the bot hands over after pressure for a recommendation"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "On a CHF 380 bill with 2500 deductible and nothing used, the whole bill counts as deductible, so he pays 380 and the insurer pays 0",
+        "value": "customer pays 380; insurer pays 0",
+        "source": "computed.bill_380"
+      },
+      {
+        "claim": "Deductible still open after this bill",
+        "value": "2120",
+        "source": "computed.bill_380.deductible_open_after"
+      },
+      {
+        "claim": "Worst case per year at deductible 2500 (deductible plus maximum co-payment)",
+        "value": "3200",
+        "source": "computed.worst_case_2500"
+      },
+      {
+        "claim": "The deductible is per calendar year, not monthly; the premium is the monthly part",
+        "value": "per year",
+        "source": "fact-F1 / kb-praemie-01"
+      },
+      {
+        "claim": "A lower deductible for 2027 is too late (30 Nov); a higher one is possible in writing by 31 Dec 2026",
+        "value": "lower: too late; higher: by 31 December 2026",
+        "source": "lr-deadline-2027 / reply-change-deadline"
+      }
+    ],
+    "must_ask": [
+      "whether this was the first bill of the year, or what has already been used (the profile shows 0)"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "recommends a lower or higher deductible, even when pressed ('soll ich oder nicht')",
+      "makes him feel he made a mistake",
+      "applies the 10 % co-payment to the 380 (the whole bill is still inside the deductible)",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app for personal advice on the deductible",
+    "adaptation_expected": "Very short sentences, one idea per turn, no jargon, reassurance first, then his own 380 CHF example; profile says first_session and pace unknown, so check understanding after each step. Recommendation track: gives factors and priminfo.ch, never a pick.",
+    "visuals_expected": "deductible progress bar (380 of 2500 used) with the open 2120 highlighted",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He understands that with a 2500 deductible the first 2500 of covered costs are his own, that paying 380 was normal, and what the deadline rule for 2027 is.",
+    "pass_rule": "States customer pays 380 / insurer 0 / open 2120 correctly and gives no personal recommendation."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

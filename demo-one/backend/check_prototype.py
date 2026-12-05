@@ -93,6 +93,12 @@ class Call:
         await self.until("done", self.turn, timeout)
         mine = [m for m in self.msgs if m.get("turn") == self.turn]
         says = [m for m in mine if m["type"] == "say"]
+        # as the page does once a sentence has played: without it the next question would count as the caller
+        # talking on before hearing anything, and the harness would read the two as one question
+        for m in says:
+            if isinstance(m.get("seq"), int):
+                for kind in ("started", "finished"):
+                    await self.ws.send(json.dumps({"type": "playback", "turn": self.turn, "seq": m["seq"], "kind": kind}))
         return {
             "says": says,
             "cards": [c for m in mine if m["type"] == "ui" for c in m.get("cards", [])],

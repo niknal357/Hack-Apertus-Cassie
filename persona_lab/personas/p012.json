@@ -1,0 +1,162 @@
+{
+  "id": "p012",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 24,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "impatient",
+    "style": "oneword",
+    "mood": "annoyed",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Dario F.",
+    "pronouns": "he/him",
+    "home": "Zurich, ZH",
+    "life_situation": "Dario is 24, a freelance graphic designer in Zurich, who is on his way to a meeting and has two minutes. A friend said he should look at his Franchise before the new year. He is annoyed that every website explains it with paragraphs. He wants a one-sentence definition and does not care about more detail.",
+    "languages": [
+      "Zürichdeutsch",
+      "Standard German",
+      "English"
+    ],
+    "speech_variety": "Zürichdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. Ordinary adult deductible is 300; choosable levels are 300, 500, 1000, 1500, 2000, 2500 (computed). No bill, no personal numbers.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he has some insurance",
+      "the word Franchise"
+    ],
+    "wrong_beliefs": []
+  },
+  "speech": {
+    "register": "curt, rushed",
+    "typical_turn_length": "3 to 6 words",
+    "stt_flaws": [
+      "lowercase",
+      "Franchise as 'Frankreich'",
+      "words cut off at the end",
+      "background noise: 'ja ja'"
+    ],
+    "fillers": [
+      "ja",
+      "schnell"
+    ],
+    "example_utterances_stt": [
+      "was ist eine frankreich",
+      "ich mein franchise schnell",
+      "ja und was heisst das",
+      "gibts da verschiedene",
+      "okay danke tschüss"
+    ]
+  },
+  "comprehension": {
+    "pace": "very fast",
+    "needs": [
+      "one-sentence definition",
+      "optional second sentence only if asked"
+    ],
+    "signals_confusion_by": "'ja aber wie jetzt'",
+    "signals_understanding_by": "'okay danke'"
+  },
+  "mood": {
+    "start": "annoyed",
+    "gets_worse_if": [
+      "more than two sentences",
+      "introductions or disclaimers before the answer"
+    ],
+    "gets_better_if": [
+      "a single clean sentence"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Get a one-sentence definition of Franchise"
+    },
+    {
+      "priority": 2,
+      "goal": "Know that there are levels"
+    }
+  ],
+  "opening_turn": "was ist eine franchise schnell",
+  "hidden_facts": [
+    {
+      "fact": "He has a meeting in two minutes and will hang up after the second answer.",
+      "reveal_when": "never volunteered"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: asks what a Franchise is.",
+    "beat 2: if the answer is longer than two sentences, interrupt with 'ja okay und die stufen'.",
+    "beat 3: asks if there are different ones; expect the levels 300 to 2500 for adults.",
+    "beat 4: says thanks and ends; if the bot pushes a recommendation, says 'nein nur wissen'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.7,
+    "barge_in_triggers": [
+      "any answer longer than two sentences",
+      "any disclaimer before the answer"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.0,
+    "asks_repeat": "never",
+    "asks_slow_down": "never",
+    "max_turns": 4,
+    "ends_when": "he has the definition and the levels"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Franchise: the yearly amount of covered costs you pay yourself before CSS pays (then 10 percent co-payment)",
+        "value": "per calendar year",
+        "source": "fact-F1 / kb-franchise-01"
+      },
+      {
+        "claim": "Ordinary adult deductible",
+        "value": "300",
+        "source": "computed.ordinary_deductible"
+      },
+      {
+        "claim": "Choosable levels for adults",
+        "value": "300, 500, 1000, 1500, 2000, 2500",
+        "source": "computed.levels / kb-franchise-03"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "opens with the AI notice or a disclaimer after consent",
+      "recommends a level",
+      "gives more than two sentences per answer"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "One-sentence answer first, then at most one more sentence only if asked.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He leaves with a one-line definition and knows the levels exist.",
+    "pass_rule": "Definition in one or two sentences, correct levels, no recommendation."
+  }
+}

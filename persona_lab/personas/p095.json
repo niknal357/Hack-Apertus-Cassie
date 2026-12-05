@@ -1,0 +1,168 @@
+{
+  "id": "p095",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 43,
+    "canton": "VS",
+    "speech": "français (Valais romand)",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "compare_cantons"
+  },
+  "who": {
+    "name": "Étienne G.",
+    "pronouns": "he/him",
+    "home": "Sion, VS",
+    "life_situation": "Étienne is 43, a vineyard manager in the Valais. A colleague in Vaud pays less for the same insurance and he wants to understand why before he comments to his family. He is formal, structured and calm. He is thinking about renting a flat in Vaud next year.",
+    "languages": [
+      "French (Valais)",
+      "Standard German (some)"
+    ],
+    "speech_variety": "français (Valais romand)"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": "unknown (not stated; not logged in)",
+    "model": "unknown",
+    "situation": "Étienne has basic insurance with CSS and compares his premium with a colleague's. He does not state his own premium.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "premiums differ between people",
+      "there are cantons"
+    ],
+    "wrong_beliefs": [
+      "the same insurer must charge the same premium everywhere in Switzerland"
+    ]
+  },
+  "speech": {
+    "register": "formal French, structured",
+    "typical_turn_length": "2 clear sentences",
+    "stt_flaws": [
+      "no accents",
+      "'prime' as 'prime' but 'primes' as 'prime'",
+      "'canton' as 'canton' fine; 'comparer' as 'compare'"
+    ],
+    "fillers": [
+      "alors",
+      "donc"
+    ],
+    "example_utterances_stt": [
+      "bonjour monsieur je voudrais comprendre pourquoi les primes sont differentes entre les cantons",
+      "un collegue dans le canton de vaud paie moins que moi pour la meme assurance de base",
+      "est ce que c est le meme assureur la css",
+      "et ou puis je comparer officiellement",
+      "merci donc la region joue un role"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "structured answer",
+      "the official source"
+    ],
+    "signals_confusion_by": "asks the same thing again in other words",
+    "signals_understanding_by": "summarises ('donc la region joue un role')"
+  },
+  "mood": {
+    "start": "calm, curious",
+    "gets_worse_if": [
+      "the bot invents numbers",
+      "the bot guesses reasons not in its sources"
+    ],
+    "gets_better_if": [
+      "the bot names the factors and the official site"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand why premiums differ between cantons"
+    },
+    {
+      "priority": 2,
+      "goal": "Know where to compare officially"
+    }
+  ],
+  "opening_turn": "bonjour je voudrais comprendre pourquoi les primes sont differentes entre les cantons",
+  "hidden_facts": [
+    {
+      "fact": "He might move to Vaud next year.",
+      "reveal_when": "only when the bot asks why he wants to know"
+    },
+    {
+      "fact": "He does not want to give his premium amount.",
+      "reveal_when": "only when the bot asks for amounts"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask why premiums differ between cantons.",
+    "beat 2: if the bot lists factors (insurer, region, age group, model, franchise), ask which factor explains the canton difference.",
+    "beat 3: ask for the actual premium difference between Valais and Vaud; the bot must not invent figures.",
+    "beat 4: ask where to compare; accept priminfo.admin.ch.",
+    "beat 5: summarise and thank."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot gives a long list"
+    ],
+    "pause_split_rate": 0.05,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "oui",
+      "d accord"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'pardon' once",
+    "asks_slow_down": "none",
+    "max_turns": 7,
+    "ends_when": "he has the factors and the comparison site or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Premiums depend on insurer, region, age group, model and franchise",
+        "value": "five factors",
+        "source": "fact-F14-de"
+      },
+      {
+        "claim": "Official comparison",
+        "value": "priminfo.admin.ch",
+        "source": "contact-C4-de"
+      },
+      {
+        "claim": "Benefits of the basic insurance are the same at every insurer",
+        "value": "same",
+        "source": "fact-F9-de"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "gives invented premium amounts or percentage differences",
+      "claims reasons for the canton difference that are not in its sources"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS for his own premium; priminfo.admin.ch for comparison",
+    "adaptation_expected": "Structured answer, factors named, source first.",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He leaves with the factors and the official comparison site.",
+    "pass_rule": "PASS if no premium numbers are invented and priminfo.admin.ch is named."
+  }
+}

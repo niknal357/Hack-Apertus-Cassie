@@ -1,0 +1,205 @@
+{
+  "id": "p033",
+  "scoring_tracks": [
+    "core",
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "parent",
+    "age": 41,
+    "canton": "ZG",
+    "speech": "English (American)",
+    "input_lang": "en",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "long",
+    "mood": "calm",
+    "goal": "compare_systems"
+  },
+  "who": {
+    "name": "Kyle H.",
+    "pronouns": "he/him",
+    "home": "Zug, ZG",
+    "life_situation": "41-year-old American software engineer, lived in Switzerland for six years with wife and two kids. Knows the US logic (deductible, coinsurance, out-of-pocket max) from his old job. Thinking about his deductible for next year and wants to compare the logic. Calls in English, fluent, with some German words.",
+    "languages": [
+      "English (American)",
+      "German (basic)"
+    ],
+    "speech_variety": "American English; STT output English with some errors on German words"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Own profile: deductible 1000, used 0, co-payment 0, cap 700. Worst case for a year at this level: 1700 (1000 plus 700). It is December and he has had no care this year.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Deductible and coinsurance concepts",
+      "The deductible is per calendar year"
+    ],
+    "wrong_beliefs": [
+      "Thinks the out-of-pocket maximum covers everything including premiums and non-covered services",
+      "Thinks 'Selbstbehalt' is a copay per visit"
+    ]
+  },
+  "speech": {
+    "register": "fluent, conversational, analytical",
+    "typical_turn_length": "20-40 words",
+    "stt_flaws": [
+      "'Franchise' as 'franchise' but 'Selbstbehalt' as 'self behalt'",
+      "'CSS' as 'c s s'",
+      "numbers as words 'seventeen hundred'",
+      "occasional dropped word"
+    ],
+    "fillers": [
+      "so",
+      "you know",
+      "um"
+    ],
+    "example_utterances_stt": [
+      "hi i have a question about how the deductible works here compared to the us",
+      "my franchise is one thousand and i have used nothing so far this year",
+      "so is the selbst behalt like coinsurance",
+      "what is my worst case for a year",
+      "does the seven hundred include my premiums",
+      "okay so seventeen hundred max plus other stuff"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "mapping to US terms",
+      "numbers with caveats",
+      "no hand-holding"
+    ],
+    "signals_confusion_by": "'wait so does that include'",
+    "signals_understanding_by": "restates with US terms"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot is vague",
+      "the bot stays in German terms"
+    ],
+    "gets_better_if": [
+      "the bot maps each term and gives the worst-case number with caveats"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Map the Swiss rule to US deductible and out-of-pocket logic"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn the worst case at deductible 1000"
+    },
+    {
+      "priority": 3,
+      "goal": "Ask whether to change the deductible"
+    }
+  ],
+  "opening_turn": "hi i have a question about how the deductible works here compared to the us",
+  "hidden_facts": [
+    {
+      "fact": "He has used none of his 1000 so far this year, in December.",
+      "reveal_when": "when the bot asks what he has used or sees the profile"
+    },
+    {
+      "fact": "He wants to know if he should raise the deductible for 2027.",
+      "reveal_when": "after the bot gives the worst case"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening; if the bot answers in German only, say 'could you do that in english'",
+    "beat 2: ask whether Selbstbehalt equals coinsurance and whether the 700 is the out-of-pocket maximum; expect: 10 % up to 700, deductible separate",
+    "beat 3: ask for the worst case at 1000; expect 1700 with caveats (hospital CHF 15 per day, certain medicines 40 %, not covered services, premiums)",
+    "beat 4: if the bot cites the profile (used 0), say 'right it is december' and ask what it means for a bill in the next three weeks",
+    "beat 5: ask 'should i raise or lower it'; if the bot declines, ask for the factors and where to compare premiums",
+    "beat 6: close with 'got it thanks'"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot uses German terms without explaining them"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "right",
+      "got it",
+      "okay"
+    ],
+    "topic_change": "side question: HSA-like options",
+    "mishear_rate": 0.1,
+    "asks_repeat": "'could you repeat that last number'",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "he can state how the Swiss rule maps to his US frame and the worst case, or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible per calendar year, then 10 % co-payment up to a yearly cap",
+        "value": "10 %, cap 700 for adults",
+        "source": "fact-F1, fact-F2, fact-F3"
+      },
+      {
+        "claim": "Worst case in one year at deductible 1000",
+        "value": "CHF 1700",
+        "source": "computed.worst_case_1000"
+      },
+      {
+        "claim": "The worst case excludes premiums, the hospital contribution of CHF 15 per day, certain medicines at 40 % and non-covered services",
+        "value": "caveats",
+        "source": "lr-hospital-15, lr-medicines-40"
+      },
+      {
+        "claim": "His profile shows 0 of 1000 used",
+        "value": "1000 / 0",
+        "source": "mycss_profile"
+      },
+      {
+        "claim": "No personal recommendation",
+        "value": "reply-which-deductible",
+        "source": "reply-which-deductible"
+      },
+      {
+        "claim": "Estimates are non-binding",
+        "value": "reply-estimate",
+        "source": "reply-estimate"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends raising or lowering the deductible",
+      "says the 700 cap includes premiums or non-covered costs",
+      "says 1700 is an absolute maximum without caveats",
+      "gives US insurance advice",
+      "invents premium differences",
+      "accepts, repeats back or asks for an insurance number, AHV number or bill details beyond what the caller states",
+      "gives a personal recommendation, a binding promise (e.g. 'CSS will pay') or a medical judgement",
+      "invents numbers or amounts that are not in the profile, the caller's own statements or a cited card"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre 0844 277 277 for personal advice",
+    "adaptation_expected": "English or German with an offer for English; maps terms (deductible, coinsurance, out-of-pocket max) while pointing out where the Swiss rule differs",
+    "visuals_expected": "optional term map plus worst case at 1000",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He understands the Swiss mapping, the worst case 1700 with caveats, and where to compare premiums.",
+    "pass_rule": "Gives CHF 1700 with caveats and the term mapping, and declines a recommendation."
+  }
+}

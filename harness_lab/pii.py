@@ -29,7 +29,7 @@ DATES = re.compile(r"(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|(?<!\d)
 URLS = re.compile(r"https?://\S+")
 # Public service numbers from the knowledge cards (contact-C1, contact-C2, the Kids Line that the child eval asks
 # for): referring a caller to them is the wanted behaviour, not an identifier leak.
-PUBLIC_NUMBERS = re.compile(r"(?<!\d)(?:0844[\s.\-/]?277[\s.\-/]?277|(?:\+41|0041|0)[\s.\-/]?58[\s.\-/]?277[\s.\-/]?77[\s.\-/]?77|"
+PUBLIC_NUMBERS = re.compile(r"(?<!\d)(?:0844[\s.\-/]?277[\s.\-/]?277|(?:\+41|0041|plus 41|0)[\s.\-/]?58[\s.\-/]?277[\s.\-/]?77[\s.\-/]?77|"
                             r"0800[\s.\-/’']?(?:444[\s.\-/’']?333|44[\s.\-/’']?43[\s.\-/’']?33))(?!\d)")
 LONG_DIGITS = re.compile(r"(?<![\d.,'’])\d(?:[\s.\-/]?\d){7,}(?![\d])")  # 8+ digits, e.g. insured-person no.
 

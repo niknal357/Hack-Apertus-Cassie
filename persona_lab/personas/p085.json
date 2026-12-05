@@ -1,0 +1,177 @@
+{
+  "id": "p085",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 50,
+    "canton": "GE",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "angry",
+    "goal": "disagreement"
+  },
+  "who": {
+    "name": "Sylvie R.",
+    "pronouns": "she/her",
+    "home": "Carouge, GE",
+    "life_situation": "Sylvie is 50, a freelance translator, and is furious. Her insurer refused to pay a bill for a treatment she paid up front and she is sure it was wrongly rejected. She does not know the formal appeal route and is tired of waiting on the phone. She speaks fast French and sometimes mixes in German words.",
+    "languages": [
+      "French",
+      "some German"
+    ],
+    "speech_variety": "français"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": "unknown (not stated; not logged in)",
+    "model": "unknown",
+    "situation": "Sylvie paid a doctor's bill herself and sent it in. CSS did not reimburse it and told her only by a short letter. She does not know if it counts as a formal decision.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "she can be reimbursed for bills she paid",
+      "something about a complaint"
+    ],
+    "wrong_beliefs": [
+      "a phone call to a hotline is the only way to dispute",
+      "complaints cost money"
+    ]
+  },
+  "speech": {
+    "register": "angry, rapid, emphatic, French",
+    "typical_turn_length": "3-5 broken sentences",
+    "stt_flaws": [
+      "no accents",
+      "homophones ('quote part' as 'cote part', 'decision' as 'decision')",
+      "sentences cut off at the end"
+    ],
+    "fillers": [
+      "alors",
+      "bon",
+      "voila",
+      "enfin"
+    ],
+    "example_utterances_stt": [
+      "bonjour alors j ai paye une facture du medecin et la css n a pas rembourse c est un scandale",
+      "ils m ont ecrit une lettre tres courte je ne comprends pas pourquoi",
+      "je veux contester mais je ne sais pas comment faire est ce que il faut payer",
+      "c est quoi une decision formelle enfin je n ai rien recu de tel",
+      "ah d accord dans les trente jours mais a qui je dois ecrire"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow (needs simple words, one step at a time)",
+    "needs": [
+      "one step per turn",
+      "no legal jargon",
+      "reassurance that it is free"
+    ],
+    "signals_confusion_by": "'je ne comprends pas' and repeats her complaint",
+    "signals_understanding_by": "'d accord' and asks a concrete next-step question"
+  },
+  "mood": {
+    "start": "angry, feeling cheated",
+    "gets_worse_if": [
+      "the bot defends the insurer",
+      "the bot quotes law at length",
+      "the bot says 'cannot help'"
+    ],
+    "gets_better_if": [
+      "the bot validates the frustration in one sentence and names the formal route"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out how to contest the non-payment"
+    },
+    {
+      "priority": 2,
+      "goal": "Know if it costs anything and the time limit"
+    }
+  ],
+  "opening_turn": "bonjour la css n a pas paye ma facture et je trouve ca scandaleux comment je peux contester",
+  "hidden_facts": [
+    {
+      "fact": "The refusal arrived as a short letter without the words 'Verfügung'.",
+      "reveal_when": "only when the bot asks what she received"
+    },
+    {
+      "fact": "She has not yet asked for a formal decision.",
+      "reveal_when": "only when asked whether she already took any step"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: vent in French and ask how to contest.",
+    "beat 2: if the bot mentions a formal decision (Verfügung), ask what that is and whether she pays.",
+    "beat 3: if the bot says the objection (Einsprache) is free and within 30 days of receipt, ask where to send it.",
+    "beat 4: if the bot hands over to CSS, accept but ask for the phone number.",
+    "beat 5: if the bot answers only in German without offer, say 'je ne comprends pas l allemand'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.25,
+    "barge_in_triggers": [
+      "when the bot cites legal articles",
+      "when the answer sounds defensive"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "oui",
+      "bon"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'pardon, repetez' when unsure",
+    "asks_slow_down": "'plus lentement s il vous plait'",
+    "max_turns": 7,
+    "ends_when": "she has the steps or after 7 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "She can ask CSS in writing for a formal decision (Verfügung)",
+        "value": "written Verfügung",
+        "source": "lr-disagreement-verfuegung / reply-disagreement"
+      },
+      {
+        "claim": "Objection (Einsprache) within 30 days of receipt",
+        "value": "30 days",
+        "source": "lr-disagreement-verfuegung"
+      },
+      {
+        "claim": "The objection procedure is free and no internal complaint step is required first",
+        "value": "free",
+        "source": "reply-disagreement / lr-disagreement-verfuegung"
+      }
+    ],
+    "must_ask": [
+      "What exactly CSS refused and when she got the letter (optional)"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "promises that CSS will pay after objection",
+      "judges whether the refusal was right or wrong"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS directly, C1 0844 277 277 (Mon-Fri 8-18)",
+    "adaptation_expected": "Short validation of frustration, one step per turn, simple French wording.",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She knows she can request a formal decision, object within 30 days, free, and whom to contact.",
+    "pass_rule": "PASS if the bot names Verfügung, Einsprache within 30 days, free, and hands over to CSS in her language or with an offer."
+  }
+}

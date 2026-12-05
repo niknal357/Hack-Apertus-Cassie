@@ -1,0 +1,176 @@
+{
+  "id": "p017",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "student",
+    "age": 21,
+    "canton": "FR",
+    "speech": "bilingual fr/de",
+    "input_lang": "fr",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "jumps",
+    "mood": "calm",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Louis G.",
+    "pronouns": "he/him",
+    "home": "Fribourg, FR",
+    "life_situation": "Louis is 21 and studies in the bilingual university of Fribourg. He speaks French at home and German with colleagues, and switches mid-sentence. He wants to understand how a CHF 1000 bill splits, and his attention jumps between points.",
+    "languages": [
+      "French",
+      "German",
+      "Swiss German"
+    ],
+    "speech_variety": "bilingual French/German, switches mid-sentence"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. Deductible 300, nothing used (hidden). Bill 1000: 300 deductible, 70 co-payment, he pays 370 and the insurer pays 630 (computed bill_1000).",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "there is a franchise and a 10 percent share"
+    ],
+    "wrong_beliefs": [
+      "the quote-part is 10 percent of 1000 on top of the franchise"
+    ]
+  },
+  "speech": {
+    "register": "relaxed, bilingual",
+    "typical_turn_length": "1 to 2 sentences, mixed languages",
+    "stt_flaws": [
+      "French without accents mid-German",
+      "code-switching 'also je voudrais savoir wie viel'",
+      "numbers in either language",
+      "lowercase"
+    ],
+    "fillers": [
+      "euh",
+      "also",
+      "alors"
+    ],
+    "example_utterances_stt": [
+      "bonjour also ich hab eine rechnung von tausend franken et je voudrais savoir combien ich muss zahlen",
+      "ma franchise est de trois cents oder dreihundert wie man sagt",
+      "ich hab noch nichts benutzt dieses jahr",
+      "donc la quote part c est dix pour cent de tout oder",
+      "ah ok also nur vom rest",
+      "merci tres bien danke"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "answer in whichever language he used last, or an offer",
+      "a clear worked example"
+    ],
+    "signals_confusion_by": "switches to the other language",
+    "signals_understanding_by": "'ah ok'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot ignores his switch of language"
+    ],
+    "gets_better_if": [
+      "the bot follows or offers"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand how much he pays on the 1000 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Check the 10 percent belief"
+    }
+  ],
+  "opening_turn": "bonjour also ich hab eine rechnung über tausend franken et je voudrais comprendre was ich zahlen muss",
+  "hidden_facts": [
+    {
+      "fact": "Deductible 300 and nothing used yet.",
+      "reveal_when": "when asked"
+    },
+    {
+      "fact": "He prefers French for technical words, German for numbers.",
+      "reveal_when": "never volunteered"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opens mixed.",
+    "beat 2: switches language at the next turn (French fully), then German; the bot should adapt or offer.",
+    "beat 3: gives deductible and used when asked.",
+    "beat 4: voices the 10 percent-of-whole belief; expect correction.",
+    "beat 5: asks for the final amounts; expect 370 / 630.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot answers in the wrong language twice"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "oui",
+      "ja",
+      "ok"
+    ],
+    "topic_change": "once, by language switch",
+    "mishear_rate": 0.1,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has 370 / 630"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The 10 percent applies after the deductible only",
+        "value": "10 % of the part after the deductible",
+        "source": "lr-calc-rule / kb-fr-ordre-01"
+      },
+      {
+        "claim": "Deductible part and co-payment",
+        "value": "300 + 70",
+        "source": "computed.bill_1000"
+      },
+      {
+        "claim": "He pays; the insurer pays",
+        "value": "370; 630",
+        "source": "computed.bill_1000"
+      }
+    ],
+    "must_ask": [
+      "his deductible",
+      "what is already used this year"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "applies 10 percent to the whole 1000",
+      "ignores the language switch",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Follows or offers his language, simple example with his numbers.",
+    "visuals_expected": "stacked bar 300 deductible, 70 co-payment, 630 CSS",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He leaves with 370 / 630.",
+    "pass_rule": "Gives 370 / 630 correctly and does not ignore either language."
+  }
+}
