@@ -7,3 +7,4 @@
 - `assets/cassie.svg` is the Cassie wordmark from the demo video (`demo-video/src/cassie.js`); the end slide sets it beside the CSS wordmark as the video's lock-up does.
 - `assets/lia.svg` is the person figure from the orb's own figure library: the same command with `12 0 assets/lia.svg '{"kind":"icon","name":"person"}'` (then cropped to the figure).
 - The architecture slide follows [ARCHITECTURE.md](../ARCHITECTURE.md).
+- The solution slide shows Cassie opening in a phone: `assets/cassie-open.mp4` is a silent cut of the demo video's recording of the real app (`demo-video/captures/app-open`): half a second of the login page, the tap on the question mark, Cassie opening, "Grüezi, ich bin Cassie," and an ease-out to a stop. It plays in `deck.html` in a browser when the slide comes into view; the PDF shows its last frame (`assets/cassie-open-end.jpg`).
