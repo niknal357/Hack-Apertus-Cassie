@@ -549,6 +549,10 @@ export class Voicebot implements OnInit {
     if (this.session.introPhase() === 'centered') return '';
     // A short line of the service's (not understood, busy, a new conversation); while the link is down
     // only "busy" and "not available" stay, the rest gives way to "reconnecting".
+    // No microphone comes first, even before "busy": it is the one the caller can fix, and
+    // once a line is free they would run into it anyway.
+    const noMic = this.session.started() && !this.session.micAvailable();
+    if (noMic && this.session.lastError()) return this.text().noMic;
     const told = this.session.notice();
     const lasting = told?.code === 'busy' || told?.code === 'engine_unavailable';
     if (told && (this.session.connected() || lasting)) {
@@ -564,10 +568,7 @@ export class Voicebot implements OnInit {
     }
     if (this.session.started() && !this.session.connected()) return this.text().offline;
     // The service's own error texts are long and in German: the screen says it short.
-    if (this.session.lastError()) {
-      const noMic = this.session.started() && !this.session.micAvailable();
-      return noMic ? this.text().noMic : this.text().failed;
-    }
+    if (this.session.lastError()) return this.text().failed;
     return '';
   });
 
