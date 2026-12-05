@@ -1071,6 +1071,29 @@ def test_profile_change_starts_the_conversation_anew():
     run(main())
 
 
+def test_an_explanation_gets_the_picture_of_its_topic():
+    """An answer that explains a rule carries sources only; the bridge adds the pictures of the first source that
+    has some. Numbers in them are the ones of the source cards."""
+    cards = bridge.topic_cards(["fact-F1"], "en")
+    assert [c["type"] for c in cards] == ["key_facts", "flow"]
+    assert cards[0]["facts"] == [dict(label="Ordinary deductible per year", value="CHF 300")] and cards[0]["icon"] == "wallet"
+    assert [n["kind"] for n in cards[1]["nodes"]] == ["franchise", "copay", "insurer"]
+    # the language ending of a card id does not matter; the first source with a picture decides
+    assert bridge.topic_cards(["contact-C4-de", "fact-F2-de", "fact-F1-de"], "de")[0]["facts"][0]["value"] == "10 %"
+    assert [f["facts"][0]["value"] for f in bridge.topic_cards(["kb-selbstbehalt-01"], "de")[:2]] == ["10 %", "CHF 700"]
+    assert bridge.topic_cards(["fact-F5"], "fr")[0]["nodes"][1] == dict(label="détermine l'année", value="", kind="other", icon="calendar")
+    assert bridge.topic_cards(["fact-F15"], "de")[0]["arrows"] is False
+    assert bridge.topic_cards(["contact-C1-de"], "it")[0]["facts"][0] == dict(label="CSS Kundenservice", value="0844 277 277")
+    assert bridge.topic_cards(["fact-F14", "reply-no-source", None], "de") == []  # no picture for it: none
+    # every number shown stands in its source card
+    import json, pathlib
+    facts = {c["id"]: c["text"] for c in json.loads((pathlib.Path(bridge.__file__).resolve().parents[2] / "knowledge" / "facts.json").read_text())["cards"]}
+    for card_id, shown in (("fact-F1", "300"), ("fact-F2", "10 %"), ("fact-F3", "700"), ("fact-F6", "15"), ("fact-F7", "40 %"),
+                           ("contact-C1", "0844 277 277")):
+        assert shown in facts[card_id], card_id
+        assert any(shown in f["value"] for c in bridge.topic_cards([card_id], "en") for f in c.get("facts", [])), card_id
+
+
 def test_intro_in_dialect_or_text_only():
     async def main():
         bridge._INTRO.clear()

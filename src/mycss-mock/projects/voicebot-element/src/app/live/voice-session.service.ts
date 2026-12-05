@@ -93,6 +93,7 @@ const RENDERABLE_CARD_TYPES = new Set([
   'flow',
   'sources',
   'line_chart',
+  'handover',
 ]);
 
 @Injectable({ providedIn: 'root' })

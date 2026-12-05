@@ -3,7 +3,7 @@
  * of the orb. The backend works out every amount; this only picks the figure that shows it.
  * A card the orb has no figure for is left out: the screen shows pictures, never text.
  */
-import { type IconName, type OrbFigureSpec, readFigureSpec } from '../orb/figures';
+import { ICON_NAMES, type IconName, type OrbFigureSpec, readFigureSpec } from '../orb/figures';
 import type {
   CostSplitCard,
   FlowCard,
@@ -30,6 +30,13 @@ const KIND_ICON: Record<string, IconName> = {
   insurer: 'shield',
   other: 'bill',
 };
+
+/** The pictogram a card names, if the orb has it. */
+function iconOf(name: unknown): IconName | undefined {
+  return typeof name === 'string' && (ICON_NAMES as string[]).includes(name)
+    ? (name as IconName)
+    : undefined;
+}
 
 /** The figure for one card, or `null` where the orb has none for it. */
 export function figureForCard(any: StageCard): OrbFigureSpec | null {
@@ -73,6 +80,7 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
         const spec: OrbFigureSpec = {
           kind: 'amount',
           text: String(fact.value),
+          icon: iconOf(card.icon),
           caption: fact.label,
         };
         if (readFigureSpec(spec)) return spec;
@@ -85,9 +93,9 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       if (nodes.length < 2) return null;
       const row = (amounts: boolean): OrbFigureSpec => ({
         kind: 'row',
-        arrows: true,
+        arrows: card.arrows !== false,
         items: nodes.map((node) => ({
-          icon: KIND_ICON[node.kind ?? 'other'] ?? 'bill',
+          icon: iconOf(node.icon) ?? KIND_ICON[node.kind ?? 'other'] ?? 'bill',
           label: amounts ? node.label : [node.label, node.value].filter(Boolean).join(' '),
           amount: (amounts && node.value) || undefined,
         })),
@@ -121,9 +129,39 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       // comparison (and not which franchise): the orb stays the orb.
       return null;
     }
+    case 'handover':
+      // Passing the customer on to a person: the telephone, for as long as it is said.
+      return { kind: 'icon', name: 'phone' };
     default:
       return null;
   }
+}
+
+/** The figures for a set of cards: one for every card the orb can show, in their order. */
+export function figuresForCards(cards: readonly StageCard[]): OrbFigureSpec[] {
+  const figures: OrbFigureSpec[] = [];
+  for (const card of cards) {
+    const figure = figureForCard(card);
+    if (figure && readFigureSpec(figure)) figures.push(figure);
+  }
+  return figures;
+}
+
+/**
+ * The order in which an answer's figures are shown while it is said. With more than one, the
+ * first (the answer's main picture) comes once more at the end, if it is one that stays.
+ */
+export function figureSequence(figures: readonly OrbFigureSpec[]): OrbFigureSpec[] {
+  const [first] = figures;
+  return figures.length > 1 && staysAfterwards(first) ? [...figures, first] : [...figures];
+}
+
+/**
+ * Does a figure stay once the answer has been said? Graphs and amounts do; a pictogram or a
+ * row of them only went with the words, and the orb comes back.
+ */
+export function staysAfterwards(figure: OrbFigureSpec): boolean {
+  return figure.kind !== 'icon' && figure.kind !== 'row';
 }
 
 /** The figure for a set of cards: that of the first card the orb can show. */

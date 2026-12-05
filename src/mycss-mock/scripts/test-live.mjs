@@ -131,6 +131,68 @@ test('a franchise comparison shows where it tips; without that point, no figure'
   assert.equal(figureForCard({ ...LINE_CHART, markers: [] }), null);
 });
 
+test('the pictures of an explanation: the pictogram a card names, a row without arrows, the telephone for a handover', () => {
+  const { figuresForCards, figureSequence, staysAfterwards } = lib;
+  const fact = {
+    type: 'key_facts',
+    icon: 'wallet',
+    facts: [{ label: 'Ordinary deductible per year', value: 'CHF 300' }],
+  };
+  assert.deepEqual(figureForCard(fact), {
+    kind: 'amount',
+    text: 'CHF 300',
+    icon: 'wallet',
+    caption: 'Ordinary deductible per year',
+  });
+  // A pictogram the orb does not have is left out, not guessed.
+  assert.equal(figureForCard({ ...fact, icon: 'no-such-picture' }).icon, undefined);
+  const models = {
+    type: 'flow',
+    title: 'First point of contact by model',
+    arrows: false,
+    nodes: [
+      { label: 'Family doctor', value: '', kind: 'other', icon: 'doctor' },
+      { label: 'HMO', value: '', kind: 'other', icon: 'clinic' },
+      { label: 'Telmed', value: '', kind: 'other', icon: 'phone' },
+    ],
+  };
+  const row = figureForCard(models);
+  assert.equal(row.arrows, false);
+  assert.deepEqual(
+    row.items.map((item) => item.icon),
+    ['doctor', 'clinic', 'phone'],
+  );
+  assert.ok(readFigureSpec(row));
+  assert.deepEqual(figureForCard({ type: 'handover', reason: 'out_of_scope' }), {
+    kind: 'icon',
+    name: 'phone',
+  });
+
+  // All pictures of an answer, in their order; text and sources are none.
+  const all = figuresForCards([fact, models, SOURCES]);
+  assert.deepEqual(
+    all.map((figure) => figure.kind),
+    ['amount', 'row'],
+  );
+  // While the answer is said they come one after the other, and the main picture once more
+  // at the end if it is one that stays.
+  assert.deepEqual(
+    figureSequence(all).map((figure) => figure.kind),
+    ['amount', 'row', 'amount'],
+  );
+  assert.deepEqual(
+    figureSequence([all[1], all[0]]).map((figure) => figure.kind),
+    ['row', 'amount'],
+  );
+  assert.deepEqual(figureSequence([all[0]]).length, 1);
+  assert.deepEqual(figureSequence([]), []);
+  // Afterwards a graph or an amount stays; a pictogram or a row of them gives way to the orb.
+  assert.equal(staysAfterwards(all[0]), true);
+  assert.equal(staysAfterwards(all[1]), false);
+  assert.equal(staysAfterwards({ kind: 'icon', name: 'phone' }), false);
+  assert.equal(staysAfterwards(figureForCard(COST_SPLIT)), true);
+});
+
 test('text and sources are no figure; the first card with one wins', () => {
   assert.equal(figureForCard(SOURCES), null);
   assert.equal(figureForCard({ type: 'info', body: 'Text' }), null);

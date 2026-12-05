@@ -147,6 +147,8 @@ export interface KeyFactItem {
 export interface KeyFactsCard {
   type: 'key_facts';
   title?: string;
+  /** The pictogram that goes with the facts (a name of the orb's pictograms). */
+  icon?: string;
   facts: KeyFactItem[];
   [key: string]: unknown;
 }
@@ -189,11 +191,15 @@ export interface FlowNode {
   label: string;
   value: string;
   kind?: 'franchise' | 'copay' | 'insurer' | 'other' | string;
+  /** The node's pictogram (a name of the orb's pictograms); without it the `kind` picks one. */
+  icon?: string;
 }
 
 export interface FlowCard {
   type: 'flow';
   title?: string;
+  /** `false`: the nodes stand side by side, they are not steps one after the other. */
+  arrows?: boolean;
   nodes: FlowNode[];
   [key: string]: unknown;
 }

@@ -52,7 +52,14 @@ import {
 } from './speech/spoken-line';
 import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
 import { wordAt } from './live/word-times';
-import { type ShownSource, figureForCards, sourcesOf, sourcesWord } from './live/cards';
+import {
+  type ShownSource,
+  figureSequence,
+  figuresForCards,
+  sourcesOf,
+  sourcesWord,
+  staysAfterwards,
+} from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
 import { WELCOME } from './speech/welcome';
@@ -89,6 +96,10 @@ const LIVE_PROBE_MS = 1200;
  * its last blobs fall into place during her first words.
  */
 const GREETS_AT_MS = 850;
+/** Live: how long each picture of an answer is shown before the next one. */
+const LIVE_FIGURE_MS = 5000;
+/** Live: this long after her last word the answer counts as said. */
+const LIVE_SETTLE_MS = 1200;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
@@ -470,10 +481,26 @@ export class Voicebot implements OnInit {
       this.liveFigure() === null &&
       this.liveCaptions().length === 0,
   );
+  /**
+   * Live: the pictures of the answer, in the order they are shown while it is said. (The
+   * service sends an answer's cards more than once: the same pictures are the same list.)
+   */
+  private readonly liveFigures = computed<OrbFigureSpec[]>(
+    () => figureSequence(figuresForCards(this.session.visibleCards())),
+    { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
+  );
+  /** Live: which of the answer's pictures is on. */
+  private readonly liveStep = signal(0);
+  /** Live: Cassie has begun to say the answer these pictures belong to. */
+  private readonly liveSpoken = signal(false);
+  /** Live: the answer has been said. A picture that only went with the words is gone. */
+  private readonly liveSettled = signal(false);
   /** Live: the figure for the pictures of the answer, `null` for the orb. */
   private readonly liveFigure = computed<OrbFigure | null>(() => {
-    const spec = figureForCards(this.session.visibleCards());
-    return spec ? figureFromCue(spec) : null;
+    const figures = this.liveFigures();
+    const spec = figures[Math.min(this.liveStep(), figures.length - 1)];
+    if (!spec || (this.liveSettled() && !staysAfterwards(spec))) return null;
+    return figureFromCue(spec);
   });
   /** Live: which word of the service's greeting is being said; -1 before its first. */
   private readonly introWord = signal(-1);
@@ -568,6 +595,34 @@ export class Voicebot implements OnInit {
           this.liveCaptions().length > 0,
       );
       this.muted.set(this.session.muted());
+    });
+    // Live: an answer's pictures come one after the other while it is said. New pictures
+    // start from the first.
+    effect(() => {
+      this.liveFigures();
+      this.liveStep.set(0);
+      this.liveSpoken.set(false);
+      this.liveSettled.set(false);
+    });
+    effect((onCleanup) => {
+      if (!this.isLive() || !this.liveFigures().length) return;
+      if (this.session.orbState() === 'speaking') {
+        this.liveSpoken.set(true);
+        this.liveSettled.set(false);
+      } else if (untracked(this.liveSpoken)) {
+        // A breath between two sentences is not the end of the answer.
+        const timer = setTimeout(() => this.liveSettled.set(true), LIVE_SETTLE_MS);
+        onCleanup(() => clearTimeout(timer));
+      }
+    });
+    effect((onCleanup) => {
+      const last = this.liveFigures().length - 1;
+      if (last < 1 || !this.liveSpoken() || this.liveSettled()) return;
+      const timer = setInterval(
+        () => this.liveStep.update((step) => Math.min(step + 1, last)),
+        LIVE_FIGURE_MS,
+      );
+      onCleanup(() => clearInterval(timer));
     });
     // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
     // has no way to go; from the middle it moves up first. The service reads this the moment
