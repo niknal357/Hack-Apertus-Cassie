@@ -1371,8 +1371,8 @@ class HarnessSession:
         except Exception as e:  # noqa: BLE001 - the fixed sentences below do not depend on this call
             self._trace(turn.id, "error", kind=type(e).__name__, where="wrap_up")
         turn.checks.update(guard=out.flagged, closing_flagged=bool(closing.flagged))
-        for text, ids in () if closing.flagged else closing.held:
-            self._say(turn, text, kind="handover", sources=ids)
+        for text, ids in () if closing.flagged else closing.held:  # the pointer to the screen is a fixed sentence
+            self._say(turn, text, fixed=text == texts.fixed("contact", turn.lang), kind="handover", sources=ids)
         self._medical(turn)
 
     def _medical(self, turn: Turn, reason: str = "medical", urgent: bool = False) -> None:

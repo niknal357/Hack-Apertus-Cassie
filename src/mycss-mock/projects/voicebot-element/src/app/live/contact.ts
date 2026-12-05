@@ -48,7 +48,7 @@ export const CONTACT: Record<'en' | 'de' | 'fr' | 'it', ContactTexts> = {
   },
   it: {
     title: 'Siamo qui per lei',
-    close: 'Chiudere',
+    close: 'Chiudi',
     options: [
       { name: 'Centro servizio clienti', hours: '(lu-ve, dalle 8 alle 18)', ...SERVICE },
       { name: 'Consulenza medica 24/7', ...MEDICAL },

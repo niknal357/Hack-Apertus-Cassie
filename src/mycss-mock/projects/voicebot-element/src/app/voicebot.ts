@@ -710,7 +710,8 @@ export class Voicebot implements OnInit {
       const fresh = contactCards(this.session.visibleCards()).filter(
         (card) => !this.contactSeen.has(card),
       );
-      if (!fresh.length || this.session.orbState() !== 'idle') return;
+      // Not over a lost connection: that turn is gone, and the notice says so.
+      if (!fresh.length || this.session.orbState() !== 'idle' || this.session.notice()) return;
       const timer = setTimeout(() => {
         for (const card of fresh) this.contactSeen.add(card);
         this.contactOpen.set(true);
@@ -1024,6 +1025,7 @@ export class Voicebot implements OnInit {
 
   /** Forgets the conversation and returns to the orb. */
   reset(): void {
+    this.contactOpen.set(false);
     this.silence();
     this.greetingAhead.set(false);
     ++this.question;
