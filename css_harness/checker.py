@@ -67,10 +67,17 @@ _AFTER_NUMBER = (r"Danach|Dann|Das|Die|Der|Den|Dem|Sie|Dazu|Davon|Ab|Bei|Für|We
 
 def split_sentences(text: str) -> list[str]:
     """Sentences of a text. Does not split after "31." or "1er" (dates and ordinals), nor after "Dr." or "z. B."."""
-    parts = re.split(r"(?<=[^\d\s][.!?])" + _NO_SPLIT + r"(?<!\bz\. B\.)\s+(?=[A-ZÄÖÜÉÈÀÇ\d])|(?<=\s[?!])\s+(?=[A-ZÄÖÜÉÈÀÇ])"
+    parts = re.split(r"(?<=[^\d\s][.!?])" + _NO_SPLIT + r"(?<!\bz\. B\.)(?<!\bz\.B\.)(?<!\bd\.h\.)(?<!\bu\.a\.)(?<!\bMio\.)"
+                     r"\s+(?=[A-ZÄÖÜÉÈÀÇ\d])|(?<=\s[?!])\s+(?=[A-ZÄÖÜÉÈÀÇ])"
                      r"|(?<=\d{3}\.)\s+(?=[A-ZÄÖÜÉÈÀÇ])|(?<=[.!?][»”\"])\s+(?=[A-ZÄÖÜÉÈÀÇ])"
                      rf"|(?<=\d\.)\s+(?=(?:{_AFTER_NUMBER})\b)", text.strip())
-    return [p.strip() for p in parts if p.strip()]
+    out: list[str] = []
+    for p in (p.strip() for p in parts):
+        if out and re.fullmatch(r"\d{1,2}[.)]", out[-1]):  # "1. Die Franchise." is one item, not a spoken "1." alone
+            out[-1] += " " + p
+        elif p:
+            out.append(p)
+    return out
 
 
 class Sentences:
