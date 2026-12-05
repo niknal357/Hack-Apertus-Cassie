@@ -20,7 +20,8 @@ The first start downloads the model, about 4.5 GB. If the download stalls, set `
 ```
 .venv\Scripts\python server.py                   # http://127.0.0.1:8020, model ready after ~25 s
 set CSS_TTS_FAKE=1 & .venv\Scripts\python server.py   # no GPU: plays a tone instead of a voice
-.venv\Scripts\python smoke_test.py http://127.0.0.1:8020
+.venv\Scripts\python smoke_test.py http://127.0.0.1:8020   # adds a voice: needs CSS_TTS_DEV=1 or CSS_TTS_ADMIN_TOKEN on both sides
+.venv\Scripts\python test_server.py                  # no GPU and no server: token, busy answer, cache cap
 ```
 
 Open http://127.0.0.1:8020 for the demo page. On it you can play a fixed sentence or free text, and record a new voice. The microphone only works on `localhost` or over https.
@@ -32,7 +33,11 @@ Environment variables:
 | `CSS_TTS_VOICE` | Default voice. Without it: the first recorded voice, then `dev-*`. |
 | `CSS_TTS_CORS` | Allowed browser origins, e.g. `http://localhost:4200`. Off by default. |
 | `CSS_TTS_HOST`, `CSS_TTS_PORT` | Address and port. Default `127.0.0.1:8020`. |
-| `CSS_TTS_WAIT` | Seconds a request waits for the GPU before it gets a 503. Default 30. |
+| `CSS_TTS_WAIT` | Seconds a request waits for the GPU before it gets a 503. Default 8. |
+| `CSS_TTS_MAX_QUEUE` | Requests that may wait for the GPU at once. One more gets a 503 at once. Default 4. |
+| `CSS_TTS_MAX_CACHE_FILES` | Clips kept in `cache/`. The least recently used go first. Default 500. |
+| `CSS_TTS_ADMIN_TOKEN` | `POST /voices` and `DELETE /voices/{name}` need `Authorization: Bearer <token>`. Without it both answer 403. |
+| `CSS_TTS_DEV=1` | Developer machine without a token: adding and deleting voices is open, so the demo page can record. Never on a shared host. |
 | `CSS_TTS_CACHE=0` | Turns off the on-disk audio cache. |
 | `CSS_TTS_MODEL` | Swap the model, e.g. `Qwen/Qwen3-TTS-12Hz-0.6B-Base`. |
 
@@ -45,7 +50,7 @@ Environment variables:
 | `GET /sentences` | Fixed sentences from `dialect_text.SENTENCES`, each with its `placeholders` |
 | `POST /speak` | Returns `audio/wav` (24 kHz, 16-bit mono), streamed. See the body below. |
 | `POST /voices` | Multipart form: `name`, `transcript`, `consent=true`, `audio` (wav, webm, ogg or mp4, 3-15 s of speech) |
-| `DELETE /voices/{name}` | Deletes a voice |
+| `DELETE /voices/{name}` | Deletes a voice. This and `POST /voices` need the admin token (see above). |
 
 The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "values": {"bill": 1000, ...}}`. Optional fields:
 
@@ -62,7 +67,7 @@ Response headers:
 - `Content-Language`: the `lang` the server used. A server from before `lang` ignores the field and sends no such header, so a client that asks for English must check it
 - `X-Display-Text`: the Standard German text for the screen (fixed sentences only)
 
-Errors are JSON `{"detail": "..."}` with status 400, 404, 409, 413 or 503. 503 means the model is still loading or busy, and comes with a `Retry-After` header.
+Errors are JSON `{"detail": "..."}` with status 400, 401, 403, 404, 409, 413 or 503. 503 means the model is still loading or busy, and comes with a `Retry-After` header (2 s when busy).
 
 A streamed WAV header gives the length as "unknown" (`0xFFFFFFFF`). Browsers and Python's `wave` module play it. If a client needs exact sizes, send `"stream": false`.
 
@@ -92,9 +97,9 @@ Use Jackson to build the JSON when the values come from the user.
 
 - `engine.py` loads the model once and runs all GPU work on one thread. Each voice's clone prompt is computed once.
 - Long text is split into sentences, with 0.3 s of silence between them. Each sentence has a length cap (at most 33 s), so a runaway generation stops.
-- Only one answer is generated at a time. Further requests wait up to `CSS_TTS_WAIT` seconds and then get a 503.
+- Only one answer is generated at a time. Up to `CSS_TTS_MAX_QUEUE` further requests wait up to `CSS_TTS_WAIT` seconds; then, or when the queue is full, they get a 503 with `Retry-After: 2`.
 - If the client hangs up, generation stops within about a second.
-- Complete answers are cached in `cache/`, keyed by model, voice recording, text, seed and settings, so fixed sentences play instantly the second time. Requests without a seed are not cached. Deleting a voice deletes its cached clips.
+- Complete answers are cached in `cache/`, keyed by model, voice recording, text, seed and settings, so fixed sentences play instantly the second time. Requests without a seed are not cached. Deleting a voice deletes its cached clips. At most `CSS_TTS_MAX_CACHE_FILES` clips are kept.
 
 ## Measured (RTX 5070 Ti, 1.7B model, dev voice)
 
@@ -116,6 +121,5 @@ A Swiss German Whisper model heard the 5-sentence test answer correctly, word fo
 - **Nobody has listened yet.** Whether it sounds like Zurich German is unknown. A native speaker must check every fixed sentence. Pin a good take with `seed`: the cache then keeps that take.
 - Needs an NVIDIA GPU. The fast library uses CUDA graphs and has no CPU mode.
 - Mid-sentence pronunciation varies from take to take unless you pin a `seed`.
-- No login. The service binds to 127.0.0.1, so keep it behind the Java backend. `POST /voices` and `DELETE /voices` must not be reachable from outside.
-- The cache grows without limit. Delete `cache/` when it gets big.
+- No login for speaking. The service binds to 127.0.0.1 (`CSS_TTS_HOST` changes that), so keep it behind the Java backend. Adding and deleting voices needs `CSS_TTS_ADMIN_TOKEN`; the demo page sends no token, so it records only with `CSS_TTS_DEV=1`.
 - Server error messages are in English, the page is in German.

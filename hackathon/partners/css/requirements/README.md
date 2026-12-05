@@ -12,7 +12,7 @@ Everything the organisers and CSS say a Hack Apertus Basel CSS submission must c
 | [`terms-and-conditions-excerpt.md`](terms-and-conditions-excerpt.md) | T&C sections 6 (open-source licences of the submission, responsibly sourced datasets, warranties), 7 (partners) and 10 (judging). | [hackapertus.ch/terms-and-conditions](https://hackapertus.ch/terms-and-conditions), linked from the template README | "Last updated: 28 August 2026", read 2026-12-04 |
 | [`challenge-slides-excerpt.md`](challenge-slides-excerpt.md) | Text of the CSS slides that state what to build, the test-set validation (V1–V6), the jury criteria and the live demo. | [`data/CSS_HackApertus_Voice-first_Insurance_Challenge_EN.pptx`](https://github.com/HackApertus/basel-css/blob/e1cdcaea533198d7b47ff3116fff620ac8f510e7/data/CSS_HackApertus_Voice-first_Insurance_Challenge_EN.pptx) | same commit |
 
-Other upstream files at that commit, not copied because they state no requirement: `LICENSE` (Apache-2.0, identical to ours), `.gitignore`, `src/.gitkeep`, and `data/` (the test set: 10 audio clips with transcripts, [`data_description.md`](../data_description.md) — already in our repo, byte-identical — two synthetic bills, and `explanation_video.mp4`).
+Other upstream files at that commit, not copied because they state no requirement: `LICENSE` (Apache-2.0, identical to ours), `.gitignore`, `src/.gitkeep`, and `data/` (the test set: 10 audio clips with transcripts, [`data_description.md`](../data_description.md) — already in our repo, byte-identical — two synthetic bills, and `explanation_video.mp4`, transcribed with key points in [`explanation-video.md`](../explanation-video.md)).
 
 ## External, not copied
 

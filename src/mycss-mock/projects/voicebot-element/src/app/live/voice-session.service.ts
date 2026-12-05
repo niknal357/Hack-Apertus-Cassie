@@ -1,14 +1,20 @@
 import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
 import type { MicVAD } from '@ricky0123/vad-web';
 import {
+  appendFrame,
   AssistantMode,
   CaptionStripState,
+  configMessage,
   CaptionWord,
   Dialect,
   DIALECTS,
   EngineName,
   IntroPhase,
+  MAX_UTTERANCE_FRAMES,
+  mergeFrames,
+  pickFiller,
   ReadyMessage,
+  reconnectDelayMs,
   ServerMessage,
   StageCard,
   VoiceOrbState,
@@ -65,6 +71,7 @@ interface Utterance {
   turn: number | null; // set at the first snapshot
   speechSinceSnap: number;
   ignored: boolean; // e.g. a backchannel ("mhm") during the answer
+  capped: boolean; // reached the server's 60 s: later frames are dropped
 }
 
 interface FillerClipBuffer {
@@ -95,6 +102,12 @@ const RENDERABLE_CARD_TYPES = new Set([
   'line_chart',
   'handover',
 ]);
+/** Server error codes the element tells the caller about in a short line of its own (see `notice`). */
+const NOTICE_CODES = new Set(['stt_failed', 'busy', 'engine_unavailable']);
+/** The element's own notice when the caller spoke longer than the server's 60 s. */
+const NOTICE_TOO_LONG = 'too_long';
+/** Close code of the Java relay when it takes no more calls ("busy"). */
+const CLOSE_BUSY = 1013;
 
 @Injectable({ providedIn: 'root' })
 export class VoiceSessionService implements OnDestroy {
@@ -114,6 +127,13 @@ export class VoiceSessionService implements OnDestroy {
   readonly audioMode = signal<AudioMode>(this.loadAudioMode());
   readonly readyInfo = signal<ReadyMessage | null>(null);
   readonly lastError = signal<string | null>(null);
+  /**
+   * A short line for the caller: `code` is a server error code ("stt_failed", "busy", "engine_unavailable"),
+   * "restarted" (the link broke during a turn, the next one starts a new conversation) or "too_long" (the
+   * caller spoke longer than 60 s; only the first 60 s are answered). `text` is the
+   * server's own (localized) text, if it sent one; the element has its own texts for each code.
+   */
+  readonly notice = signal<{ code: string; text: string | null } | null>(null);
 
   readonly cards = signal<StageCard[]>([]);
   readonly visibleCards = computed(() =>
@@ -158,6 +178,11 @@ export class VoiceSessionService implements OnDestroy {
   private ws: WebSocket | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private shouldReconnect = false;
+  /** Tries since the service last answered (`ready`): sets the wait before the next one. */
+  private reconnectAttempt = 0;
+  /** The count before the last `ready`: the server sends `ready` before its engine starts, so an engine
+   *  that then fails ("engine_unavailable") must not set the wait back to 1 s. */
+  private attemptBeforeReady = 0;
 
   private vad: MicVAD | null = null;
   /** The microphone being set up, so that only one is (see ensureVad). */
@@ -395,17 +420,13 @@ export class VoiceSessionService implements OnDestroy {
    * customer in for this page (for a demo of the logged-in case); without it the server's PROFILE setting applies.
    */
   private sendConfig(): void {
-    const msg: Record<string, string> = { type: 'config', mode: this.mode() };
-    if (this.chosen('engine', ENGINE_STORAGE_KEY)) {
-      msg['engine'] = this.engine();
-    }
-    if (this.chosen('dialect', DIALECT_STORAGE_KEY)) {
-      msg['dialect'] = this.dialect();
-    }
-    const profile = new URLSearchParams(location.search).get('profile')?.trim();
-    if (profile) {
-      msg['profile_token'] = profile;
-    }
+    // The model too is sent only when chosen here: by default the server picks it (never Claude unasked).
+    const msg = configMessage({
+      mode: this.chosen('mode', MODE_STORAGE_KEY) ? this.mode() : undefined,
+      engine: this.chosen('engine', ENGINE_STORAGE_KEY) ? this.engine() : undefined,
+      dialect: this.chosen('dialect', DIALECT_STORAGE_KEY) ? this.dialect() : undefined,
+      profile: new URLSearchParams(location.search).get('profile')?.trim() || undefined,
+    });
     this.sendJson(msg);
   }
 
@@ -459,6 +480,7 @@ export class VoiceSessionService implements OnDestroy {
     this.cards.set([]);
     this.cardsTurn = null;
     this.statusText.set(null);
+    this.notice.set(null);
     this.isThinking.set(true);
 
     // What the customer wrote is not shown: the captions are the assistant's words only.
@@ -480,6 +502,7 @@ export class VoiceSessionService implements OnDestroy {
     this.statusText.set(null);
     this.isThinking.set(false);
     this.lastError.set(null);
+    this.notice.set(null);
     this.sendJson({ type: 'reset' });
   }
 
@@ -518,6 +541,9 @@ export class VoiceSessionService implements OnDestroy {
     this.utteranceStartedDuringIntro = false;
     this.segmentSuspect = false;
     this.lastError.set(null);
+    this.notice.set(null);
+    this.reconnectAttempt = 0;
+    this.attemptBeforeReady = 0;
     this.turnError = false;
     for (const node of this.micNodes) {
       try {
@@ -726,7 +752,9 @@ export class VoiceSessionService implements OnDestroy {
           this.micLevelSmoothed = 0;
           return;
         }
-        this.utterance?.frames.push(copy);
+        if (this.utterance) {
+          this.addUtteranceFrame(this.utterance, copy);
+        }
         if (this.isIntroActive()) {
           this.micLevelSmoothed = 0;
           return;
@@ -813,7 +841,12 @@ export class VoiceSessionService implements OnDestroy {
     if (!u || !pending || pending.turn !== this.activeTurn || this.sayTurns.has(pending.turn)) {
       return;
     }
-    u.frames = [...pending.frames, ...u.frames];
+    // at most the server's 60 s: the beginning is kept, as for one long utterance
+    const merged = mergeFrames(pending.frames, u.frames);
+    u.frames = merged.frames;
+    if (merged.full && !u.capped) {
+      this.markCapped(u);
+    }
     this.debugLog(`turn: caller went on after the commit of turn ${pending.turn}, one utterance`);
     this.triggerBargeIn({ turn: pending.turn, text: '', spokenMs: 0 });
   }
@@ -1202,7 +1235,32 @@ export class VoiceSessionService implements OnDestroy {
       turn: null,
       speechSinceSnap: 0,
       ignored: false,
+      capped: false,
     };
+  }
+
+  /**
+   * Adds a microphone frame to the utterance, up to the server's 60 s: the first 60 s are kept and later frames
+   * dropped, so the server never gets audio it refuses. The turn is not closed here: the caller may still be
+   * speaking, and the turn ends as usual at their pause. The caller is asked for a shorter question.
+   */
+  private addUtteranceFrame(u: Utterance, frame: Float32Array): void {
+    if (appendFrame(u.frames, frame) || u.capped) {
+      return;
+    }
+    this.markCapped(u);
+  }
+
+  /** The utterance is full (60 s): say so once, in the caller's turn only. */
+  private markCapped(u: Utterance): void {
+    u.capped = true;
+    if (u.phase === 'committed' || u.ignored) {
+      return;
+    }
+    this.debugLog(`vad: utterance reached ${MAX_UTTERANCE_FRAMES} frames (60 s), later audio dropped`);
+    if (this.utteranceEligible(u)) {
+      this.notice.set({ code: NOTICE_TOO_LONG, text: null });
+    }
   }
 
   /** Called for every microphone frame (after the echo guard). */
@@ -1293,6 +1351,9 @@ export class VoiceSessionService implements OnDestroy {
     if (u.turn === null) {
       u.turn = this.openTurn();
     }
+    if (u.capped) {
+      this.notice.set({ code: NOTICE_TOO_LONG, text: null }); // a new turn clears the notices
+    }
     u.phase = 'held';
     u.speechSinceSnap = 0;
     this.sendJson({
@@ -1371,6 +1432,9 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.debugLog(`vad: ${Math.round(audio.length / 16)} ms segment sent`);
     this.sendAudioUtterance(audio);
+    if (u.capped) {
+      this.notice.set({ code: NOTICE_TOO_LONG, text: null });
+    }
   }
 
   /** A new turn number for the caller's utterance; an answer still running is cut first. */
@@ -1394,6 +1458,7 @@ export class VoiceSessionService implements OnDestroy {
     this.cards.set([]);
     this.cardsTurn = null;
     this.statusText.set(null);
+    this.notice.set(null);
     return turn;
   }
 
@@ -1403,9 +1468,7 @@ export class VoiceSessionService implements OnDestroy {
     this.clearAckTimer();
     this.ackTimer = setTimeout(() => {
       this.ackTimer = null;
-      if (this.fillerTurn !== turn) {
-        this.playFiller('ack', turn);
-      }
+      this.playFiller('ack', turn);
     }, ACK_WAIT_MS);
   }
 
@@ -1418,25 +1481,16 @@ export class VoiceSessionService implements OnDestroy {
 
   /** Play one clip of `kind` if the turn is current, nothing is playing and no `say` of the turn has arrived. */
   private playFiller(kind: string, turn: number): void {
-    const clips = this.fillers[kind] ?? [];
-    if (
-      !clips.length ||
-      turn !== this.activeTurn ||
-      this.sayTurns.has(turn) ||
-      this.playback.isBusy() ||
-      this.isUserSpeaking()
-    ) {
+    // never the same clip within FILLER_NO_REPEAT fillers; if all were used, the one used longest ago
+    const clip = pickFiller(this.fillers[kind] ?? [], this.recentFillerIds);
+    if (!clip || turn !== this.activeTurn || this.sayTurns.has(turn) || this.playback.isBusy() || this.isUserSpeaking()) {
       return;
     }
-    // never the same clip within FILLER_NO_REPEAT fillers; if all were used, the one used longest ago
-    const clip =
-      clips.find((c) => !this.recentFillerIds.includes(c.id)) ??
-      [...clips].sort(
-        (a, b) => this.recentFillerIds.indexOf(a.id) - this.recentFillerIds.indexOf(b.id),
-      )[0];
-    this.recentFillerIds = [...this.recentFillerIds.filter((id) => id !== clip.id), clip.id].slice(
-      -FILLER_NO_REPEAT,
-    );
+    // One acknowledgement per turn, whether the element or the server asked for it.
+    if (kind === 'ack' && this.fillerTurn === turn) {
+      return;
+    }
+    this.recentFillerIds = [...this.recentFillerIds.filter((id) => id !== clip.id), clip.id].slice(-FILLER_NO_REPEAT);
     this.fillerTurn = turn;
     this.debugLog(`filler: ${kind} ${clip.id} for turn ${turn}`);
     this.playback.enqueue({
@@ -1527,12 +1581,16 @@ export class VoiceSessionService implements OnDestroy {
         // onclose handles reconnect
       };
 
-      socket.onclose = () => {
+      socket.onclose = (event) => {
         if (this.ws !== socket) {
           return;
         }
         this.ws = null;
         this.connected.set(false);
+        if (event?.code === CLOSE_BUSY && !this.notice()) {
+          this.notice.set({ code: 'busy', text: null });
+        }
+        this.abandonTurn();
         this.scheduleReconnect();
       };
     } catch (err) {
@@ -1546,10 +1604,47 @@ export class VoiceSessionService implements OnDestroy {
     if (!this.shouldReconnect || this.reconnectTimer !== null) {
       return;
     }
+    // 1 s, 2 s, 4 s ... 15 s, spread by 30 %; back to 1 s once the service answers (`ready`).
+    const delay = reconnectDelayMs(this.reconnectAttempt++);
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
       this.connectWebSocket();
-    }, 1000);
+    }, delay);
+  }
+
+  /**
+   * The link broke: whatever turn was running is gone with it (the new connection is a new conversation
+   * on the server). Nothing of it may play or wait any longer; the caller is told if a turn was running.
+   */
+  private abandonTurn(): void {
+    const inFlight =
+      (this.activeTurn !== null && (!this.serverDoneForTurn || this.playback.hasActiveOrQueued())) ||
+      this.committedUtterance !== null ||
+      this.utterance?.turn != null;
+    this.clearAckTimer();
+    if (!this.isIntroActive()) {
+      this.playback.stopAll(); // the greeting, already here, may finish
+    }
+    this.activeTurn = null;
+    this.serverDoneForTurn = true;
+    this.committedUtterance = null;
+    if (this.utterance && this.utterance.turn !== null) {
+      this.utterance = null; // its snapshot went to the old connection
+      this.isUserSpeaking.set(false);
+    }
+    this.holdMs.clear();
+    this.sayTurns.clear();
+    this.cancelledTurns.clear();
+    this.fillerTurn = null;
+    this.playingSay = null;
+    this.verify = null;
+    this.cardsTurn = null;
+    this.typedCaptionTurn = null;
+    this.statusText.set(null);
+    this.isThinking.set(false);
+    if (inFlight && !this.notice()) {
+      this.notice.set({ code: 'restarted', text: null });
+    }
   }
 
   private reportMicError(err: unknown): void {
@@ -1612,6 +1707,13 @@ export class VoiceSessionService implements OnDestroy {
     }
 
     if (msg.type === 'ready') {
+      if (this.reconnectAttempt > 0) {
+        this.attemptBeforeReady = this.reconnectAttempt;
+      }
+      this.reconnectAttempt = 0; // the service answers: the next break starts again at 1 s
+      if (this.notice()?.code === 'busy' || this.notice()?.code === 'engine_unavailable') {
+        this.notice.set(null);
+      }
       this.readyInfo.set(msg);
       // nothing chosen here: show what the server runs
       if (
@@ -1644,12 +1746,25 @@ export class VoiceSessionService implements OnDestroy {
     }
 
     if (msg.type === 'error') {
-      if (msg.turn !== null && msg.turn !== this.activeTurn) {
+      const turn = typeof msg.turn === 'number' ? msg.turn : null;
+      if (turn !== null && turn !== this.activeTurn) {
         return;
       }
-      this.lastError.set(msg.message || 'Unbekannter Fehler');
-      this.turnError = msg.turn !== null;
-      if (msg.turn !== null && msg.turn === this.activeTurn) {
+      const code = typeof msg.code === 'string' ? msg.code : '';
+      if (NOTICE_CODES.has(code)) {
+        // Known trouble: a short line for the caller (asked to repeat, or to try again later).
+        const text = typeof msg.message === 'string' && msg.message.trim() ? msg.message.trim() : null;
+        this.notice.set({ code, text: code === 'stt_failed' ? text : null });
+        if (code !== 'stt_failed' && turn === null) {
+          this.reconnectAttempt = Math.max(this.reconnectAttempt, this.attemptBeforeReady); // keep backing off
+        }
+      } else {
+        this.lastError.set(msg.message || 'Unbekannter Fehler');
+        this.turnError = turn !== null;
+      }
+      if (turn !== null || NOTICE_CODES.has(code)) {
+        this.clearAckTimer();
+        this.committedUtterance = null;
         this.statusText.set(null);
         this.serverDoneForTurn = true;
         if (!this.playback.hasActiveOrQueued()) {
@@ -1664,9 +1779,14 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
     // The error of an earlier turn is over once a later one is understood or answered.
-    if (this.turnError && (msg.type === 'transcript' || msg.type === 'say')) {
-      this.turnError = false;
-      this.lastError.set(null);
+    if (msg.type === 'transcript' || msg.type === 'say') {
+      if (this.turnError) {
+        this.turnError = false;
+        this.lastError.set(null);
+      }
+      if (this.notice()) {
+        this.notice.set(null);
+      }
     }
 
     switch (msg.type) {
@@ -2080,6 +2200,10 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private loadSavedMode(): AssistantMode {
+    const fromUrl = new URLSearchParams(location.search).get('mode');
+    if (fromUrl === 'claude' || fromUrl === 'apertus') {
+      return fromUrl;
+    }
     try {
       const stored = localStorage.getItem(MODE_STORAGE_KEY);
       if (stored === 'claude' || stored === 'apertus') {

@@ -12,6 +12,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -19,11 +20,14 @@ import org.springframework.test.context.DynamicPropertySource;
 
 /** The backend while the pipeline is not running: it says so, and the page stays the recorded prototype. */
 @SpringBootTest(classes = VoicebotApiApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"server.address=127.0.0.1", "voicebot.allowed-origins=https://my.css.example"})
+        properties = {"server.address=127.0.0.1", "voicebot.allowed-origins=https://my.css.example", "voicebot.max-calls=1"})
 class NoPipelineTests {
 
     @Value("${local.server.port}")
     int port;
+
+    @Autowired
+    VoiceRelay relay;
 
     @DynamicPropertySource
     static void settings(DynamicPropertyRegistry registry) throws Exception {
@@ -62,8 +66,28 @@ class NoPipelineTests {
 
     @Test
     void aCallIsEndedAtOnce() throws Exception {
-        TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws", "Origin", "https://my.css.example");
-        assertThat(browser.closed.get(10, TimeUnit.SECONDS)).isEqualTo(1013);
+        // max-calls is 1: a call the pipeline did not take gives its place back, so the next one is not "busy"
+        for (int i = 0; i < 3; i++) {
+            TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws", "Origin", "https://my.css.example");
+            assertThat(browser.closed.get(10, TimeUnit.SECONDS)).isEqualTo(1013);
+            assertThat(browser.closeReason).isEqualTo("voice pipeline unavailable");
+            assertThat(relay.openCalls()).isZero();
+        }
+    }
+
+    @Test
+    void liveWithoutThePipelineButNotReady() throws Exception {
+        HttpClient http = HttpClient.newHttpClient();
+        HttpResponse<String> live = http.send(
+                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/live")).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(live.statusCode()).isEqualTo(200);
+        assertThat(live.body()).contains("\"status\":\"live\"");
+        HttpResponse<String> ready = http.send(
+                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/ready")).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(ready.statusCode()).isEqualTo(503);
+        assertThat(ready.body()).contains("\"status\":\"not_ready\"", "\"backend\":\"java\"");
     }
 
     @Test

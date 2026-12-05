@@ -1,7 +1,8 @@
 """Piper SwissDial dialect voices (HF d41k4n/piper-swissdial, CC-BY-NC-4.0).
 
 Voices are downloaded on first use to ``~/apertus-data/voices/hf/`` and loaded lazily per
-dialect. Output is mono 16-bit PCM at the voice's sample rate (22050 Hz for the medium voices).
+dialect. ``VOICE_OFFLINE=1`` never downloads: a missing voice fails at once with a clear error.
+Output is mono 16-bit PCM at the voice's sample rate (22050 Hz for the medium voices).
 """
 
 from __future__ import annotations
@@ -30,6 +31,10 @@ def voice_path(d: str, download: bool = True) -> Path:
     if not (p.exists() and p.with_suffix(".onnx.json").exists()):
         if not download:
             raise FileNotFoundError(p)
+        if os.environ.get("VOICE_OFFLINE") == "1":
+            raise FileNotFoundError(f"Piper voice for {d!r} is not at {p} and VOICE_OFFLINE=1 forbids the download. "
+                                    f"Download it once with network (python -c 'from dialect_voice.tts import "
+                                    f"download_all; download_all()') or set DIALECT_VOICE_DIR.")
         from huggingface_hub import hf_hub_download
 
         for ext in (".onnx", ".onnx.json"):
@@ -71,20 +76,34 @@ class DialectTTS:
 
     def __init__(self, length_scale: float | None = None):
         self._voices: dict[str, object] = {}
-        self._locks: dict[str, threading.Lock] = {}
-        self._glock = threading.Lock()
+        self._locks: dict[str, threading.Lock] = {}       # per voice: one synthesis at a time
+        self._load_locks: dict[str, threading.Lock] = {}  # per dialect: one download/load at a time
+        self._glock = threading.Lock()                    # only guards the dicts, never held while loading
         self.length_scale = length_scale
 
     def voice(self, d: str):
         with self._glock:
-            if d not in self._voices:
-                try:
-                    from piper_tts import PiperVoice
-                except ImportError:  # older piper-tts only ships the `piper` module (deprecated alias in 1.9)
-                    from piper import PiperVoice
-                self._voices[d] = PiperVoice.load(voice_path(d))
+            if d in self._voices:
+                return self._voices[d], self._locks[d]
+            load_lock = self._load_locks.setdefault(d, threading.Lock())
+        # downloading/loading one dialect (seconds to minutes) must not stall the calls in other dialects
+        with load_lock:
+            with self._glock:
+                if d in self._voices:          # another thread loaded it while we waited
+                    return self._voices[d], self._locks[d]
+            v = self._load(d)
+            with self._glock:
+                self._voices[d] = v
                 self._locks[d] = threading.Lock()
-            return self._voices[d], self._locks[d]
+                return v, self._locks[d]
+
+    @staticmethod
+    def _load(d: str):
+        try:
+            from piper_tts import PiperVoice
+        except ImportError:  # older piper-tts only ships the `piper` module (deprecated alias in 1.9)
+            from piper import PiperVoice
+        return PiperVoice.load(voice_path(d))
 
     def sample_rate(self, d: str) -> int:
         v, _ = self.voice(d)
