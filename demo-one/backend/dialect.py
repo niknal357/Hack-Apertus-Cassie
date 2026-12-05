@@ -52,7 +52,7 @@ def number_words(n: int, d: str) -> str:
     if n < 100:
         t, o = s["tens"][n // 10 - 2], n % 10
         return t if not o else s["compound"][o - 1] + (s["before_vowel"] if t[0] in "aäeioöuü" else "") + t  # einenachzg
-    if n < 1000:
+    if n < 1000 or 1100 <= n < 2000:  # 1500 -> füfzähhundert, as css-tts says it: the voice's "tuusigfüfhundert" is misheard
         h, r = divmod(n, 100)
         return (s["ones"][h] if h > 1 else "") + s["hundred"] + (number_words(r, d) if r else "")
     th, r = divmod(n, 1000)

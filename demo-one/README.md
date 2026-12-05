@@ -226,6 +226,7 @@ demo-one/
     lang_id.py              the caller's language from the audio: German, French, Italian or English
     test_lang_id.py         self-check of the language rules, no model needed
     dialect.py, dialects/   Standard German to Swiss German for the css-tts voice, one file per dialect
+    test_dialect.py         self-check of the dialects' number words, no model needed
     test_tts.py             self-check of the css-tts voice path, no model needed
     try_dialects.py         sample clips of every dialect from the css-tts voice, written down by the speech-to-text
     reference_speech.py     scores real speakers of every dialect the same way, to compare with

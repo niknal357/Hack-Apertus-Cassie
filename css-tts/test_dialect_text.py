@@ -17,7 +17,7 @@ def eq(got, want):
 for n, w in {0: 'null', 1: 'eis', 2: 'zwöi', 11: 'elf', 16: 'sächzäh', 17: 'sibezäh', 21: 'einezwänzg', 22: 'zwöiezwänzg',
              27: 'sibenezwänzg', 30: 'drissg', 70: 'sibezg', 81: 'einenachzg', 100: 'hundert', 101: 'hunderteis',
              300: 'drühundert', 370: 'drühundertsibezg', 630: 'sächshundertdrissg', 700: 'sibehundert', 1000: 'tuusig',
-             1500: 'tuusigfüfhundert', 2000: 'zwöituusig', 2500: 'zwöituusigfüfhundert', 2026: 'zwöituusigsächsezwänzg',
+             1500: 'füfzähhundert', 2000: 'zwöituusig', 2500: 'zwöituusigfüfhundert', 2026: 'zwöituusigsächsezwänzg',
              9999: 'nüüntuusignüünhundertnüünenüünzg'}.items():
     eq(number_words(n), w)
 all_words = [number_words(n) for n in range(10000)]
@@ -120,7 +120,23 @@ RESPELL.update(saved)
 # the entries from the listening evaluation reach the fixed sentences
 assert 'Krankekasse übernimmt' in render('how_together')['spoken'] and 'Chrankekasse' not in render('how_together')['spoken']
 eq(render('franchise_used_up', deductible=1500)['spoken'][:41], 'Ihri Franchise vo füfzähhundert Franke is')
-eq(prepare("CHF 1'500 und 1550 Franke, 1555"), 'füfzähhundert Franke und füfzähhundertfüfzg Franke, tuusigfüfhundertfüfefüfzg')
+eq(prepare("CHF 1'500 und 1550 Franke, 1555"), 'füfzähhundert Franke und füfzähhundertfüfzg Franke, füfzähhundertfüfefüfzg')
+# 1100..1999 as hundreds in Swiss German (the voice's "tuusigfüfhundert" was misheard 11 of 28); 1000..1099 and 2000 stay
+for h, w in enumerate('elf zwölf drizäh vierzäh füfzäh sächzäh sibezäh achzäh nüünzäh'.split(), 11):
+    eq(number_words(h * 100), w + 'hundert')
+    eq(prepare(f'{h * 100} Franke'), f'{w}hundert Franke')
+for n, w in {1000: 'tuusig', 1099: 'tuusignüünenüünzg', 1550: 'füfzähhundertfüfzg', 1999: 'nüünzähhundertnüünenüünzg',
+             2000: 'zwöituusig'}.items():
+    eq(prepare(f'{n}'), w)
+eq(prepare("CHF 1'001'500"), 'e Million füfzähhundert Franke')
+eq(prepare('D Franchise isch 1500 Franke.'), 'D Franchise isch füfzähhundert Franke.')
+eq(prepare('seit 1996, 1996 Franke'), 'seit nüünzähhundertsächsenüünzg, nüünzähhundertsächsenüünzg Franke')
+# Standard German: amounts stay "tausend...", years stay "neunzehnhundert..."
+for h, w in enumerate('tausendhundert tausendzweihundert tausenddreihundert tausendvierhundert tausendfünfhundert tausendsechshundert '
+                      'tausendsiebenhundert tausendachthundert tausendneunhundert'.split(), 11):
+    eq(prepare(f'{h * 100} Franken', dialect=False), f'{w} Franken')
+eq(prepare('Die Franchise ist 1500 Franken, seit 1996.', dialect=False), 'Die Franchise ist tausendfünfhundert Franken, seit neunzehnhundertsechsundneunzig.')
+eq(prepare('1555 Franken', dialect=False), 'tausendfünfhundertfünfundfünfzig Franken')
 
 # SENTENCES and render
 assert 15 <= len(SENTENCES) <= 22

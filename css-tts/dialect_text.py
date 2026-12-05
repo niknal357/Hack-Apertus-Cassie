@@ -25,7 +25,8 @@ RESPELL: dict[str, str] = {
     'tuusigfüfhundert': 'füfzähhundert',    # 1500 heard 28/28 vs 17/28 by the Swiss judge (else "einhundertfünfhundert")
     'tuusigfüfhundertfüfzg': 'füfzähhundertfüfzg',  # 1550 (calculation 2000/1500) heard by both 18/20 vs 4/20
 }
-# shortcut: only 1500 and 1550 are respelled; if more 11xx-19xx amounts fail, say them all as "elfhundert".."nüünzähhundert" in _words
+# _words (and demo-one dialect.number_words) now say every 1100..1999 as "elfhundert".."nüünzähhundert"; these two entries
+# remain for text that already has the words in it (SENTENCES 'franchise_explained', number words a translator wrote)
 
 
 def _words(n: int, dialect: bool) -> str:
@@ -41,7 +42,7 @@ def _words(n: int, dialect: bool) -> str:
         o = 'ein' if o == 1 else ones[o]
         # einezwänzg, sibenezwänzg, einenachzg
         return o + ('ne' if o.endswith('e') else 'e') + ('n' if t[0] == 'a' else '') + t
-    if n < 1000:
+    if n < 1000 or (dialect and 1100 <= n < 2000):  # 1500 -> füfzähhundert: heard 28/28, "tuusigfüfhundert" 17/28
         h, r = divmod(n, 100)
         return (ones[h] if h > 1 else '') + hundred + (_words(r, dialect) if r else '')
     if n >= 1000000:  # CHF 1'000'000 -> e Million, 2'500'000 -> zwöi Millione füfhunderttuusig
