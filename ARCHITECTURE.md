@@ -19,7 +19,7 @@ The Java backend passes the conversation on unchanged; the boxes below are all i
 1. **The caller speaks** Swiss German, in any of 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH).
 2. **Two things start on the same audio:**
    - **STT** turns the speech into **Standard German text**. The Swiss German Whisper model translates while it transcribes, so dialect words are gone after this step.
-   - **Dialect / language detection** estimates a probability per dialect. Because the STT text no longer shows the dialect, this comes from what we already know (the canton in the myCSS profile, a dialect chip in the UI), decided before the first answer and kept for the call. A classifier on the audio can refine it later, between turns ([speed plan](#speed), decision 1).
+   - **Dialect / language detection.** The language (German, French, Italian or English) is decided from the audio: a small detector looks at the utterance so far at every pause, beside the transcription, and the conversation keeps its language once a look of 3 s or more has backed it ([`demo-one/backend/lang_id.py`](demo-one/backend/lang_id.py), [README](demo-one/README.md#the-callers-language)). German is the fallback. The dialect is not heard: because the STT text no longer shows it, it comes from what we already know (the dialect in the myCSS profile, `preferences.dialect` in `css_deps/profiles.json`, standing in for the canton; `?dialect=` in the address or `DIALECT` otherwise), decided before the first answer and kept for the call. A classifier on the audio can refine it later, between turns and only for callers the language step found to speak German ([speed plan](#speed), decision 1).
 3. **The Standard German text goes three ways at once:**
    - **RAG** finds the CSS source cards for the question.
    - The **request checker** looks for emergencies and medical questions, in parallel with the answer. It can stop the answer and hand over.
@@ -39,7 +39,8 @@ The dialect probabilities feed both the translator (which dialect to write) and 
 | Java backend in front of the pipeline (site, health, WebSocket, origins, limits, log) | Benaja | `src/voicebot-api/` (main) | working, started by `./start.sh` |
 | Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (css-tts, or Piper while it does not answer); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
 | Backend: transcript in, checked sentences and cards out (reader, router, calculator, writer, per-sentence checker, RAG over source cards) | Samuel | branch `css-harness`: `css_contract/`, `css_harness/`, `css_deps/`, `harness_lab/` | working, with a test lab |
-| Dialect / language detection | Samuel | branch `t3/c29d9263`: `experiments/dialect-id/README.md` | in progress. Apertus cannot classify dialect from audio. Plan: profile canton + UI picker, then a small classifier on the Whisper encoder |
+| Dialect detection | Samuel | branch `t3/c29d9263`: `experiments/dialect-id/README.md` | in progress. Apertus cannot classify dialect from audio. Plan: profile canton + UI picker, then a small classifier on the Whisper encoder |
+| Language detection (German / French / Italian / English) | Sy101 | `demo-one/backend/lang_id.py`, measurements in `experiments/lang-id/` | working: a stock Whisper `base` as detector, a look at every pause, the language kept for the conversation |
 | Request and response checks (emergency, medical advice) | niknal | `experiments/arch-bench/` (main), `results/guard_REPORT.md` | measured. The input check runs in parallel with the answer; the output check runs per sentence |
 | Translator (Standard German → 8 dialects) and the dialect voice runtime | Benaja | `translation/` (main), training kit `translation/train_gpu/` | data and GPU kit ready, training on teammates' GPUs |
 | UI: voicebot element, orb, captions, cards | Benaja | `src/mycss-mock/` (main) | working |
@@ -86,7 +87,7 @@ The first sound is a prepared dialect "mhm" the browser plays at the commit. All
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |
 
-Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French answers are caption-only (no voice yet), English ones too while css-tts does not answer; dialect texts are not native-reviewed.
+Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French answers are caption-only (no voice yet), English ones too while css-tts does not answer, and Italian callers read the German answer; dialect texts are not native-reviewed.
 
 **Decisions for the team:**
 1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection only later and only between turns.

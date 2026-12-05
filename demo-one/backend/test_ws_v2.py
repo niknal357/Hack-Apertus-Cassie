@@ -558,7 +558,9 @@ def test_readiness_during_startup_and_dependency_failure():
         assert loaded.wait(5)
         return model
 
+    detector = types.SimpleNamespace(name="fake-detector")  # the language detector loads beside it, never the real one
     with patched(bridge, engine="harness"), patch.object(main, "load_whisper", load), \
+         patch.object(main.lang_id, "load", lambda: detector), \
          patch.object(main, "STT", "local"), patch.object(main, "voice_available", AsyncMock(return_value=True)), \
          patch.object(main, "close_shared", AsyncMock()) as close_shared:
         with TestClient(main.app) as client:
@@ -572,6 +574,7 @@ def test_readiness_during_startup_and_dependency_failure():
                 wait_for(lambda: client.get("/api/ready").status_code == 200)
                 ready = client.get("/api/ready").json()
                 assert ready["status"] == "ready" and ready["stt_queue_depth"] == 0 and ready["stt_loaded"]
+                assert main.LANG_DETECTOR is detector
                 for field in ["fewshot_loaded", "gateway_configured", "voice_available", "harness_deps", "queue_available"]:
                     assert ready[field]
                 state["fewshot_loaded"] = False

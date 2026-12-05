@@ -69,7 +69,8 @@ Dialect voice per `Say` (`DialectVoice.render`)
    per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
    never produced.
 English turns: css-tts speaks the sentence as written, with English fillers. While it is away, and in French turns (no
-voice of ours yet), the `say` carries the text and `audio: null`.
+voice of ours yet), the `say` carries the text and `audio: null`. An Italian caller gets the harness's German answer
+the same way, as a caption: a Swiss German voice would not help them. French and Italian callers get no fillers.
 
 Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
 `BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
@@ -336,6 +337,9 @@ def build_deps() -> Any:
     trace = JsonlTrace(os.environ.get("BRIDGE_TRACE", str(Path.home() / "apertus-data" / "runs" / "harness-trace.jsonl")))
     _DEPS = Deps(llm=GatewayLLM(gateways=gws), profiles=JsonProfileStore(), knowledge=JsonKnowledgeBase(),
                  clock=SystemClock(), handover=LogHandoverSink(trace), trace=trace)
+    if os.environ.get("BRIDGE_LEARNING", "1") != "0":  # what a customer picked or asked for is kept for their next call
+        from css_deps.learning import JsonLearningStore
+        _DEPS.profiles.learning = JsonLearningStore()
     return _DEPS
 
 
@@ -1332,8 +1336,7 @@ _VOICE: DialectVoice | None = None
 # The AI disclosure spoken at the first start (main.py `hello`), in the caller's dialect. The caption stays the
 # Standard German text from main.py. Rendered once per dialect, voice and process (a few translator calls), then
 # cached. The key names the voice that spoke it: Piper standing in for css-tts is not kept as css-tts's notice.
-INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche "
-            "Auskunft. Wie kann ich Ihnen helfen?")
+INTRO_DE = "Hey, ich bin Cassie, der KI-Assistent der CSS. Wie kann ich dir helfen?"
 _INTRO: dict[tuple[str, str, str], str | None] = {}  # (dialect, text, voice) -> base64 WAV, or None: no dialect text
 _INTRO_LOCKS: dict[tuple[str, str], tuple[Any, asyncio.Lock]] = {}
 
@@ -1446,6 +1449,8 @@ class _Turn:
     text: str = ""
     heard: bool = False        # a transcript (even an empty one: no speech) arrived since the last resume
     lang: str = "de"
+    heard_lang: str = ""       # the language of the caller's audio (speech-to-text / lang_id); `lang` follows the harness
+    lang_prob: float = 0.8     # how sure the audio is of it (on_language); 0.8 when nobody said
     tseq: int = 0              # Transcript.seq
     final: bool = False
     t_final: float = 0.0
@@ -1477,10 +1482,10 @@ KEEP_TURNS = 8  # finished turns an engine remembers (the last answers may still
 
 
 def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
-    """The disclosure ("I am an AI assistant of CSS, not a human ...") as it is written out per dialect in
+    """The greeting ("Hey, I am Cassie, the AI assistant of CSS ...") as it is written out per dialect in
     `dialects/<code>.json` (`phrases`), one dialect sentence per Standard German sentence, or None when that
     file has no such text. The legal notice then depends on no model: it is spoken even while the gateway is
-    away. The file's text starts with a greeting ("Grüezi."), which is left out when `sentences` has none."""
+    away. A file's text may start with a sentence of its own ("Grüezi."), which is left out when `sentences` has none."""
     try:
         import dialect as dialect_files  # demo-one/backend/dialect.py
         phrases = dialect_files.spec(dialect)["phrases"]
@@ -1526,6 +1531,7 @@ class HarnessEngine:
         # anyway; set here so the shared gateway budget never pays for one
         self.harness_options = {"ack_ms": 0, "speculate": False, **(harness_options or {})}
         self.session: Any = None
+        self.personal: Any = None  # personal.Personal (user customization), made with the first session
         self._pump_task: asyncio.Task | None = None
         self._tasks: set[asyncio.Task] = set()
         self._turns: dict[int, _Turn] = {}
@@ -1536,7 +1542,8 @@ class HarnessEngine:
         self._order = asyncio.Lock()  # this call's sentences are translated in order; no other call waits on it
         self._keepalive_held = False
         self._intro_words: dict[tuple[str, str], str | None] = {}  # (dialect, text) -> words of the notice this caller got
-        self._english = False     # the answers are in English now: so are the browser's fillers
+        # whose fillers the browser has now: "de" the dialect's, "en" English ones, "" none (French, Italian callers)
+        self._fillers_for = "de"
 
     # ------------------------------------------------------------------ helpers
     def _spawn(self, coro: Any) -> asyncio.Task:
@@ -1591,6 +1598,7 @@ class HarnessEngine:
             self._new_session()
             await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                           dialect=self.dialect, profile_token=self.profile_token))
+            await self.personal_start()
         await self.send_fillers()
         self._spawn(_in(_WARM_POOL, self.voice.warm, self.dialect))
         self._spawn(self._warm_gateway())
@@ -1665,6 +1673,8 @@ class HarnessEngine:
 
     async def send_fillers(self) -> None:
         assert self.voice is not None
+        if not self._fillers_for:
+            return  # a French or Italian caller: nothing to render or send
         if getattr(self.voice, "own_voice", False):
             # another voice than Piper: its fillers take a moment the first time, so they follow on their own
             self._spawn(self._send_own_fillers(self.dialect))
@@ -1672,14 +1682,18 @@ class HarnessEngine:
         await self._send_pack(self.dialect, await _piper_work(self.dialect, self.voice.filler_pack, self.dialect))
 
     async def _follow_language(self, lang: str) -> None:
-        """A caller answered in English hears no Swiss German "Mhm, jo" before it, and the other way round."""
-        if (lang == "en") == self._english:
+        """A caller answered in English hears no Swiss German "Mhm, jo" before it, and the other way round. A
+        French or Italian caller, whose answer has no voice, hears none."""
+        want = lang if lang in ("de", "en") else ""
+        if want == self._fillers_for:
             return
-        self._english = lang == "en"
-        if self._english:  # not voiced yet: no fillers, `_send_english_fillers` brings them when they are
+        self._fillers_for = want
+        if want == "en":  # not voiced yet: no fillers, `_send_english_fillers` brings them when they are
             await self._send_pack("en", getattr(self.voice, "_own_fillers", {}).get("en") or {})
-        else:
+        elif want == "de":
             await self.send_fillers()
+        else:
+            await self._send(type="fillers", dialect=self.dialect, clips={})
 
     async def _send_english_fillers(self) -> None:
         """Voiced once per process, after the dialect's, so that they are there when a caller speaks English."""
@@ -1689,8 +1703,8 @@ class HarnessEngine:
             await self._send_pack("en", pack)
 
     async def _send_pack(self, dialect: str, pack: dict[str, list[tuple[str, str, bytes]]]) -> None:
-        if (dialect == "en") != self._english:
-            return  # not the language of the answers now; `_follow_language` sends it when it is
+        if ("en" if dialect == "en" else "de") != self._fillers_for:
+            return  # not the language of the answers now (also a late pack); `_follow_language` sends it when it is
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
                         for i, txt, wav in items] for kind, items in pack.items()}
         await self._send(type="fillers", dialect=dialect, clips=clips)
@@ -1733,6 +1747,55 @@ class HarnessEngine:
         if self.session is not None:
             await self.reset()
 
+    # ------------------------------------------------------------------ user customization (personal.py)
+    async def personal_start(self) -> None:
+        """A new harness session (a call, a login, a reset): read what is known about the caller."""
+        if getattr(self._deps, "profiles", None) is None:
+            return  # nobody to know anything about
+        if self.personal is None:
+            from personal import Personal  # demo-one/backend/personal.py
+            self.personal = Personal(self._deps.profiles, DIALECTS, home=self.dialect,
+                                     adapt=os.environ.get("BRIDGE_ADAPT", "1") != "0", pool=_PREPARED_POOL)
+        await self.personal.login(self.profile_token)
+        log("personal:", self.personal.state())
+
+    async def personal_dialect(self, page_dialect: str | None = None) -> str | None:
+        """main.py, for every `config`: the dialect to speak from now on (the one the page names, else the
+        logged-in customer's own, else the server's), or None to stay. main.py owns the switch (`use_engine`)."""
+        if self.personal is None:
+            return None
+        dialect = self.personal.dialect(page_dialect)
+        return dialect if dialect != self.dialect else None
+
+    async def personal_heard(self, t: _Turn) -> None:
+        """After a turn. "Einfacher bitte" changed the harness's level: it is kept for the customer. A second
+        request to hear an answer again: simple answers from now on."""
+        if self.personal is None:
+            return
+        detail = getattr(getattr(self.session, "state", None), "detail", None)
+        if detail == self.personal.detail:
+            changed = False  # nearly every turn: nothing to keep
+        elif self.personal.remembers:  # the setting is written to the learning file: not on the event loop
+            changed = await _in(_PREPARED_POOL, self.personal.heard, detail)
+        else:
+            changed = self.personal.heard(detail)
+        if changed:
+            log("personal: the caller asked for it:", self.personal.state())
+        if t.route == "repeat":
+            await self._personal_adapt("repeats", t)
+
+    async def personal_cut(self, t: _Turn) -> None:
+        """The caller talked over an answer and cut it short. The second time: brief answers from now on."""
+        if self.personal is not None and t.any_say and any(o.played == "interrupted" for o in t.outs):
+            await self._personal_adapt("interrupts", t)
+
+    async def _personal_adapt(self, sign: str, t: _Turn) -> None:
+        level = self.personal.noticed(sign, t.turn)
+        if level:
+            from css_contract import UiEvent  # the host's way to set the level (CONTRACT.md); nobody pressed anything
+            await self._feed(UiEvent("detail_level", {"level": level}))
+            log(f"personal: {sign}:", self.personal.state())
+
     async def _warm_gateway(self) -> None:
         llm = getattr(self._deps, "llm", None)
         if llm is None:
@@ -1747,6 +1810,16 @@ class HarnessEngine:
         except Exception as e:
             log("gateway warm-up failed:", type(e).__name__)
 
+    async def on_language(self, turn: int, lang: str, prob: float, settled: bool) -> None:
+        """The language layer's word on this turn (main.py calls it before `on_transcript`): how sure the audio is
+        of the turn's language. The harness gets that instead of a fixed 0.8, so a settled French conversation
+        stays French on "Oui" (it trusts a short turn's label from 0.9 on) and an unsure label leaves the decision
+        to the words."""
+        t = self._turn(turn)
+        if t.final:
+            return
+        t.lang_prob = max(0.0, min(1.0, float(prob)))
+
     async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None:
         t = self._turn(turn)
         if t.final:
@@ -1754,6 +1827,7 @@ class HarnessEngine:
         t.text = (text or "").strip()
         t.heard = True
         t.lang = lang if lang in ("de", "fr", "en", "it") else "de"
+        t.heard_lang = t.lang
         if not t.text:
             if final:
                 await self._finish_empty(t)
@@ -1844,6 +1918,7 @@ class HarnessEngine:
                     o.task.cancel()
         t.wake.set()
         self._playhead = time.monotonic()
+        await self.personal_cut(t)
 
     async def on_playback(self, msg: dict) -> None:
         """Optional (worker B): real per-sentence playback events {turn, seq, kind, heard}. Once called, the
@@ -1874,6 +1949,9 @@ class HarnessEngine:
         self._new_session()
         await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                       dialect=self.dialect, profile_token=self.profile_token))
+        if self.voice is not None:
+            await self._follow_language("de")  # the new conversation starts in German again
+        await self.personal_start()
 
     async def close(self) -> None:
         if self._closed:
@@ -1923,7 +2001,7 @@ class HarnessEngine:
         t.filler_task = self._spawn(self._filler_after(t))
         if self.guard is not None:
             self._spawn(self._guard_question(t))  # beside the answer: it adds no wait
-        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
+        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=t.lang_prob))  # type: ignore[arg-type]
         t.tseq += 1
 
     async def _guard_question(self, t: _Turn) -> None:
@@ -2002,7 +2080,9 @@ class HarnessEngine:
                 lang = ev.data.get("lang")
                 if lang in ("de", "fr", "en"):
                     t.lang = lang
-                    await self._follow_language(lang)  # the harness decides; speech-to-text only guessed
+                    # the harness decides; speech-to-text only guessed. It has no Italian and answers such a caller
+                    # in German: they read it and hear neither dialect nor dialect fillers
+                    await self._follow_language("it" if t.heard_lang == "it" and lang == "de" else lang)
                 if t.filler_kind == "calc":
                     await self._status(t, "calc")
             return
@@ -2044,7 +2124,10 @@ class HarnessEngine:
                 return
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
-            o.task = self._spawn(self._render(t, o, ev.lang))
+            # An Italian caller: the harness answers in German (it has no Italian texts yet). That answer is shown,
+            # not spoken: the dialect voice is for callers who speak German.
+            voice_lang = "it" if t.heard_lang == "it" and ev.lang == "de" else ev.lang
+            o.task = self._spawn(self._render(t, o, voice_lang))
             t.outs.append(o)
             t.wake.set()
         elif isinstance(ev, Cancel):
@@ -2062,6 +2145,7 @@ class HarnessEngine:
             if ev.checks.get("completed") is False:
                 t.cancelled = True
             t.wake.set()
+            await self.personal_heard(t)
 
     async def _status(self, t: _Turn, step: str) -> None:
         texts = _STEP_TEXT.get(t.lang, _STEP_TEXT["de"])

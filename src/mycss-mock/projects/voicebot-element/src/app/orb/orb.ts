@@ -62,7 +62,7 @@ interface ShownLabel extends FigureLabel {
  * drop: drawn out long on the way, round again on arrival.
  *
  * It starts empty, stays empty for `startDelay` ms, then builds up blob by blob
- * in about 1.45 s while already flowing. With "reduce motion" switched on it
+ * in about 1.7 s while already flowing. With "reduce motion" switched on it
  * shows one complete still picture instead.
  *
  * Give it a `figure` and the orb turns into it: the blobs fly to their places

@@ -1123,7 +1123,8 @@ def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
     """The disclosure of main.py's `hello` is written out per dialect (dialects/<code>.json): the harness engine
     speaks that text, so the notice is heard even when no translator answers."""
     import main as backend  # the text main.py passes on `hello`
-    notice = backend.INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+    notice = backend.INTRO_SPOKEN
+    assert notice == bridge.INTRO_DE
 
     async def run_it():
         bridge._INTRO.clear()
@@ -1139,9 +1140,9 @@ def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
             said = eng.intro_said(notice)
             assert said and said != notice and len(said.split()) >= 8, (d, said)
         assert not tr.calls  # no translator was asked
-        assert len(tts.texts) == 3 * len(bridge.DIALECTS) and "Ich bi en KI-Assischtänt vo de CSS, kei Mänsch." in tts.texts
-        assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the notice as main.py asks for it, no greeting added
-        assert not any("kein Mensch" in t and "Ich bin ein" in t for t in tts.texts)  # never the Standard German text
+        assert len(tts.texts) == 2 * len(bridge.DIALECTS) and "Hey, ich bi Cassie, de KI-Assischtänt vo de CSS." in tts.texts
+        assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the greeting as main.py asks for it, nothing added
+        assert not any("ich bin Cassie" in t for t in tts.texts)  # never the Standard German text
         bridge._INTRO.clear()
     run(run_it())
     assert bridge.fixed_intro(["Etwas ganz anderes."], "be") is None
@@ -2128,7 +2129,7 @@ def test_the_greeting_caption_is_the_words_of_the_voice_that_spoke_while_css_tts
     sound, not from a second lookup under the voice that would speak next (css-tts), which finds nothing and
     made main.py show Standard German over dialect audio."""
     import main as backend
-    notice = backend.INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+    notice = backend.INTRO_SPOKEN
     rate = lambda audio: int.from_bytes(base64.b64decode(audio)[24:28], "little")  # noqa: E731
 
     async def main():
@@ -2141,7 +2142,7 @@ def test_the_greeting_caption_is_the_words_of_the_voice_that_spoke_while_css_tts
         audio = await eng.intro_audio(notice)
         assert audio and rate(audio) == 16000 and not tts.away  # Piper spoke, css-tts is only busy
         said = eng.intro_said(notice)
-        assert said and said != notice and "kei Mänsch" in said, said
+        assert said and said != notice and "ich bi Cassie" in said, said
         # the next caller's hello, css-tts still busy: again sound and its words together
         other, _, _ = engine_on(voice)
         assert rate(await other.intro_audio(notice)) == 16000
@@ -2154,6 +2155,84 @@ def test_the_greeting_caption_is_the_words_of_the_voice_that_spoke_while_css_tts
         fourth, _, _ = engine_on(voice)
         assert fourth.intro_said("Etwas anderes.") is None
         bridge._INTRO.clear()
+    run(main())
+
+
+# ---------------------------------------------------------------------- the caller's language (lang_id via main.py)
+
+def test_the_audio_confidence_reaches_the_harness_instead_of_a_fixed_value():
+    async def main():
+        eng, h, b, _ = make(answer_script(says=("Vous payez 370 francs.",)))
+        await eng.start()
+        await eng.on_language(1, "fr", 0.95, True)       # a settled French conversation, the caller says "Oui."
+        await eng.on_transcript(1, "Oui.", "fr", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.on_transcript(2, "Combien ?", "fr", final=True)  # nobody said how sure: the old 0.8
+        await b.wait_for("done", turn=2)
+        await eng.close()
+        finals = [ev for ev in h.fed if isinstance(ev, Transcript) and ev.kind == "final"]
+        assert [(ev.lang, ev.lang_prob) for ev in finals] == [("fr", 0.95), ("fr", 0.8)]
+    run(main())
+
+
+def test_no_dialect_fillers_while_the_caller_speaks_french_or_italian():
+    async def main():
+        eng, h, b, _ = make(answer_script(), filler_after_s=1.0)
+        await eng.start()
+        assert len(b.of("fillers")) == 1 and b.of("fillers")[0]["clips"]
+        await eng.on_transcript(1, "Combien dois-je payer ?", "fr", final=False)
+        assert b.of("fillers")[-1]["clips"] == {}        # the browser has nothing to play at the commit
+        await eng.on_transcript(1, "Combien dois-je payer avec une franchise de 300 francs ?", "fr", final=False)
+        assert len(b.of("fillers")) == 2                 # said once
+        await eng.set_dialect("be")
+        assert len(b.of("fillers")) == 2                 # a dialect chip does not bring them back for a French caller
+        await eng.on_transcript(2, "Was zahle ich?", "de", final=False)
+        assert len(b.of("fillers")) == 3 and b.of("fillers")[-1]["clips"] and b.of("fillers")[-1]["dialect"] == "be"
+        await eng.on_transcript(3, "Quanto devo pagare?", "it", final=False)
+        assert len(b.of("fillers")) == 4 and b.of("fillers")[-1]["clips"] == {}
+        await eng.reset()                                # a new conversation starts in German
+        assert len(b.of("fillers")) == 5 and b.of("fillers")[-1]["clips"]
+        await eng.close()
+    run(main())
+
+
+def test_an_italian_caller_reads_the_german_answer_and_hears_no_dialect():
+    async def main():
+        tts = FakeTTS()
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1)), tts=tts)
+        await eng.start()
+        await eng.on_language(1, "it", 0.9, False)
+        await eng.on_transcript(1, "Quanto devo pagare con una franchigia di 300 franchi?", "it", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        says = b.of("say")
+        assert [s.get("text_de") or s["text"] for s in says] == [DE0, DE1]
+        assert all(not s.get("audio") for s in says), "an Italian caller must not get the Swiss German voice"
+        assert b.of("fillers")[-1]["clips"] == {}, "nor Swiss German fillers, also after the harness answered in German"
+        final = next(ev for ev in h.fed if isinstance(ev, Transcript) and ev.kind == "final")
+        assert final.lang == "it" and final.lang_prob == 0.9
+    run(main())
+
+
+def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Trace(ev.turn_id, "read", {"route": "answer", "lang": "de"}),  # the harness has no Italian
+                   Say(ev.turn_id, 0, DE1, lang="de", numbers=(), last=True),
+                   TurnDone(ev.turn_id, "answer", {"completed": True}))
+
+    async def main():
+        eng, h, b, _ = make(script, tts=FakeTTS())
+        await eng.start()
+        await eng.on_transcript(1, "Quanto devo pagare?", "it", final=True)
+        await b.wait_for("done", turn=1)
+        assert b.of("fillers")[-1]["clips"] == {} and not b.of("say")[0].get("audio")
+        await eng.on_transcript(2, "Was zahle ich?", "de", final=True)   # German again: the dialect is back
+        await b.wait_for("done", turn=2)
+        assert b.of("fillers")[-1]["clips"] and b.of("say")[-1].get("audio")
+        await eng.close()
     run(main())
 
 
