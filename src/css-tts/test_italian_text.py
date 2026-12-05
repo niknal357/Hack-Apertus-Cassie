@@ -47,6 +47,11 @@ for text, want in {
         'polizza otto sette sei cinque quattro tre due uno, un milione duecentocinquantamila franchi, un milione duecentocinquantamila franchi, un milione duecentocinquantamila persone, seicentocinquantaquattromilatrecentoventuno',
     # a grouped number keeps its decimals without a currency word too
     "1'250.50, 5'000.00, 1.234,50": 'milleduecentocinquanta virgola cinque zero, cinquemila virgola zero zero, milleduecentotrentaquattro virgola cinque zero',
+    # a plain space groups thousands too, but only before exactly three digits
+    '2 500 franchi, CHF 1 250.50, 1 250,50 CHF, 10 000 000':
+        'duemilacinquecento franchi, milleduecentocinquanta franchi e cinquanta centesimi, milleduecentocinquanta franchi e cinquanta centesimi, dieci milioni',
+    'Art. 64 2 500, nel 2026 300 persone, 1 2 3':
+        'articolo sessantaquattro duemilacinquecento, nel duemilaventisei trecento persone, uno due tre',
 }.items():
     got = prepare(text)
     assert got == want, f'\n got: {got!r}\nwant: {want!r}'

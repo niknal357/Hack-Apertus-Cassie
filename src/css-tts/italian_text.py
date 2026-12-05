@@ -13,7 +13,8 @@ _TENS = 'venti trenta quaranta cinquanta sessanta settanta ottanta novanta'.spli
 _MONTHS = 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split()
 _MONTH = '|'.join(_MONTHS)
 # 1200, 1'200, 1.200 (a dot before exactly three digits groups thousands; 1.5 is a decimal)
-_NUM = r"\d{1,3}(?:(?:['’ \xa0]|\.(?=\d{3}(?!\d)))\d{3})+(?!\d)|\d+"
+# a plain space groups too (2 500), only before exactly three digits: "Art. 64 2 500" stays two numbers
+_NUM = r"(?<!\d)\d{1,3}(?:(?:['’  \xa0]|\.(?=\d{3}(?!\d)))\d{3})+(?!\d)|\d+"
 _DEC = r"(?:[.,]\d+(?!['’]?\d))?"
 _ABBREV = [(r'\becc\.', 'eccetera'), (r'\bca\.(?=\s*\d)', 'circa'), (r'\bart\.(?=\s*\d)', 'articolo'), (r'\bcpv\.(?=\s*\d)', 'capoverso'),
            (r'\bn\.(?=\s*\d)', 'numero'), (r'\bp\.\s?es\.', 'per esempio'), (r'\bincl\.', 'incluso')]
@@ -43,7 +44,7 @@ def _digits(s: str) -> str:
 def _number(num: str, amount: bool = False) -> str:
     """"1'200", '1.200', '12.5', '4,4', '007' -> words"""
     m = re.fullmatch(rf'({_NUM})(?:[.,](\d+))?', num)
-    whole, dec = re.sub(r"['’. \xa0]", '', m[1]), m[2]
+    whole, dec = re.sub(r"['’.  \xa0]", '', m[1]), m[2]
     grouped = amount or not m[1].isdecimal()
     out = _digits(whole) if len(whole) > (12 if grouped else 6) or (len(whole) > 1 and whole[0] == '0') else words(int(whole))
     return out + (f' virgola {_digits(dec)}' if dec else '')
