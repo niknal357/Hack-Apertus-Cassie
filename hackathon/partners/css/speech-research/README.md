@@ -34,7 +34,7 @@ This is web research by five agents, one report each. It is not legal advice. Me
   - Fine-tune Qwen3-TTS 1.7B Base (Apache-2.0) with one adapter per region.
   - Record a pilot of 3–5 clean hours per region, then 10–20 hours per region for a production voice. These are estimates.
   - MOSS-TTS v1.5, dots.tts and VoxCPM2 (all Apache-2.0) are alternatives worth comparing.
-  - Do not ship Piper-SwissDial, XTTS-v2, Fish S2-Pro, the pretrained F5 weights, VibeVoice, MMS or Higgs TTS 3 under their current terms.
+  - Do not ship XTTS-v2, Fish S2-Pro, the pretrained F5 weights, VibeVoice, MMS or Higgs TTS 3 under their current terms.
 
 ## Open follow-ups
 

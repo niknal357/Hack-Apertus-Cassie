@@ -15,7 +15,7 @@ The server has two engines behind one interface (`Engine` in `main.py`). The bro
 | Engine | What answers | What the caller hears |
 | --- | --- | --- |
 | `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect and English by css-tts (WAV), French and Italian captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
-| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | German only in dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper`. English as written, by css-tts only. French captions only |
+| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | German only in dialect: prepared dialect sentences or translated ones, css-tts voice (WAV); text without audio while that service does not answer. English as written. French captions only |
 
 If the harness cannot start, the server sends `error` with code `engine_unavailable` and closes with 1011. Set `ENGINE_FALLBACK=legacy` to have the legacy engine take over.
 

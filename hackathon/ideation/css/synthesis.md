@@ -17,8 +17,8 @@ Inputs: [neon-ideas.md](neon-ideas.md), [astra-ideas.md](astra-ideas.md), [../..
 | Apertus size | 70B on Keera for answers, 8B local fallback | 8B everywhere, 70B only for comparison | **70B for the answer, 8B for the structured read** if Keera latency allows (measure Fri); otherwise 8B only. Keep `LLM_NAME` switchable. |
 | ASR | Two-stage language detection and transcription | Evaluate speech-model alternatives | Compare critical-number and polarity accuracy on the official clips; preserve a caller confirmation step. |
 | Main wow moment | What-if slider and data shield | Let the customer correct a misheard number | Demonstrate explicit number confirmation, a transparent calculation and a personal-data handover. |
-| Dialect output | Trap as primary; optional "Uf Schwiizerdütsch" summary | Text only, native-reviewed dialect for a few turns | **Text in Standard German/French with sources stays authoritative**, plus spoken reply in the caller's dialect via an optional open-weights voice as a P1 differentiator, clearly labelled non-commercial weights. |
-| Licence stance | Strict MIT/Apache only at runtime | Allow, but flag non-commercial | Default stack MIT/Apache; the dialect voice is an **optional, labelled** module with a commercial-clean fallback (Standard German Piper voice). |
+| Dialect output | Trap as primary; optional "Uf Schwiizerdütsch" summary | Text only, native-reviewed dialect for a few turns | **Text in Standard German/French with sources stays authoritative**, plus spoken reply in the caller's dialect as a P1 differentiator. |
+| Licence stance | Strict MIT/Apache only at runtime | Allow, but flag non-commercial | Default stack MIT/Apache; the dialect voice is an **optional, labelled** module. |
 
 ## Unique ideas worth keeping
 - **Astra, Q7 deadline trap:** on 4 Dec the deadline to *lower* the franchise for 2027 (30 Nov) has passed; raising is still possible until 31 Dec. A good answer mentions this with the BAG source. Strong credibility point with the jury.

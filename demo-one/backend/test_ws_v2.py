@@ -604,21 +604,21 @@ def test_readiness_during_startup_and_dependency_failure():
         assert main.http.is_closed and main.whisper is None
 
 
-def test_voice_probe_allows_a_first_download_only_when_online():
-    import bridge  # puts the dialect runtime on the pipeline path
+def test_the_harness_engine_has_a_voice_only_while_css_tts_is_ready():
+    """The harness engine speaks through the css-tts service and nothing else: whatever `TTS` says, its voice is
+    there when the service is ready with a voice, and not while it loads or does not answer."""
+    def reply(body):
+        return main.httpx.Response(200, request=main.httpx.Request("GET", "http://tts.test/health"), json=body)
 
     async def run():
-        with patch.object(main, "find_spec", return_value=True), patch.object(main, "TTS", "piper"), \
-             patch("dialect_voice.tts.voice_path", side_effect=FileNotFoundError) as voice_path, \
-             patch.dict(os.environ, {"VOICE_OFFLINE": "0", "HF_HUB_OFFLINE": "0"}):
-            assert await main.voice_available(True)
-            for flag in ("VOICE_OFFLINE", "HF_HUB_OFFLINE"):
-                with patch.dict(os.environ, {flag: "1"}):
+        for setting in ("css-tts", "elevenlabs"):
+            with patch.object(main, "TTS", setting), patch.object(main, "ELEVEN_KEY", "key"):
+                with patch.object(main.http, "get", AsyncMock(return_value=reply({"status": "ready", "default_voice": "css-lu"}))):
+                    assert await main.voice_available(True)
+                with patch.object(main.http, "get", AsyncMock(return_value=reply({"status": "loading", "default_voice": "css-lu"}))):
                     assert not await main.voice_available(True)
-            voice_path.side_effect = None
-            with patch.dict(os.environ, {"HF_HUB_OFFLINE": "1"}):
-                assert await main.voice_available(True)
-            assert all(call.kwargs == {"download": False} for call in voice_path.call_args_list)
+                with patch.object(main.http, "get", AsyncMock(side_effect=main.httpx.ConnectError("refused"))):
+                    assert not await main.voice_available(True)
 
     asyncio.run(run())
 

@@ -1,10 +1,10 @@
-# Extra packages for ENGINE=harness (bridge.py: css_harness + dialect voice), on top of requirements.txt.
+# Extra packages for ENGINE=harness (bridge.py: css_harness + dialect translation), on top of requirements.txt.
+# The voice is the css-tts service (css-tts/README.md): it has its own environment and is reached over HTTP.
 #   pip install -r requirements.txt -r requirements-harness.txt
 # css_contract / css_harness / dialect_voice are imported from the repo (bridge.py puts them on sys.path).
 
 httpx>=0.27            # css_deps gateway client (harness LLM) and the bridge's 70B gateway translator
-piper-tts>=1.3         # Piper SwissDial dialect voices (dialect_voice.tts); pulls in onnxruntime
-huggingface_hub>=0.23  # downloads the Piper voices to ~/apertus-data/voices on first use
+huggingface_hub>=0.23  # the fine-tuned translator's weights (translation/models/manifest.json)
 
 # Local Standard German -> dialect translator (Apertus 1.5B + LoRA, ~0.25 s per sentence). Apple Silicon only;
 # elsewhere the bridge translates with the 70B over the gateway instead.

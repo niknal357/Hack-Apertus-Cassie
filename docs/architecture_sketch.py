@@ -74,7 +74,7 @@ box(R, 560, BW, 72, "Screen", "Benaja", ["orb · captions · cost cards", "cards
 box(C, 670, BW, 88, "Translator", "Benaja", ["Apertus 1.5B + LoRA, Std German → dialect",
                                              "0.25 s per sentence (M4)", "prepared sentences: translated in advance"])
 # row G
-box(C, 800, BW, 72, "TTS", "Sy101", ["dialect voice (Piper SwissDial)", "0.17-0.19 s per sentence"])
+box(C, 800, BW, 72, "TTS", "Sy101", ["css-tts: Qwen3-TTS voice clone (NVIDIA GPU)", "about 1.2 s for a short sentence"])
 box(R, 800, BW, 72, "Filler clips", "Benaja", ["pre-rendered dialect \"mhm\" etc.", "play at end of turn · 0 ms"])
 # row H
 box(C, 915, BW, 44, "Caller hears + sees", "", [])

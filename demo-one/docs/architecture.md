@@ -37,7 +37,7 @@ flowchart LR
 
 - **Browser:** captures the microphone, decides when an utterance starts and ends, sends it as a 16 kHz mono WAV, plays the answer sentence by sentence and draws the pictures. It never calls a model or a speech service itself.
 - **Python service:** one file, `backend/main.py`. It also serves the built frontend, so one address is enough.
-- **Text-to-speech:** both engines use the local css-tts voice (Qwen3-TTS), which speaks in the connection's dialect (`dialect.py`, `bridge.CssTTS`). In the harness engine, the default, Piper dialect voices step in while css-tts does not answer. `TTS=piper` (harness) or `TTS=elevenlabs` (legacy) turns css-tts off.
+- **Text-to-speech:** both engines use the local css-tts voice (Qwen3-TTS), which speaks in the connection's dialect (`dialect.py`, `bridge.CssTTS`). It is the only voice of the harness engine, the default: while css-tts does not answer, the answers are captions without sound. `TTS=elevenlabs` gives the legacy engine ElevenLabs instead.
 - **Speech-to-text:** an open Whisper model that runs inside the Python service by default. `STT=elevenlabs` uses the ElevenLabs cloud instead.
 - **Outside services:** text-to-speech and the language model. Only the Python service talks to them.
 

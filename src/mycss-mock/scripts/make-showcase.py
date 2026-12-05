@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders the voice of the showcase (site/showcase/) with Piper.
+"""Renders the voice of the showcase (site/showcase/) with the project's voice (css-tts).
 
 The showcase is a short conversation that shows what the orb's figure library does with
 the logic of the generative UI: the customer's words are typed, Cassie answers aloud, and
@@ -110,13 +110,12 @@ REEL = [
 
 def main() -> None:
     (OUT / "reel").mkdir(parents=True, exist_ok=True)
-    voice = welcome.load_voice()
     lines = []
     total = 0.0
     for number, entry in enumerate(REEL, start=1):
         script = entry["says"]
         text = " ".join(welcome.MARK.sub(" ", script).split())
-        pcm, rate, words = welcome.synthesize(text, voice)
+        pcm, rate, words = welcome.synthesize(text)
         seconds = len(pcm) / 2 / rate
         total += seconds
         welcome.write_mp3(pcm, rate, OUT / "reel" / f"{number}.mp3")

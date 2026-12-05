@@ -4,7 +4,7 @@
 **Shibboleths:** `nit` (nicht); `dr` masc. article (`vo dr Technik`, SD); `ich` (never `ig`/`i` alone); `si` (sie/Sie); `isch`; `het` (hat); plural verbs in **-e** (`mir läbe`, SD) and `mir hän`/`sin` (?); `denn`; `ebbis` (etwas) (?); `hit` (heute, Basel unrounding) (?); `Kind` not `Chind`.
 **Polite form:** `Si`, `Ihne`, `Ihri`. Greeting `Grüezi` / `Guete Daag`(?), closing `Uf Widerluege`.
 **Common words:** haben `ich ha, er het, Si hän`; sein `ich bi, er isch, Si sin`; gehen `ich gang, Si gön`; kommen `er kunnt, Si kömme`(?); wollen `ich will, Si wän`; können `ich ka, Si kenne`(?); jetzt `jetz`; schon `scho`; noch `no`; Jahr `Johr`(?).
-**Insurance terms:** `Franchise` (Piper BS voice mispronounces it, TTS map needed), `Selbstbehalt`, `Prämie`, `Rächnig`, `Krankekasse`, `Grundversicherig`, `300 Franke`, `10 Prozänt`.
+**Insurance terms:** `Franchise`, `Selbstbehalt`, `Prämie`, `Rächnig`, `Krankekasse`, `Grundversicherig`, `300 Franke`, `10 Prozänt`.
 
 | Standard German | BS |
 |---|---|

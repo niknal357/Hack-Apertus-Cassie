@@ -35,10 +35,9 @@ Round trip: each sample was synthesised, then transcribed back with gcoli. ✓ m
 | **Qwen3-TTS 1.7B CustomVoice** | **Apache-2.0** | ✓ / ✓ | ~1.4× real time, MPS (needs a GPU in production) | Preset speakers plus a style instruction. Best base to fine-tune for real dialect: FHNW did a Züridüütsch fine-tune. |
 | Qwen3-TTS 1.7B Base (voice clone) | Apache-2.0 | 1000 heard as "einhundert" / ✓ | ~1.6× real time | The miss may be the STT's fault: gcoli makes the same 1000→100 error on real speech. |
 | Chatterbox Multilingual (clone) | MIT | 370 wrong / 370 wrong | 4–14× real time on MPS | These samples still had digits. Too slow on a Mac. |
-| *Piper SwissDial* | *CC-BY-NC* | ✓ (earlier test) | 0.02× real time, CPU | The only model that speaks real dialect, but non-commercial. |
 
 None of the commercially licensed models speaks real dialect yet: they read dialect spelling with a (Swiss) German voice. Listen to `tts-samples/` to judge the accent. The cloned-voice samples are not committed, because they clone a CSS test speaker.
 
 ## Recommendation (commercial-clean)
 - **STT:** `Flix-AI/flix-swissgerman-full` (Apache-2.0). Keep the "Did I hear right?" readback of amounts and of "erreicht / nicht erreicht" before any calculation.
-- **TTS:** **Pocket TTS** (CC-BY-4.0) for the runtime: CPU real time and every number right. Add a dialect number-to-words step before TTS. Upgrade path: fine-tune Pocket TTS or Qwen3-TTS (Apache-2.0) on commercially usable Swiss German audio (STT4SG-350 if its SwissNLP licence allows, or our own recordings). SwissDial and Piper SwissDial audio are non-commercial, and so is anything trained on them.
+- **TTS:** **Pocket TTS** (CC-BY-4.0) for the runtime: CPU real time and every number right. Add a dialect number-to-words step before TTS. Upgrade path: fine-tune Pocket TTS or Qwen3-TTS (Apache-2.0) on commercially usable Swiss German audio (STT4SG-350 if its SwissNLP licence allows, or our own recordings). SwissDial audio is non-commercial, and so is anything trained on it.

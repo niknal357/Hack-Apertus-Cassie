@@ -34,7 +34,6 @@ from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from importlib.util import find_spec
 from pathlib import Path
 from typing import Any, AsyncIterator, Awaitable, Callable, Protocol
 from uuid import UUID
@@ -80,7 +79,7 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
-TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy), Piper (harness)
+TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy engine only)
 TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
 MIME = "audio/wav" if TTS == "css-tts" else "audio/mpeg"  # what the legacy engine's `say` carries
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
@@ -1582,16 +1581,10 @@ async def live() -> dict:
 
 
 async def voice_available(harness: bool) -> bool:
-    if harness and (find_spec("piper") or find_spec("piper_tts")):
-        try:
-            from dialect_voice.tts import voice_path
-            if os.getenv("VOICE_OFFLINE") == "1" or os.getenv("HF_HUB_OFFLINE") == "1":
-                voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
-            return True
-        except (ImportError, OSError):
-            pass
-    if TTS != "css-tts":
-        return not harness and bool(ELEVEN_KEY)
+    """Is there a voice? The harness engine speaks through the css-tts service only; the legacy engine through it
+    or, with `TTS=elevenlabs`, through ElevenLabs."""
+    if TTS != "css-tts" and not harness:
+        return bool(ELEVEN_KEY)
     try:
         response = await http.get(f"{TTS_URL}/health", timeout=0.4)
         response.raise_for_status()
@@ -1716,9 +1709,11 @@ class Connection:
             await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
 
     def ready(self) -> dict:
-        tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "dialect voice (Piper)"
-        if TTS == "css-tts":  # both engines speak through the css-tts service then (the harness engine: bridge.CssTTS)
-            tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
+        # the harness engine always speaks through the css-tts service (bridge.CssTTS); the legacy engine too, unless
+        # TTS names ElevenLabs
+        tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
+        if TTS != "css-tts" and self.engine_name == "legacy":
+            tts_name = f"ElevenLabs {TTS_MODEL}"
         return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
                     engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
 

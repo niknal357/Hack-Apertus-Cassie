@@ -1,6 +1,6 @@
 # Prepared dialect sentences
 
-Every sentence the CSS harness speaks from `css_harness/texts.py`, in the 8 dialects of the Piper SwissDial voices. `dialect_voice/prepared.py` looks a Standard German harness sentence up here, so prepared answers need no live translation, and most of them need no live TTS either.
+Every sentence the CSS harness speaks from `css_harness/texts.py`, in 8 dialects (`ag`, `be`, `bs`, `gr`, `lu`, `sg`, `vs`, `zh`). `dialect_voice/prepared.py` looks a Standard German harness sentence up here, so prepared answers need no live translation. The voice (css-tts, called by the bridge) speaks the dialect text; no recordings are kept.
 
 **Since 5 Dec the harness lets Apertus write the explanations.** `css_harness/texts.py` now holds only the fixed legal replies, the calculation sentences and the questions back. All of them are found here. A sentence added to `texts.py` later goes to the live translator until it is prepared or listed below (the test `test_sources_match_harness_texts` fails when a sentence is neither prepared nor in this list). The older entries (topics, deadlines) stay in the files and are no longer hit.
 
@@ -53,7 +53,6 @@ The translators flagged these doubts, which are worth a native look first:
 
 - Open `<d>.json` and correct the `dialect` field. Keep every `{slot}` and every digit; `tests/test_prepared.py` checks both.
 - Set `needs_native_review` to `false` on lines a native speaker approved.
-- Listen to `~/apertus-data/prepared_wav/<d>/<id>.wav`, especially the `filler.*.wav` clips.
 - Filler texts live in `dialect_voice/fillers.py` (`FILLERS`, `FILLER_KINDS`).
 
 ## Regenerate
@@ -63,13 +62,11 @@ The translators flagged these doubts, which are worth a native look first:
 python translation/runtime/dialect_voice/prepared_data/extract.py      # after texts.py changed
 # translate the new/changed ids (same brief), write <dir>/<d>.jsonl, then:
 python translation/runtime/dialect_voice/prepared_data/assemble.py <dir> [dialects]
-python translation/scripts/render_prepared.py [dialects] [--force]    # WAVs to ~/apertus-data/prepared_wav/
 cd translation/runtime && python -m pytest -q tests                   # fails if sources_de.json is stale
 ```
 
-`assemble.py` needs a line for every new or changed id. To change one sentence by hand, edit `<d>.json` directly and re-render that dialect with `--force`.
+`assemble.py` needs a line for every new or changed id. To change one sentence by hand, edit `<d>.json` directly.
 
 ## Licence
 
-- **Voices:** the WAVs are rendered with the Piper SwissDial voices `d41k4n/piper-swissdial`, which are licensed **CC BY-NC 4.0** (non-commercial, attribution). The rendered clips carry the same restriction. They are not in the repo; render them locally.
 - **Texts:** the Standard German texts come from `css_harness/texts.py`, whose legal replies are word for word from `hackathon/partners/css/legal-rules.md`. The dialect texts are our machine translations of them.

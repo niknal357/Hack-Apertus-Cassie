@@ -37,7 +37,7 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 | Part | Owner | Where | Status |
 |---|---|---|---|
 | Java backend in front of the pipeline (site, health, WebSocket, origins, limits, log) | Benaja | `src/voicebot-api/` (main) | working, started by `./start.sh` |
-| Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (css-tts, or Piper while it does not answer); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
+| Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (spoken by css-tts; text without sound while it does not answer); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
 | Backend: transcript in, checked sentences and cards out. Apertus 70B writes the answer after a label line; code calculates, checks every sentence and builds every card; RAG over 53 rule cards ([`css_harness/README.md`](css_harness/README.md)) | Samuel | `css_contract/`, `css_harness/`, `css_deps/`, `knowledge/cards/`, `persona_lab/` | working, with a hidden persona test set |
 | Dialect detection | Samuel | `dialect_id/` (runtime, opt-in `DIALECT_ID=1`); [classifier documentation](dialect_id/README.md) | optional: the voice takes the dialect heard most in the caller's German turns (any of the 8, from the first turn, without asking). Apertus cannot classify dialect from audio |
 | Language detection (German / French / Italian / English) | Sy101 | `demo-one/backend/lang_id.py`, measurements in `experiments/lang-id/` | working: a stock Whisper `base` as detector, a look at every pause, the language kept for the conversation |
@@ -61,7 +61,7 @@ Six independent proposals (Opus, Astra and Neon, two each) and their synthesis a
 
 ![Latency, measured](docs/latency.svg)
 
-**Measured on `t3/fast-voice`** (all parts merged: Sy101's demo-one with protocol v2, Samuel's harness, the bridge, prepared dialect sentences). The [bench](experiments/fast-voice-bench/) replays the 8 German official questions in Basel and Bern German (Piper voices, 0.5 s pauses between sentences) in real time over the WebSocket, the way the browser sends them. Warm M4, Flix STT on MLX, Infomaniak 70B. Seconds after the caller's last word:
+**Measured on `t3/fast-voice`** (all parts merged: Sy101's demo-one with protocol v2, Samuel's harness, the bridge, prepared dialect sentences). The [bench](experiments/fast-voice-bench/) replays the 8 German official questions in Basel and Bern German (synthetic voices, 0.5 s pauses between sentences) in real time over the WebSocket, the way the browser sends them. Warm M4, Flix STT on MLX, Infomaniak 70B. Seconds after the caller's last word:
 
 | | First sound | Transcript ready | First answer word | p90 |
 |---|---|---|---|---|
@@ -72,13 +72,13 @@ Six independent proposals (Opus, Astra and Neon, two each) and their synthesis a
 
 The first sound is a prepared dialect "mhm" the browser plays at the commit. All 16 turns were prepared or calculated answers (no 70B-written answer among the official questions); harness + dialect voice took 0.34–1.9 s after the transcript, mostly the 70B request check. Speech-to-text is the largest remaining part. Rerun after the last review fixes (4 Dec, 78a4c3a6): first word median 1.95 s (Basel) and 1.86 s (Bern), unchanged; one Basel turn waited 10.8 s on a single 70B read (shared gateway), 2.75 s when repeated.
 
-These bench runs used the earlier harness (an 8B reader, a planner and a 70B writer). The harness now on main lets the 70B write every answer that is not a fixed text or a calculation; it has not been rerun on this bench. In the persona test (100 simulated calls, 5 Dec) its first sentence came 1.06 s (median) and 2.35 s (p90) after the transcript.
+These bench runs used the earlier harness (an 8B reader, a planner and a 70B writer) and a local CPU voice that took about 0.2 s per sentence. The voice is now css-tts, which takes about 1.2 s for a short sentence (see the table below), so the first answer word comes about a second later than measured here; the bench has not been rerun with it. The harness now on main lets the 70B write every answer that is not a fixed text or a calculation; it has not been rerun on this bench. In the persona test (100 simulated calls, 5 Dec) its first sentence came 1.06 s (median) and 2.35 s (p90) after the transcript.
 
 | # | Change | Owner | Status |
 |---|---|---|---|
 | 0 | Measure on the real setup | all | done: `experiments/fast-voice-bench/` (real CSS clips still need an HF login) |
 | 1 | Drop the 8B thinking phrase and the wait for it; dialect filler from browser memory at commit | Sy101, Samuel, Benaja | done: legacy engine no longer waits; harness engine plays an `ack` clip at commit, `think`/`calc`/`handover` fillers from the harness |
-| 2 | Warm gateway connection and models at call start | Samuel, Sy101, Benaja | done: `GatewayLLM.warm()`, keep-alive, Piper and STT warm-up |
+| 2 | Warm gateway connection and models at call start | Samuel, Sy101, Benaja | done: `GatewayLLM.warm()`, keep-alive, STT warm-up |
 | 3 | One STT pass, greedy, warm on the GPU | Sy101 | done: one encoder pass, Silero noise gate, Flix on MLX |
 | 3b | STT piece by piece + 10 s encoder window for short pieces (`STT_WINDOW_S`) | Benaja | done: first word 4.8 → 1.9 s. The window costs ~2.6 points WER on the bench tails; `STT_WINDOW_S=30` turns it off |
 | 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Benaja | done: the default engine, started with `./start.sh` |
@@ -107,7 +107,7 @@ Single steps:
 | Response check per sentence, few-shot 8B (arch-bench; the harness uses the 70B) | 0.12 s / 0.21 s |
 | Translator 1.5B per sentence (M4, MLX INT4) | ≈ 0.25 s (4B ≈ 0.75-0.9 s) |
 | Translator 8B + LoRA, first sentence (RTX 5080, llama.cpp Q8_0) | ≈ 0.3 s (measured in apertus-local) |
-| Piper, one sentence | ≈ 0.17-0.19 s |
+| css-tts, one sentence (Qwen3-TTS 1.7B on an NVIDIA GPU, asked over the network, 5 Dec) | ≈ 1.1-1.4 s for a 2-3 s sentence, 2.8 s for an 8 s one |
 | 70B time to first token, warm / cold connection | 0.39 s / 1.53 s |
 
 <details>

@@ -31,7 +31,7 @@ We pitch the **sovereign, verifiable customer-facing voice layer that CSS *canno
 
 ### Option A — Verified Voice-to-Policy Cascade (**RECOMMENDED**)
 
-**Core idea:** Dedicated MIT-licensed multilingual/Swiss-German ASR + local PII scrubber + explicit deterministic Policy State Machine & KVG Calculator + `apertus_harness` hybrid RAG & verbatim citation gate + Apertus v1.5 (70B on Keera/CSCS for generation, 8B option for local/fast routing) + optional local Piper TTS.
+**Core idea:** Dedicated MIT-licensed multilingual/Swiss-German ASR + local PII scrubber + explicit deterministic Policy State Machine & KVG Calculator + `apertus_harness` hybrid RAG & verbatim citation gate + Apertus v1.5 (70B on Keera/CSCS for generation, 8B option for local/fast routing).
 
 - **Components & Concrete Models:**
   - **Audio Ingestion:** `ffmpeg` (LGPL/GPL CLI; normalize `.wav`, `.mp3`, **`.mp4`** — note `07_wallis_frage07.mp4`! `[verified: data_description.md]`, browser `.webm` → 16 kHz mono PCM WAV) + Silero VAD (MIT `[verified]`).
@@ -54,7 +54,7 @@ We pitch the **sovereign, verifiable customer-facing voice layer that CSS *canno
     - Recommendation-leak regex/rule guard (blocks *"Ich empfehle Ihnen die Franchise..."* / *"Nehmen Sie am besten..."*).
     - Language-match check (DE reply for Swiss German/DE input; FR reply for French input; IT reply for Italian input).
     - One automatic repair pass on failure; otherwise visible uncertainty flag / safe fallback.
-  - **Optional TTS (Stretch Goal):** **Piper TTS** ONNX (`de_DE-thorsten-high`, `fr_FR-siwis-medium` / `fr_FR-tom-medium`, `it_IT-paola-medium`; check each voice card's exact licence — Piper runtime/ONNX usage is MIT while `piper-tts` training CLI is GPL, so load ONNX directly via `onnxruntime` [MIT] `[verified]`). Alternative for FR/IT/EN: `hexgrad/Kokoro-82M` (**Apache-2.0**, does *not* officially ship German base weights — German requires community fine-tunes `[verified]`).
+  - **Optional TTS (Stretch Goal):** for FR/IT/EN: `hexgrad/Kokoro-82M` (**Apache-2.0**, does *not* officially ship German base weights — German requires community fine-tunes `[verified]`).
 - **Deterministic vs. LLM Split:**
   - *Deterministic:* Audio normalization, VAD, language routing threshold, PII redaction, CHF math (`kvg_calc`), PDF arithmetic cross-check, state-machine transition rules, verbatim quote/number verification, handover packet assembly.
   - *LLM (Apertus v1.5):* Intent & slot extraction from noisy everyday phrasing, cross-lingual retrieval query expansion, clear empathetic plain-language explanation (DE/FR/IT), structured step-by-step walkthrough grounded in `kvg_calc` + retrieved articles, clarifying question phrasing, non-recommending factor explanation.
@@ -63,7 +63,6 @@ We pitch the **sovereign, verifiable customer-facing voice layer that CSS *canno
   - Whisper turbo LID + Swiss-German CTranslate2 decode (float16 GPU / Apple Silicon): **~0.8–2.5 s** (`RTF 0.033` on GPU → 0.66 s for 20 s audio `[verified]`; ~2–4 s on M-series laptop `[unverified]`)
   - Local PII firewall + BM25 retrieval: <0.05 s
   - Apertus v1.5 (slot extraction + grounded generation, 1–2 calls via Keera): **~2.5–6.0 s** `[unverified: depends on Keera load]`
-  - Evidence gate + optional Piper TTS: ~0.3–0.6 s
   - **Total E2E:** **~4–9 seconds** (stream text first, TTS asynchronously).
 - **Sovereignty Story:** 100% open-weights, 100% commercially permissive licences (Apache-2.0 + MIT), zero US APIs, zero non-commercial dataset contamination, runnable on Phoeniqs/CSCS or CSS on-prem Linux/GPU box. PII never leaves the local audio edge.
 - **24h Build Risk:** **Low–Medium.** Use `apertus_harness` for retrieval and evidence checks. Validate gateway latency, tool-call formats and speech-model performance on the deployment machine.
@@ -89,9 +88,9 @@ We pitch the **sovereign, verifiable customer-facing voice layer that CSS *canno
 
 ### Option C — Fully Air-Gapped Edge-in-a-Box (Zero-Network Local Appliance)
 
-**Core idea:** Run the *entire* voicebot locally on a single Apple Silicon laptop or single GPU workstation (Wi-Fi physically off during the pitch!): local `faster-whisper` / `mlx-whisper` + local quantized Apertus v1.5 8B (GGUF via `llama.cpp` or MLX) + local BM25 + local Piper TTS.
+**Core idea:** Run the *entire* voicebot locally on a single Apple Silicon laptop or single GPU workstation (Wi-Fi physically off during the pitch!): local `faster-whisper` / `mlx-whisper` + local quantized Apertus v1.5 8B (GGUF via `llama.cpp` or MLX) + local BM25.
 
-- **Components:** `openai/whisper-large-v3-turbo` + `gcoli/whisper-large-v3-turbo-swiss-german-mit` + community GGUF `andreasmartin/apertus-v1.5-8b-text-Q8_0-GGUF` (or Q4_K_M; note Swiss AI has not released official v1.5 GGUF/MLX quants — only v1.1 Mini has official MLX, and v1.1 is ineligible under v1.5 rules! `[verified: 04-apertus-model.md, rules.md]`) + BM25 + Piper ONNX.
+- **Components:** `openai/whisper-large-v3-turbo` + `gcoli/whisper-large-v3-turbo-swiss-german-mit` + community GGUF `andreasmartin/apertus-v1.5-8b-text-Q8_0-GGUF` (or Q4_K_M; note Swiss AI has not released official v1.5 GGUF/MLX quants — only v1.1 Mini has official MLX, and v1.1 is ineligible under v1.5 rules! `[verified: 04-apertus-model.md, rules.md]`) + BM25.
 - **Deterministic vs. LLM:** Same clean split as Option A.
 - **Latency Budget:** ~2–4 s ASR + ~5–12 s local 8B generation on M-series Mac `[unverified]`.
 - **Sovereignty Story:** **Unbeatable theater** — literally switch off Wi-Fi in front of the jury to prove air-gapped sovereign deployability.
@@ -104,9 +103,9 @@ We pitch the **sovereign, verifiable customer-facing voice layer that CSS *canno
 
 **Core idea:** Option A, except Apertus generates responses directly in the user's Swiss German dialect (Baseldytsch / Bärndütsch / Walliserdütsch) and speaks back in Swiss German audio.
 
-- **Components:** Option A + dialect classifier + dialect-prompted Apertus output + Swiss German TTS (`facebook/mms-tts-gsw` [CC-BY-NC 4.0 — **NON-COMMERCIAL!** `[verified]`] or SwissDial-trained TTS [non-commercial `[verified: 13-multilingual-swiss.md]`] or phonetic-German hack through Piper).
+- **Components:** Option A + dialect classifier + dialect-prompted Apertus output + Swiss German TTS (`facebook/mms-tts-gsw` [CC-BY-NC 4.0 — **NON-COMMERCIAL!** `[verified]`] or SwissDial-trained TTS [non-commercial `[verified: 13-multilingual-swiss.md]`]).
 - **Why this is a TRAP as primary:**
-  1. **Licence disqualification risk:** True Swiss German open-weights TTS checkpoints (`mms-tts`, SwissDial-based) are **non-commercial (CC-BY-NC)** `[verified]`. Feeding phonetic Schwiizerdütsch into a German Piper voice sounds robotic/comical and undermines trust in regulated insurance explanations.
+  1. **Licence disqualification risk:** True Swiss German open-weights TTS checkpoints (`mms-tts`, SwissDial-based) are **non-commercial (CC-BY-NC)** `[verified]`.
   2. **Orthography & legal precision risk:** Swiss German has no standard spelling `[verified: 13-multilingual-swiss.md]`, and distorting statutory terms (*Franchise, Selbstbehalt, Behandlungsdatum, Art. 64 KVG*) hurts clarity and breaks verbatim source grounding.
   3. **Brief check:** `challenge_description.md` asks for *spoken Swiss German input* and *clear answers in text with sourced public information*, with TTS explicitly an *optional stretch goal* `[verified]`.
 - *Smart compromise:* Keep the primary cited answer in crisp **Standard German / French / Italian** (matching the customer's language), and optionally offer a clearly labeled **"Kurz uf Schwiizerdütsch" (informal dialect takeaway)** toggle for Swiss German speakers alongside the authoritative cited Standard German answer!
@@ -127,7 +126,7 @@ We pitch the **sovereign, verifiable customer-facing voice layer that CSS *canno
 
 ---
 
-## 2. Top 14 Differentiators (Ranked by Judge Impact × 20h Feasibility)
+## 2. Top 13 Differentiators (Ranked by Judge Impact × 20h Feasibility)
 
 Scoring: **Impact** (1–5, weighted toward CSS CDAO + Hack Apertus rubric) × **Feasibility** (1–5, realistic in ~20 h with 2–3 humans + coding agents + `apertus_harness`).
 
@@ -145,8 +144,7 @@ Scoring: **Impact** (1–5, weighted toward CSS CDAO + Hack Apertus rubric) × *
 | **10** | **Zero-PII Structured Advisor Handover Packet + `myCSS` Widget Skin** | 4 | 4 | **16** | 2.0 h | On Q10 or out-of-scope queries, generates a downloadable/copyable JSON + human-readable **Advisor Handover Card** (detected language/dialect, intent, topic tags, verified explanations already shown, exact reason for escalation, zero PII) plus a toggleable **`myCSS` Mobile App Widget Preview** (satisfying the optional brief prompt + giving CSS a concrete integration spec in the arc42 report). |
 | **11** | **Sovereign Deployment Proof: 1-Click Keera 70B ↔ Local Air-Gapped 8B Switch + Clean SBOM** | 4 | 4 | **16** | 1.5 h | Honors `LLM_NAME` / `LLM_BASE_URL` / `LLM_API_KEY` env vars, ships a `docker-compose.yml` + `MODELS.md` licence ledger (every runtime + dev model, version, licence, role — rule 6!), and shows a live toggle/badge of where inference runs (`CSCS/Keera CH` vs. `Local Air-Gapped`). |
 | **12** | **Plain-Language ("Einfache Sprache") Auto-Adaptation (Q9) + Optional Dialect Takeaway** | 4 | 4 | **16** | 1.0 h | Detects confusion/simplification cues (Q9: *"nochmals etwas einfacher erklären, Begriffe verwirren mich"*) and switches Apertus to short sentences, bulleted 3-step math, and zero jargon. Optionally offers a collapsible non-binding *"Uf Schwiizerdütsch zämegfasst"* bubble below the cited Standard German text. |
-| **13** | **Local Open-Weights TTS Read-Aloud (DE/FR/IT via Piper ONNX)** | 3 | 4 | **12** | 1.5 h | Optional stretch goal from brief `[verified]`. Loads MIT/permissive Piper ONNX voices (`de_DE-thorsten-high`, `fr_FR-siwis-medium`, `it_IT-paola-medium`) locally via `onnxruntime` for sub-second voice playback in the customer's language. |
-| **14** | **Cantonal & Cross-Border Mini-Corpus Slice (Bonus Brief Prompt)** | 3 | 4 | **12** | 1.0 h | Addresses brief line 35 (*"Optional: explain differences of health insurance systems of different countries or cantons"* `[verified]`): adds 4 concise curated corpus cards on cantonal *Prämienverbilligung* (IPV), cantonal *Spitallisten* (KVG Art. 41), and DE/FR/CH *Grenzgänger* (bilateral option right) so follow-up jury questions work seamlessly! |
+| **13** | **Cantonal & Cross-Border Mini-Corpus Slice (Bonus Brief Prompt)** | 3 | 4 | **12** | 1.0 h | Addresses brief line 35 (*"Optional: explain differences of health insurance systems of different countries or cantons"* `[verified]`): adds 4 concise curated corpus cards on cantonal *Prämienverbilligung* (IPV), cantonal *Spitallisten* (KVG Art. 41), and DE/FR/CH *Grenzgänger* (bilateral option right) so follow-up jury questions work seamlessly! |
 
 ---
 
@@ -226,7 +224,7 @@ Put cleaned Markdown snapshots (with exact URL + retrieval date `2026-12-04` + a
 - **Technical Report (`TeamName_Report.pdf`, ≤6 pages excl. refs, arc42):**
   1. Introduction & Quality Goals (0.5 p) — stakeholders, ethical constraints, regulatory scope.
   2. Architecture & Building Blocks (1.5 p) — system diagram, 2-stage ASR router, PII firewall, 5-state policy machine, `kvg_calc`, `apertus_harness`.
-  3. Models, Datasets & Licences Register (1.0 p) — complete Rule-6 table of *every* runtime and dev model (Apertus v1.5 70B/8B, Whisper v3-turbo, `gcoli` Swiss-German MIT, Piper ONNX, coding assistants), versions, licences, roles.
+  3. Models, Datasets & Licences Register (1.0 p) — complete Rule-6 table of *every* runtime and dev model (Apertus v1.5 70B/8B, Whisper v3-turbo, `gcoli` Swiss-German MIT, coding assistants), versions, licences, roles.
   4. Runtime Flows & `myCSS` Integration Contract (0.75 p) — sequence diagram for Q7 & Q10 + OpenAPI/widget spec.
   5. Evaluation & Quantitative Results (1.25 p) — 10 official audio files + 12 stress tests, per-dialect ASR metrics, Arm A vs. Arm C grounding/policy metrics.
   6. Safety, Uncertainty, Limitations & Runbook (1.0 p) — dialect disparity disclosure, FADP/KVG guardrails, exact `LLM_NAME`/`LLM_BASE_URL`/`LLM_API_KEY` run instructions.
@@ -235,10 +233,10 @@ Put cleaned Markdown snapshots (with exact URL + retrieval date `2026-12-04` + a
 
 ## 5. Recommended Plan & Hour-by-Hour Build Schedule (2–3 Humans + Coding Agents)
 
-**Selected Architecture:** **Option A (Verified Voice-to-Policy Cascade)** with Option C's `LLM_BASE_URL` local-switch as sovereign proof and Piper ONNX TTS as a P2 stretch.
+**Selected Architecture:** **Option A (Verified Voice-to-Policy Cascade)** with Option C's `LLM_BASE_URL` local-switch as sovereign proof.
 
 ### Team Split (3 Tracks — easily collapses to 2 humans by combining Track 1 + 3 with coding agents)
-- **Track 1 (Voice & Sovereign Edge):** 2-stage MIT Whisper router (`faster-whisper`), `ffmpeg` ingestion (`.wav`/`.mp3`/`.mp4`), word-level confidence heatmap, local PII firewall, optional Piper TTS, Docker/env-var packaging.
+- **Track 1 (Voice & Sovereign Edge):** 2-stage MIT Whisper router (`faster-whisper`), `ffmpeg` ingestion (`.wav`/`.mp3`/`.mp4`), word-level confidence heatmap, local PII firewall, Docker/env-var packaging.
 - **Track 2 (Core Policy, KVG Brain & Evals):** Curated DE/FR/IT corpus (CSS materials + Fedlex/BAG), `kvg_calc.py`, 5-state Policy Machine, `apertus_harness` CSS adapter + synthetic PDF extractor, 10-clip + 12-stress-test automated eval harness.
 - **Track 3 (UI, Interactive Explainers & Deliverables):** FastAPI + clean React/HTMX frontend (mic + audio-clip picker, Cost Waterfall, Q7 What-If slider, clickable citation spans, confidence inline editor, Q10 `myCSS` widget handover), 2-min video, 6-page arc42 PDF, 10-slide pitch deck.
 
@@ -250,7 +248,7 @@ Put cleaned Markdown snapshots (with exact URL + retrieval date `2026-12-04` + a
 | **Fri 13:30–16:00** | **Vertical Slice 2 (5-State Policy + Grounded Answers)** | Build local `pii_firewall.py` (AHV, Versicherten-Nr., IBAN, Q10 intent triggers) + unit tests; wire confidence scores to API output. | Implement 5-State Policy Machine + CSS domain prompt/few-shots + `apertus_harness` citation/number verification gate + `synthetic_leistungsabrechnung_v2.pdf` verified extractor. | Build main chat + **Policy State Pill**, clickable **Highlighted Citation Drawer**, and **Local PII Firewall Banner**. |
 | **Fri 16:00–18:30** | **End-to-End Integration + Interactive Visuals** | Benchmark stock Whisper vs. 2-Stage MIT Router on all 10 official clips (record per-dialect WER/term-recall table!); tune `initial_prompt` for Walliserdeutsch (Q7/Q8). | Run first full E2E pass across all **10 official CSS audio files**; fix top failure modes (slot extraction, French language adherence, Q8 clarify wording). | Build **Interactive Cost Waterfall** (for Q2/Q9 + Lea's bill + "next bill" simulator) and **Q7 What-If Franchise Slider** (non-recommending!). |
 | **Fri 18:30–20:00** | **P0 CHECKPOINT & Mentor Check** | **P0 Gate:** All 10 clips transcribe cleanly (incl. `.mp4` Q7 & FR Q3/Q4), PII firewall passes 100%. | **P0 Gate:** 10/10 official cases pass behavioural + math + citation checks. Show working prototype to a CSS mentor & capture feedback! | **P0 Gate:** Full UI runs all 4 required demo scenarios smoothly; add ASR inline-edit confirmation ("Did I hear you right?"). |
-| **Fri 20:00–23:00** | **P1 Differentiators & Hard Eval Run** | Add **Zero-PII Handover Packet** schema + optional local **Piper ONNX TTS** (DE/FR/IT); test `LLM_BASE_URL` local-8B fallback switch. | Build & freeze **12-case Hard Stress Suite** (IT, code-switch, noise, 40% KLV drug, maternity, adversarial Q7/Q10). Run **paired Arm A (naive RAG) vs. Arm C (guarded harness)** evals overnight/late evening! | Polish **`myCSS` Mobile Widget Preview** toggle, Cost Waterfall animations, and **Audit Trace Inspector** drawer; embed synthetic-only upload gate. |
+| **Fri 20:00–23:00** | **P1 Differentiators & Hard Eval Run** | Add **Zero-PII Handover Packet** schema; test `LLM_BASE_URL` local-8B fallback switch. | Build & freeze **12-case Hard Stress Suite** (IT, code-switch, noise, 40% KLV drug, maternity, adversarial Q7/Q10). Run **paired Arm A (naive RAG) vs. Arm C (guarded harness)** evals overnight/late evening! | Polish **`myCSS` Mobile Widget Preview** toggle, Cost Waterfall animations, and **Audit Trace Inspector** drawer; embed synthetic-only upload gate. |
 | **Sat 08:30–10:30** | **Eval Analysis & Stabilization** | Verify clean fresh install (`README.md` run instructions) using exact `LLM_NAME`/`LLM_BASE_URL`/`LLM_API_KEY` env vars + Docker/local check. | Compile final eval tables & plots (Arm A vs. C + per-dialect ASR + stress suite); fix only verified high-impact bugs; add cantonal/cross-border mini-corpus cards if clean. | Polish UI visual hierarchy, add clear disclaimer/uncertainty copy, verify zero console errors across all 10 clips. |
 | **Sat 10:30–12:00** | **Hard Feature Freeze & Deliverables Sprint** | **11:00 P2 Cut.** Finalize `docs/MODELS.md` licence ledger & sovereign deployment section of technical report. | Write technical report `technical_report.md` (arc42, ≤6 pages) → render `TeamName_Report.pdf` with real eval charts & architecture diagram. | Record & edit crisp **≤2:00 Demo Video** (using exact 4-beat script above) + build **≤10-slide Pitch Deck PDF**. |
 | **Sat 12:00–13:30** | **12:00 HARD CODE FREEZE + Rehearsal** | Push final public repo, verify template layout untouched (`README.md`, `technical_report.md`, `TeamName_Report.pdf`, `LICENSE`, `src/`). | Verify every URL, licence and model version in repo & PDF. | Run 3 timed pitch rehearsals (2–3 min) + prep recorded backup clip in case venue Wi-Fi / Keera hiccups. |
@@ -270,7 +268,6 @@ Put cleaned Markdown snapshots (with exact URL + retrieval date `2026-12-04` + a
   4. **Synthetic PDF Verified Extraction** with real-bill refusal guard
   5. **Zero-PII Handover Packet** + `myCSS` widget preview
 - **P2 — Cut Immediately at Sat 11:00 if Behind (Zero Penalty):**
-  - Local Piper ONNX TTS read-aloud
   - Live air-gapped local 8B GGUF toggle (keep as documented config + verified architectural path instead)
   - Optional *"Uf Schwiizerdütsch"* summary toggle
   - Cantonal / cross-border bonus corpus cards
@@ -286,4 +283,4 @@ Put cleaned Markdown snapshots (with exact URL + retrieval date `2026-12-04` + a
 | Keera gateway rate-limits or lacks native `tool_calls` | Medium | Use `apertus_harness probe --profile keera` to select the supported tool-call mode; see [harness/README.md](../../../harness/README.md). |
 | Walliserdeutsch (Q7/Q8) still has high WER even with Swiss-German fine-tune | Medium–High | Domain `initial_prompt` + ASR confidence heatmap + "Did I hear you right?" 1-click edit turns imperfect dialect ASR into a *strength* (honest uncertainty UX, directly rewarded by the rubric!). |
 | Over-refusal by Apertus v1.5 on medical/insurance wording | Medium | Explicit system-prompt framing ("public educational KVG orientation, synthetic data only") + track refusals separately in eval harness. |
-| Accidental commercial-licence taint | Low (if disciplined) | Enforce strict rule: **Apache-2.0 / MIT only** at runtime (`gcoli/...-mit`, `openai/whisper-large-v3-turbo`, Apertus v1.5, MIT Piper ONNX). Reject `apexAI` (CC-BY-NC), `matildecs` (STT4SG NC), `mms-tts` (CC-BY-NC), and Coqui XTTS (CPML). |
+| Accidental commercial-licence taint | Low (if disciplined) | Enforce strict rule: **Apache-2.0 / MIT only** at runtime (`gcoli/...-mit`, `openai/whisper-large-v3-turbo`, Apertus v1.5). Reject `apexAI` (CC-BY-NC), `matildecs` (STT4SG NC), `mms-tts` (CC-BY-NC), and Coqui XTTS (CPML). |

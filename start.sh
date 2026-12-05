@@ -19,9 +19,9 @@
 #   DIALECT=be                  the dialect Cassie speaks: ag be bs gr lu sg vs zh (also ?dialect=zh in the address)
 #   PROFILE=lea                 every caller is this synthetic myCSS customer (css_deps/profiles.json); unset: anonymous
 #   ENGINE=legacy               the first demo's own engine instead of the harness
-#   TTS_URL=http://127.0.0.1:8020   the css-tts service that speaks (Qwen3-TTS, NVIDIA GPU). Start it first, see
-#                               css-tts/README.md; Piper speaks while it does not answer
-#   TTS=piper                   Piper speaks, css-tts is not asked
+#   TTS_URL=http://127.0.0.1:8020   the css-tts service that speaks (Qwen3-TTS, NVIDIA GPU), here or on another
+#                               computer. Start it first, see css-tts/README.md; while it does not answer Cassie's
+#                               answers are shown but not spoken
 #   TRANSLATOR_SERVE=1          also start the team's dialect translator (Apertus 8B + LoRA) on this computer's GPU:
 #                               fetches its weights once (translation/models/README.md), then runs llama.cpp's
 #                               llama-server on 127.0.0.1:8091 (TRANSLATOR_PORT). Needs llama-server (LLAMA_SERVER=path)
@@ -274,9 +274,19 @@ if [ ! -f "$ROOT/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
 fi
 
 # An environment from before the harness engine was the default lacks its packages: say how to add them.
-if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml, importlib.util as u, sys; sys.exit(0 if (u.find_spec('piper') or u.find_spec('piper_tts')) else 1)" 2>/dev/null; then
-  echo "Note: this Python lacks packages of the harness engine (the dialect voice). Add them with:" >&2
+if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml" 2>/dev/null; then
+  echo "Note: this Python lacks packages of the harness engine. Add them with:" >&2
   echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-harness.txt\"" >&2
+fi
+
+# The voice is a service of its own (css-tts): say so when it does not answer, because Cassie is then read, not heard.
+TTS_AT="$(setting TTS_URL)"
+TTS_AT="${TTS_AT:-http://127.0.0.1:8020}"
+if [ "$(setting TTS)" != elevenlabs ] && ! "$PY" -c "
+import sys, urllib.request
+urllib.request.urlopen(sys.argv[1].rstrip('/') + '/health', timeout=4)" "$TTS_AT" 2>/dev/null; then
+  echo "Note: the voice (css-tts) does not answer at $TTS_AT. Cassie's answers are shown but not spoken until it" >&2
+  echo "  does. Start it (css-tts/README.md) or name the computer it runs on: TTS_URL=http://host:8020 ./start.sh" >&2
 fi
 
 # The dialect from the voice (optional): a missing package is said here. Its weights are fetched by the pipeline in

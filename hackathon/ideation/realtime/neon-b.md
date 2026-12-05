@@ -17,7 +17,6 @@ Naively wiring `origin/demo-one-local-stt` → `origin/css-harness` → `origin/
 | Local STT (Whisper whole clip) | **2.30 s** *(3–5 s CPU)* | Measured MPS / Est. CPU | Serial (`translation/runtime/README.md:90`; `main.py:595`) |
 | 70B reader ∥ 70B guard | **0.74 s** p50 / **1.88 s** p90 *(**1.73 s** Q1–Q10)* | Measured (`dev_all.jsonl`, n=238) | Serial post-STT; busy 70B guard 1.0–1.75 s p50, 2.4–4.7 s p90 (`guard_REPORT.md:97`) |
 | *If `explain.writer` (2/238)* | *+2.20–3.10 s* | Measured (70B full) | Serial buffer (`session.py:613`) |
-| 1.5B MLX translate + Piper (sent. 1) | **0.42–0.69 s** idle *(0.8–2.1 s loaded)* | Measured | Serial s1; overlaps N+1 (`translation/runtime/README.md:93-95`) |
 | WS audio + decode | **~0.05 s** | Estimate | Serial (`audio-playback.service.ts`) |
 | **First sound (filler today)** | **~3.8–4.4 s** | Est. (8B+11Labs or `ack_ms=700`) | Post-STT only (`main.py:748`; `session.py:590`) |
 | **First real answer word** | **~4.3–5.4 s** *(~6.6–8.5 s writer/busy)* | Sum | Nearly all serial |
@@ -27,7 +26,7 @@ Naively wiring `origin/demo-one-local-stt` → `origin/css-harness` → `origin/
 In `origin/css-harness:css_harness/evals/results/dev_all.jsonl`, **236/238 turns (99.2%)** come from deterministic `FIXED`, `TOPICS`, or `CALC` templates in `texts.py` (only **2/238** hit the 70B writer).
 
 - **Pre-compute:** (1) Push the active dialect's filler pack (~16 WAVs, ~350 KB) into browser RAM on WS `ready` (**0 ms** playback). (2) Pre-translate (native-reviewed) and pre-synthesize `texts.py`'s `FIXED` + `TOPICS` (~45 lines × 8 dialects) to a disk WAV cache — **0 ms translate + 0 ms TTS** on ~85–90% of turns, with verified legal wording.
-- **Local vs. remote:** Move M4 STT to **MPS/MLX** running `Flix-AI/flix-swissgerman-full` (Apache-2.0, 95% key facts vs `gcoli`'s Q9 `1000→100` miss) at `beam_size=1`, `vad_filter=False`, **single encoder pass** (shared with dialect head). Keep 1.5B INT4 MLX translator + Piper local; keep Apertus 70B + 8B remote on Keera.
+- **Local vs. remote:** Move M4 STT to **MPS/MLX** running `Flix-AI/flix-swissgerman-full` (Apache-2.0, 95% key facts vs `gcoli`'s Q9 `1000→100` miss) at `beam_size=1`, `vad_filter=False`, **single encoder pass** (shared with dialect head). Keep 1.5B INT4 MLX translator local; keep Apertus 70B + 8B remote on Keera.
 - **Parallel & streamed:** Run niknal's **`fs8b` input guard** (0.14/0.26 s quiet; 0.22/1.14 s loaded; F1 0.91 at 0.1) parallel to the 70B reader. Emit `Card` right after `make_plan()`. Stream `writer.write()` sentence-by-sentence into `dialect_voice`, running optional `ogfs_8b` (0.12 s) parallel to 1.5B translation (0.25 s).
 - **Speculative (stretch):** Stream 250 ms audio chunks for rolling partials on pauses, waking `css_harness`'s `speculate_pause_ms=250` so the 70B reader completes before `final`.
 - **Cut:** Delete `demo-one`'s LLM `fast_layer`, `css_harness`'s `ack_ms=700`, default LLM output guard on templates (`guard_REPORT.md`), double Whisper encode, and the 0.8 s card delay.
@@ -39,7 +38,6 @@ In `origin/css-harness:css_harness/evals/results/dev_all.jsonl`, **236/238 turns
 | Upload + single-pass MLX `Flix` (`beam=1`) + dialect head | **~1.00–1.20 s** | **~0.45 s** (tail) | Est. (~50% cut from 2.3 s double-pass) |
 | 70B reader ∥ `fs8b` guard (0.14 s) | **0.74 s** p50 *(0 ms emergency)* | **0.10–0.25 s** (spec hit) | Measured (`dev_all.jsonl`, `guard_REPORT.md`) |
 | **→ FIRST CARD visible** | **~2.35 s** (sent ~2.1 + 0.25 s) | **~1.25 s** | Parallel orb dock + fade |
-| Sent. 1: `FIXED`/`TOPICS` cache / `CALC` template / Live 1.5B+Piper | **0.00 s** / **0.17 s** / **0.42 s** *(writer +0.75 s)* | same | Measured idle refs |
 | WS WAV + decode | **~0.04 s** | **~0.04 s** | Estimate |
 | **→ FIRST REAL WORD (95% turns)** | **~2.1–2.4 s** *(emergency **~1.5 s**)* | **~1.1–1.4 s** | Covered by Beat 1+2 |
 | **→ FIRST REAL WORD (rare 70B writer)** | **~3.1–3.4 s** | **~2.1–2.4 s** | Covered by Beat 1+2 + Card |
@@ -64,7 +62,7 @@ Never burn an LLM call on fillers (`demo-one`'s `fast_layer` adds ~1 s and neede
 - **Anti-repetition:** Expand `fillers.py` to **3–4 variants per bucket × 8 dialects** (~20 s batch render), enforce a 4-turn no-repeat ring buffer, and stay silent before fast follow-ups.
 
 ### 3.3 Prosody, Barge-In & Not Talking Over the Caller
-- **Prosody:** Piper `length_scale=0.92`, **90 ms breath pause** between sentences in `call` mode, drop `speaker` mode's initial 540–900 ms gap to `120 ms` (`TALK_OVER_GAP_MS`) once the 2 s intro calibrates `EchoDetector`, cross-fade Beat 2 into sentence 1 (25 ms), and cap sentence 1 at **≤ 12 words** (headline answer first).
+- **Prosody:** **90 ms breath pause** between sentences in `call` mode, drop `speaker` mode's initial 540–900 ms gap to `120 ms` (`TALK_OVER_GAP_MS`) once the 2 s intro calibrates `EchoDetector`, cross-fade Beat 2 into sentence 1 (25 ms), and cap sentence 1 at **≤ 12 words** (headline answer first).
 - **Barge-in + backchannels:** Keep Sy101's `call` (AEC) + `speaker` (`EchoDetector` 8-band check + 250 ms rewind). On speech-start, **duck/pause immediately** — never talk over the caller. If the short transcript matches `css_harness`'s `guards.backchannel()` (`"mhm"`, `"ja genau"`), resume 250 ms back (`AudioPlaybackService` already supports rewind-resume). On real words, call `SpeakJob.cancel()`, emit WS `stop`, and send `Playback(kind="interrupted", heard_text=...)` via `spokenMs()` so `css_harness` splits `heard` vs `unheard` without apologizing or repeating heard facts.
 
 ### 3.4 Screen Covering Waits (Orb, Cards, Captions)
@@ -84,15 +82,15 @@ Never burn an LLM call on fillers (`demo-one`'s `fast_layer` adds ~1 s and neede
 | `Apertus 70B` | **Samuel** `css-harness` (98.3% incl. by-design, 28/28 calc, 68/68 med/mix); **Sy101** `demo-one` + `t3/answer-fixes` (`calc_speech.py`, `privacy.py`, `replies.py`) | **Two competing backends** | Make **`css_harness`** the sole brain; strip routing/calc/LLM from `main.py` |
 | `resp. checker` | **niknal** `ogfs_8b` (0.12 s, **off by default**); **Samuel** `checker.py` (0 ms code checks) | Whiteboard checks every turn | Keep 0-ms `checker.py` + `dialect_voice/guard.py`; `ogfs_8b` **only** on `writer` turns (∥ translate) |
 | `visuals` | **Sy101** `demo-one/frontend` (live VAD/WS/EchoDetector/6 cards); **Benaja** `mycss-mock` (`<css-voicebot>`, design-only); **niknal** `gen-ui-demo` (`need`/`split`) | **Three UIs** | Keep **`demo-one/frontend`**; add dialect pill + `need` tiles; cut 0.8 s wait |
-| `translator→TTS` | **Benaja** `main:dialect_voice/` (1.5B MLX+LoRA, number guard, Piper, fillers, `SpeakJob`); **Sy101** ElevenLabs DE | Unwired; two filler layers | Replace `demo-one` `tts()`/`fast_layer()` with `dialect_voice` + WAV cache (Pocket/11Labs for FR/EN/IT) |
+| `translator→TTS` | **Benaja** `main:dialect_voice/` (1.5B MLX+LoRA, number guard, fillers, `SpeakJob`); **Sy101** ElevenLabs DE | Unwired; two filler layers | Replace `demo-one` `tts()`/`fast_layer()` with `dialect_voice` + WAV cache (Pocket/11Labs for FR/EN/IT) |
 
 ### Zero-Delay Dialect Detection (`0 ms` Added)
 1. **Tier 0 — Prior (`0 ms`):** Add `canton`/`dialect` to `css_deps/profiles.json` (`lea→bs`, `anna→be`, `marco→zh`, `rosa→lu`) + a 1-tap top-bar dialect pill (manual pick locks dialect; anonymous defaults to `bs` in Basel).
-2. **Tier 1 — Shared Whisper-encoder head (`~1–2 ms`):** Mean-pool encoder hidden states already computed by STT and run Samuel's STT4SG-350 linear/MLP head for `P(dialect | audio)` alongside `(text, lang)`. Cross-check `lang` with `guards.lang_scores(text)`: if `lang ∈ {fr, en, it}`, bypass dialect translation + SwissDial Piper for non-dialect TTS.
+2. **Tier 1 — Shared Whisper-encoder head (`~1–2 ms`):** Mean-pool encoder hidden states already computed by STT and run Samuel's STT4SG-350 linear/MLP head for `P(dialect | audio)` alongside `(text, lang)`. Cross-check `lang` with `guards.lang_scores(text)`: if `lang ∈ {fr, en, it}`, bypass dialect translation for non-dialect TTS.
 3. **Tier 2 — Bayesian smoothing:** Update `P_t(d) ∝ P_{t-1}(d)·P(d | audio_t)` on turns > 2 s; switch voice only between turns when `max P_t(d) > 0.75` and unlocked. Beat 1 uses the prior at `t = 0.40 s` (**0 ms** added).
 
 ### Minimal Glue (~250 Lines, One FastAPI Process)
-Keep **Sy101's FastAPI `/ws` shell** (`demo-one/backend/main.py`) hosting **one `HarnessBridge` (~150 lines)** on the 16 GB M4: resident MPS/MLX Whisper + dialect head, 1.5B INT4 MLX `Translator` (~1.2 GB), lazy Piper voices (~60 MB each), warmed prefix caches (`bs`/`be`/`zh`/`lu`), and `fillers/` + `cache/` WAVs. On `ready`, send the active dialect's filler pack to browser RAM. Per turn: WAV → `stt_with_dialect()` → `session.feed(Transcript(final))` → consume `session.events()`: map `Card`→`ui` immediately; serve cached `FIXED`/`TOPICS` WAVs in 0 ms; pipe `CALC` (`translate=False`) and streamed `writer` sentences through `speak_stream_async()` → WS raw WAV (native `decodeAudioData`); route `interrupt(spoken_ms)` → `SpeakJob.cancel()` + `Playback(interrupted)`.
+Keep **Sy101's FastAPI `/ws` shell** (`demo-one/backend/main.py`) hosting **one `HarnessBridge` (~150 lines)** on the 16 GB M4: resident MPS/MLX Whisper + dialect head, 1.5B INT4 MLX `Translator` (~1.2 GB), warmed prefix caches (`bs`/`be`/`zh`/`lu`), and `fillers/` + `cache/` WAVs. On `ready`, send the active dialect's filler pack to browser RAM. Per turn: WAV → `stt_with_dialect()` → `session.feed(Transcript(final))` → consume `session.events()`: map `Card`→`ui` immediately; serve cached `FIXED`/`TOPICS` WAVs in 0 ms; pipe `CALC` (`translate=False`) and streamed `writer` sentences through `speak_stream_async()` → WS raw WAV (native `decodeAudioData`); route `interrupt(spoken_ms)` → `SpeakJob.cancel()` + `Playback(interrupted)`.
 
 ## 5. Top 10 Changes (Ranked by Seconds Saved / Hour)
 

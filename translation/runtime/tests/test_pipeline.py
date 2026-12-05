@@ -109,7 +109,7 @@ class FlakyTranslator(FakeTranslator):
 class FlakyTTS(FakeTTS):
     def synthesize(self, text, d):
         if "630" in text:
-            raise RuntimeError("piper")
+            raise RuntimeError("voice")
         return super().synthesize(text, d)
 
 
@@ -127,7 +127,7 @@ def test_tts_error_skips_sentence_and_continues():
     r = speak_stream(tokens(TEXT + " Danke."), "be", lambda p, sr, st: got.append(st.index),
                      translator=FakeTranslator(0), tts=FlakyTTS())
     assert r.error is None and got == [0, 1, 3]
-    assert r.sentences[2].skipped and "piper" in r.sentences[2].error
+    assert r.sentences[2].skipped and "voice" in r.sentences[2].error
 
 
 def broken_stream(text):
