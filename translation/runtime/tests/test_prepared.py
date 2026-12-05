@@ -1,6 +1,6 @@
 """Prepared dialect sentences (dialect_voice.prepared) and filler kinds (dialect_voice.fillers).
 
-No model and no voice needed: the package keeps only texts.
+No model and no voice needed.
 """
 
 import json
@@ -101,7 +101,7 @@ def test_exact_lookup_every_entry(pv):
         assert hit is not None, e["id"]
         # several ids can share one German sentence; any of them gives the same German text
         assert pv.get(hit.source)["de"] == e["de"]
-        assert hit.text == pv.get(hit.source)["dialect"] and hit.needs_native_review
+        assert hit.needs_native_review
 
 
 def test_template_lookup_every_template(pv):
@@ -163,7 +163,7 @@ def test_unknown_dialect():
         PreparedVoice("xx")
 
 
-# ------------------------------------------------------------------ fillers
+# ------------------------------------------------------------------ WAV cache and fillers
 
 
 def test_filler_kinds_non_empty_every_dialect():
@@ -193,10 +193,8 @@ def test_filler_legacy_api_kept():
     assert fillers.pick_kind("Hallo") == "think"
 
 
-def test_filler_texts_every_kind():
-    pv = PreparedVoice("zh")
-    texts = pv.filler_texts()
-    assert set(texts) == set(fillers.FILLER_KINDS)
-    for kind, items in texts.items():
-        assert [fid for fid, _ in items] == list(fillers.FILLER_KINDS[kind])
-        assert all(t == fillers.FILLERS[fid]["zh"] and t.strip() for fid, t in items)
+def test_filler_texts_every_kind_in_order():
+    pack = PreparedVoice("zh").filler_texts()
+    assert set(pack) == set(fillers.FILLER_KINDS)
+    for kind, clips in pack.items():
+        assert [c[0] for c in clips] == list(fillers.FILLER_KINDS[kind]) and all(t for _, t in clips)

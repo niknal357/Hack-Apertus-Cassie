@@ -1,6 +1,6 @@
 # Prepared dialect sentences
 
-Every sentence the CSS harness speaks from `css_harness/texts.py`, in 8 dialects (`ag`, `be`, `bs`, `gr`, `lu`, `sg`, `vs`, `zh`). `dialect_voice/prepared.py` looks a Standard German harness sentence up here, so prepared answers need no live translation. The voice (css-tts, called by the bridge) speaks the dialect text; no recordings are kept.
+Every sentence the CSS harness speaks from `css_harness/texts.py`, in the 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH). `dialect_voice/prepared.py` looks a Standard German harness sentence up here, so prepared answers need no live translation. css-tts speaks them like every other sentence.
 
 **Since 5 Dec the harness lets Apertus write the explanations.** `css_harness/texts.py` now holds only the fixed legal replies, the calculation sentences and the questions back. All of them are found here. A sentence added to `texts.py` later goes to the live translator until it is prepared or listed below (the test `test_sources_match_harness_texts` fails when a sentence is neither prepared nor in this list). The older entries (topics, deadlines) stay in the files and are no longer hit.
 
@@ -53,6 +53,7 @@ The translators flagged these doubts, which are worth a native look first:
 
 - Open `<d>.json` and correct the `dialect` field. Keep every `{slot}` and every digit; `tests/test_prepared.py` checks both.
 - Set `needs_native_review` to `false` on lines a native speaker approved.
+- Listen to them through css-tts (its demo page plays free text, see [`css-tts/README.md`](../../../../css-tts/README.md#run)), especially the fillers.
 - Filler texts live in `dialect_voice/fillers.py` (`FILLERS`, `FILLER_KINDS`).
 
 ## Regenerate
@@ -69,4 +70,5 @@ cd translation/runtime && python -m pytest -q tests                   # fails if
 
 ## Licence
 
+- **Voice:** css-tts speaks these texts; its licence is in [`css-tts/README.md`](../../../../css-tts/README.md).
 - **Texts:** the Standard German texts come from `css_harness/texts.py`, whose legal replies are word for word from `hackathon/partners/css/legal-rules.md`. The dialect texts are our machine translations of them.

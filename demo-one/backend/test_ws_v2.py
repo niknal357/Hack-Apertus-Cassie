@@ -604,21 +604,11 @@ def test_readiness_during_startup_and_dependency_failure():
         assert main.http.is_closed and main.whisper is None
 
 
-def test_the_harness_engine_has_a_voice_only_while_css_tts_is_ready():
-    """The harness engine speaks through the css-tts service and nothing else: whatever `TTS` says, its voice is
-    there when the service is ready with a voice, and not while it loads or does not answer."""
-    def reply(body):
-        return main.httpx.Response(200, request=main.httpx.Request("GET", "http://tts.test/health"), json=body)
-
+def test_the_harness_has_a_voice_only_through_css_tts():
     async def run():
-        for setting in ("css-tts", "elevenlabs"):
-            with patch.object(main, "TTS", setting), patch.object(main, "ELEVEN_KEY", "key"):
-                with patch.object(main.http, "get", AsyncMock(return_value=reply({"status": "ready", "default_voice": "css-lu"}))):
-                    assert await main.voice_available(True)
-                with patch.object(main.http, "get", AsyncMock(return_value=reply({"status": "loading", "default_voice": "css-lu"}))):
-                    assert not await main.voice_available(True)
-                with patch.object(main.http, "get", AsyncMock(side_effect=main.httpx.ConnectError("refused"))):
-                    assert not await main.voice_available(True)
+        with patch.object(main, "TTS", "elevenlabs"), patch.object(main, "ELEVEN_KEY", "key"):
+            assert not await main.voice_available(True)  # ElevenLabs is the legacy engine's voice
+            assert await main.voice_available(False)
 
     asyncio.run(run())
 

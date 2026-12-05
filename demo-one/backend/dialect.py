@@ -58,15 +58,30 @@ def number_words(n: int, d: str) -> str:
     return (number_words(th, d) if th > 1 else "") + s["thousand"] + (number_words(r, d) if r else "")
 
 
-# shortcut: only whole numbers that stand alone (370 Franke, 1'000, 10 Prozänt). Decimals, dates, times, "CHF 370" and "10 %"
-# stay digits, which css-tts says the Zurich way; give css-tts the number words per dialect when that is heard.
-_WHOLE = re.compile(r"(?<![\w.,:'’])(?<!CHF )(?<!Fr\. )(\d{1,3}(?:['’]\d{3})+|\d+)(?![\w:'’]|[.,]\d|\.\s?\w|\.[-–]|\s*%)")
+# shortcut: only whole numbers that stand alone (370 Franke, CHF 370, 1'000, 10 000). Decimals, dates, ordinals, times, millions
+# and "10 %" stay digits, which css-tts says the Zurich way; give css-tts the number words per dialect when that is heard.
+_WHOLE = re.compile(r"(?<![\w.,:'’])(?<!CHF )(?<!Fr\. )(\d{1,3}(?:['’]\d{3})+|\d{1,3}(?: \d{3})+(?!\d)|\d+)"
+                    r"(?![\w:'’]|[.,]\d|\.\s?\w|\.[-–]|\s*%|\s*(?:Mio\b|Million))")
+# css-tts reads these from the digits (300–2500 -> bis), so they must run before the digits become words here
+_BEFORE_WORDS = [(re.compile(r"(?<=\d)\s+[-–]\s+(?=[\d'’.]+\s*=)"), " minus "),  # 1000 - 300 = 700
+                 (re.compile(r"(?<=\d)%?\s*[-–]\s*(?=\d)"), " bis "),  # 300–2500, 10%-40%
+                 (re.compile(r"\bArt\.(?=\s*\d)"), "Artikel"), (re.compile(r"\bAbs\.(?=\s*\d)"), "Absatz"),
+                 (re.compile(r"\bNr\.(?=\s*\d)"), "Nummer"),
+                 # whole amounts only: CHF 3700 -> 3700 Franke; CHF 12.50 stays for css-tts
+                 (re.compile(r"\b(?:CHF|Fr\.)\s*(\d{1,3}(?:['’ ]\d{3})+|\d+)(?:\.[-–]{1,2})?(?![\d'’]|[.,]\d|\s*(?:Mio\b|Million))"),
+                  r"\1 Franke")]
+_YEAR = re.compile(r"(\b(?i:seit|Jahrgang|Jahr|Jahre|im|anno)\s+)(1[1-9]\d\d)\b(?!\s*(?:Franke|Franken|CHF|Fr\.|Rappe|%|Prozent))")
 
 
 def spell_numbers(out: str, d: str) -> str:
     """Whole numbers as words of the dialect, for the voice. Zurich has none: css-tts says digits the Zurich way itself."""
     if not spec(d)["numbers"]:
         return out
+
+    for rule, new in _BEFORE_WORDS:
+        out = rule.sub(new, out)
+    out = _YEAR.sub(lambda m: m[1] + number_words(int(m[2]) // 100, d) + spec(d)["numbers"]["hundred"]
+                    + (number_words(int(m[2]) % 100, d) if int(m[2]) % 100 else ""), out)  # seit 1996: nünzähhundert...
 
     def words(m: re.Match) -> str:
         digits = re.sub(r"\D", "", m[0])
@@ -166,8 +181,15 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
         print(d, s["name"], "|", spell_numbers("21, 87, 370, 1'500 und 2500 Franke, 10 %, 3.5, am 30. November", d),
               "| leftovers the examples use often:", odd or "none")
     assert spell_numbers("Dir zahlet 370 Franke, 81 und 1'000.", "be") == "Dir zahlet drühundertsibezg Franke, einenachtzg und tuusig."
-    for kept in ("CHF 370, 10 %, 3.5, 0844, 31.12.2026, 30. November, 08:00, 250000", ):
+    for kept in ("CHF 12.50, 10 %, 3.5, 0844, 31.12.2026, 30. November, 08:00, 250000, ab dem 18. Altersjahr, CHF 1 Mio.", ):
         assert spell_numbers(kept, "be") == kept
+    # css-tts needs the digits for these, so they are words before the numbers are
+    for said, want in (("CHF 370 und CHF 10 000", "drühundertsibezg Franke und zähtuusig Franke"),
+                       ("300–2500 Franke", "drühundert bis zwöituusigfüfhundert Franke"),
+                       ("1000 - 300 = 700", "tuusig minus drühundert = sibehundert"),
+                       ("Art. 64 Abs. 2, Nr. 5", "Artikel vieresächzg Absatz zwöi, Nummer füf"),
+                       ("seit 1996", "seit nünzähhundertsächsenünzg")):
+        assert spell_numbers(said, "be") == want, (said, spell_numbers(said, "be"))
     assert spell_numbers("370 Franke", "zh") == "370 Franke" and spell_numbers("370.– Franke", "be") == "370.– Franke"
     assert swap_leftovers("Bei Ihrem brochne Bei isch das so.", "zh") == "Bi Ihrem brochne Bei isch das so."
     assert not same_facts("Du zahlst weniger Prämie, aber mehr bei einer Behandlung.", "Du zahlsch meh Prämie, aber meh bi enere Behandlig.", "zh")

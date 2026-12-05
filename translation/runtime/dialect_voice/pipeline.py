@@ -1,7 +1,7 @@
 """Streamed Standard German LLM answer -> dialect audio, sentence by sentence.
 
     LLM tokens ─▶ [reader thread: chunker] ─▶ q1 ─▶ [translator thread: translate + number guard]
-               ─▶ q2 ─▶ [tts thread: tts_normalize + voice] ─▶ on_audio(pcm, sample_rate, info)
+               ─▶ q2 ─▶ [tts thread: tts_normalize + tts] ─▶ on_audio(pcm, sample_rate, info)
 
 Three stages run concurrently, so sentence N+1 is translated while sentence N is synthesised
 (and played by the caller). ``on_audio`` is called from the TTS thread, in sentence order; it
@@ -97,7 +97,9 @@ def speak_stream(llm_token_iter: Iterable[str], dialect: str, on_audio: AudioCal
     """Blocking. Returns per-sentence timings (seconds relative to ``t0``, default: call time).
 
     ``translator``: a ``Translator`` (or anything with ``translate(text, dialect, direction)``).
-    ``tts``: the host's voice, anything with ``synthesize(text, dialect) -> tts.Audio``. ``translate=False`` speaks the stream as is (e.g. reviewed
+    ``tts``: anything with ``synthesize(text, dialect)`` returning an object with ``pcm`` (int16 mono),
+    ``sample_rate``, ``seconds`` (synthesis time) and ``duration``. The voicebot does not use this pipeline
+    (bridge.py voices through css-tts). ``translate=False`` speaks the stream as is (e.g. reviewed
     dialect templates). ``cancel``: anything with ``is_set()``; never set by this function.
     """
     user_cancel = cancel

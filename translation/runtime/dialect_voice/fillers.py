@@ -1,14 +1,15 @@
-"""Filler / backchannel texts per dialect and the rules that choose one.
+"""Filler / backchannel phrases per dialect.
 
-Spoken the moment the caller stops speaking, so the line is never silent while Whisper, the 70B
-answer and the translator run. Only the texts live here; the host's voice speaks them.
+Played the moment the caller stops speaking, so the line is never silent while Whisper,
+the 70B answer and the translator run. The texts only: the voicebot has css-tts voice them
+(``prepared.PreparedVoice.filler_texts()``, bridge.py ``own_filler_pack``).
 
-Protocol v2 groups the fillers into kinds (``FILLER_KINDS``: ack / think / calc / handover; ack has one
-neutral text, the others 3-4 ids); ``prepared.PreparedVoice.filler_texts()`` serves them. The five
-original ids keep working unchanged.
+Protocol v2 groups the clips into kinds (``FILLER_KINDS``: ack / think / calc / handover; ack has one
+neutral clip, the others 3-4 ids). The five original ids and functions below keep working unchanged.
 
-NEEDS NATIVE REVIEW: every phrase below is a hand-written approximation of the dialect (Dieth-like
-spelling). Have a native speaker per dialect check spelling and listen to it before the demo.
+NEEDS NATIVE REVIEW: every phrase below is a hand-written approximation of the dialect
+(written in a SwissDial/Dieth-like spelling). Have a native speaker per dialect check spelling and
+listen to the voiced clip before the demo.
 """
 
 from __future__ import annotations
@@ -67,8 +68,7 @@ _D = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 
 # Filler kinds for protocol v2 (docs/fast-voice-plan.md): the browser plays an `ack` right after
 # commit, `think` / `calc` / `handover` when the server sends `filler {kind}`. 3-4 variants each, so
-# the browser can avoid repeating one id in a row; `ack` has one neutral text (the browser then plays it every time). A spoken
-# `ack` should stay <= 0.6 s (``ACK_MAX_S``).
+# the browser can avoid repeating one id in a row; `ack` has one neutral clip (the browser then plays it every time).
 FILLERS.update({
     # ---- ack: very short backchannel. Only "Mhm.": the ack plays at commit, before any check has read the
     # question, and "Okay." / "Jo." / "Genau." sound like agreeing ("my card was stolen" - "Okay.").
@@ -145,7 +145,6 @@ FILLER_KINDS: dict[str, tuple[str, ...]] = {
     "calc": ("rechne", "calc_moment", "calc_grad"),
     "handover": ("verbinde", "handover_moment", "handover_draa"),
 }
-ACK_MAX_S = 0.6
 
 _RULES: list[tuple[str, re.Pattern]] = [
     # personal data / handover first: these must not be answered by the bot

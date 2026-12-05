@@ -2,8 +2,8 @@
 
 Almost every answer of ``css_harness`` is a prepared sentence from ``css_harness/texts.py`` (legal
 replies, explanations, calculation templates with amounts filled in by code, clarifying questions).
-Each of them exists here in 8 dialects (``prepared_data/<d>.json``). A hit skips the live translator; the
-host's voice speaks the dialect text. The package keeps no recorded audio.
+Each of them exists here in 8 dialects (``prepared_data/<d>.json``). A hit skips the live translator;
+the voicebot's voice (css-tts) speaks the text.
 
     pv = PreparedVoice("be")
     hit = pv.lookup("Zusammen zahlen Sie 790 Franken, und die Versicherung übernimmt 710 Franken.")
@@ -102,7 +102,7 @@ def _load(path: str) -> dict:
 
 
 class PreparedVoice:
-    """Prepared sentences and filler texts of one dialect."""
+    """Prepared sentences and filler clips of one dialect."""
 
     def __init__(self, dialect: str, data_dir: Path | str | None = None):
         if dialect not in DIALECTS:
@@ -184,6 +184,6 @@ class PreparedVoice:
     # ---------------------------------------------------------------- fillers
 
     def filler_texts(self) -> dict[str, list[tuple[str, str]]]:
-        """{kind: [(id, dialect text)]} for kinds ack / think / calc / handover; the host's voice speaks them."""
+        """{kind: [(id, dialect text)]} for kinds ack / think / calc / handover; the voicebot voices them."""
         return {kind: [(fid, _fillers.FILLERS[fid][self.dialect]) for fid in ids]
                 for kind, ids in _fillers.FILLER_KINDS.items()}

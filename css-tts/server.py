@@ -12,6 +12,7 @@ from pydantic import BaseModel
 import dialect_text
 import engine as eng
 import english_text
+import french_text
 import italian_text
 
 HERE = Path(__file__).parent
@@ -85,7 +86,7 @@ class SpeakRequest(BaseModel):
     values: dict[str, int] = {}
     voice: Optional[str] = None
     raw: bool = False
-    lang: Literal['de', 'en', 'it'] = 'de'  # language of "text"; fixed sentences are always German
+    lang: Literal['de', 'en', 'fr', 'it'] = 'de'  # language of "text"; fixed sentences are always German
     dialect: bool = True  # only for German. false: the text is Standard German, so numbers and dates are spoken in Standard German
     seed: Optional[int] = None
     stream: bool = True  # false: whole file with exact sizes in the header (simplest for clients that buffer anyway)
@@ -107,7 +108,8 @@ def speak(req: SpeakRequest):
     else:
         if not req.text.strip(): raise HTTPException(400, 'The text is empty.')
         if len(req.text) > MAX_TEXT: raise HTTPException(413, f'The text has {len(req.text)} characters; at most {MAX_TEXT} are allowed. Split it.')
-        spoken = req.text.strip() if req.raw else english_text.prepare(req.text) if req.lang == 'en' else italian_text.prepare(req.text) if req.lang == 'it' else dialect_text.prepare(req.text, req.dialect)
+        spoken = (req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect) if req.lang == 'de' else
+                  {'en': english_text, 'fr': french_text, 'it': italian_text}[req.lang].prepare(req.text))
     voice = req.voice or default_voice(req.lang)
     if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
     if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')

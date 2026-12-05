@@ -76,9 +76,16 @@ async def check() -> None:
     service_lang = ""
     assert await main.tts("Lei paga 370 franchi.", "it", "be") is None
 
-    # captions only in French
+    # French as written too, in the default voice (css-tts drops the Swiss German reference sentence for it)
+    service_lang = "fr"
+    assert await main.tts("Vous payez 370 francs.", "fr", "be")
+    assert body() == {"text": "Vous payez 370 francs.", "lang": "fr", "stream": False}, body()
+    service_lang = ""
+    assert await main.tts("Vous payez 370 francs.", "fr", "be") is None
+
+    # captions only in a language css-tts does not speak
     sent.clear()
-    assert await main.tts("Vous payez 370 francs.", "fr", "be") is None and not sent
+    assert await main.tts("Vus pajais 370 francs.", "rm", "be") is None and not sent
 
     # the legacy engine learns its dialect from make_engine, sends WAV, and the page names the voice
     assert main.make_engine("legacy", None, "apertus", "vs").dialect == "vs" and main.MIME == "audio/wav"

@@ -13,8 +13,8 @@ Swiss German audio in, Standard German text out, one encoder pass per utterance;
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL. In the legacy engine German
-answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English ones as they
-are, Italian ones in css-tts's Italian voice; French has captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
+answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English and French
+ones as they are, Italian ones in css-tts's Italian voice. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -79,7 +79,7 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
-TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy engine only)
+TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy), no voice (harness)
 TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
 MIME = "audio/wav" if TTS == "css-tts" else "audio/mpeg"  # what the legacy engine's `say` carries
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
@@ -984,8 +984,8 @@ async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
 
 async def tts_css(text: str, lang: str, d: str) -> str | None:
     lang = lang or guess_lang(text)
-    if lang not in ("de", "en", "it"):
-        return None  # shortcut: captions only, css-tts has no number words for fr; lift when it does
+    if lang not in ("de", "en", "fr", "it"):
+        return None  # captions only: css-tts speaks no other language
     try:
         if lang != "de":  # read as written; css-tts writes the numbers out and picks its voice for the language
             body = {"text": text, "lang": lang, "stream": False}
@@ -1585,10 +1585,8 @@ async def live() -> dict:
 
 
 async def voice_available(harness: bool) -> bool:
-    """Is there a voice? The harness engine speaks through the css-tts service only; the legacy engine through it
-    or, with `TTS=elevenlabs`, through ElevenLabs."""
-    if TTS != "css-tts" and not harness:
-        return bool(ELEVEN_KEY)
+    if TTS != "css-tts":  # the harness engine speaks only through css-tts
+        return not harness and bool(ELEVEN_KEY)
     try:
         response = await http.get(f"{TTS_URL}/health", timeout=0.4)
         response.raise_for_status()
@@ -1713,11 +1711,9 @@ class Connection:
             await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
 
     def ready(self) -> dict:
-        # the harness engine always speaks through the css-tts service (bridge.CssTTS); the legacy engine too, unless
-        # TTS names ElevenLabs
-        tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
-        if TTS != "css-tts" and self.engine_name == "legacy":
-            tts_name = f"ElevenLabs {TTS_MODEL}"
+        tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "none (TTS is not css-tts)"
+        if TTS == "css-tts":  # both engines speak through the css-tts service then (the harness engine: bridge.CssTTS)
+            tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
         return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
                     engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
 

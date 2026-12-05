@@ -172,7 +172,7 @@ def test_a_customer_is_answered_the_way_the_profile_says():
             eng, sessions, b = engine(profiles_in(tmp), token="rosa")
             await eng.start()
             await config(eng)  # the page's first `config` names no dialect: Rosa's own
-            assert eng.dialect == "lu" and await b.wait_for("fillers", dialect="lu")  # voiced in the background
+            assert eng.dialect == "lu" and await b.wait_for("fillers", dialect="lu")  # css-tts voices them first
             assert sessions[0].detail == "simple" and levels(sessions[0]) == []  # the harness read the profile itself
             await eng.set_profile("marco")  # another customer on the same page
             await config(eng)

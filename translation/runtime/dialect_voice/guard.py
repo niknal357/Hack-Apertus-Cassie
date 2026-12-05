@@ -13,7 +13,8 @@ those. An output identical to the source is accepted but flagged (``identical``)
 usually means the model echoed the Standard German.
 
 ``strip_markdown`` removes LLM markdown (``**``, ``#``, backticks, bullets) before translating;
-``tts_normalize`` rewrites text only for the voice (never for the screen).
+``tts_normalize`` rewrites text only for a read-aloud voice (never for the screen); ``pipeline.py`` uses it.
+The voicebot's css-tts gets its own spelling from demo-one/backend/dialect.py instead.
 """
 
 from __future__ import annotations

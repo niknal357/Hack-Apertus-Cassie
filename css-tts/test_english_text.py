@@ -46,4 +46,8 @@ for n in range(0, 12000, 7):  # an amount is never read as a year, a short numbe
     for form in (f'CHF {n}', f"CHF {n:,}".replace(',', "'"), f'{n} francs', f'{n:,} francs'):
         assert prepare(form) == f"{words(n)} franc{'' if n == 1 else 's'}", form
 
+assert prepare('The deductible is 1 500 francs.') == 'The deductible is fifteen hundred francs.'
+assert prepare('CHF 10 000 per year') == 'ten thousand francs per year'
+assert prepare('In 2026 300 people') == 'In twenty twenty-six three hundred people'
+
 print('OK')
